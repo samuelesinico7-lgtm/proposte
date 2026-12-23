@@ -26,3 +26,6 @@ body { font-size: 1.16rem; }
 .rosso { background: var(--rosso); color: #fff; --rule: rgb(255 255 255 / .45); --muted: #fff; }
 .rosso .btn { --btn-bg: #fff; --btn-fg: #100e0e; } .rosso .btn.linea { --btn-bg: transparent; --btn-fg: #fff; color: #fff; border-color: #fff; }
 body:has(main > :is(.rosso, .scuro):first-child) .barra::before { transform: none; }
+
+/* A menu aperto lo sfondo è del colore dell'azienda: il marchio si stacca e il pulsante prende un contorno. */
+.barra:has(.apri[aria-expanded='true']) .casa img { filter: brightness(0) invert(1); }

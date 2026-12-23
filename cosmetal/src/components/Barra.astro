@@ -17,7 +17,7 @@ const attiva = (h: string) => (qui === u(h) ? 'page' : undefined);
 </header>
 
 <div class="menu accento" id="menu" data-menu inert>
-  <nav class="wrap" aria-label="Menu">
+  <nav class="wrap" aria-label="Menu" style={`--n:${pagine.length + 2}`}>
     {[['/', 'Inizio'], ...pagine, ['/contatti/', 'Contatti']].map(([h, n], i) => <a class="grande" href={u(h)} aria-current={attiva(h)} style={`--i:${i}`}><span>{n}</span></a>)}
   </nav>
   <p class="wrap"><a href={`tel:${d.telUrl}`}>{d.tel}</a><a href={posta}>{d.email}</a></p>
@@ -28,6 +28,7 @@ const attiva = (h: string) => (qui === u(h) ? 'page' : undefined);
   .barra::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--carta); border-bottom: 1px solid var(--rule); transform: translateY(-102%); transition: transform .45s var(--ease); }
   .barra:global(.giu)::before { transform: none; }
   .barra:has(.apri[aria-expanded='true'])::before { transform: translateY(-102%); }
+  .barra:has(.apri[aria-expanded='true']) { color: var(--su-acc); }
   .barra > .wrap { height: var(--nav); display: flex; align-items: center; gap: .6rem; }
   .casa { display: flex; align-items: center; gap: .7rem; margin-right: auto; text-decoration: none; font-family: var(--titoli, var(--font)); font-weight: var(--w-titoli, 760); line-height: 1.08; letter-spacing: -.015em; }
   .casa :global(img), .casa :global(svg) { width: auto; height: var(--h-marchio, 2.8rem); }
@@ -47,7 +48,7 @@ const attiva = (h: string) => (qui === u(h) ? 'page' : undefined);
 
   .menu { position: fixed; inset: 0; z-index: 40; padding: calc(var(--nav) + 2svh) 0 calc(1.25rem + var(--sotto)); display: flex; flex-direction: column; justify-content: space-between; overflow: auto; visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .5s var(--ease-io), visibility 0s .5s; }
   .menu:global(.su) { visibility: visible; clip-path: inset(0); transition: clip-path .55s var(--ease-io); }
-  .menu nav a { display: block; text-decoration: none; font-size: clamp(1.7rem, min(9vw, 6svh), 3.4rem); padding: clamp(.3rem, 1svh, .75rem) 0; overflow: hidden; }
+  .menu nav a { display: block; text-decoration: none; line-height: 1.2; font-size: clamp(1.25rem, min(8.6vw, calc((100svh - var(--sotto) - 15.5rem) / var(--n) * .7)), 3.4rem); padding: .11em 0; overflow: hidden; }
   .menu nav a span { display: block; transform: translateY(120%); transition: transform .6s var(--ease) calc(.18s + var(--i) * .04s); }
   .menu:global(.su) nav a span { transform: none; }
   .menu nav a[aria-current] span { text-decoration: underline; text-decoration-thickness: 3px; }

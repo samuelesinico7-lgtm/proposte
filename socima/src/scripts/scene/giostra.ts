@@ -13,7 +13,7 @@ export default function (el: HTMLElement) {
   const misura = () => { const b = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); c.setTransform(d, 0, 0, d, 0, 0); S = Math.min(W / 8.4, H / 6.5); };
   // Vista leggermente dall'alto, con un po' di prospettiva.
   const T = 0.27, cT = Math.cos(T), sT = Math.sin(T);
-  const pr = ([x, y, z]: P3): [number, number, number] => { const d = z * cT - y * sT, k = 15 / (15 + d); return [W / 2 + x * S * k, H * 0.91 - (y * cT + z * sT) * S * k, k * S]; };
+  const pr = ([x, y, z]: P3): [number, number, number] => { const d = z * cT - y * sT, k = 15 / (15 + d); return [W / 2 + x * S * k, H - 1.3 * S - (y * cT + z * sT) * S * k, k * S]; };
   const linea = (a: P3, b: P3, w: number, col: string, cap: CanvasLineCap = 'round') => { const p = pr(a), q = pr(b); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.lineWidth = (w * (p[2] + q[2])) / 2; c.lineCap = cap; c.strokeStyle = col; c.stroke(); };
   const disco = (y: number, R: number, col: string) => { const p = pr([0, y, 0]); c.beginPath(); c.ellipse(p[0], p[1], R * p[2], R * p[2] * sT * 1.04, 0, 0, 7); c.fillStyle = col; c.fill(); };
   const tubo = (y0: number, y1: number, R0: number, R1: number, a: string, b: string, t: string) => {

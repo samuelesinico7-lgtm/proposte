@@ -4,7 +4,8 @@ type Stato = { w: number; l: number; r: number };
 const LIM: Record<keyof Stato, [number, number]> = { w: [180, 500], l: [90, 300], r: [90, 300] };
 export default function (el: HTMLElement) {
   const svg = el.querySelector('svg')!, defs = svg.querySelector('defs')!, D = svg.querySelector('[data-d]')!, MA = [...svg.querySelectorAll<SVGGElement>('[data-m]')], fermo = matchMedia('(prefers-reduced-motion: reduce)').matches, id = 'p' + Math.random().toString(36).slice(2, 7);
-  const s: Stato = { w: 470, l: 270, r: 150 }; let tipo = el.dataset.tipo!, legno = 'rovere', W = 0, H = 0, u = 1, x0 = 0, fl = 0;
+  const s: Stato = { w: 470, l: 270, r: 150 }; let tipo = el.dataset.tipo!, legno = 'rovere', scelta: keyof Stato = 'l', W = 0, H = 0, u = 1, x0 = 0, fl = 0;
+  const SC = [...el.querySelectorAll<HTMLButtonElement>('[data-s]')], cur = el.querySelector<HTMLInputElement>('.reg input')!, tel = matchMedia('(max-width: 860px)'), NOMI = { l: 'Altezza a sinistra', r: 'Altezza a destra', w: 'Larghezza' };
   const caso = (n: number) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
   const X = (x: number) => +(x0 + x * u).toFixed(1), Y = (y: number) => +(fl - y * u).toFixed(1), P = (p: number[][], f: string, e = '') => `<path d="M${p.map(([x, y]) => X(x) + ' ' + Y(y)).join('L')}Z" fill="${f}" ${e}/>`, R = (x: number, y: number, w: number, h: number, f: string, e = '') => P([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], f, e);
   function trame() { defs.innerHTML = legno === 'laccato' ? '' : [0, 1, 2].map((i) => `<pattern id="${id}${i}" patternUnits="userSpaceOnUse" x="${x0 + i * 47 * u}" y="${fl + i * 83 * u}" width="${220 * u}" height="${300 * u}"><image href="${el.dataset.img}${legno}.webp" width="${220 * u}" height="${300 * u}" preserveAspectRatio="none"/></pattern>`).join(''); }
@@ -22,13 +23,18 @@ export default function (el: HTMLElement) {
     o += R(0, 0, w, 7, '#100e0e'); const T = (x: number, y: number, a: string, v: number) => `<text x="${x}" y="${y}" text-anchor="${a}">${Math.round(v)} cm</text>`;
     o += T(X(0) - 19, Y(l) - 31, 'start', l) + T(X(w) + 19, Y(r) - 31, 'end', r) + T(X(w / 2), fl + 25, 'middle', w); D.innerHTML = o;
     for (const g of MA) { const k = g.dataset.m as keyof Stato, [x, y] = k === 'l' ? [X(0), Y(l)] : k === 'r' ? [X(w), Y(r)] : [X(w), Y(r / 2 - 4)]; g.setAttribute('transform', `translate(${x} ${y})`); g.setAttribute('aria-valuemin', String(LIM[k][0])); g.setAttribute('aria-valuemax', String(LIM[k][1])); g.setAttribute('aria-valuenow', String(Math.round(s[k]))); g.setAttribute('aria-valuetext', `${Math.round(s[k])} centimetri`); }
+    pannello();
   }
+  // Pannello del telefono: una misura alla volta, scelta con la scheda e regolata con il cursore.
+  const pannello = () => { for (const b of SC) { const k = b.dataset.s as keyof Stato; b.setAttribute('aria-pressed', String(k === scelta)); b.querySelector('b')!.textContent = `${Math.round(s[k])} cm`; } const [a, z] = LIM[scelta]; cur.min = String(a); cur.max = String(z); cur.value = String(Math.round(s[scelta])); cur.setAttribute('aria-label', `${NOMI[scelta]} in centimetri`); cur.style.setProperty('--k', ((s[scelta] - a) / (z - a)) * 100 + '%'); };
   const dillo = () => el.dispatchEvent(new CustomEvent('parete', { bubbles: true, detail: { ...s } }));
-  function misura() { const r = svg.getBoundingClientRect(); W = r.width; H = r.height; if (!W) return; u = Math.min((W - 44) / LIM.w[1], (H - 98) / LIM.l[1]); x0 = Math.max(22, (W - LIM.w[1] * u) / 2); fl = H - 36; trame(); disegna(); }
+  function misura() { const r = svg.getBoundingClientRect(); W = r.width; H = r.height; if (!W) return; u = Math.min((W - 44) / LIM.w[1], (H - (tel.matches ? 30 : 98)) / LIM.l[1]); x0 = Math.max(22, (W - LIM.w[1] * u) / 2); fl = H - (tel.matches ? 5 : 36); trame(); disegna(); }
   let giro: gsap.core.Tween | gsap.core.Timeline | null = null; const metti = (k: keyof Stato, v: number) => { s[k] = Math.round(gsap.utils.clamp(...LIM[k], v)); disegna(); dillo(); };
   for (const g of MA) { const k = g.dataset.m as keyof Stato; let da: [number, number] | null = null;
-    g.addEventListener('pointerdown', (e) => { giro?.kill(); da = [k === 'w' ? e.clientX : e.clientY, s[k]]; g.setPointerCapture(e.pointerId); e.preventDefault(); g.focus({ preventScroll: true }); }); g.addEventListener('pointermove', (e) => { if (da) metti(k, da[1] + (k === 'w' ? e.clientX - da[0] : da[0] - e.clientY) / u); }); for (const n of ['pointerup', 'pointercancel']) g.addEventListener(n, () => { da = null; });
+    g.addEventListener('pointerdown', (e) => { giro?.kill(); scelta = k; da = [k === 'w' ? e.clientX : e.clientY, s[k]]; g.setPointerCapture(e.pointerId); e.preventDefault(); g.focus({ preventScroll: true }); }); g.addEventListener('pointermove', (e) => { if (da) metti(k, da[1] + (k === 'w' ? e.clientX - da[0] : da[0] - e.clientY) / u); }); for (const n of ['pointerup', 'pointercancel']) g.addEventListener(n, () => { da = null; });
     g.addEventListener('keydown', (e) => { const d = ({ ArrowUp: 10, ArrowRight: 10, ArrowDown: -10, ArrowLeft: -10 } as Record<string, number>)[e.key]; if (d) { e.preventDefault(); giro?.kill(); metti(k, s[k] + d); } }); }
+  for (const b of SC) b.addEventListener('click', () => { giro?.kill(); scelta = b.dataset.s as keyof Stato; pannello(); });
+  cur.addEventListener('input', () => { giro?.kill(); metti(scelta, Number(cur.value)); });
   el.addEventListener('scelta', (e) => { const d = (e as CustomEvent<{ tipo?: string; legno?: string }>).detail; tipo = d.tipo ?? tipo; if (d.legno && d.legno !== legno) { legno = d.legno; trame(); } disegna(); });
   new ResizeObserver(misura).observe(svg); misura(); dillo();
   if (!fermo) { const fin = { ...s }; Object.assign(s, { w: 260, l: 120, r: 120 }); disegna(); giro = gsap.timeline({ defaults: { duration: 1.1, ease: 'power3.inOut', onUpdate: disegna }, onComplete: dillo }).to(s, { w: fin.w, l: 270, r: 270 }, .1).to(s, { r: fin.r, duration: .9 }, '>-.15'); }

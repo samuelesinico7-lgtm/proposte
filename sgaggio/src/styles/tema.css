@@ -24,3 +24,6 @@
 }
 body:has(main > :is(.accento, .scuro):first-child) .barra::before { transform: none; }
 body { font-weight: 360; font-size: 1.0625rem; }
+
+/* A menu aperto lo sfondo è del colore dell'azienda: il marchio si stacca e il pulsante prende un contorno. */
+.barra:has(.apri[aria-expanded='true']) .casa img, .barra:has(.apri[aria-expanded='true']) .casa svg { filter: brightness(0); }
