@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { ANTEPRIMA, u } from '../lib'; import { servizi } from '../data/omera';
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { ANTEPRIMA } from '../ambiente'; import { u } from '../lib'; import { servizi } from '../data/omera';
 ---
 <Base titolo="Assistenza e ricambi | Omera" descrizione="Interventi tecnici, manutenzione, ricambi e aggiornamento delle macchine Omera e Gigant, con un team di 15 persone.">
   <section class="testa scuro"><div class="wrap te"><h1 class="t-xxl" data-titolo>La macchina deve girare</h1><div><p class="lead" data-sale>Quindici persone, fra tecnici e ufficio, rispondono sull'uso, sui ricambi e sui problemi di produzione. In più lingue.</p><div class="azioni" data-sale=".1"><a class="btn" href={u('/contatti/?tipo=assistenza')}>Chiedi assistenza</a></div></div></div></section>
