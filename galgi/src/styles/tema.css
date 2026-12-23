@@ -1,0 +1,13 @@
+@font-face { font-family: 'Sora'; src: url('@fontsource-variable/sora/files/sora-latin-wght-normal.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+
+/* Il grigio chiaro degli armadi elettrici, la notte del capannone spento, il giallo caldo delle lampade accese. */
+:root:root {
+  --scuro: #111826; --su-scuro: #f3f5f8; --muted-scuro: #a7b1c2;
+  --acc: #ffd15c; --su-acc: #111826;
+  --carta: #fff; --chiaro: #e3e7e8; --muted-base: #55606f;
+  --font: 'Sora', system-ui, sans-serif; --titoli: 'Sora', system-ui, sans-serif;
+  --w-titoli: 620; --ls-titoli: -.045em; --lh-titoli: 1.04;
+  --t-xxl: clamp(2.3rem, 5.6vw, 6.4rem); --t-xl: clamp(2rem, 4.1vw, 4.6rem); --t-l: clamp(1.3rem, 1.75vw, 1.85rem);
+  --r: .6rem; --btn-r: .6rem; --h-marchio: 2.2rem;
+}
+body { font-size: 1.04rem; line-height: 1.62; }

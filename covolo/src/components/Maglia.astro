@@ -1,0 +1,23 @@
+---
+// Disegno di una rete, in scala: 1 unità = 1 millimetro.
+interface Props { m: string; w?: number; h?: number; id: string }
+const { m, w = 640, h = 420, id } = Astro.props;
+const X = Array.from({ length: Math.ceil(w / 50) + 1 }, (_, i) => i * 50), pieghe = [70, 210, 350];
+---
+<svg class="mag" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor">
+  <defs>
+    <pattern id={id} width={m === 'esagonale' ? 88 : m === 'ondulata' ? 80 : m === 'romboidale' ? 70.7 : 50} height={m === 'esagonale' ? 51 : m === 'ondulata' ? 80 : m === 'romboidale' ? 70.7 : m === 'rettangolare' ? 100 : 50} patternUnits="userSpaceOnUse">
+      {m === 'romboidale' && <><path d="M0 0l35.35 35.35L0 70.7M70.7 0 35.35 35.35 70.7 70.7" stroke-width="3.3" /><path d="M31 31q4.3 8 8.7 0" stroke-width="3.3" /></>}
+      {(m === 'rettangolare' || m === 'quadra') && <path d="M1.5 0v100M0 1.5h50" stroke-width="3.2" />}
+      {m === 'esagonale' && <><path d="M0 25.5h14.7L29.4 0h29.3l14.7 25.5H88M14.7 25.5 29.4 51h29.3l14.7-25.5" stroke-width="2" /><path d="M29.4 0h29.3M29.4 51h29.3M0 25.5h14.7M73.4 25.5H88" stroke-width="4.4" /></>}
+      {m === 'ondulata' && <><path d="M0 20q20-9 40 0t40 0M0 60q20 9 40 0t40 0" stroke-width="5" /><path d="M20 0q9 20 0 40t0 40M60 0q-9 20 0 40t0 40" stroke-width="5" /></>}
+    </pattern>
+  </defs>
+  {['pannello', 'mobile', 'cancello'].includes(m) ? (
+    <Fragment>
+      {m === 'cancello' ? <g><path d="M60-20v460M580-20v460" stroke-width="34" /><path d="M96 50h448v330H96z" stroke-width="18" /><path d="M120 60h400v310H120z" fill={`url(#${id})`} stroke="none" /><path d="M112 50v330M160 50v330M208 50v330M256 50v330M304 50v330M352 50v330M400 50v330M448 50v330M496 50v330M96 160h448M96 270h448" stroke-width="4" /><path d="M500 215h36" stroke-width="12" /></g>
+        : <g><path d={X.map((x) => `M${x + 10} 0V${h}`).join('')} stroke-width="4" />{pieghe.map((y) => <path d={`M0 ${y}h${w}M0 ${y + 26}h${w}`} stroke-width="5" />)}{m === 'mobile' ? <path d={`M0 6h${w}M0 ${h - 6}h${w}M210-10v${h + 20}M236-10v${h + 20}`} stroke-width="13" /> : <path d={`M320 0v${h}`} stroke-width="30" />}</g>}
+    </Fragment>
+  ) : <rect width={w} height={h} fill={`url(#${id})`} stroke="none" />}
+</svg>
+<style>.mag { width: 100%; height: 100%; }</style>

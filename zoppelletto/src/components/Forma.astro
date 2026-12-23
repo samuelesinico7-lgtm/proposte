@@ -1,0 +1,8 @@
+---
+// Sagoma tecnica di ogni famiglia, disegnata al tratto. Sono illustrazioni.
+const { t } = Astro.props as { t: string };
+const D: Record<string, string> = {
+  tappi: '<path d="M62 22h76v44H62zM44 66h112v12H44zM64 78h72v50H64z"/><path d="M88 22v44M112 22v44M64 90h72M64 102h72M64 114h72"/>', raccordi: '<path d="M30 52h90v50H30zM120 60h50v34h-50z"/><path d="M30 64h90M30 90h90M132 60v34M144 60v34M156 60v34"/>', boccole: '<path d="M60 40v74c0 10 18 18 40 18s40-8 40-18V40"/><ellipse cx="100" cy="40" rx="40" ry="18"/><ellipse cx="100" cy="40" rx="24" ry="10"/>', dadi: '<path d="M100 20 152 50v52l-52 30-52-30V50z"/><circle cx="100" cy="76" r="29"/><circle cx="100" cy="76" r="22"/>', tronchetti: '<path d="M34 54h132v44H34z"/><path d="M46 54v44M58 54v44M70 54v44M130 54v44M142 54v44M154 54v44"/>', tiranti: '<path d="M20 68h160v16H20zM16 58h16v36H16z"/><path d="M132 68v16M142 68v16M152 68v16M162 68v16M172 68v16"/>', altri: '<path d="M78 20h44v58H78zM34 78h132v16H34z"/><path d="M50 94v30M150 94v30M100 94v38"/>',
+};
+---
+<svg viewBox="0 0 200 152" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linejoin="round" aria-hidden="true" set:html={D[t]} />

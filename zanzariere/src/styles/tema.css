@@ -1,0 +1,13 @@
+@font-face { font-family: 'Figtree'; src: url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+
+/* Aria di sera: azzurro chiaro, blu del crepuscolo, la luce calda delle stanze. */
+:root:root {
+  --scuro: #14303f; --su-scuro: #f4fafc; --muted-scuro: #a8c3cf;
+  --acc: #bfe4f3; --su-acc: #14303f; --luce: #ffe1a8;
+  --carta: #fff; --chiaro: #fdf4e4; --muted-base: #4d6570;
+  --font: 'Figtree', system-ui, sans-serif; --titoli: 'Figtree', system-ui, sans-serif;
+  --w-titoli: 780; --ls-titoli: -.04em; --lh-titoli: .98;
+  --t-xxl: clamp(2.7rem, 6.8vw, 7.8rem); --t-xl: clamp(2.2rem, 4.9vw, 5.6rem); --t-l: clamp(1.4rem, 2vw, 2.1rem);
+  --r: 1.1rem; --btn-r: 2rem; --h-marchio: 2.3rem;
+}
+body { font-size: 1.16rem; }

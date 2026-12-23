@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Invito from '../components/Invito.astro';
+import { famiglie } from '../data/catalogo';
+import { u } from '../lib';
+---
+<Base titolo="Catalogo reti e recinzioni, Vicenza | Covolo Battista" descrizione="Il catalogo di Covolo Battista, Torri di Quartesolo (Vicenza): reti, pannelli, cancelli, recinzioni provvisorie e gabbioni con maglie, fili e altezze. Anche in PDF.">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Catalogo di reti e recinzioni, Vicenza</h1><p class="lead" data-sale=".15">Tutte le misure in una pagina, da consultare in cantiere.</p><div class="azioni"><a class="btn" href={u('/catalogo-covolo.pdf')} download>Scarica il PDF</a></div></div></section>
+  <section class="sez"><div class="wrap">{famiglie.map((f) => <div class="f"><h2 class="t-l">{f.nome}</h2><div>{f.righe.map((r) => <article><h3>{r.nome}</h3><p>{[r.maglia, r.filo, r.altezze, r.formato].join('. ')}.</p></article>)}</div></div>)}<p class="muted">Le misure vengono dal catalogo pubblicato dall'azienda e vanno ricontrollate prima della pubblicazione.</p></div></section>
+  <Invito />
+</Base>
+<style>h1 { max-width: 14ch; } .f { display: grid; grid-template-columns: 1fr 2.2fr; gap: 1rem 4vw; padding: 2.4rem 0; border-top: 3px solid var(--scuro); } article { padding: 0 0 1.4rem; } h2 { line-height: 1.1; } @media (max-width: 860px) { .f { grid-template-columns: minmax(0, 1fr); } }</style>

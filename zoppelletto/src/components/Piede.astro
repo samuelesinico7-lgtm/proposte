@@ -1,0 +1,37 @@
+---
+import { u, lingua } from '../lib';
+import { ditta as d, mappa, pagine as pIt, pagineEn } from '../data/dati';
+const en = lingua(Astro.url.pathname) === 'en', pagine = en ? pagineEn : pIt;
+import { posta } from '../posta';
+---
+<footer class="scuro">
+  <div class="wrap">
+    <div class="chi">
+      <p class="grande">{d.nome}</p>
+      <p>{en ? d.en.cosa : d.cosa}</p>
+    </div>
+    <ul>{pagine.map(([h, n]) => <li><a href={u(h)}>{n}</a></li>)}<li><a href={u(en ? '/en/contact/' : '/contatti/')}>{en ? 'Contact' : 'Contatti'}</a></li></ul>
+    <address>
+      {d.via}<br />{d.cap} {d.citta} ({d.prov})<br />
+      <a href={mappa} target="_blank" rel="noopener">{en ? 'Open the map' : 'Apri la mappa'}</a><br />
+      <a href={`tel:${d.telUrl}`}>{d.tel}</a><br />
+      {d.email.includes('@') ? <a href={posta}>{d.email}</a> : <span>{d.email}</span>}<br />
+      {d.social?.map(([n, h]) => <><a href={h} target="_blank" rel="noopener">{n}</a><br /></>)}
+    </address>
+    <p class="nota">{d.soc}{d.piva && <> {en ? 'VAT no.' : 'P. IVA'} {d.piva}.</>} <a href={u('/privacy/')}>Privacy</a>. {en ? d.en.illustrazioni : d.illustrazioni}</p>
+  </div>
+</footer>
+<style>
+  footer { padding: clamp(4rem, 7vw, 7rem) 0 calc(2.5rem + var(--sotto)); }
+  .wrap { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: clamp(2rem, 4vw, 4.5rem); align-items: start; }
+  .chi { display: grid; gap: 1rem; max-width: 26rem; }
+  .grande { font-size: var(--t-l); }
+  ul, address { line-height: 2.05; font-style: normal; }
+  a { text-decoration: none; }
+  @media (hover: hover) { a:hover { text-decoration: underline; } }
+  .nota { grid-column: 1 / -1; color: var(--muted); font-size: .975rem; }
+  .nota a { text-decoration: underline; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr 1fr; } .chi { grid-column: 1 / -1; } }
+  @media (max-width: 460px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+  ul a, address a { display: inline-block; }
+</style>

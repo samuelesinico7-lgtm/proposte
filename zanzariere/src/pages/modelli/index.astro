@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Schema from '../../components/Schema.astro';
+import Invito from '../../components/Invito.astro';
+import { modelli } from '../../data/modelli';
+import { u } from '../../lib';
+---
+<Base titolo="Modelli di zanzariere su misura, Vicenza | Vicenza Zanzariere" descrizione="Zanzariere a rullo, laterali, a battente e antivento, su misura a Vicenza. Confrontate movimento, ingombro e uso dei modelli di Vicenza Zanzariere.">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Modelli di zanzariere a Vicenza</h1><p class="lead" data-sale=".15">Cambia il movimento, non la qualità della chiusura. Tutte si fanno sulla misura della vostra apertura.</p></div></section>
+  {modelli.map((m, i) => <section class:list={['r', { tenue: i % 2 }]}><div class="wrap"><div class="s"><Schema s={m.schema} /></div><div class="testo"><h2 class="t-xl" data-titolo>{m.nome}</h2><p class="lead">{m.intro}</p><p><a class="vai" href={u(`/modelli/${m.id}/`)}>Caratteristiche</a></p></div></div></section>)}<Invito />
+</Base>
+<style>.testa h1 { max-width: 13ch; } .r .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem 7vw; align-items: center; padding-block: clamp(3rem, 5vw, 5rem); } .s { background: var(--luce); border-radius: var(--r); padding: 1.5rem; } .s :global(svg) { max-height: 24rem; } @media (max-width: 860px) { .r .wrap { grid-template-columns: minmax(0, 1fr); } }</style>

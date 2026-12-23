@@ -1,0 +1,6 @@
+---
+import Scheda from '../components/Scheda.astro';
+
+import { manufatti } from '../data/manufatti';
+---
+<Scheda m={manufatti.find((x) => x.id === 'scale')!}></Scheda>

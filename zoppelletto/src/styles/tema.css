@@ -1,0 +1,14 @@
+@font-face { font-family: 'Big Shoulders Display'; src: url('@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Acciaio chiaro, il rosso delle carenature delle presse. Titoli stretti e pesanti come una targa di fabbrica. */
+:root:root {
+  --scuro: #15181b; --su-scuro: #f1f3f4; --muted-scuro: #a8afb5;
+  --acc: #c8202b; --su-acc: #fff;
+  --carta: #fff; --chiaro: #dde1e3; --muted-base: #545b61;
+  --font: 'Hanken Grotesk', system-ui, sans-serif; --titoli: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --w-titoli: 800; --ls-titoli: -.012em; --lh-titoli: .9;
+  --t-xxl: clamp(3.4rem, 9vw, 10.5rem); --t-xl: clamp(2.8rem, 6.4vw, 7.4rem); --t-l: clamp(1.7rem, 2.5vw, 2.7rem);
+  --r: 0rem; --btn-r: 0rem; --h-marchio: 2.1rem;
+}
+body { font-size: 1.12rem; } h2.t-l, h3.t-l, dt.t-l { font-family: var(--titoli); font-weight: 760; line-height: 1; letter-spacing: 0; }

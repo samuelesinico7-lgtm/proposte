@@ -1,0 +1,28 @@
+---
+// La recinzione dell'apertura: si sceglie la rete e si alza fino all'altezza giusta. Altezze del catalogo Covolo.
+import { u } from '../lib';
+---
+<div class="rec" data-scena="recinto" data-vai={u('/contatti/')}>
+  <div class="tela"><canvas aria-hidden="true"></canvas></div>
+  <div class="com">
+    <fieldset><legend class="sr">Tipo di rete</legend>
+      <label><input type="radio" name="rete" value="romboidale" checked /><span>Romboidale</span></label>
+      <label><input type="radio" name="rete" value="rettangolare" /><span>Elettrosaldata</span></label>
+      <label><input type="radio" name="rete" value="esagonale" /><span>Esagonale</span></label>
+    </fieldset>
+    <label class="alt"><span>Altezza</span><input type="range" min="0" max="8" step="1" value="5" aria-label="Altezza della rete" /><output>200 cm</output></label>
+    <a class="btn" href={u('/contatti/')} data-chiedi>Chiedi il prezzo</a>
+  </div>
+</div>
+<style>
+  .rec { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+  .tela { position: relative; min-height: 0; } canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+  .com { background: var(--scuro); color: #fff; display: grid; grid-template-columns: auto minmax(12rem, 1fr) auto; gap: .9rem 2.4rem; align-items: center; padding: 1rem var(--pad); }
+  fieldset { border: 0; padding: 0; display: flex; gap: .4rem; } fieldset label { position: relative; cursor: pointer; } input[type=radio] { position: absolute; opacity: 0; inset: 0; }
+  fieldset span { display: grid; place-items: center; min-height: 3rem; padding: 0 1.1rem; border-radius: var(--r); font-weight: 620; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .38); transition: background-color .25s, color .25s; } :checked + span { background: #fff; color: var(--scuro); } :focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+  .alt { display: grid; grid-template-columns: auto minmax(0, 1fr) 5.4rem; gap: 1rem; align-items: center; font-weight: 620; } output { font-size: 1.5rem; font-weight: 720; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  input[type=range] { appearance: none; width: 100%; height: 3rem; background: linear-gradient(#fff, #fff) center / 100% 3px no-repeat; cursor: grab; }
+  input[type=range]::-webkit-slider-thumb { appearance: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: #fff; border: .5rem solid var(--acc); } input[type=range]::-moz-range-thumb { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; border: .5rem solid var(--acc); }
+  .btn { --btn-bg: #fff; --btn-fg: #0d2b20; min-height: 3rem; }
+  @media (max-width: 860px) { .com { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-block: .8rem; } fieldset { display: grid; grid-template-columns: repeat(3, 1fr); } fieldset span { padding: 0 .3rem; font-size: .95rem; min-height: 2.75rem; } input[type=range] { height: 2.75rem; } }
+</style>

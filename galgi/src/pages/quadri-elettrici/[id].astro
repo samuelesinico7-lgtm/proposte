@@ -1,0 +1,7 @@
+---
+import Scheda from '../../components/Scheda.astro';
+import { lavori, type Lavoro } from '../../data/lavori';
+export const getStaticPaths = () => lavori.filter((l) => l.g === 'quadri-elettrici').map((l) => ({ params: { id: l.id }, props: { l } }));
+const { l } = Astro.props as { l: Lavoro };
+---
+<Scheda l={l} />

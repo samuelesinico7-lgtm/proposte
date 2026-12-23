@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario, wa } from '../posta';
+import { listino } from '../data/catalogo';
+const reti: [string, string][] = [['Rete romboidale 50×50', 'romboidale'], ['Rete elettrosaldata 50×100', 'rettangolare'], ['Rete esagonale', ''], ['Pannelli rigidi', 'pannello'], ['Recinzione mobile da cantiere', 'mobile'], ['Gabbioni', ''], ['Solo cancello', ''], ['Non so, consigliatemi', '']];
+---
+<Base titolo="Preventivo recinzioni a Vicenza e contatti | Covolo Battista" descrizione="Calcolate rotoli e pali e chiedete il preventivo a Covolo Battista, Via Fornaci 18, Torri di Quartesolo (Vicenza). Tel. 0444 580006, info@covolo.it.">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Preventivo per la vostra recinzione, Vicenza</h1><p class="lead" data-sale=".15">Scrivete i metri: contiamo subito rotoli e pali. [Risposta entro 24 ore, da confermare]</p></div></section>
+  <section class="sez"><div class="wrap con">
+    <form data-scena="richiesta" data-email={destinatario} data-wa={wa} data-oggetto="Richiesta di preventivo, recinzione" novalidate>
+      <div class="r2"><div class="campo"><label for="f-m">Metri da chiudere</label><input id="f-m" name="metri" type="number" inputmode="decimal" min="1" max="5000" data-n="Metri lineari" required data-manca="Bastano i metri indicativi." /><p class="err"></p></div><div class="campo"><label for="f-h">Altezza (cm)</label><input id="f-h" name="altezza" type="number" inputmode="numeric" min="40" max="300" data-n="Altezza in cm" /></div>
+      <div class="campo"><label for="f-r">Tipo di rete</label><select id="f-r" name="rete" data-n="Rete">{reti.map(([n, k]) => <option data-k={k}>{n}</option>)}</select></div><div class="campo"><label for="f-g">Terreno</label><select id="f-g" name="terreno" data-n="Terreno"><option>Terra, in piano</option><option>Terra, in pendenza</option><option>Muretto o cordolo</option><option>Asfalto o cemento</option></select></div></div>
+      <div class="conto" data-scena="conto" data-listino={JSON.stringify(listino)} aria-live="polite"><p class="muted">Scrivete i metri e qui compare il conto del materiale.</p></div>
+      <div class="campo"><label for="f-t2">Altro da sapere</label><textarea id="f-t2" name="messaggio" data-n="Messaggio" placeholder="Cancelli, vecchia recinzione da togliere, indirizzo del cantiere"></textarea></div>
+      <Persona file="Foto del posto" />
+    </form><Recapiti />
+  </div></section><Mappa />
+</Base>
+<style>h1 { max-width: 15ch; } .conto { background: var(--chiaro); border-radius: var(--r); padding: 1.4rem 1.6rem; } .conto :global(dl) { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1rem; margin-bottom: .9rem; } .conto :global(dt) { color: var(--muted); } .conto :global(dd) { margin: 0; font-size: var(--t-l); font-weight: 720; line-height: 1.15; }</style>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario, wa } from '../posta';
+import { modelli } from '../data/modelli';
+---
+<Base titolo="Preventivo gratuito zanzariere, Vicenza | Vicenza Zanzariere" descrizione="Preventivo gratuito per zanzariere su misura a Vicenza: mandate misure e foto della finestra. Via Savona 66, Torri di Quartesolo. Tel. 0444 583991.">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Preventivo gratuito per zanzariere, Vicenza</h1><p class="lead" data-sale=".15">Le misure indicative vanno bene. Quelle precise le prendiamo noi, sul posto.</p></div></section>
+  <section class="sez"><div class="wrap con"><form data-scena="richiesta" data-email={destinatario} data-wa={wa} data-oggetto="Richiesta di preventivo, zanzariere" novalidate>
+    <div class="r2"><div class="campo"><label for="f-a1">Che apertura è</label><select id="f-a1" name="apertura" data-n="Apertura"><option>Finestra</option><option>Portafinestra</option><option>Apertura larga</option><option>Con inferriata</option></select></div><div class="campo"><label for="f-s">Sistema</label><select id="f-s" name="sistema" data-n="Sistema"><option>Non so, consigliatemi</option>{modelli.map((m) => <option>{m.nome}</option>)}<option>Riparazione</option></select></div>
+    <div class="campo"><label for="f-l">Larghezza (cm)</label><input id="f-l" name="larghezza" inputmode="numeric" data-n="Larghezza in cm" /></div><div class="campo"><label for="f-h">Altezza (cm)</label><input id="f-h" name="altezza" inputmode="numeric" data-n="Altezza in cm" /></div><div class="campo"><label for="f-q">Quante</label><input id="f-q" name="quante" type="number" min="1" max="200" data-n="Quantità" /></div><div class="campo"><label for="f-c">Comune</label><input id="f-c" name="comune" data-n="Comune" autocomplete="address-level2" /></div></div>
+    <div class="campo"><label for="f-m">Altro da sapere</label><textarea id="f-m" name="messaggio"></textarea></div><Persona file="Foto della finestra" />
+  </form><Recapiti /></div></section><Mappa />
+</Base>
+<style>.testa h1 { max-width: 14ch; }</style>

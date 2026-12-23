@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Schema from '../../components/Schema.astro';
+import DaScattare from '../../components/DaScattare.astro';
+import Invito from '../../components/Invito.astro';
+import { modelli, type Modello } from '../../data/modelli';
+import { u } from '../../lib';
+export const getStaticPaths = () => modelli.map((m) => ({ params: { id: m.id }, props: { m } }));
+const { m } = Astro.props as { m: Modello };
+---
+<Base titolo={m.seo} descrizione={m.desc}>
+  <section class="cop accento"><div class="wrap"><div class="tx"><h1 class="t-xxl" data-titolo>{m.titolo}</h1><p class="lead" data-sale=".15">{m.intro}</p><div class="azioni"><a class="btn" href={u('/contatti/') + `?sistema=${encodeURIComponent(m.nome)}`}>Preventivo gratuito</a></div></div><Schema s={m.schema} /></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Com'è fatta</h2><dl>{m.dati.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>Quando conviene</h2><div class="pe" data-entra>{m.perche.map(([a, b]) => <div><h3 class="t-l">{a}</h3><p>{b}</p></div>)}</div></div></section>
+  <section class="sez"><div class="wrap due"><DaScattare cosa={m.foto[0]} come={m.foto[1]} /><div class="testo"><h2 class="t-l">Gli altri sistemi</h2><p class="al">{modelli.filter((x) => x.id !== m.id).map((x) => <a href={u(`/modelli/${x.id}/`)}>{x.nome}</a>)}<a href={u('/quale-zanzariera/')}>Aiutatemi a scegliere</a></p></div></div></section>
+  <Invito q={`?sistema=${encodeURIComponent(m.nome)}`} />
+</Base>
+<style>.cop .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem 5vw; align-items: center; padding-block: calc(var(--nav) + 2rem) 4rem; } .cop h1 { font-size: clamp(2.4rem, 5.2vw, 5.8rem); } .tx { display: grid; gap: 1.3rem; } dl > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: 1.1rem 0; border-top: 1.5px solid var(--rule); } dt { font-weight: 700; } dd { margin: 0; } .pe { display: grid; gap: 1.8rem; } .al { display: grid; justify-items: start; gap: .4rem; font-weight: 600; } @media (max-width: 860px) { .cop .wrap { grid-template-columns: minmax(0, 1fr); } .cop :global(svg) { max-height: 40svh; } dl > div { grid-template-columns: 7rem minmax(0, 1fr); } }</style>

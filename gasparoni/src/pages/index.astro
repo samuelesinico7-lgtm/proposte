@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Cancello from '../components/Cancello.astro';
+import Disegno from '../components/Disegno.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { manufatti } from '../data/manufatti';
+import { u } from '../lib';
+---
+<Base titolo="Cancelli in ferro Vicenza, ferro battuto | Gasparoni" descrizione="Gasparoni Creazioni in Ferro, Torri di Quartesolo: cancelli, inferriate, ringhiere, scale, soppalchi e gazebo su misura a Vicenza e Padova.">
+  <section class="ape"><div class="wrap"><h1 class="t-xxl" data-titolo>Cancelli in ferro a Vicenza, Gasparoni</h1></div><Cancello /></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Dal cancello alla scala</h2><ul class="fam">{manufatti.map((m) => <li><a href={u(`/${m.id}/`)}><div><Disegno t={m.tipi[0][0]} /></div><h3 class="t-l">{m.nome}</h3></a></li>)}</ul></div></section>
+  <section class="fuoco" data-scena="fuoco"><Foto n="riccio" alt="Ricciolo di ferro incandescente sull'incudine, immagine al computer" sizes="100vw" /><div class="fr" aria-hidden="true"><Foto n="riccio" alt="" sizes="100vw" /></div><div class="wrap"><h2 class="t-xl" data-titolo>Il ferro si piega finché è rosso</h2><p class="lead">Poi si raffredda e tiene quella forma. È ferro battuto, non un pezzo preso da un catalogo.</p></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>La ruggine si ferma prima</h2><div class="testo"><p class="lead">Lo zincato a caldo si immerge intero nello zinco fuso: la protezione entra anche dove il pennello non arriva.</p><p><a class="vai" href={u('/come-lavoriamo/')}>Dalla misura alla posa</a></p></div></div></section>
+  <section class="sez rosa"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Prima e dopo</h2><p class="lead">I lavori si giudicano guardandoli. Filtrateli per tipo.</p><p><a class="vai" href={u('/realizzazioni/')}>Realizzazioni</a></p></div><DaScattare cosa="lo stesso ingresso, prima e dopo" come="Stesso punto, stessa ora del giorno. Segnate per terra dove eravate." /></div></section><Invito />
+</Base>
+<style>
+  .rosa { background: var(--rosa); } .ape { height: calc(100svh - var(--sotto)); min-height: 38rem; display: grid; grid-template-rows: auto minmax(0, 1fr); background: linear-gradient(#f9ddd3, var(--rosa)); padding-top: calc(var(--nav) + .4rem); } .ape h1 { font-size: clamp(2.5rem, min(6vw, 10.5svh), 6.8rem); }
+  .fam { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(2rem, 4vw, 4rem); } .fam a { display: block; text-decoration: none; } .fam div { background: var(--chiaro); padding-top: 1rem; margin-bottom: 1rem; transition: background-color .4s; } @media (hover: hover) { .fam a:hover div { background: var(--rosa); } }
+  .fuoco { position: relative; background: #0f1419; color: #fff; overflow: hidden; } .fuoco :global(img) { width: 100%; height: clamp(34rem, 62vw, 58rem); object-fit: cover; object-position: 20% 50%; } .fr { position: absolute; inset: 0; opacity: 0; } .fr :global(img) { filter: grayscale(1) brightness(.42) contrast(1.25); } .fuoco::after { content: ''; position: absolute; inset: 0 0 0 48%; background: linear-gradient(90deg, transparent, #0f1419 14%); pointer-events: none; } .fuoco .wrap { z-index: 1; position: absolute; inset: 0; display: grid; align-content: center; justify-items: end; gap: 1.4rem; } .fuoco h2, .fuoco .lead { width: min(44%, 38rem); }
+  @media (max-width: 860px) { .fuoco::after { display: none; } .ape h1 { font-size: clamp(2.8rem, 12.4vw, 4.4rem); } .fam { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; } .fam h3 { font-size: 1.45rem; } .fuoco .wrap { position: relative; inset: auto; justify-items: start; padding-block: 1rem 4rem; } .fuoco h2, .fuoco .lead { width: auto; } .fuoco :global(img) { height: 100vw; } .fr { bottom: auto; } }
+</style>

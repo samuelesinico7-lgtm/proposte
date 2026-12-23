@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Chi siamo: zanzariere fatte a Torri di Quartesolo | Vicenza Zanzariere" descrizione="Vicenza Zanzariere produce e installa zanzariere su misura in Via Savona 66, Torri di Quartesolo (Vicenza), per privati, imprese ed enti pubblici.">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Zanzariere fatte a Torri di Quartesolo</h1><p class="lead" data-sale=".15">Le produciamo noi, su misura, e veniamo a montarle. Per case, imprese ed enti pubblici.</p></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa cambia se le fa chi le monta</h2><dl data-entra><div><dt class="t-l">La misura è una sola</dt><dd>Chi misura la finestra passa i numeri direttamente all'officina.</dd></div><div><dt class="t-l">I ricambi ci sono</dt><dd>Reti, guide e molle sono quelle che usiamo ogni giorno.</dd></div><div><dt class="t-l">Rispondiamo noi</dt><dd>Se qualcosa non scorre, chiamate lo stesso numero.</dd></div></dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>La nostra storia</h2><p class="lead">[Anno di inizio, chi ha fondato l'azienda, chi ci lavora oggi]</p><p>[Garanzia offerta e detrazioni fiscali seguite, da confermare]</p></div><DaScattare cosa="l'officina al lavoro" come="Una persona che taglia un profilo, con i telai finiti sullo sfondo." /></div></section><Invito />
+</Base>
+<style>.testa h1 { max-width: 13ch; } dl { display: grid; gap: 1.6rem; } dt { font-weight: 740; letter-spacing: -.03em; } dd { margin: .2rem 0 0; }</style>

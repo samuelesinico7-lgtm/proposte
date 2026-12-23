@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import { assistenza as a } from '../data/dati';
+import { destinatario, wa } from '../posta';
+---
+<Base titolo="Assistenza stampanti Canon Vicenza e toner | Studio Gamma" descrizione="Assistenza stampanti Canon a Vicenza: guasti, toner, configurazione e driver. Studio Gamma risponde allo 0444 267515, in sede e da remoto.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Assistenza stampanti Canon a Vicenza</h1><div class="azioni" data-sale=".15"><a class="btn" href={`tel:${a.telUrl}`}>Chiama {a.tel}</a></div></div></section>
+  <section class="sez"><div class="wrap con"><form data-scena="richiesta" data-email={destinatario} data-wa={wa} data-oggetto="Richiesta di assistenza" novalidate><h2 class="t-xl">Aprite una richiesta</h2>
+    <div class="r2"><div class="campo"><label for="a-c">Cosa vi serve</label><select id="a-c" name="cosa" data-n="Richiesta"><option>La macchina non funziona</option><option>Toner in esaurimento</option><option>Configurazione o rete</option><option>Altro</option></select></div><div class="campo"><label for="a-m">Numero di matricola</label><input id="a-m" name="matricola" required data-n="Matricola" data-manca="Scrivete la matricola: è sull'etichetta dietro o dentro lo sportello." autocapitalize="characters" /><p class="err"></p></div><div class="campo"><label for="a-e">Codice di errore</label><input id="a-e" name="errore" data-n="Codice di errore" /></div><div class="campo"><label for="a-k">Contatore pagine</label><input id="a-k" name="contatore" inputmode="numeric" data-n="Contatore" /></div></div>
+    <div class="campo"><label for="a-t">Cosa succede</label><textarea id="a-t" name="messaggio"></textarea></div><Persona file="Foto dell'etichetta o del display" /></form>
+    <aside><h2 class="t-l">Cosa facciamo</h2><ul><li>Manutenzione ordinaria</li><li>Riparazione dei guasti</li><li>Supporto su rete, software e accessori</li><li>Installazione e configurazione</li><li>Assistenza al telefono o da remoto</li></ul><h2 class="t-l">Driver Canon</h2><p>Si scaricano dal sito ufficiale: cercate il modello scritto sulla macchina.</p><p><a class="vai" href="https://www.canon.it/support/" target="_blank" rel="noopener">Driver su canon.it</a></p></aside></div></section>
+</Base>
+<style>.testa h1 { max-width: 13ch; } aside { display: grid; gap: 1rem; align-content: start; } aside ul { list-style: disc; padding-left: 1.2rem; display: grid; gap: .4rem; margin-bottom: 1rem; }</style>

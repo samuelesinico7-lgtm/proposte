@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario, wa } from '../posta';
+import { servizi } from '../data/servizi';
+---
+<Base titolo="Invia il tuo progetto CAD, Vicenza | 3D Es.Se." descrizione="Inviate file CAD, disegni o foto del pezzo a 3D Es.Se., Via Roma 61, Torri di Quartesolo (Vicenza). STEP, IGES, STL, DWG. Tel. 0444 580437.">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Il vostro progetto CAD, a Vicenza</h1><p class="lead" data-sale=".15">Va bene un file, un disegno fotografato o la foto del pezzo rotto con un righello accanto.</p></div></section>
+  <section class="sez"><div class="wrap con"><form data-scena="richiesta" data-email={destinatario} data-wa={wa} data-oggetto="Nuovo progetto" novalidate>
+    <div class="r2"><div class="campo"><label for="f-s">Cosa vi serve</label><select id="f-s" name="servizio" data-n="Servizio">{servizi.map((s) => <option>{s.nome}</option>)}<option>Una call tecnica</option></select></div><div class="campo"><label for="f-d">Entro quando</label><input id="f-d" name="scadenza" type="date" data-n="Scadenza" /></div></div>
+    <div class="campo"><label for="f-m">A cosa deve servire</label><textarea id="f-m" name="messaggio" required data-manca="Raccontateci in due righe a cosa serve."></textarea><p class="err"></p></div><Persona file="File o foto (STEP, IGES, STL, DWG, PDF, foto)" accetta=".step,.stp,.iges,.igs,.stl,.obj,.dwg,.dxf,.pdf,.zip,image/*" nota="I file sopra i 20 MB non passano per e-mail: scrivetelo e vi diamo l'accesso all'area FTP." />
+  </form><Recapiti /></div></section><Mappa />
+</Base>
+<style>.testa h1 { max-width: 13ch; }</style>

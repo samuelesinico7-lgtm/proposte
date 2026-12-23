@@ -1,0 +1,5 @@
+---
+import Scheda from '../components/Scheda.astro';
+import { servizi } from '../data/servizi';
+---
+<Scheda s={servizi.find((x) => x.id === 'corsi-cad')!}></Scheda>

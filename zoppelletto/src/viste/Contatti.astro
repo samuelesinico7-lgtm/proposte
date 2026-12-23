@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import Persona from '../components/Persona.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro';
+import { destinatario, wa } from '../posta';
+const { en } = Astro.props as { en?: boolean }, T = (a: string, b: string) => (en ? b : a);
+---
+<Base titolo={T('Richiedi quotazione, stampaggio a freddo Vicenza | Zoppelletto', 'Request a quote for cold forged parts | Zoppelletto')} descrizione={T('Quotazione per pezzi stampati a freddo: disegno, materiale e quantità annua. Zoppelletto, Via Camisana 278, Torri di Quartesolo (Vicenza).', 'Get a quote for cold forged parts: drawing, material and yearly quantity. Zoppelletto, Via Camisana 278, Torri di Quartesolo, Vicenza, Italy.')}>
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>{T('Quotazione per pezzi in acciaio, Vicenza', 'A quote for your steel parts')}</h1></div></section>
+  <section class="sez"><div class="wrap con"><form data-scena="richiesta" data-email={destinatario} data-wa={wa} data-oggetto={T('Richiesta di quotazione', 'Quote request')} novalidate>
+    <div class="campo"><label for="f-p">{T('Pezzo', 'Part')}</label><input id="f-p" name="pezzo" data-n={T('Pezzo', 'Part')} required data-manca={T('Scrivete che pezzo vi serve.', 'Tell us which part you need.')} /><p class="err"></p></div>
+    <div class="r2"><div class="campo"><label for="f-m1">{T('Materiale', 'Material')}</label><input id="f-m1" name="materiale" data-n={T('Materiale', 'Material')} /></div><div class="campo"><label for="f-q">{T('Quantità annua', 'Yearly quantity')}</label><input id="f-q" name="quantita" inputmode="numeric" data-n={T('Quantità annua', 'Yearly quantity')} /></div></div>
+    <div class="campo"><label for="f-x">{T('Altro da sapere', 'Anything else')}</label><textarea id="f-x" name="messaggio"></textarea></div><Persona file={T('Disegno (PDF, DWG, STEP)', 'Drawing (PDF, DWG, STEP)')} accetta=".pdf,.dwg,.dxf,.step,.stp,.igs,.iges,.zip,image/*" />
+  </form><Recapiti /></div></section><Mappa />
+</Base>
+<style>.testa h1 { max-width: 13ch; }</style>

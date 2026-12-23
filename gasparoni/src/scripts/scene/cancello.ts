@@ -1,0 +1,22 @@
+import gsap from 'gsap';
+import { pannello, type Stile, type Cima } from '../../ferro';
+export default function (el: HTMLElement) {
+  const svg = el.querySelector('svg')!, G = el.querySelector<SVGGElement>('[data-s]')!, r = el.querySelector<HTMLInputElement>('#lar')!, ap = el.querySelector<HTMLButtonElement>('[data-apri]')!, a = el.querySelector<HTMLAnchorElement>('[data-chiedi]')!, fermo = matchMedia('(prefers-reduced-motion: reduce)').matches, H = 185, P = 46;
+  const st = { W: 400, a: 0 }; let stile: Stile = 'riccioli', cima: Cima = 'arco', moto = 'battente', aperto = false, ar = 2;
+  const pil = (x: number) => `<path d="M${x} 0v-232h${P}v232z" fill="#d99f8b"/><path d="M${x + P * .72} 0v-232h${P * .28}v232z" fill="#c78a75"/><path d="M${x - 6} -232h${P + 12}v-12h-${P + 12}zM${x - 2} -244h${P + 4}l-${P / 2 - 6} -15h-20z" fill="#f7ddd4"/><path d="M${x - 4} 0h${P + 8}v-16h-${P + 8}z" fill="#b87b67"/>`;
+  // Lo sfondo resta fermo rispetto al centro: viale, cipressi, casa.
+  const cip = (x: number, h: number, c: string) => `<path d="M${x} ${-h}q${h * .15} ${h * .5} ${h * .05} ${h * .94}h${-h * .1}q${-h * .1} ${-h * .44} ${h * .05} ${-h * .94}z" fill="${c}"/>`;
+  const fondo = `<path d="M-900 0V-74q180-46 380-16t420-20 380 12 420-18 300 20V0z" fill="#d6a493" opacity=".55"/><g><path d="M-92 -26h184v-92h-184z" fill="#fff5ef"/><path d="M-104 -118 0 -156 104 -118z" fill="#b4573f"/><path d="M-64 -100h20v24h-20zM-10 -100h20v24h-20zM44 -100h20v24h-20zM-64 -62h20v24h-20zM44 -62h20v24h-20z" fill="#7f8f8a"/><path d="M-13 -26v-34a13 13 0 0 1 26 0v34z" fill="#6b4a3b"/></g>${cip(-150, 150, '#4f6354')}${cip(150, 158, '#4f6354')}${cip(-206, 190, '#3f5346')}${cip(212, 184, '#3f5346')}<path d="M-1400 0v-28h2800V0z" fill="#8ea088"/><path d="M-26 -28h52L230 0h-460z" fill="#f1dfd2"/>`;
+  const anta = (x0: number, w: number, W: number) => pannello(x0, w, H, W, 0, stile, cima);
+  const disegna = () => {
+    const W = st.W, t = st.a, m = innerWidth < 860, larg = Math.max(W + 2 * P + (m ? 26 : 180), 318 * ar), alto = larg / ar; svg.setAttribute('viewBox', `${-larg / 2} ${-alto + 20} ${larg} ${alto}`); const sx = -W / 2, muro = (x: number, d: number) => `<path d="M${x} 0v-104h${d}v104z" fill="#eabfb1"/><path d="M${x} -104v-10h${d}v10z" fill="#f7ddd4"/>`;
+    let q = ''; if (moto === 'battente') { const k = Math.cos(t * 1.32), s = Math.sin(t * 1.32) * 5; q = `<g transform="translate(${sx + 3} 0) skewY(${-s}) scale(${k} 1) translate(${-sx - 3} 0)">${anta(sx + 3, W / 2 - 5, W)}</g><g transform="translate(${-sx - 3} 0) skewY(${s}) scale(${k} 1) translate(${sx + 3} 0)">${anta(2, W / 2 - 5, W)}</g>`; }
+    else q = `<g transform="translate(${t * (W - 34)} 0)">${anta(sx + 3, W - 6, W)}</g>`;
+    const ps = moto === 'scorrevole'; G.innerHTML = `${fondo}${ps ? q : ''}${muro(sx - P - 1400, 1400)}${muro(-sx + P, 1400)}${ps ? '' : q}${pil(sx - P)}${pil(-sx)}<path d="M-1400 0h2800v300H-1400z" fill="#cbb3a6"/><path d="M${sx} 0H${-sx}l60 60H${sx - 60}z" fill="#dcc6ba"/>`; };
+  const legge = () => { el.querySelector('[data-l]')!.textContent = `${Math.round(st.W)} cm`; const N: Record<string, string> = { riccioli: 'a riccioli', lance: 'a lance', dritto: 'dritto', arco: 'ad arco', gola: 'a gola', piana: 'piano' }; a.href = `${el.dataset.vai}?manufatto=Cancello&larghezza=${r.value}&messaggio=${encodeURIComponent(`Cancello ${moto}, ferro ${N[stile]}, profilo ${N[cima]}, largo circa ${r.value} cm.`)}`; };
+  const muovi = (v: boolean) => { aperto = v; ap.textContent = v ? 'Chiudi' : 'Apri'; ap.setAttribute('aria-pressed', String(v)); gsap.to(st, { a: v ? 1 : 0, duration: fermo ? 0 : moto === 'battente' ? 2.2 : 2.6, ease: 'power2.inOut', overwrite: true, onUpdate: disegna, onComplete: disegna }); };
+  ap.addEventListener('click', () => muovi(!aperto)); r.addEventListener('input', () => { st.W = +r.value; legge(); disegna(); });
+  el.querySelectorAll<HTMLInputElement>('[type=radio]').forEach((q) => q.addEventListener('change', () => { if (q.name === 'stile') stile = q.value as Stile; if (q.name === 'cima') cima = q.value as Cima; if (q.name === 'moto') { gsap.killTweensOf(st); moto = q.value; st.a = 0; muovi(true); } if (stile && aperto && q.name !== 'moto') muovi(false); legge(); disegna(); }));
+  new ResizeObserver(() => { ar = svg.clientWidth / Math.max(1, svg.clientHeight); disegna(); }).observe(svg); legge();
+  if (!fermo) { st.a = 1; aperto = true; let t = false; el.addEventListener('click', () => (t = true), { once: true }); setTimeout(() => { if (!t) muovi(false); }, 900); }
+}

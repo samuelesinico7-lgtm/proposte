@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+const passi: [string, string][] = [['Ci mandate metri e foto', 'Lunghezza, altezza e una foto del terreno bastano per capire che recinzione serve.'], ['Verifichiamo il posto', 'Pendenza, tipo di terreno, muretti e passaggi cambiano i pali e il modo di fissarli.'], ['Prepariamo il materiale', 'Quello a catalogo si prende in magazzino. Cancelli e pezzi speciali si fanno su misura.'], ['Portiamo tutto in cantiere', 'La consegna arriva dove dovete montare.'], ['Montiamo', 'Con una squadra nostra, formata per finire nei tempi e secondo le norme.']];
+---
+<Base titolo="Posa di recinzioni a Vicenza, con squadra propria | Covolo Battista" descrizione="Posa in opera di reti, pannelli, grigliati e cancelli a Vicenza e provincia, con squadra propria. Covolo Battista è installatore Pro-Net Betafence.">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Posa di recinzioni a Vicenza</h1><p class="lead" data-sale=".15">Installiamo reti, pannelli per recinzioni e grigliati. Dal materiale all'ultimo palo rispondiamo noi.</p></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Dal primo messaggio al cancello che si apre</h2><ol data-scena="pali">{passi.map(([a, b]) => <li><h3 class="t-l">{a}</h3><p>{b}</p></li>)}</ol></div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Quando la misura non c'è a catalogo</h2><p class="lead">La nostra struttura può realizzare soluzioni personalizzate, anche per richieste difficili.</p><p>Tagli a misura, cancelli per aperture particolari, reti per usi tecnici: mandateci uno schizzo con le quote.</p></div><DaScattare cosa="la squadra che monta" come="Due persone che tendono la rete tra i pali. Da vicino, con i guanti e gli attrezzi in vista." /></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Installatori Pro-Net di Betafence</h2><div class="testo"><p class="lead">Covolo Battista fa parte della squadra di installatori Pro-Net di Betafence.</p><p>[Anno di ingresso e prodotti Betafence trattati, da confermare]</p></div></div></section>
+  <Invito />
+</Base>
+<style>
+  h1 { max-width: 14ch; } ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: clamp(2.5rem, 4vw, 4rem); } li { position: relative; padding: 6.5rem 1.4rem 0 0; display: grid; gap: .5rem; align-content: start; } li::before { content: ''; position: absolute; left: 0; top: 0; width: 8px; height: 5rem; background: var(--scuro); border-radius: 3px 3px 0 0; transform: scaleY(var(--su, 1)); transform-origin: bottom; } li::after { content: ''; position: absolute; left: 8px; right: 0; top: .7rem; height: 4.3rem; background: repeating-linear-gradient(45deg, transparent 0 9px, var(--acc) 9px 10.5px), repeating-linear-gradient(-45deg, transparent 0 9px, var(--acc) 9px 10.5px); clip-path: inset(0 calc(100% - var(--rete, 1) * 100%) 0 0); } h3 { line-height: 1.12; } li p { padding-right: .5rem; }
+  @media (max-width: 1000px) { ol { grid-template-columns: minmax(0, 1fr); } li { padding: 0 0 2.6rem 5.5rem; } li::before { width: 8px; height: 100%; } li::after { left: 8px; right: auto; width: 3.6rem; top: 0; height: 100%; clip-path: inset(0 0 calc(100% - var(--rete, 1) * 100%) 0); } }
+</style>

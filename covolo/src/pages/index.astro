@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Recinto from '../components/Recinto.astro';
+import Maglia from '../components/Maglia.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { famiglie } from '../data/catalogo';
+import { u } from '../lib';
+---
+<Base titolo="Covolo Battista | Reti metalliche e recinzioni, Torri di Quartesolo" descrizione="Covolo Battista, V Recinzioni: reti metalliche, recinzioni, pannelli e cancelli a Torri di Quartesolo, Vicenza. Fornitura e posa con squadra propria.">
+  <section class="ape"><div class="wrap tx"><h1 class="t-xxl" data-titolo>Covolo, reti e recinzioni a Vicenza</h1><div data-sale=".15"><p class="lead">Scegliete la rete e alzatela fino all'altezza che vi serve. La persona è alta 175 cm.</p></div></div><Recinto /></section>
+
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Cosa trovate in magazzino</h2>
+    <ul class="fam">{famiglie.map((f, i) => <li><a href={u(`/prodotti/${f.id}/`)}><span class="dis"><Maglia m={f.m} id={`h${i}`} /></span><span class="n t-l">{f.nome}</span><span>{f.breve}</span></a></li>)}</ul></div></section>
+
+  <section class="gab"><Foto n="gabbione" alt="Gabbione di rete zincata pieno di sassi davanti a una recinzione verde, immagine al computer" /><div class="wrap"><h2 class="t-xl" data-titolo>Anche un muro può essere di rete</h2><div class="testo"><p class="lead" data-sale>I gabbioni zincati a caldo si riempiono di sassi: tengono una scarpata o dividono un giardino.</p><p><a class="vai" href={u('/prodotti/gabbioni/')}>Vedi i gabbioni</a></p></div></div></section>
+
+  <section class="sez accento"><div class="wrap due"><h2 class="t-xl" data-titolo>La montiamo noi, con la nostra squadra</h2><div class="testo"><p class="lead" data-sale>Portiamo il materiale in cantiere e lo installiamo. Siamo nella squadra di installatori Pro-Net di Betafence.</p><div class="azioni"><a class="btn" href={u('/posa-in-opera/')}>Come lavoriamo</a></div></div></div></section>
+
+  <section class="sez"><div class="wrap num"><div><p class="grande"><span data-conta="50">50</span> anni e oltre</p><p>Produciamo e distribuiamo reti metalliche e accessori per recinzioni.</p></div><div><p class="grande"><span data-conta="2000">2.000</span> m²</p><p>La sede in Via Fornaci, a Torri di Quartesolo.</p></div><DaScattare cosa="il magazzino con i rotoli" come="Dall'ingresso, a portone aperto, con una persona che carica un rotolo. È la foto che dice «ce l'abbiamo pronto»." /></div></section>
+  <Invito />
+</Base>
+<style>
+  .ape { background: linear-gradient(var(--cielo), #eaf3f6); height: calc(100svh - var(--sotto)); min-height: 36rem; display: grid; grid-template-rows: auto minmax(0, 1fr); padding-top: calc(var(--nav) + 1.2rem); } .tx { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1rem 4vw; align-items: end; } .tx h1 { font-size: clamp(2.3rem, min(6vw, 11.5svh), 7rem); }
+  .fam { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(2rem, 3.4vw, 3.5rem) var(--gap); margin-top: clamp(2rem, 4vw, 4rem); } li { grid-column: span 2; } li:nth-child(-n + 2) { grid-column: span 3; } li a { display: grid; gap: .3rem; text-decoration: none; } .dis { height: clamp(13rem, 22vw, 23rem); background: var(--scuro); color: #dfeae3; overflow: hidden; border-radius: var(--r); margin-bottom: .7rem; } li:nth-child(2) .dis, li:nth-child(4) .dis { background: var(--cielo); color: #114f36; } li:nth-child(3) .dis { background: var(--chiaro); color: #2b4a3d; } .dis :global(svg) { transition: transform 1s var(--ease); } .n { font-weight: 720; line-height: 1.15; }
+  @media (hover: hover) { a:hover .dis :global(svg) { transform: scale(1.14); } }
+  .gab { background: var(--chiaro); } .gab > :global(img) { width: 100%; height: min(66vw, 100svh); object-fit: cover; } .gab .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem 4vw; align-items: end; padding-block: clamp(2rem, 4vw, 4rem) clamp(4rem, 7vw, 7rem); }
+  .num { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 3rem var(--gap); align-items: end; } .num .grande { font-size: var(--t-xl); margin-bottom: .8rem; }
+  @media (max-width: 860px) { .tx, .gab .wrap, .num { grid-template-columns: minmax(0, 1fr); } .tx { gap: .6rem; } .ape { padding-top: calc(var(--nav) + .3rem); } .tx .lead { font-size: 1.05rem; line-height: 1.35; } .fam { grid-template-columns: repeat(2, minmax(0, 1fr)); } li, li:nth-child(-n + 2) { grid-column: span 1; } li:first-child { grid-column: span 2; } .gab > :global(img) { height: 88vw; } }
+</style>

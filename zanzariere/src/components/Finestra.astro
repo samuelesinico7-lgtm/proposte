@@ -1,0 +1,17 @@
+---
+// Finestra aperta di sera: si sceglie il sistema, si chiude la rete e le zanzare restano fuori.
+---
+<div class="fin" data-scena="finestra">
+  <canvas aria-hidden="true"></canvas>
+  <div class="com"><fieldset><legend class="sr">Sistema</legend>{[['verticale', 'A rullo'], ['laterale', 'Laterale'], ['battente', 'A battente'], ['vento', 'Antivento']].map(([k, n], i) => <label><input type="radio" name="sis" value={k} checked={i === 0} /><span>{n}</span></label>)}</fieldset>
+    <div class="riga"><button class="btn" type="button" data-chiudi>Chiudi la zanzariera</button><p role="status" data-conto>Finestra aperta</p></div>
+    <label class="sr" for="corsa">Quanto è chiusa la zanzariera</label><input id="corsa" type="range" min="0" max="100" value="0" /></div>
+</div>
+<style>
+  .fin { position: relative; min-height: 0; } canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } canvas:active { cursor: grabbing; }
+  .com { position: absolute; right: var(--pad); bottom: 2rem; width: min(27rem, calc(100% - 2 * var(--pad))); background: #fff; color: var(--scuro); border-radius: var(--r); padding: 1.2rem; display: grid; gap: .8rem; }
+  fieldset { border: 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); gap: .25rem; background: var(--acc); border-radius: 2rem; padding: .25rem; } fieldset label { position: relative; } input[type=radio] { position: absolute; inset: 0; opacity: 0; cursor: pointer; } fieldset span { display: grid; place-items: center; min-height: 2.6rem; border-radius: 2rem; font-weight: 640; font-size: .98rem; padding: 0 .5rem; white-space: nowrap; transition: background-color .25s; } :checked + span { background: #fff; } :focus-visible + span { outline: 3px solid var(--scuro); }
+  .riga { display: flex; align-items: center; gap: 1rem; } .riga p { font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; } .btn { min-height: 3.1rem; padding-inline: 1.3rem; white-space: nowrap; }
+  input[type=range] { appearance: none; width: 100%; height: 2.4rem; background: linear-gradient(var(--scuro), var(--scuro)) center / 100% 3px no-repeat; } input[type=range]::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--scuro); border: .45rem solid var(--acc); } input[type=range]::-moz-range-thumb { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--scuro); border: .45rem solid var(--acc); }
+  @media (max-width: 860px) { .com { right: .75rem; left: .75rem; width: auto; bottom: .75rem; padding: .8rem; gap: .5rem; } fieldset span { font-size: .86rem; padding: 0 .2rem; } .riga { justify-content: space-between; } .riga p { font-size: .95rem; text-align: right; } .btn { font-size: 1rem; min-height: 2.9rem; } }
+</style>

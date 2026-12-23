@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario, wa } from '../posta';
+import { lavori } from '../data/lavori';
+---
+<Base titolo="Sopralluogo e contatti, Torri di Quartesolo | Galgi" descrizione="Chiedete un sopralluogo tecnico a Galgi, Via della Croce 17, Torri di Quartesolo (Vicenza). Tel. 0444 267297. Potete inviare schemi in PDF o DWG.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Sopralluogo per quadri e impianti, Vicenza</h1><p class="lead" data-sale=".15">Se avete già uno schema, allegatelo: il preventivo parte da lì.</p></div></section>
+  <section class="sez"><div class="wrap con"><form data-scena="richiesta" data-email={destinatario} data-wa={wa} data-oggetto="Richiesta di sopralluogo tecnico" novalidate>
+    <div class="r2"><div class="campo"><label for="f-i">Tipo di impianto</label><select id="f-i" name="impianto" data-n="Impianto">{lavori.map((l) => <option>{l.nome}</option>)}<option>Manutenzione</option><option>Altro</option></select></div><div class="campo"><label for="f-p">Potenza (kW), se la sapete</label><input id="f-p" name="potenza" inputmode="decimal" data-n="Potenza in kW" /></div><div class="campo"><label for="f-d">Entro quando</label><input id="f-d" name="scadenza" type="date" data-n="Scadenza" /></div><div class="campo"><label for="f-l">Dove</label><input id="f-l" name="luogo" data-n="Luogo" autocomplete="address-level2" /></div></div>
+    <div class="campo"><label for="f-m">Di cosa avete bisogno</label><textarea id="f-m" name="messaggio" required data-manca="Scrivete in due righe cosa vi serve."></textarea><p class="err"></p></div>
+    <Persona file="Schema o disegno (PDF, DWG, foto)" accetta=".pdf,.dwg,.dxf,.zip,image/*" />
+  </form><Recapiti /></div></section><Mappa />
+</Base>
+<style>.testa h1 { max-width: 14ch; }</style>

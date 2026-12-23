@@ -1,0 +1,13 @@
+@font-face { font-family: 'Geologica'; src: url('@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Il grigio freddo dell'area di lavoro CAD e l'arancio della resina appena stampata. */
+:root:root {
+  --scuro: #1b1f2a; --su-scuro: #eef1f5; --muted-scuro: #a9b1c0;
+  --acc: #ff7434; --su-acc: #1b1f2a;
+  --carta: #fff; --chiaro: #dfe4e9; --muted-base: #545c6b;
+  --font: 'Geologica', system-ui, sans-serif; --titoli: 'Geologica', system-ui, sans-serif;
+  --w-titoli: 420; --ls-titoli: -.045em; --lh-titoli: 1.02;
+  --t-xxl: clamp(2.4rem, 6vw, 6.8rem); --t-xl: clamp(2.1rem, 4.4vw, 5rem); --t-l: clamp(1.3rem, 1.8vw, 1.9rem);
+  --r: .2rem; --btn-r: .2rem; --h-marchio: 2.3rem;
+}
+body { font-size: 1.06rem; font-weight: 330; } b, strong, th, dt, label { font-weight: 560; }

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Chi siamo: reti e recinzioni a Torri di Quartesolo | Covolo Battista" descrizione="Covolo Battista S.n.c., marchio V Recinzioni: oltre 50 anni di reti metalliche e recinzioni a Torri di Quartesolo, Vicenza, in una sede di 2.000 m².">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Reti metalliche da oltre 50 anni, a Vicenza</h1><p class="lead" data-sale=".15">Covolo Battista produce e distribuisce reti metalliche e tutto quello che serve per una recinzione. Il marchio è V Recinzioni.</p></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Perché comprare da chi le reti le fa</h2><dl data-entra><div><dt class="t-l">Il magazzino è qui</dt><dd>2.000 m² in Via Fornaci, a Torri di Quartesolo.</dd></div><div><dt class="t-l">Anche fuori misura</dt><dd>Se il catalogo non basta, il pezzo si fa apposta.</dd></div><div><dt class="t-l">Consegna e montaggio</dt><dd>Portiamo il materiale in cantiere e lo montiamo con la nostra squadra.</dd></div></dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>La nostra storia</h2><p class="lead">[Anno di fondazione, chi ha iniziato, chi guida oggi l'azienda]</p><p>[Quando è nato il marchio V Recinzioni]</p><p><a class="vai" href={u('/posa-in-opera/')}>Installatori Pro-Net di Betafence</a></p></div><DaScattare cosa="le persone di Covolo" come="Tutti insieme davanti al magazzino, con i rotoli dietro. Vestiti da lavoro, senza mettersi in posa." /></div></section>
+  <Invito />
+</Base>
+<style>h1 { max-width: 15ch; } dl { display: grid; gap: 1.8rem; } dt { font-weight: 700; line-height: 1.15; } dd { margin: .3rem 0 0; }</style>

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from './DaScattare.astro';
+import Invito from './Invito.astro';
+import { lavori, type Lavoro } from '../data/lavori';
+import { u } from '../lib';
+interface Props { l: Lavoro } const { l } = Astro.props;
+---
+<Base titolo={l.seo} descrizione={l.desc}>
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>{l.titolo}</h1><p class="lead" data-sale=".15">{l.intro}</p></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa comprende</h2><dl data-entra>{l.dentro.map(([a, b]) => <div><dt class="t-l">{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="sez tenue"><div class="wrap tre"><div><h2 class="t-l">Per il preventivo ci serve</h2><ul>{l.serve.map((s) => <li>{s}</li>)}</ul></div><div><h2 class="t-l">Norme di riferimento</h2><p>{l.norme}.</p><p class="muted">[Dichiarazioni e certificati rilasciati: da confermare]</p></div><div><h2 class="t-l">Tempi di consegna</h2><p>[Tempi tipici da confermare]</p><p class="muted">Dipendono dai componenti da ordinare: vi diamo una data prima di iniziare.</p></div></div></section>
+  <section class="sez"><div class="wrap due"><DaScattare cosa={l.foto[0]} come={l.foto[1]} /><div class="testo"><h2 class="t-l">Vedi anche</h2><p class="al">{lavori.filter((x) => x.id !== l.id).map((x) => <a href={u(`/${x.g}/${x.id}/`)}>{x.nome}</a>)}</p></div></div></section>
+  <Invito q={`?impianto=${encodeURIComponent(l.nome)}`} />
+</Base>
+<style>.testa h1 { max-width: 16ch; } dl { display: grid; gap: 1.7rem; } dt { font-weight: 620; letter-spacing: -.03em; } dd { margin: .3rem 0 0; } .tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gap); } .tre h2 { margin-bottom: 1rem; } .tre ul { list-style: disc; padding-left: 1.2rem; display: grid; gap: .4rem; } .tre p + p { margin-top: .6rem; } .al { display: grid; justify-items: start; gap: .4rem; } @media (max-width: 860px) { .tre { grid-template-columns: minmax(0, 1fr); } }</style>

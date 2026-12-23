@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Chi siamo: quadri elettrici dal 1999, Torri di Quartesolo | Galgi" descrizione="Galgi S.r.l., Via della Croce 17, Torri di Quartesolo (Vicenza): quadri elettrici, automazione e impianti dal 1999, con ufficio tecnico interno.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Quadri elettrici a Vicenza dal 1999</h1><p class="lead" data-sale=".15">Galgi progetta e costruisce quadri elettrici, impianti di automazione e impianti elettrici a Torri di Quartesolo.</p></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Perché affidarci un quadro</h2><dl data-entra><div><dt class="t-l">Ufficio tecnico interno</dt><dd>Se in cantiere cambia qualcosa, lo schema si aggiorna subito.</dd></div><div><dt class="t-l">Lavoro per commessa</dt><dd>Un progetto, un referente, una data.</dd></div><div><dt class="t-l">Quadro e impianto insieme</dt><dd>Chi costruisce il quadro sa anche dove andranno i cavi.</dd></div></dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>La nostra storia</h2><p class="lead">Si parte nel 1999. Oggi l'azienda è una S.r.l.</p><p>[Chi l'ha fondata, chi la guida, quante persone ci lavorano]</p><p>[Certificazioni e abilitazioni da confermare: il sito attuale ha una pagina dedicata]</p></div><DaScattare cosa="la squadra davanti alla sede" come="Tutti, tecnici e uffici, all'aperto e con la luce del mattino." /></div></section><Invito />
+</Base>
+<style>.testa h1 { max-width: 13ch; } dl { display: grid; gap: 1.7rem; } dt { font-weight: 620; letter-spacing: -.03em; } dd { margin: .3rem 0 0; }</style>

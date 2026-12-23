@@ -1,0 +1,7 @@
+---
+import Scheda from '../components/Scheda.astro';
+import DaScattare from '../components/DaScattare.astro';
+import { servizi } from '../data/servizi';
+---
+<Scheda s={servizi.find((x) => x.id === 'prototipi')!}><section class="sez tenue"><div class="wrap"><h2 class="t-xl">Tre casi da raccontare</h2><div class="cas">{[["il ricambio fuori produzione", "Pezzo rotto, scansione, prototipo montato."], ["la modifica a un pezzo esistente", "Prima e dopo, con la parte cambiata in evidenza."], ["il prodotto nuovo", "Dal primo schizzo al prototipo in mano al cliente."]].map(([a, b]) => <DaScattare cosa={a} come={b + " [Con il permesso del cliente]"} />)}</div></div></section></Scheda>
+<style>.cas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 2.5rem; } @media (max-width: 860px) { .cas { grid-template-columns: minmax(0, 1fr); } }</style>

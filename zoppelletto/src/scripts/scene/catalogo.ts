@@ -1,0 +1,9 @@
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+// Filtri combinati e scelta dei pezzi, che arrivano già scritti nel modulo di quotazione.
+export default function (el: HTMLElement) {
+  const en = document.documentElement.lang === 'en', f = el.querySelector('form')!, L = [...el.querySelectorAll<HTMLElement>('li')], n = el.querySelector('[data-n]')!, a = el.querySelector<HTMLAnchorElement>('[data-chiedi]')!, o = el.querySelector('[data-scelti]')!, vuoto = o.textContent!, v = (k: string) => (f.elements.namedItem(k) as HTMLSelectElement).value;
+  new URLSearchParams(location.search).forEach((x, k) => { const c = f.elements.namedItem(k); if (c instanceof HTMLSelectElement && [...c.options].some((q) => q.value === x)) c.value = x; });
+  const filtra = () => { let k = 0; L.forEach((l) => { const s = (!v('tipo') || l.dataset.t === v('tipo')) && (!v('settore') || l.dataset.s === v('settore')) && (!v('materiale') || l.dataset.m === v('materiale')); l.hidden = !s; if (s) k++; }); n.textContent = k ? (en ? `${k} ${k === 1 ? 'product' : 'products'}` : `${k} ${k === 1 ? 'prodotto' : 'prodotti'}`) : en ? 'Nothing here: try removing a filter' : 'Nessun prodotto: provate a togliere un filtro'; ScrollTrigger.refresh(); };
+  f.addEventListener('change', filtra); f.addEventListener('submit', (e) => e.preventDefault()); filtra();
+  const conta = () => { const S = L.map((l) => l.querySelector<HTMLInputElement>('input')!).filter((c) => { c.nextElementSibling!.textContent = c.checked ? (en ? 'Added' : 'Aggiunto') : en ? 'Add' : 'Aggiungi'; return c.checked; }).map((c) => c.value); o.textContent = S.length ? S.join(', ') : vuoto; a.href = el.dataset.vai! + (S.length ? `?pezzo=${encodeURIComponent(S.join(', '))}` : ''); }; el.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).type === 'checkbox') conta(); }); conta();
+}

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Capannone from '../components/Capannone.astro';
+import Dentro from '../components/Dentro.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { lavori } from '../data/lavori';
+import { u } from '../lib';
+---
+<Base titolo="Galgi | Quadri elettrici e automazione, Vicenza" descrizione="Galgi, Torri di Quartesolo (Vicenza): quadri elettrici di distribuzione e automazione, impianti a bordo macchina, impianti civili e industriali, cabine MT/BT.">
+  <section class="ape scuro"><div class="wrap tx"><h1 class="t-xxl" data-titolo>Galgi, quadri elettrici a Vicenza</h1><div data-sale=".15"><p class="lead">Progettiamo e cabliamo quello che fa partire tutto il resto. Provate a spegnere una linea.</p></div></div><Capannone /></section>
+
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Cosa c'è dentro un quadro</h2><Dentro /><p class="fine"><a class="vai" href={u('/quadri-elettrici/')}>I quadri che facciamo</a></p></div></section>
+
+  <section class="sez tenue"><div class="wrap"><h2 class="t-xl" data-titolo>Dalla cabina alla presa</h2><p class="lead sot">Seguiamo l'energia per tutto il percorso, con un solo interlocutore.</p>
+    <ul class="ene" data-entra>{[lavori[5], lavori[0], lavori[4], lavori[1], lavori[2], lavori[3]].map((l) => <li><a href={u(`/${l.g}/${l.id}/`)}><h3 class="t-l">{l.nome}</h3><p>{l.intro.split('. ')[0].replace(/\.$/, '')}.</p></a></li>)}</ul></div></section>
+
+  <section class="sez accento"><div class="wrap due"><h2 class="t-xl" data-titolo>Chi disegna lo schema lavora accanto a chi lo cabla</h2><div class="testo"><p class="lead" data-sale>L'ufficio tecnico è interno. Ogni lavoro è una commessa seguita dal sopralluogo al collaudo.</p><div class="azioni"><a class="btn" href={u('/come-lavoriamo/')}>Come lavoriamo</a></div></div></div></section>
+
+  <section class="sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Quadri e impianti dal 1999</h2><p class="lead">Una ventina di persone a Torri di Quartesolo. [Numero esatto da confermare]</p><p><a class="vai" href={u('/azienda/')}>Conoscete Galgi</a></p></div><DaScattare cosa="i tecnici al banco" come="Due persone che cablano un quadro, viste di lato, con gli attrezzi sul banco e lo schema aperto." /></div></section>
+  <Invito />
+</Base>
+<style>
+  .ape { height: calc(100svh - var(--sotto)); min-height: 36rem; display: grid; grid-template-rows: auto minmax(0, 1fr); padding-top: calc(var(--nav) + 1rem); } .tx { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1rem 5vw; align-items: end; padding-bottom: 1rem; } .tx h1 { font-size: clamp(2.1rem, min(5.2vw, 9.4svh), 5.8rem); }
+  h2 + :global(.den) { margin-top: clamp(2rem, 4vw, 4rem); } .fine { margin-top: 2.5rem; } .sot { margin-top: 1.2rem; }
+  .ene { margin-top: clamp(2rem, 4vw, 4rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } .ene a { display: grid; gap: .7rem; align-content: start; height: 100%; padding: 1.8rem; background: #fff; border-radius: var(--r); text-decoration: none; transition: background-color .3s; } .ene h3 { font-weight: 620; letter-spacing: -.03em; } @media (hover: hover) { .ene a:hover { background: var(--acc); } }
+  @media (max-width: 860px) { .tx { grid-template-columns: minmax(0, 1fr); gap: .5rem; } .tx .lead { font-size: 1rem; line-height: 1.4; } .ape { padding-top: calc(var(--nav) + .2rem); } .ene { grid-template-columns: minmax(0, 1fr); gap: .6rem; } .ene a { padding: 1.3rem; } }
+</style>

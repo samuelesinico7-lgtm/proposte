@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Disegno from './Disegno.astro';
+import DaScattare from './DaScattare.astro';
+import Invito from './Invito.astro';
+import { manufatti, type Manufatto } from '../data/manufatti';
+import { u } from '../lib';
+interface Props { m: Manufatto } const { m } = Astro.props;
+---
+<Base titolo={m.seo} descrizione={m.desc}>
+  <section class="testa rosa"><div class="wrap"><h1 class="t-xxl" data-titolo>{m.titolo}</h1><p class="lead" data-sale=".15">{m.intro}</p></div></section>
+  <slot />
+  <section class="sez"><div class="wrap tip">{m.tipi.map(([t, a, b]) => <article><div class="dis"><Disegno t={t} /></div><h2 class="t-xl">{a}</h2><p class="lead">{b}</p></article>)}</div></section>
+  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>Materiali e misure</h2><dl class="da">{m.dati.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Da sapere prima</h2><dl class="sa" data-entra>{m.sapere.map(([a, b]) => <div><dt class="t-l">{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="sez rosa"><div class="wrap due">{m.foto.map(([a, b]) => <DaScattare cosa={a} come={b} />)}</div></section>
+  <section class="sez"><div class="wrap al"><h2 class="t-l">Vedi anche</h2><p>{manufatti.filter((x) => x.id !== m.id).map((x) => <a href={u(`/${x.id}/`)}>{x.nome}</a>)}</p></div></section><Invito q={`?manufatto=${encodeURIComponent({ cancelli: 'Cancello', inferriate: 'Inferriata', scale: 'Scala', gazebo: 'Gazebo' }[m.id]!)}`} />
+</Base>
+<style>.rosa { background: var(--rosa); } .testa h1 { max-width: 13ch; } .tip { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem var(--gap); } .dis { background: var(--chiaro); margin-bottom: 1.5rem; padding-top: 1.5rem; } article p { margin-top: .7rem; max-width: 28rem; } .da > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: 1.05rem 0; border-top: 1px solid var(--rule); } .da dt { font-weight: 650; } dd { margin: 0; } .sa { display: grid; gap: 1.8rem; } .sa dd { margin-top: .4rem; } .al p { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; margin-top: 1rem; } @media (max-width: 860px) { .tip { grid-template-columns: minmax(0, 1fr); } .da > div { grid-template-columns: 7.5rem minmax(0, 1fr); } }</style>

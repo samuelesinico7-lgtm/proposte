@@ -1,0 +1,22 @@
+---
+// Schema di funzionamento: la rete si muove come nel modello vero.
+const { s, fermo } = Astro.props as { s: string; fermo?: boolean };
+const id = 'sc' + s + Math.random().toString(36).slice(2, 6);
+---
+<svg class:list={['sch', s, { fermo }]} viewBox="0 0 320 300" role="img" aria-label={{ verticale: 'La rete scende dall\'alto', laterale: 'La rete scorre di lato', battente: 'Il telaio si apre come un\'anta', vento: 'La rete resta nelle guide mentre il vento spinge' }[s]}>
+  <defs><pattern id={id} width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 .5h9M.5 0v9" stroke="#14303f" stroke-width="1.1" opacity=".55" /></pattern><clipPath id={id + 'c'}><rect x="60" y="30" width="200" height="236" /></clipPath></defs>
+  <rect x="60" y="30" width="200" height="236" fill="#8fc6dc" /><path d="M60 216q50-26 100-8t100-10v68H60z" fill="#5f9c8e" />
+  <g clip-path={`url(#${id}c)`}>
+    {s === 'laterale' ? <g class="mv"><rect x="60" y="30" width="208" height="236" fill={`url(#${id})`} /><rect x="56" y="30" width="11" height="236" fill="#6b4a30" /></g>
+      : s === 'battente' ? <g class="mv"><rect x="66" y="36" width="188" height="224" fill={`url(#${id})`} /><path d="M66 36h188v224H66zM66 148h188" fill="none" stroke="#6b4a30" stroke-width="10" /></g>
+      : <g class="mv"><rect x="60" y="22" width="200" height="236" fill={`url(#${id})`} /><rect x="60" y="254" width="200" height="11" fill="#6b4a30" /></g>}
+    {s === 'vento' && <g class="ar" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M80 90h70q20 0 20-16t-16-16" /><path d="M110 140h100" /><path d="M80 190h60q20 0 20 16t-16 16" /></g>}
+  </g>
+  <rect x="55" y="25" width="210" height="246" fill="none" stroke="#fff" stroke-width="12" />{(s === 'verticale' || s === 'vento') && <rect x="58" y="24" width="204" height="24" rx="5" fill="#6b4a30" />}{s === 'laterale' && <path d="M60 265h200" stroke="#6b4a30" stroke-width="3" />}
+</svg>
+<style>
+  .sch { width: 100%; } .verticale .mv, .vento .mv { animation: giu 6s cubic-bezier(.6, 0, .3, 1) infinite; } .laterale .mv { animation: lat 6s cubic-bezier(.6, 0, .3, 1) infinite; } .battente .mv { transform-origin: 66px 148px; animation: bat 6s cubic-bezier(.6, 0, .3, 1) infinite; } .ar path { stroke-dasharray: 60 260; animation: ar 1.6s linear infinite; }
+  @keyframes giu { 0%, 12% { transform: translateY(-222px); } 42%, 82% { transform: none; } 100% { transform: translateY(-222px); } } @keyframes lat { 0%, 12% { transform: translateX(188px); } 42%, 82% { transform: none; } 100% { transform: translateX(188px); } } @keyframes bat { 0%, 12% { transform: scaleX(.16); } 42%, 82% { transform: none; } 100% { transform: scaleX(.16); } } @keyframes ar { from { stroke-dashoffset: 70; } to { stroke-dashoffset: -210; } }
+  .sch .mv { animation-delay: -1.5s; }
+  @media (prefers-reduced-motion: reduce) { .sch * { animation: none !important; } }
+</style>

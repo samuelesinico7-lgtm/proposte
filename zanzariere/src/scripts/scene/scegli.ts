@@ -1,0 +1,9 @@
+// Dalle risposte al sistema consigliato, con il motivo, e alla richiesta già compilata.
+const N: Record<string, string> = { finestra: 'Finestra', porta: 'Portafinestra', larga: 'Apertura larga', inferriata: 'Con inferriata' };
+export default function (el: HTMLElement) {
+  const f = el.querySelector('form')!, a = el.querySelector<HTMLAnchorElement>('[data-chiedi]')!, v = (k: string) => (f.elements.namedItem(k) as RadioNodeList).value;
+  const vai = () => { const ap = v('ap'), pas = v('pas') === 'si', ven = v('ven') === 'si'; let m = 'bottoncino', p = 'Scende dall\'alto e sparisce nel cassonetto da 50 mm. Per una finestra è la soluzione più semplice.';
+    if (ap === 'inferriata') { m = 'fisso-battente'; p = 'Il telaio si ancora al muro o al serramento, senza toccare l\'inferriata.'; } else if (ap === 'larga' || (ap === 'porta' && pas)) { m = 'flexa'; p = ap === 'larga' ? 'È modulare: più elementi si affiancano e coprono tutta la larghezza.' : 'Ci passate spesso: a terra restano solo 3 mm e si apre con una mano.'; if (ven) p += ' Con molto vento, però, fateci vedere il posto prima.'; } else if (ven) { m = 'antivento'; p = 'Lo spazzolino lungo e rigido tiene il bordo della rete nella guida anche quando il vento spinge.'; } else if (ap === 'porta') p = 'Ci passate poco: una rete che scende dall\'alto va bene. Con la catena dell\'Assuan si comanda da metà altezza.';
+    let nome = ''; el.querySelectorAll<HTMLElement>('[data-m]').forEach((d) => { d.hidden = d.dataset.m !== m; if (!d.hidden) { d.querySelector('[data-perche]')!.textContent = p; nome = d.querySelector('h2')!.textContent!; } }); a.href = `${el.dataset.vai}?sistema=${encodeURIComponent(nome)}&apertura=${encodeURIComponent(N[ap])}`; };
+  f.addEventListener('change', vai); f.addEventListener('submit', (e) => e.preventDefault()); vai();
+}

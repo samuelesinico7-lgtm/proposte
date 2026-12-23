@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Maglia from '../components/Maglia.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+const S: [string, string, string, string, [string, string][], [string, string]][] = [
+  ['casa', 'Case e giardini', 'Chiudere senza sentirsi chiusi: la rete verde sparisce dietro la siepe, il cancello pedonale prende lo stesso colore.', 'romboidale', [['reti', 'Rete romboidale'], ['cancelli', 'Cancelli pedonali']], ['un giardino recintato', 'Dal giardino verso la strada, con la siepe e il cancello.']],
+  ['industria', 'Industria', 'Capannoni, parcheggi e depositi chiedono pannelli rigidi e un carraio che lasci passare i camion.', 'pannello', [['pannelli', 'Pannelli'], ['cancelli', 'Cancelli carrai']], ['il perimetro di uno stabilimento', 'Lungo la recinzione, con il capannone sullo sfondo.']],
+  ['agricoltura', 'Agricoltura', 'Rotoli da 50 metri per pascoli e pollai. Rete per ovini, maglia esagonale per gli animali piccoli.', 'esagonale', [['reti', 'Reti in rotolo']], ['un pascolo recintato', 'Al mattino presto, con gli animali vicino alla rete.']],
+  ['cantieri', 'Cantieri', 'Recinzioni mobili che arrivano su bancale e ripartono a lavoro finito.', 'mobile', [['recinzioni-provvisorie', 'Recinzioni provvisorie']], ['un cantiere in città', 'Dalla strada, con i pannelli allineati.']]];
+---
+<Base titolo="Recinzioni per case, aziende, campi e cantieri a Vicenza | Covolo" descrizione="Recinzioni residenziali, industriali, agricole e da cantiere a Vicenza e Torri di Quartesolo. Quale rete, pannello o cancello scegliere, con Covolo Battista.">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Recinzioni per case, aziende e campi a Vicenza</h1></div></section>
+  {S.map(([id, t, p, m, l, f], i) => <section id={id} class:list={['set', { tenue: i % 2 }]}><div class="d"><Maglia m={m} id={`s${i}`} w={700} h={560} /></div><div class="tx"><h2 class="t-xl" data-titolo>{t}</h2><p class="lead">{p}</p><p class="li">{l.map(([h, n]) => <a class="vai" href={u(`/prodotti/${h}/`)}>{n}</a>)}</p><DaScattare cosa={f[0]} come={f[1]} /></div></section>)}
+  <Invito />
+</Base>
+<style>h1 { max-width: 16ch; } .set { display: grid; grid-template-columns: 1fr 1fr; } .d { background: var(--scuro); color: #cfe0d6; min-height: 30rem; overflow: hidden; position: relative; } .d :global(svg) { position: absolute; inset: 0; } .set:nth-of-type(odd) .d { background: var(--cielo); color: #114f36; } .set:nth-of-type(odd) .d { order: 2; } .tx { display: grid; gap: 1.3rem; padding: clamp(3rem, 6vw, 6.5rem) var(--pad); align-content: center; } .li { display: flex; gap: 1.5rem; flex-wrap: wrap; } @media (max-width: 860px) { .set { grid-template-columns: minmax(0, 1fr); } .set .d { order: 0 !important; min-height: 15rem; } }</style>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Chi siamo: studio CAD a Torri di Quartesolo | 3D Es.Se." descrizione="3D Es.Se., Via Roma 61, Torri di Quartesolo (Vicenza): 36 persone in 3 sedi per progettazione CAD, prototipi, brevetti, manuali e formazione.">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Uno studio CAD a Torri di Quartesolo</h1><p class="lead" data-sale=".15">36 persone in 3 sedi. Chi disegna il pezzo può chiedere a chi lo stampa, e a chi scriverà il manuale.</p></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Come si lavora con noi</h2><dl data-entra><div><dt class="t-l">Un referente tecnico</dt><dd>Parla la lingua del vostro ufficio e segue il lavoro fino in fondo.</dd></div><div><dt class="t-l">I vostri programmi</dt><dd>Più piattaforme CAD, così non dovete convertire niente.</dd></div><div><dt class="t-l">File al sicuro</dt><dd>Area FTP dedicata per lo scambio. [Accordo di riservatezza da confermare]</dd></div></dl></div></section>
+  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>Le sedi</h2><div class="testo"><p class="lead">Via Roma 61, Torri di Quartesolo.</p><p>[Indirizzi delle altre due sedi, tra cui Treviso, da confermare]</p><p>[Numero di persone: sul sito attuale compaiono 36 e 50]</p></div></div></section>
+  <section class="sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>La nostra storia</h2><p class="lead">[Anno di inizio, fondatori e rapporto con 3D Service]</p></div><DaScattare cosa="lo studio al lavoro" come="La sala intera, con le persone alle postazioni. Coprite i progetti riservati." /></div></section><Invito />
+</Base>
+<style>.testa h1 { max-width: 13ch; } dl { display: grid; gap: 1.6rem; } dt { font-weight: 480; } dd { margin: .25rem 0 0; }</style>

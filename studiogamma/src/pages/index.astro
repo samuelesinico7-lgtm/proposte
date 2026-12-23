@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Pila from '../components/Pila.astro';
+import Pacchetto from '../components/Pacchetto.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { cat } from '../data/macchine';
+import { u } from '../lib';
+---
+<Base titolo="Noleggio stampanti Vicenza, Canon | Studio Gamma" descrizione="Studio Gamma, centro autorizzato Canon a Torri di Quartesolo (Vicenza): noleggio stampanti, multifunzione e plotter con assistenza e consumabili compresi.">
+  <section class="ape"><div class="wrap"><h1 class="t-xxl" data-titolo>Noleggio stampanti a Vicenza, tutto compreso</h1></div><Pila /></section>
+
+  <section class="sez scuro"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Una rata sola. Dentro c'è tutto.</h2><p class="lead">Si chiama All In. Se la macchina si ferma o finisce il toner, la spesa è già compresa.</p><p><a class="vai" href={u('/noleggio/')}>Come funziona il noleggio</a></p></div><Pacchetto /></div></section>
+
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Cosa potete noleggiare</h2><ul class="cat">{cat.map((c, i) => <li style={`--k:${['var(--ciano)', '#e2349a', 'var(--giallo)', 'var(--scuro)'][i]}`}><a href={u(`/noleggio/${c.id}/`)}><h3 class="t-xl">{c.nome}</h3><p>{c.breve}</p></a></li>)}</ul></div></section>
+
+  <section class="canon"><Foto n="carta" alt="Fogli nei quattro colori della stampa disposti a ventaglio, immagine al computer" sizes="100vw" /><div class="wrap"><h2 class="t-xl" data-titolo>Centro autorizzato Canon, da oltre 30 anni in ufficio con voi</h2><p class="lead">Partner Canon Gold Output Management. Vendiamo, noleggiamo e ripariamo le stesse macchine.</p></div></section>
+
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Meno carta, documenti che si trovano</h2><p class="lead">Con il software di gestione documentale fatture e bolle si archiviano mentre le scansionate.</p><p><a class="vai" href={u('/software/')}>Gestione documentale</a></p></div><DaScattare cosa="lo showroom con le macchine" come="Tutta la sala in una foto sola, luci accese, nessun cartone in giro." /></div></section>
+  <Invito />
+</Base>
+<style>
+  .ape { height: calc(100svh - var(--sotto)); min-height: 38rem; display: grid; grid-template-rows: auto minmax(0, 1fr); padding-top: calc(var(--nav) + .6rem); position: relative; } .ape h1 { max-width: 15ch; font-size: clamp(2.3rem, min(5.6vw, 9.5svh), 6.4rem); position: relative; z-index: 1; } @media (min-width: 861px) { .ape > :global(.pila) { grid-area: 1 / 1 / -1 / -1; } .ape .wrap { grid-area: 1 / 1; } }
+  .cat { margin-top: clamp(1.5rem, 3vw, 3rem); } .cat a { position: relative; isolation: isolate; display: grid; grid-template-columns: 1.6fr 1fr; gap: .5rem 4vw; align-items: baseline; text-decoration: none; padding: clamp(1.2rem, 2vw, 2rem) 0 clamp(1.2rem, 2vw, 2rem) 2rem; border-left: .9rem solid var(--k); margin-bottom: .6rem; background: var(--chiaro); } .cat h3 { font-size: clamp(1.7rem, 3.6vw, 4rem); } @media (hover: hover) { .cat a { transition: border-width .4s var(--ease); } .cat a:hover { border-left-width: 3rem; } }
+  .canon { position: relative; } .canon :global(img) { width: 100%; height: clamp(18rem, 46vw, 46rem); object-fit: cover; } .canon .wrap { padding-block: clamp(2rem, 4vw, 4rem) clamp(4rem, 7vw, 7rem); display: grid; gap: 1.2rem; } .canon h2 { max-width: 17ch; }
+  @media (max-width: 860px) { .cat a { grid-template-columns: minmax(0, 1fr); padding-left: 1.2rem; } .ape { padding-top: calc(var(--nav) - .2rem); } }
+</style>

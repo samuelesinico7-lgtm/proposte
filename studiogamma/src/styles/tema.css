@@ -1,0 +1,13 @@
+@font-face { font-family: 'Instrument Sans'; src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+/* Carta bianca e i quattro inchiostri: il magenta guida, ciano e giallo compaiono solo dove c'è stampa. */
+:root:root {
+  --scuro: #17181c; --su-scuro: #fff; --muted-scuro: #b4b5bb;
+  --acc: #cf0f74; --su-acc: #fff; --ciano: #00a6dd; --giallo: #ffd400;
+  --carta: #fff; --chiaro: #eeeff0; --muted-base: #5d5f66;
+  --font: 'Instrument Sans', system-ui, sans-serif; --titoli: 'Instrument Sans', system-ui, sans-serif;
+  --w-titoli: 640; --ls-titoli: -.05em; --lh-titoli: .98;
+  --t-xxl: clamp(2.7rem, 6.6vw, 7.6rem); --t-xl: clamp(2.2rem, 4.8vw, 5.4rem); --t-l: clamp(1.4rem, 2vw, 2.1rem);
+  --r: 0rem; --btn-r: 0rem; --h-marchio: 2rem;
+}
+body { font-size: 1.12rem; }

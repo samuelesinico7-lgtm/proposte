@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Schema from '../components/Schema.astro';
+import Invito from '../components/Invito.astro';
+import { modelli } from '../data/modelli';
+import { u } from '../lib';
+const D: [string, string, [string, string][]][] = [['ap', 'Che apertura è?', [['finestra', 'Finestra'], ['porta', 'Portafinestra'], ['larga', 'Apertura larga'], ['inferriata', 'Con inferriata']]], ['pas', 'Ci passate spesso?', [['no', 'Poco'], ['si', 'Di continuo']]], ['ven', 'Prende molto vento?', [['no', 'No'], ['si', 'Sì']]]];
+---
+<Base titolo="Quale zanzariera per quale finestra? | Vicenza Zanzariere" descrizione="Zanzariere per finestre, portefinestre e inferriate a Vicenza: rispondete a tre domande e trovate il sistema giusto, poi chiedete il preventivo gratuito.">
+  <section class="gui accento" data-scena="scegli" data-vai={u('/contatti/')}><div class="wrap"><form><h1 class="t-xl" data-titolo>Quale zanzariera per la vostra casa, a Vicenza</h1>{D.map(([k, q, L]) => <fieldset><legend>{q}</legend><div>{L.map(([v, n], i) => <label><input type="radio" name={k} value={v} checked={i === 0} /><span>{n}</span></label>)}</div></fieldset>)}</form>
+    <div class="ris" aria-live="polite">{modelli.map((m) => <div data-m={m.id} hidden={m.id !== 'bottoncino'}><Schema s={m.schema} /><h2 class="t-l">{m.nome}</h2><p data-perche>{m.breve}</p></div>)}<a class="btn" href={u('/contatti/')} data-chiedi>Chiedi il preventivo</a></div></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>In breve</h2><div class="g">{[['Finestre', 'A rullo, con tiro a mano o a catena. Antivento se la finestra è esposta.', 'bottoncino'], ['Portefinestre', 'Laterale Flexa: 3 mm a terra e si apre con una mano.', 'flexa'], ['Inferriate', 'Telaio fisso o a battente, ancorato al muro o con magneti al serramento.', 'fisso-battente']].map(([a, b, h]) => <article><h3 class="t-l">{a}</h3><p>{b}</p><p><a class="vai" href={u(`/modelli/${h}/`)}>Vedi il modello</a></p></article>)}</div></div></section><Invito />
+</Base>
+<style>
+  .gui .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem 6vw; align-items: center; padding-block: calc(var(--nav) + 2rem) clamp(3rem, 5vw, 5rem); min-height: calc(100svh - var(--sotto)); } form { display: grid; gap: 1.7rem; } fieldset { border: 0; padding: 0; } legend { font-size: var(--t-m); margin-bottom: .7rem; } fieldset div { display: flex; flex-wrap: wrap; gap: .5rem; } label { position: relative; cursor: pointer; } input { position: absolute; inset: 0; opacity: 0; } span { display: grid; place-items: center; min-height: 3rem; padding: 0 1.3rem; border-radius: 2rem; background: rgb(255 255 255 / .5); font-weight: 640; transition: background-color .25s, color .25s; } :checked + span { background: var(--scuro); color: #fff; } :focus-visible + span { outline: 3px solid var(--scuro); outline-offset: 3px; }
+  .ris { background: #fff; border-radius: var(--r); padding: 1.6rem; display: grid; gap: 1.2rem; } .ris > div { display: grid; gap: .5rem; } .ris :global(svg) { background: var(--luce); border-radius: .7rem; max-height: 21rem; } .ris p { min-height: 4.8em; }
+  .g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gap); margin-top: 2.5rem; } article { display: grid; gap: .7rem; align-content: start; } @media (max-width: 860px) { .gui .wrap, .g { grid-template-columns: minmax(0, 1fr); } .ris p { min-height: 0; } .ris :global(svg) { max-height: 14rem; } }
+</style>

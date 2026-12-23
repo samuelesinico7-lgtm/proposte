@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+const P: [string, string][] = [['Scansione', 'Il foglio entra dalla multifunzione che avete già.'], ['Lettura', 'Il programma riconosce il testo e ne ricava i dati utili.'], ['Archivio', 'Il documento va nella cartella giusta, con un nome che si ritrova.'], ['Ricerca', 'Basta una parola: cliente, numero, data.']];
+---
+<Base titolo="Gestione documentale Vicenza, software | Studio Gamma" descrizione="Software di gestione documentale a Vicenza: dalla scansione all'archivio, documenti che si ritrovano con una parola. Studio Gamma, Torri di Quartesolo.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Gestione documentale a Vicenza</h1><p class="lead" data-sale=".15">Fatture, bolle e contratti fuori dai faldoni. Si trovano scrivendo una parola.</p></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Dal foglio alla ricerca</h2><ol data-entra>{P.map(([a, b]) => <li><h3 class="t-l">{a}</h3><p>{b}</p></li>)}</ol></div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Con i programmi che usate già</h2><p class="lead">[Nomi dei software proposti e collegamenti con i gestionali, da confermare]</p><p>Prima si guarda come girano oggi i documenti, poi si decide cosa automatizzare.</p></div><DaScattare cosa="lo schermo con una ricerca riuscita" come="Senza nomi di clienti veri: usate documenti di prova." /></div></section><Invito />
+</Base>
+<style>.testa h1 { max-width: 12ch; } ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 2.5rem; } li { border-top: .6rem solid var(--ciano); padding: 1.3rem 1.5rem 0 0; } li:nth-child(2) { border-color: #e2349a; } li:nth-child(3) { border-color: var(--giallo); } li:nth-child(4) { border-color: var(--scuro); } h3 { letter-spacing: -.03em; margin-bottom: .5rem; } @media (max-width: 860px) { ol { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; } }</style>

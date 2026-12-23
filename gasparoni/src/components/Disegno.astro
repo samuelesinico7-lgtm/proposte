@@ -1,0 +1,18 @@
+---
+// Disegni al tratto dei manufatti. Sono illustrazioni.
+import { pannello, ricciolo } from '../ferro';
+const { t } = Astro.props as { t: string };
+const D: Record<string, [string, string]> = {
+  cancello: ['-215 -245 430 260', `<path d="M-205 0v-222h34V0zM171 0v-222h34V0z" fill="var(--rosa)"/>${pannello(-168, 166, 170, 336, 0, 'riccioli', 'arco')}${pannello(2, 166, 170, 336, 0, 'riccioli', 'arco')}`],
+  pedonale: ['-215 -245 430 260', `<path d="M-100 0v-222h34V0zM66 0v-222h34V0z" fill="var(--rosa)"/>${pannello(-62, 124, 180, 124, 0, 'lance', 'piana')}`],
+  inferriata: ['-215 -245 430 260', `<path d="M-215 15v-260h430v260z" fill="var(--rosa)"/><path d="M-92 -18v-196h184v196z" fill="#7d8f96"/><path d="M-104 -10h208v-14h-208z" fill="#fff5ef"/><g transform="translate(0 -14)">${pannello(-90, 180, 186, 180, 0, 'riccioli', 'piana')}</g>`],
+  ringhiera: ['-215 -245 430 260', `<path d="M-215 -8h430v23h-430z" fill="var(--rosa)"/><path d="M-60 -8v-200h120v200z" fill="#7d8f96"/><g transform="translate(0 -4)">${pannello(-200, 400, 98, 400, 0, 'dritto', 'piana')}</g>`],
+  scala: ['-215 -245 430 260', `<path d="M120 -206h95v24h-95z" fill="var(--rosa)"/><g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M-190 10 128 -190" stroke-width="13"/>${Array.from({ length: 11 }, (_, i) => `<path d="M${-196 + i * 30} ${-7 - i * 18.6}h46" stroke-width="7"/><path d="M${-172 + i * 30} ${-9 - i * 18.6}v-70" stroke-width="3"/>`).join('')}<path d="M-182 -72 140 -272" stroke-width="6"/></g>`],
+  soppalco: ['-215 -245 430 260', `<path d="M-215 0h430v15h-430z" fill="var(--rosa)"/><g stroke="currentColor" fill="none"><path d="M-190 0v-122M60 0v-122M190 0v-122" stroke-width="11"/><path d="M-205 -128h410" stroke-width="17"/></g><g transform="translate(0 -134)">${pannello(-200, 400, 76, 400, 0, 'dritto', 'piana', 15)}</g>`],
+  gazebo: ['-215 -245 430 260', `<path d="M-215 0h430v15h-430z" fill="var(--rosa)"/><g stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-150 0v-142M150 0v-142M-56 0v-142M56 0v-142" stroke-width="7"/><path d="M-168 -142h336M-160 -142Q-70 -160 0 -228 70 -160 160 -142M-56 -142Q-40 -180 0 -228 40 -180 56 -142" stroke-width="5"/><path d="M0 -228v-14" stroke-width="4"/><path d="${[[-1, -150], [1, -56], [-1, 56], [1, -150]].map(() => '').join('')}${ricciolo(-128, -122, 15, -Math.PI / 2, 1)}${ricciolo(128, -122, 15, -Math.PI / 2, -1)}${ricciolo(-78, -122, 15, -Math.PI / 2, -1)}${ricciolo(78, -122, 15, -Math.PI / 2, 1)}" stroke-width="3"/></g>`],
+  pompeiana: ['-215 -245 430 260', `<path d="M-215 0h430v15h-430zM150 15v-260h65v260z" fill="var(--rosa)"/><g stroke="currentColor" fill="none" stroke-linecap="round"><path d="M-170 0v-150M-20 0v-162" stroke-width="7"/><path d="M-192 -150 152 -180" stroke-width="8"/>${Array.from({ length: 12 }, (_, i) => `<path d="M${-186 + i * 29} ${-157 - i * 2.5}v-14" stroke-width="5"/>`).join('')}</g><g fill="#5f7a5c">${Array.from({ length: 26 }, (_, i) => `<circle cx="${-190 + i * 13}" cy="${n(-178 - i * 1.2 + Math.sin(i * 2.3) * 8)}" r="${n(9 + Math.abs(Math.sin(i * 1.7)) * 6)}"/>`).join('')}</g>`],
+};
+function n(v: number) { return +v.toFixed(1); }
+---
+<svg viewBox={D[t][0]} aria-hidden="true" set:html={D[t][1]} />
+<style>svg { width: 100%; color: var(--scuro); overflow: hidden; }</style>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+const S: [string, string, string, string, string][] = [['Costruttori di macchine', 'Quadro e bordo macchina arrivano già provati: voi montate, collegate, spedite.', '/quadri-elettrici/bordo-macchina/', 'Bordo macchina', 'una macchina cablata da Galgi, con il quadro aperto'], ['Stabilimenti e capannoni', 'Linee, illuminazione, quadri di reparto. I lavori si fanno quando la produzione può fermarsi.', '/impianti/industriali/', 'Impianti industriali', 'un reparto in funzione'], ['Aziende che crescono di potenza', 'Se il contatore non basta più, si passa alla media tensione con una cabina.', '/impianti/cabine-mt-bt/', 'Cabine MT/BT', 'una cabina MT/BT finita'], ['Case, uffici e negozi', 'Impianti nuovi, rifacimenti e riparazioni.', '/impianti/civili/', 'Impianti civili', 'un ufficio o un negozio illuminato']];
+---
+<Base titolo="Settori: macchine, stabilimenti, edifici a Vicenza | Galgi" descrizione="Quadri elettrici e impianti per costruttori di macchine, stabilimenti, uffici e case a Vicenza e in Veneto. Galgi, Torri di Quartesolo.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Quadri elettrici per chi produce, a Vicenza</h1></div></section>
+  <section class="sez"><div class="wrap l">{S.map(([a, b, h, n, f]) => <article><div class="testo"><h2 class="t-xl" data-titolo>{a}</h2><p class="lead">{b}</p><p><a class="vai" href={u(h)}>{n}</a></p></div><DaScattare cosa={f} come="[Caso reale da raccontare: che problema c'era, cosa avete fatto, quanto è durato]" /></article>)}</div></section><Invito />
+</Base>
+<style>.testa h1 { max-width: 14ch; } .l { display: grid; gap: clamp(3.5rem, 7vw, 7rem); } article { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 6vw; align-items: center; } @media (max-width: 860px) { article { grid-template-columns: minmax(0, 1fr); } }</style>

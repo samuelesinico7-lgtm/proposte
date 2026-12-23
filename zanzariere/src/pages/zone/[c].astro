@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Schema from '../../components/Schema.astro';
+import DaScattare from '../../components/DaScattare.astro';
+import Invito from '../../components/Invito.astro';
+import { comuni, modelli } from '../../data/modelli';
+import { u } from '../../lib';
+export const getStaticPaths = () => comuni.map((c) => ({ params: { c: c.id }, props: { c } }));
+const { c } = Astro.props as { c: (typeof comuni)[number] }; const m = modelli.find((x) => x.id === c.m)!;
+---
+<Base titolo={`Zanzariere su misura a ${c.nome} | Vicenza Zanzariere`} descrizione={`Zanzariere su misura, montaggio e riparazioni a ${c.nome}. Vicenza Zanzariere è a Torri di Quartesolo: sopralluogo e preventivo gratuito.`}>
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Zanzariere su misura a {c.nome}</h1><p class="lead" data-sale=".15">{c.testo}</p></div></section>
+  <section class="sez"><div class="wrap due"><div class="s"><Schema s={m.schema} /></div><div class="testo"><h2 class="t-xl" data-titolo>{m.nome}</h2><p class="lead">{m.intro}</p><p><a class="vai" href={u(`/modelli/${m.id}/`)}>Caratteristiche</a></p></div></div></section>
+  <section class="sez tenue"><div class="wrap due"><DaScattare cosa={`un lavoro fatto a ${c.nome}`} come="[Due righe su cosa serviva e quale modello avete montato]" /><div class="testo"><h2 class="t-l">Altri comuni</h2><p class="al">{comuni.filter((x) => x.id !== c.id).map((x) => <a href={u(`/zone/${x.id}/`)}>{x.nome}</a>)}</p></div></div></section><Invito />
+</Base>
+<style>.testa h1 { max-width: 14ch; } .s { background: var(--luce); border-radius: var(--r); padding: 1.5rem; } .s :global(svg) { max-height: 24rem; } .due { align-items: center; } .al { display: grid; justify-items: start; gap: .4rem; font-weight: 600; }</style>

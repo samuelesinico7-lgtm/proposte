@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pacchetto from '../../components/Pacchetto.astro';
+import Invito from '../../components/Invito.astro';
+import { cat } from '../../data/macchine';
+import { u } from '../../lib';
+const T: [string, string, string][] = [['Spesa iniziale', 'Nessun acquisto', 'Prezzo della macchina'], ['Toner e ricambi', 'Compresi', 'Da comprare quando servono'], ['Riparazioni', 'Comprese', 'A intervento'], ['A fine periodo', 'Macchina ritirata o sostituita', 'Da smaltire'], ['Contabilità', 'Canone deducibile', 'Ammortamento'], ['Conviene se', 'Stampate tutti i mesi', 'Stampate poco e a lungo con la stessa macchina']];
+---
+<Base titolo="Noleggio stampanti e multifunzione Vicenza | Studio Gamma" descrizione="Noleggio All In a Vicenza: stampanti, multifunzione, plotter, PC e server Canon con assistenza, ricambi e consumabili compresi. Studio Gamma.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Noleggio stampanti All In a Vicenza</h1><p class="lead" data-sale=".15">Pagate le pagine, non gli imprevisti.</p></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa c'è nel canone</h2><Pacchetto /></div></section>
+  <section class="sez tenue"><div class="wrap"><h2 class="t-xl" data-titolo>Noleggiare o comprare?</h2><div class="tab"><table><thead><tr><td></td><th scope="col">Noleggio All In</th><th scope="col">Acquisto</th></tr></thead><tbody>{T.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody></table></div><p class="muted nota">Per gli aspetti fiscali chiedete conferma al vostro commercialista.</p></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Scegliete la macchina</h2><ul>{cat.map((c) => <li><a href={u(`/noleggio/${c.id}/`)}><h3 class="t-l">{c.nome}</h3><p>{c.breve}</p></a></li>)}</ul></div></section><Invito />
+</Base>
+<style>.testa h1 { max-width: 12ch; } .tab { margin-top: 2.5rem; } table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 1.1rem 1.2rem 1.1rem 0; border-bottom: 1.5px solid var(--rule); vertical-align: top; } thead th { font-size: var(--t-l); letter-spacing: -.03em; } tbody th { width: 24%; font-weight: 600; } td:nth-child(2) { font-weight: 600; width: 38%; } thead th:nth-child(2) { color: var(--acc); } .nota { margin-top: 1.2rem; } ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: 2.5rem; } li a { display: grid; gap: .5rem; text-decoration: none; border-top: .5rem solid var(--scuro); padding-top: 1.2rem; transition: border-color .3s; } li a:hover { border-color: var(--acc); } h3 { letter-spacing: -.03em; } @media (max-width: 860px) { ul { grid-template-columns: minmax(0, 1fr); } th, td { padding-right: .7rem; font-size: .98rem; } thead th { font-size: 1.05rem; } }</style>

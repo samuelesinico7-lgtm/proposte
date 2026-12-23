@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario, wa } from '../posta';
+---
+<Base titolo="Sopralluogo e preventivo, ferro battuto Vicenza | Gasparoni" descrizione="Chiedete sopralluogo e preventivo a Gasparoni, Via Camisana 92/94, Torri di Quartesolo (Vicenza). Tel. 0444 580170. Bastano una foto e la larghezza.">
+  <section class="testa rosa"><div class="wrap"><h1 class="t-xxl" data-titolo>Preventivo per lavori in ferro, Vicenza</h1><p class="lead" data-sale=".15">Una foto del posto e la larghezza bastano per iniziare.</p></div></section>
+  <section class="sez"><div class="wrap con"><form data-scena="richiesta" data-email={destinatario} data-wa={wa} data-oggetto="Richiesta di sopralluogo e preventivo" novalidate>
+    <div class="r2"><div class="campo"><label for="f-a1">Cosa vi serve</label><select id="f-a1" name="manufatto" data-n="Manufatto">{['Cancello', 'Recinzione', 'Inferriata', 'Ringhiera o parapetto', 'Scala', 'Soppalco', 'Gazebo', 'Pompeiana', 'Tettoia o pensilina', 'Altro'].map((o) => <option>{o}</option>)}</select></div><div class="campo"><label for="f-l">Larghezza (cm)</label><input id="f-l" name="larghezza" inputmode="numeric" data-n="Larghezza in cm" /></div><div class="campo"><label for="f-h">Altezza (cm)</label><input id="f-h" name="altezza" inputmode="numeric" data-n="Altezza in cm" /></div><div class="campo"><label for="f-c">Comune</label><input id="f-c" name="comune" data-n="Comune" autocomplete="address-level2" /></div></div>
+    <div class="campo"><label for="f-m">Come lo immaginate</label><textarea id="f-m" name="messaggio"></textarea></div><Persona file="Foto del posto" />
+  </form><Recapiti /></div></section><Mappa />
+</Base>
+<style>.rosa { background: var(--rosa); } .testa h1 { max-width: 13ch; }</style>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+const G: [string, string][] = [['Rete strappata o bucata', 'Si cambia la rete e si tiene il telaio.'], ['Non risale più', 'Di solito è la molla nel cassonetto.'], ['Esce dalla guida', 'Può essere lo spazzolino consumato, o una finestra che prende troppo vento.'], ['Non si aggancia in basso', 'Si controllano il gancio e la barra.'], ['La catena gira a vuoto', 'Si guarda il comando, senza smontare tutto.']];
+---
+<Base titolo="Riparazione zanzariere Vicenza, cambio rete | Vicenza Zanzariere" descrizione="Riparazione zanzariere a Vicenza e Torri di Quartesolo: cambio rete, molle, guide e catene. Mandate una foto del guasto a Vicenza Zanzariere.">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Riparazione zanzariere a Vicenza</h1><p class="lead" data-sale=".15">Fotografate il guasto da vicino e la finestra intera. Spesso basta per capire che pezzo serve.</p></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa può essere</h2><dl data-entra>{G.map(([a, b]) => <div><dt class="t-l">{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Anche se non è nostra</h2><p class="lead">[Da confermare: riparate anche zanzariere di altre marche?]</p><p>[Costo dell'uscita e tempi tipici da confermare]</p></div><DaScattare cosa="ricambi sul banco" come="Molle, guide, spazzolini e rotoli di rete, visti dall'alto e in ordine." /></div></section><Invito titolo="Mandateci la foto del guasto" testo="Una da vicino, una della finestra intera. Vi diciamo se conviene riparare." q="?sistema=Riparazione" />
+</Base>
+<style>.testa h1 { max-width: 12ch; } dl { display: grid; gap: 1.5rem; } dt { font-weight: 740; letter-spacing: -.03em; } dd { margin: .2rem 0 0; }</style>

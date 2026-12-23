@@ -1,0 +1,28 @@
+@font-face { font-family: 'Archivo'; src: url('@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+/* Il verde delle reti plastificate, il grigio chiaro dello zinco, il cielo dietro una recinzione. */
+:root:root {
+  --scuro: #0d2b20;
+  --su-scuro: #f4f8f4;
+  --muted-scuro: #a9c3b5;
+  --acc: #1c7a47;
+  --su-acc: #fff;
+  --cielo: #cfe3ee;
+  --carta: #fbfcfa;
+  --chiaro: #e8eeea;
+  --muted-base: #4c6157;
+  --font: 'Archivo', system-ui, sans-serif;
+  --titoli: 'Archivo', system-ui, sans-serif;
+  --w-titoli: 720;
+  --ls-titoli: -.035em;
+  --lh-titoli: .98;
+  --t-xxl: clamp(2.5rem, 6.4vw, 7.6rem);
+  --t-xl: clamp(2.1rem, 4.6vw, 5.4rem);
+  --t-l: clamp(1.45rem, 2.1vw, 2.2rem);
+  --r: .25rem;
+  --btn-r: .25rem;
+  --h-marchio: 2.3rem;
+}
+body { font-size: 1.12rem; }
+h1, h2, .grande { font-stretch: 112%; }
+.testa .lead { color: inherit; }

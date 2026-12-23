@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Finestra from '../components/Finestra.astro';
+import Schema from '../components/Schema.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { modelli, comuni } from '../data/modelli';
+import { u } from '../lib';
+---
+<Base titolo="Zanzariere su misura Vicenza | Vicenza Zanzariere" descrizione="Vicenza Zanzariere, Torri di Quartesolo: zanzariere su misura per finestre, portefinestre e inferriate, prodotte e montate da noi. Riparazioni e preventivo gratuito.">
+  <section class="ape"><div class="wrap"><h1 class="t-xxl" data-titolo>Zanzariere su misura a Vicenza</h1></div><Finestra /></section>
+
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Quattro modi di chiudere una finestra</h2><ul class="mod">{modelli.map((m) => <li><a href={u(`/modelli/${m.id}/`)}><Schema s={m.schema} /><h3 class="t-l">{m.nome}</h3><p>{m.breve}</p></a></li>)}</ul></div></section>
+
+  <section class="tre"><div class="gr" aria-hidden="true"><svg viewBox="0 0 900 380" preserveAspectRatio="xMidYMax slice"><path d="M0 300h900v80H0z" fill="#c79a66" /><path d="M0 292h900v8H0z" fill="#6b4a30" /><path d="M0 0h900v240H0z" fill="none" /><circle cx="520" cy="256" r="36" fill="none" stroke="#14303f" stroke-width="13" /><circle cx="700" cy="256" r="36" fill="none" stroke="#14303f" stroke-width="13" /><path d="M545 226 520 256M675 226l25 30M505 160l-46-48h-32" fill="none" stroke="#14303f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /><path d="M500 160h220q-4 74-72 74h-76q-68 0-72-74z" fill="#14303f" /><path d="M612 152V84q98 0 108 68z" fill="#3f7f97" /><path d="M612 152l48-60M612 152l88-34" stroke="#ffe1a8" stroke-width="4" /></svg></div><div class="wrap"><h2 class="grande"><span data-conta="3">3</span> mm</h2><div class="testo"><p class="lead">È tutto quello che resta a terra con la laterale Flexa. Il passeggino passa, il piede non inciampa.</p><p><a class="vai" href={u('/modelli/flexa/')}>Scopri Flexa</a></p></div></div></section>
+
+  <section class="sez accento"><div class="wrap due"><h2 class="t-xl" data-titolo>Non sapete quale prendere?</h2><div class="testo"><p class="lead">Tre domande sulla vostra finestra e vi diciamo il sistema giusto. Poi la richiesta si scrive da sola.</p><div class="azioni"><a class="btn" href={u('/quale-zanzariera/')}>Trova la tua</a></div></div></div></section>
+
+  <section class="sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>La rete si è strappata?</h2><p class="lead">Ripariamo e cambiamo le reti. Spesso non serve comprare una zanzariera nuova.</p><p><a class="vai" href={u('/riparazioni/')}>Riparazioni e ricambi</a></p></div><DaScattare cosa="il cambio di una rete in officina" come="Dall'alto, le mani che tendono la rete nuova nel telaio." /></div></section>
+
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>Veniamo da voi</h2><div class="testo"><p class="lead">Lavoriamo per case, imprese ed enti pubblici. Partiamo da Torri di Quartesolo.</p><p class="com">{comuni.map((c) => <a href={u(`/zone/${c.id}/`)}>{c.nome}</a>)}</p></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .ape { height: calc(100svh - var(--sotto)); min-height: 38rem; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--acc); padding-top: calc(var(--nav) + .4rem); } .ape h1 { font-size: clamp(2.2rem, min(6vw, 10svh), 6.6rem); padding-bottom: 1.1rem; }
+  .mod { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(2rem, 4vw, 4rem); } .mod a { display: block; text-decoration: none; } .mod :global(svg) { background: var(--luce); border-radius: var(--r); margin-bottom: 1.1rem; } .mod h3 { font-weight: 760; letter-spacing: -.03em; }
+  .tre { background: var(--luce); position: relative; } .gr svg { width: 100%; height: clamp(16rem, 34vw, 32rem); } .tre .wrap { display: grid; grid-template-columns: auto 1fr; gap: 1rem 5vw; align-items: center; padding-block: 2rem clamp(3.5rem, 6vw, 6rem); } .tre .grande { font-size: clamp(5rem, 15vw, 17rem); line-height: .85; } .tre .testo p { max-width: 30rem; }
+  .com { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-weight: 640; }
+  @media (max-width: 860px) { .mod { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; } .tre .wrap { grid-template-columns: minmax(0, 1fr); } .ape { padding-top: calc(var(--nav) - .3rem); } }
+</style>

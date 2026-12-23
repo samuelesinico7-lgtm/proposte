@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import { listino } from '../data/dati';
+import { destinatario, wa } from '../posta';
+---
+<Base titolo="Calcola il canone di noleggio stampanti, Vicenza | Studio Gamma" descrizione="Pagine al mese, colore, formato: calcolate cosa vi serve e chiedete il canone di noleggio per la vostra stampante a Vicenza. Studio Gamma, Canon.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Il canone del vostro noleggio, a Vicenza</h1><p class="lead" data-sale=".15">Quattro numeri bastano. Le pagine al mese le trovate nel menu della stampante, alla voce contatore.</p></div></section>
+  <section class="sez"><form class="wrap con" data-scena="richiesta" data-email={destinatario} data-wa={wa} data-oggetto="Richiesta canone di noleggio" novalidate><div class="q" data-scena="canone" data-listino={JSON.stringify(listino)}>
+      <div class="r2"><div class="campo"><label for="c-p">Pagine al mese</label><input id="c-p" name="pagine" inputmode="numeric" value="5000" data-n="Pagine al mese" /></div><div class="campo"><label for="c-f">Formato più grande</label><select id="c-f" name="formato" data-n="Formato"><option>A4</option><option>A3</option><option>Più grande di A3</option></select></div><div class="campo"><label for="c-c">Quante a colori: <output data-co>50%</output></label><input id="c-c" name="colore" type="range" min="0" max="100" step="5" value="50" data-n="Colore, %" /></div><div class="campo"><label for="c-s">Persone che stampano</label><input id="c-s" name="persone" type="number" min="1" data-n="Persone" /></div></div>
+      <div class="esito" role="status"><p class="t-l" data-m></p><p data-d></p><p data-e></p></div><Persona /></div>
+    <aside><h2 class="t-l">Non sapete quante pagine fate?</h2><p>Chiedete l'analisi dei costi di stampa: leggiamo noi i contatori delle macchine che avete.</p><p>[Analisi gratuita o a pagamento, da confermare]</p></aside></form></section>
+</Base>
+<style>.testa h1 { max-width: 13ch; } .q { display: grid; gap: 1.6rem; } .esito { background: var(--chiaro); border-left: .8rem solid var(--acc); padding: 1.6rem; display: grid; gap: .4rem; } aside { display: grid; gap: .9rem; align-content: start; } input[type=range] { accent-color: var(--acc); padding: 0; border: 0; } output { font-weight: 700; }</style>

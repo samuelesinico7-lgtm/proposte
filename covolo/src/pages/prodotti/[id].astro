@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Maglia from '../../components/Maglia.astro';
+import Foto from '../../components/Foto.astro';
+import DaScattare from '../../components/DaScattare.astro';
+import Invito from '../../components/Invito.astro';
+import { famiglie, type Famiglia } from '../../data/catalogo';
+import { u } from '../../lib';
+export const getStaticPaths = () => famiglie.map((f) => ({ params: { id: f.id }, props: { f } }));
+const { f } = Astro.props as { f: Famiglia };
+const altre = famiglie.filter((x) => x.id !== f.id);
+---
+<Base titolo={f.seo} descrizione={f.desc}>
+  <section class="cop scuro"><div class="sf"><Maglia m={f.m} id="cop" w={1100} h={620} /></div><div class="wrap"><h1 class="t-xxl" data-titolo>{f.titolo}</h1><p class="lead" data-sale=".15">{f.intro}</p></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Misure e materiali</h2><ul class="sch">{f.righe.map((r, i) => <li><span class="d"><Maglia m={r.m} id={`r${i}`} w={320} h={240} /></span><div><h3 class="t-l">{r.nome}</h3><p>{r.uso}</p></div><dl><div><dt>Maglia</dt><dd>{r.maglia}</dd></div><div><dt>Filo</dt><dd>{r.filo}</dd></div><div><dt>Altezza</dt><dd>{r.altezze}</dd></div><div><dt>Formato</dt><dd>{r.formato}</dd></div></dl><a class="vai" href={u('/contatti/') + `?rete=${encodeURIComponent(r.nome)}`}>Chiedi il prezzo</a></li>)}</ul></div></section>
+  {f.id === 'gabbioni' && <figure><Foto n="gabbione" alt="Gabbione pieno di sassi, immagine al computer" /></figure>}
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>Prima di scegliere</h2><dl class="pt" data-entra>{f.punti.map(([a, b]) => <div><dt class="t-l">{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="sez"><div class="wrap due"><DaScattare cosa={f.scatto[0]} come={f.scatto[1]} /><div class="testo"><h2 class="t-l">Vedi anche</h2><ul class="al">{altre.map((a) => <li><a href={u(`/prodotti/${a.id}/`)}>{a.nome}</a></li>)}<li><a href={u('/catalogo/')}>Catalogo completo in PDF</a></li></ul></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .cop { position: relative; overflow: clip; } .sf { position: absolute; inset: 0; color: #4f9470; opacity: .55; } .cop .wrap { position: relative; display: grid; align-content: end; gap: 1.2rem; min-height: min(78svh, 46rem); padding-block: calc(var(--nav) + 3rem) clamp(2.5rem, 5vw, 5rem); } .cop::after { content: ''; position: absolute; inset: 20% 0 0; background: linear-gradient(transparent, var(--scuro) 72%); } .cop .wrap { z-index: 1; } h1 { max-width: 15ch; } .lead { max-width: 40rem; }
+  .sch { margin-top: clamp(1.5rem, 3vw, 3rem); } .sch li { display: grid; grid-template-columns: 11rem 1.1fr 1.6fr auto; gap: 1rem 2.4vw; align-items: center; padding: 1.6rem 0; border-top: 1.5px solid var(--rule); } .d { height: 8rem; overflow: hidden; background: var(--cielo); color: #114f36; border-radius: var(--r); } .sch h3 { line-height: 1.12; margin-bottom: .3rem; }
+  .sch dl { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1.4rem; } dt { font-weight: 560; color: var(--muted); } dd { margin: 0; } .sch dd { font-weight: 640; line-height: 1.35; } figure :global(img) { width: 100%; height: min(60vw, 90svh); object-fit: cover; }
+  .pt { display: grid; gap: 1.8rem; } .pt dt { color: inherit; font-weight: 700; line-height: 1.15; margin-bottom: .3rem; } .al { line-height: 2.3; } .al a { font-weight: 620; }
+  @media (max-width: 1000px) { .sch li { grid-template-columns: 7rem minmax(0, 1fr); } .sch dl, .sch .vai { grid-column: 1 / -1; justify-self: start; } } @media (max-width: 460px) { .sch li { grid-template-columns: 5.5rem minmax(0, 1fr); } .d { height: 5.5rem; } }
+  .al a { display: inline-block; padding: .45rem 0; }
+</style>

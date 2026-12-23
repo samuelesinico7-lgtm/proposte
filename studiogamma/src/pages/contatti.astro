@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario, wa } from '../posta';
+---
+<Base titolo="Contatti e analisi dei costi di stampa, Vicenza | Studio Gamma" descrizione="Contattate Studio Gamma, Via Savona 110, Torri di Quartesolo (Vicenza). Tel. 0444 267522, assistenza 0444 267515. Analisi dei costi di stampa.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Stampanti e plotter: parliamone, a Vicenza</h1></div></section>
+  <section class="sez"><div class="wrap con"><form data-scena="richiesta" data-email={destinatario} data-wa={wa} data-oggetto="Richiesta di informazioni" novalidate>
+    <div class="r2"><div class="campo"><label for="f-c">Vi interessa</label><select id="f-c" name="cosa" data-n="Richiesta"><option>Noleggio</option><option>Analisi dei costi di stampa</option><option>Acquisto</option><option>Gestione documentale</option><option>Altro</option></select></div><div class="campo"><label for="f-q">Macchina, se la sapete</label><input id="f-q" name="macchina" data-n="Macchina" /></div></div><div class="campo"><label for="f-m">Messaggio</label><textarea id="f-m" name="messaggio" required data-manca="Scrivete in due righe cosa vi serve."></textarea><p class="err"></p></div><Persona /></form><Recapiti /></div></section><Mappa />
+</Base>
+<style>.testa h1 { max-width: 14ch; }</style>

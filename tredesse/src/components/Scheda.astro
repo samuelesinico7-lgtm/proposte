@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Pezzo from './Pezzo.astro';
+import DaScattare from './DaScattare.astro';
+import Invito from './Invito.astro';
+import { servizi, type Servizio } from '../data/servizi';
+import { u } from '../lib';
+interface Props { s: Servizio } const { s } = Astro.props;
+---
+<Base titolo={s.seo} descrizione={s.desc}>
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>{s.titolo}</h1><p class="lead" data-sale=".15">{s.intro}</p></div></section>
+  {s.pezzo && <section class="tr" aria-label="Esempio: dalla scansione al modello"><Pezzo pezzo={s.pezzo} /></section>}
+  <section class="sez"><div class="wrap es"><div><h2 class="t-xl">Ci mandate</h2><ul>{s.entra.map((x) => <li class="t-m">{x}</li>)}</ul></div><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M2 30h110M86 6l28 24-28 24" fill="none" stroke="var(--acc)" stroke-width="7" /></svg><div><h2 class="t-xl">Vi torna</h2><ul>{s.esce.map((x) => <li class="t-m">{x}</li>)}</ul></div></div><p class="wrap muted tem">[Tempi tipici da confermare]</p></section>
+  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>Nel dettaglio</h2><dl data-entra>{s.voci.map(([a, b]) => <div><dt class="t-l">{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <slot />
+  <section class="sez"><div class="wrap due"><DaScattare cosa={s.foto[0]} come={s.foto[1]} /><div class="testo"><h2 class="t-l">Gli altri servizi</h2><p class="al">{servizi.filter((x) => x.id !== s.id).map((x) => <a href={u(`/${x.id}/`)}>{x.nome}</a>)}</p></div></div></section><Invito q={`?servizio=${encodeURIComponent(s.nome)}`} />
+</Base>
+<style>.testa h1 { max-width: 15ch; } .tr { height: min(46rem, 82svh); display: grid; } .es { display: grid; grid-template-columns: 1fr minmax(4rem, 9rem) 1fr; gap: 2rem 4vw; align-items: center; } .es ul { margin-top: 1.3rem; } .es li { padding: .8rem 0; border-top: 1.5px solid var(--rule); } .tem { margin-top: 1.5rem; } dl { display: grid; gap: 1.6rem; } dt { font-weight: 480; } dd { margin: .25rem 0 0; } .al { display: grid; justify-items: start; gap: .4rem; } @media (max-width: 860px) { .es { grid-template-columns: minmax(0, 1fr); } .es svg { width: 5rem; transform: rotate(90deg); justify-self: start; } }</style>

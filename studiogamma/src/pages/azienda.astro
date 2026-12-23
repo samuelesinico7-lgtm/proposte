@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Chi siamo: centro Canon a Torri di Quartesolo | Studio Gamma" descrizione="Studio Gamma, Via Savona 110, Torri di Quartesolo (Vicenza): centro autorizzato Canon da oltre 30 anni, noleggio, vendita e assistenza stampanti.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Stampanti Canon a Vicenza da oltre 30 anni</h1><p class="lead" data-sale=".15">Studio Gamma è centro autorizzato Canon, partner Gold Output Management, a Torri di Quartesolo.</p></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Come lavoriamo</h2><dl data-entra><div><dt class="t-l">Prima si conta</dt><dd>Si leggono i contatori e si vede chi stampa cosa.</dd></div><div><dt class="t-l">Poi si propone</dt><dd>A volte la risposta è una macchina in meno.</dd></div><div><dt class="t-l">E dopo ci siamo</dt><dd>L'assistenza ha un numero suo, e risponde Studio Gamma.</dd></div></dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>La nostra storia</h2><p class="lead">[Anno di fondazione, chi la guida oggi, quanti tecnici ci lavorano]</p></div><DaScattare cosa="i tecnici con il furgone" come="Davanti alla sede, al mattino, prima di partire." /></div></section><Invito />
+</Base>
+<style>.testa h1 { max-width: 14ch; } dl { display: grid; gap: 1.7rem; } dt { letter-spacing: -.03em; font-weight: 640; } dd { margin: .3rem 0 0; }</style>
