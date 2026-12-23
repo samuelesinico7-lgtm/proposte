@@ -24,7 +24,7 @@ const attiva = (h: string) => (qui === u(h) ? 'page' : undefined);
 
 <style>
   .barra { position: fixed; inset: 0 0 auto; z-index: 50; view-transition-name: barra; }
-  .barra::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; border-bottom: 1px solid var(--rule); transform: translateY(-102%); transition: transform .45s var(--ease); }
+  .barra::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; border-bottom: 1px solid var(--rule); transform: translateY(-102%); transition: transform .22s var(--ease); }
   .barra:global(.giu)::before { transform: none; }
   .barra:has(.apri[aria-expanded='true'])::before { transform: translateY(-102%); }
   .barra:has(.apri[aria-expanded='true']) { color: var(--su-acc); }

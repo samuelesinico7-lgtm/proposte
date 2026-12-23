@@ -11,7 +11,7 @@ const apri = (s: boolean) => {
   a.setAttribute('aria-expanded', String(s));
   document.documentElement.style.overflow = s ? 'hidden' : '';
 };
-const giu = () => b.classList.toggle('giu', scrollY > 40);
+const giu = () => b.classList.toggle('giu', scrollY > 4);
 
 addEventListener('scroll', giu, { passive: true });
 giu();
