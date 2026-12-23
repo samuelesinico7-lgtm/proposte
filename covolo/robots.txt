@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.covolo.it/sitemap.xml

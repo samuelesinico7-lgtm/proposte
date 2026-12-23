@@ -1,0 +1,1 @@
+import{t as e}from"./Base.astro_astro_type_script_index_0_lang.C2Ld4Tfp.js";function t(t){matchMedia(`(prefers-reduced-motion: reduce)`).matches||e.fromTo(t.querySelector(`.cavo i`),{"--f":0},{"--f":1,ease:`none`,scrollTrigger:{trigger:t,start:`top 65%`,end:`bottom 70%`,scrub:.4}})}export{t as default};
