@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Finestre in legno e legno-alluminio, Vicenza | Dall'Oste Serramenti" descrizione="Finestre e portefinestre in legno e legno-alluminio su misura, prodotte e montate da Dall'Oste ad Altavilla Vicentina, Vicenza. Marcatura CE.">
+  <Testata titolo="Finestre in legno e legno-alluminio a Vicenza" testo="Finestre e portefinestre su misura, per case nuove e per sostituire quelle vecchie senza rifare i muri." />
+  <section class="sez"><div class="wrap due cen">
+    <Foto n="angolo" alt="Angolo di una finestra in legno-alluminio, tagliato per mostrare i profili e il doppio vetro" sizes="(max-width: 860px) 100vw, 45vw" />
+    <div class="testo"><h2 class="t-xl" data-titolo>Cosa c'è dentro una finestra</h2>
+      <dl data-entra>
+        <div><dt>Il telaio</dt><dd>È la parte fissata al muro. Deve restare diritto per decenni, altrimenti le ante non chiudono più bene.</dd></div>
+        <div><dt>L'anta</dt><dd>Porta il vetro e si muove ogni giorno. Il gradino tra anta e telaio ferma aria e pioggia.</dd></div>
+        <div><dt>Il vetro</dt><dd>Due lastre con una camera in mezzo. È la superficie più grande, quindi pesa molto su caldo e rumore. [Tipi di vetro da confermare]</dd></div>
+        <div><dt>Il guscio</dt><dd>Nel legno-alluminio un profilo esterno protegge il legno da sole e pioggia.</dd></div>
+      </dl></div>
+  </div></section>
+  <section class="sez tenue"><div class="wrap">
+    <h2 class="t-xl" data-titolo>Legno o legno-alluminio?</h2>
+    <div class="conf" data-entra>
+      <article><h3>Legno</h3><p>Lo stesso aspetto dentro e fuori. Sta bene nelle case vecchie e nei centri storici, dove spesso è richiesto. Si può riverniciare e riparare.</p><p><b>Da sapere:</b> all'esterno va controllato e mantenuto, soprattutto dove batte il sole.</p></article>
+      <article><h3>Legno-alluminio</h3><p>Dentro è legno, fuori è alluminio verniciato. I due colori possono essere diversi: chiaro in casa, scuro sulla facciata.</p><p><b>Da sapere:</b> costa di più all'inizio e chiede meno manutenzione.</p></article>
+    </div>
+    <p class="azioni"><a class="btn" href={u('/componi/')}>Provate misure e colori</a></p>
+  </div></section>
+  <section class="sez"><div class="wrap due">
+    <div class="testo"><h2 class="t-xl" data-titolo>Marcatura CE</h2><p class="lead">Ogni finestra che esce dall'azienda porta la marcatura CE, secondo la norma dei serramenti esterni.</p><p>Con la finestra ricevete la documentazione che serve al tecnico e alle pratiche per le detrazioni, se le chiedete. [Documenti forniti da confermare]</p><p>[Valori di isolamento termico e acustico da inserire per ogni modello]</p></div>
+    <DaScattare cosa="una finestra montata" come="Vista da dentro, anta aperta a metà, con luce naturale. Una casa vera di un cliente, con il suo permesso." />
+  </div></section>
+  <Invito />
+</Base>
+<style>
+  .cen { align-items: center; } dl { margin-top: 1rem; } dl div { padding: 1.1rem 0; border-top: 1.5px solid var(--rule); display: grid; gap: .25rem; } dt { font: 640 var(--t-m) / 1.2 var(--titoli); } dd { margin: 0; max-width: 34rem; }
+  .conf { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); } article { background: #fff; border-radius: var(--r); padding: clamp(1.4rem, 2.6vw, 2.75rem); display: grid; gap: .9rem; align-content: start; } article h3 { font: 640 var(--t-l) / 1.05 var(--titoli); letter-spacing: -.03em; }
+  @media (max-width: 760px) { .conf { grid-template-columns: minmax(0, 1fr); } }
+</style>

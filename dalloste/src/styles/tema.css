@@ -1,0 +1,24 @@
+@font-face { font-family: 'Bricolage'; src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Hanken'; src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Il verde persiana degli scuri, l'ocra dell'intonaco e il legno. */
+:root:root {
+  --scuro: #11261d;
+  --su-scuro: #fff;
+  --muted-scuro: #b3c4ba;
+  --acc: #e9b45c;
+  --su-acc: #11261d;
+  --carta: #fff;
+  --chiaro: #e9efe9;
+  --muted-base: #4a5a51;
+  --verde: #17543b;
+  --font: 'Hanken', system-ui, sans-serif;
+  --titoli: 'Bricolage', system-ui, sans-serif;
+  --w-titoli: 640;
+  --ls-titoli: -.032em;
+  --lh-titoli: 1;
+  --w-h3: 680;
+  --btn-bg: var(--verde);
+  --btn-r: .55rem;
+  --r: .55rem;
+}

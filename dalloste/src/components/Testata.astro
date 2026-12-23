@@ -1,0 +1,5 @@
+---
+interface Props { titolo: string; testo: string }
+const { titolo, testo } = Astro.props;
+---
+<section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>{titolo}</h1><p class="lead" data-sale=".15">{testo}</p><slot /></div></section>

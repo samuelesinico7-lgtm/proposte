@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { colori } from '../data/dati';
+---
+<Base titolo="Disegna finestra, scuri o porta su misura | Dall'Oste, Vicenza" descrizione="Scegli tipo, misure, materiale e colore: vedi il disegno in scala della tua finestra e chiedi il preventivo a Dall'Oste, Altavilla Vicentina (Vicenza).">
+  <section class="com accento" data-scena="componi"><div class="wrap">
+    <h1 class="t-xl">Disegnate il vostro serramento</h1>
+    <div class="dis">
+      <svg viewBox="-215 -300 430 345" role="img" aria-label="Disegno in scala del serramento scelto, con una persona alta 170 centimetri per confronto">
+        <defs>{colori.map((c) => <pattern id={`t-${c.id}`} patternUnits="userSpaceOnUse" width="110" height="147"><image href={u(`/img/tinta-${c.img}.webp`)} width="110" height="147" preserveAspectRatio="none" /></pattern>)}</defs>
+        <path d="M-215 0H215" stroke="#11261d" stroke-width="2" />
+        <g class="uomo" transform="translate(-178 0)"><circle cy="-158" r="11.500" /><path d="M-15 -141q15 -7 30 0l5 58h-9l-4 -36v36l-3 82h-7l-1 -72l-1 72h-7l-3 -82v-36l-4 36h-9z" /></g>
+        <g data-pezzo></g>
+      </svg>
+      <button class="btn" type="button" data-ante>Apri</button>
+    </div>
+    <form data-tipo="finestra">
+      <fieldset><legend>Cosa vi serve</legend><div class="sc">{[['finestra', 'Finestra'], ['portafinestra', 'Portafinestra'], ['scuri', 'Scuri'], ['porta', 'Porta interna']].map(([v, n], i) => <label><input type="radio" name="tipo" value={v} checked={!i} /><span>{n}</span></label>)}</div></fieldset>
+      <div class="mis">{[['l', 'Larghezza', 120], ['h', 'Altezza', 150]].map(([k, n, v]) => <div class="campo"><label for={`c-${k}`}>{n} in cm</label><div class="pm"><button type="button" data-di={k} data-piu="-10" aria-label={`${n}: 10 centimetri in meno`}>−</button><input id={`c-${k}`} type="number" inputmode="numeric" value={v} /><button type="button" data-di={k} data-piu="10" aria-label={`${n}: 10 centimetri in più`}>+</button></div></div>)}</div>
+      <p class="nota" data-nota role="status"></p>
+      <fieldset><legend>Ante</legend><div class="sc"><label><input type="radio" name="ante" value="1" /><span>Una</span></label><label><input type="radio" name="ante" value="2" checked /><span>Due</span></label></div></fieldset>
+      <fieldset class="mat"><legend>Materiale</legend><div class="sc"><label><input type="radio" name="materiale" value="legno" checked /><span>Legno</span></label><label><input type="radio" name="materiale" value="legno-alluminio" /><span>Legno-alluminio</span></label></div></fieldset>
+      <fieldset><legend>Colore</legend><div class="col">{colori.map((c, i) => <label><input type="radio" name="colore" value={c.id} data-n={c.nome} checked={i === 0} /><span style={`background-image:url(${u(`/img/tinta-${c.img}.webp`)})`}></span>{c.nome}</label>)}</div></fieldset>
+      <p class="fr" data-frase aria-live="polite"></p>
+      <a class="btn" href={u('/contatti/')} data-manda>Chiedete il preventivo per questo</a>
+      <p class="pic">I colori sono indicativi. Le misure definitive le prende il tecnico.</p>
+    </form>
+  </div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Come misurare</h2><div class="testo"><p class="lead">Misurate il foro nel muro, non la finestra vecchia.</p><p>Prendete la larghezza in tre punti: in alto, a metà e in basso. Fate lo stesso con l'altezza, a sinistra, al centro e a destra. Tenete sempre il numero più piccolo.</p><p>Per un preventivo bastano misure con uno o due centimetri di errore.</p></div></div></section>
+  <Invito titolo="Avete più finestre?" testo="Scriveteci l'elenco con le misure, o mandateci la pianta della casa." />
+</Base>
+<style>
+  .com { padding: calc(var(--nav) + 1.5rem) 0 clamp(3rem, 5vw, 5rem); } .com .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem clamp(2rem, 5vw, 5rem); align-items: start; } h1 { grid-column: 1 / -1; }
+  .dis { position: sticky; top: calc(var(--nav) + 1rem); } .dis svg { width: 100%; max-height: calc(100svh - var(--nav) - 6rem); overflow: visible; } .dis .btn { position: absolute; right: 0; top: 0; --btn-bg: #fff; --btn-fg: var(--scuro); min-height: 2.9rem; min-width: 7rem; }
+  .uomo { fill: #11261d; opacity: .28; } .dis :global(.quote path) { stroke: #11261d; stroke-width: 1.2; fill: none; } .dis :global(.quote text) { font: 640 13px var(--titoli); fill: #11261d; }
+  form { display: grid; gap: 1.35rem; background: #fff; border-radius: var(--r); padding: clamp(1.2rem, 2.2vw, 2.25rem); --rule: rgb(17 38 29 / .3); --btn-bg: var(--verde); --btn-fg: #fff; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: .5rem; }
+  .sc { display: flex; flex-wrap: wrap; gap: .5rem; } .sc label { position: relative; } .sc input, .col input { position: absolute; opacity: 0; inset: 0; } .sc span { display: grid; place-items: center; min-height: 2.9rem; padding: .4rem 1.05rem; border-radius: .45rem; box-shadow: inset 0 0 0 2px var(--rule); font-weight: 580; cursor: pointer; } .sc input:checked + span { background: var(--scuro); color: #fff; box-shadow: none; } input:focus-visible + span { outline: 3px solid var(--verde); outline-offset: 2px; }
+  .mis { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .pm { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3rem; border: 2px solid var(--rule); border-radius: .45rem; overflow: hidden; } .pm input { border: 0 !important; min-height: 2.9rem !important; padding: 0 !important; text-align: center; font-weight: 640; appearance: textfield; -moz-appearance: textfield; } .pm input::-webkit-inner-spin-button { display: none; -webkit-appearance: none; } .pm button { font-size: 1.4rem; background: var(--chiaro); }
+  .nota:empty { display: none; } .nota { font-weight: 560; } form:is([data-tipo='scuri'], [data-tipo='porta']) .mat { display: none; }
+  .col { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; } .col label { position: relative; display: grid; gap: .4rem; font-size: .9375rem; line-height: 1.25; cursor: pointer; align-content: start; } .col span { height: 4rem; border-radius: .35rem; background-size: cover; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2); } .col input:checked + span { outline: 3px solid var(--scuro); outline-offset: 2px; }
+  .fr { font: 640 var(--t-m) / 1.25 var(--titoli); min-height: 2.5em; } .pic { font-size: .975rem; }
+  @media (max-width: 900px) { .com .wrap { grid-template-columns: minmax(0, 1fr); } .com h1 { font-size: clamp(1.8rem, 7.8vw, 3.5rem); } .dis { top: var(--nav); z-index: 2; background: var(--acc); margin-inline: calc(var(--pad) * -1); padding: .3rem var(--pad) .6rem; } .dis svg { max-height: 38svh; } .dis .btn { right: var(--pad); top: .3rem; } }
+  @media (max-width: 380px) { .mis { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Porte interne in legno su misura, Vicenza | Dall'Oste" descrizione="Porte interne in legno prodotte su misura e montate da Dall'Oste, Altavilla Vicentina (Vicenza). Oltre 55.000 porte realizzate. Chiedi un preventivo.">
+  <Testata titolo="Porte interne in legno a Vicenza" testo="Una porta si apre migliaia di volte l'anno. Deve chiudere piano, non strisciare e piacere anche tra vent'anni." />
+  <section class="sez"><div class="wrap g">
+    <figure><div class="fot"><Foto n="porta" alt="Porta interna in legno socchiusa su una stanza illuminata" sizes="(max-width: 860px) 100vw, 45vw" /></div></figure>
+    <div class="testo"><h2 class="t-xl" data-titolo>Cosa decidere prima</h2>
+      <dl data-entra>
+        <div><dt>Il verso</dt><dd>Destra o sinistra, dentro o fuori. Aprite la porta con la mente: non deve coprire un interruttore né toccare un mobile.</dd></div>
+        <div><dt>Lo spessore del muro</dt><dd>Il telaio abbraccia la parete. Misuratelo con l'intonaco e con le piastrelle, se ci sono.</dd></div>
+        <div><dt>Il pavimento</dt><dd>Se lo cambiate, ditecelo prima: bastano pochi millimetri perché la porta strisci.</dd></div>
+        <div><dt>La finitura</dt><dd>Legno a vista o laccata. Chiedete un campione e guardatelo in casa vostra, con la vostra luce.</dd></div>
+      </dl>
+      <p><a class="vai" href={u('/componi/?tipo=porta')}>Disegnate la vostra porta</a></p></div>
+  </div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Collezione Xosia</h2><p class="lead">È la linea di porte interne presentata dall'azienda.</p><p>[Modelli, materiali e finiture da completare con il catalogo]</p></div><DaScattare cosa="tre porte della collezione" come="Porte montate, riprese diritte e ad altezza maniglia. Più uno scatto da vicino della maniglia e del bordo." /></div></section>
+  <Invito titolo="Quante porte vi servono?" testo="Diteci larghezza e altezza del passaggio, spessore del muro e verso di apertura." />
+</Base>
+<style>
+  .g { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 6vw, 6.5rem); align-items: start; } .g figure { position: sticky; top: calc(var(--nav) + 1.5rem); } .g .fot { max-height: calc(100svh - 9rem); aspect-ratio: .8; } dl { margin-top: 1rem; } dl div { padding: 1.4rem 0; border-top: 1.5px solid var(--rule); display: grid; gap: .3rem; } dt { font: 640 var(--t-m) / 1.2 var(--titoli); } dd { margin: 0; max-width: 34rem; }
+  @media (max-width: 860px) { .g { grid-template-columns: minmax(0, 1fr); } .g figure { position: static; } }
+</style>

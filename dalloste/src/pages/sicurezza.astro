@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Porte blindate e tagliafuoco, Vicenza | Dall'Oste Serramenti" descrizione="Porte blindate certificate fino alla classe 4 antieffrazione, portoncini e chiusure antincendio. Dall'Oste, Altavilla Vicentina (Vicenza).">
+  <Testata titolo="Porte blindate e tagliafuoco a Vicenza" testo="Portoncini d'ingresso, porte blindate e chiusure antincendio per case, condomini e aziende." />
+  <section class="sez"><div class="wrap g">
+    <div class="testo"><h2 class="t-xl" data-titolo>Blindate, fino alla classe 4</h2><p class="lead" data-sale>La classe dice quanto resiste la porta e contro quali attrezzi. Sale il numero, sale il tempo che serve per forzarla.</p>
+      <ol class="cl" data-entra>
+        <li style="--k:.4"><b>Classe 2</b><span>Regge attrezzi semplici, come cacciaviti e pinze.</span></li>
+        <li style="--k:.68"><b>Classe 3</b><span>Regge anche il piede di porco. È una scelta comune per gli appartamenti.</span></li>
+        <li style="--k:1"><b>Classe 4</b><span>Regge martelli, scalpelli e trapani a batteria. Per case isolate e ingressi esposti.</span></li>
+      </ol>
+      <p>Fuori e dentro la porta prende l'aspetto che volete: ci sono oltre 500 rivestimenti.</p></div>
+    <figure><div class="fot"><Foto n="portoncino" alt="Portoncino d'ingresso verde con maniglione in acciaio" sizes="(max-width: 860px) 100vw, 42vw" /></div></figure>
+  </div></section>
+  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>Porte tagliafuoco</h2><div class="testo"><p class="lead">In caso d'incendio tengono fuoco e fumo da una parte, per il tempo scritto sulla certificazione, mentre la gente esce.</p><p>Servono in autorimesse, scale, locali tecnici, scuole e luoghi di lavoro. Il tipo giusto lo indica il progetto antincendio: mandatecelo e prepariamo l'offerta.</p><p>[Classi di resistenza al fuoco disponibili da confermare]</p></div></div></section>
+  <section class="sez"><div class="wrap"><DaScattare cosa="la serratura di una porta blindata" come="Porta aperta, vista di taglio: si devono contare i catenacci che escono dal bordo." /></div></section>
+  <Invito titolo="Che porta dovete cambiare?" testo="Mandateci una foto della porta di oggi, da fuori e da dentro, e le misure del foro." />
+</Base>
+<style>
+  .g { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 6.5rem); align-items: center; } .fot { aspect-ratio: .82; } .cl { display: grid; gap: .8rem; margin-block: 1rem; } .cl li { width: calc(var(--k) * 100%); min-width: 17rem; background: var(--chiaro); border-left: .6rem solid var(--verde); border-radius: .3rem; padding: 1rem 1.2rem; display: grid; } .cl b { font: 640 var(--t-m) / 1.3 var(--titoli); }
+  @media (max-width: 860px) { .g { grid-template-columns: minmax(0, 1fr); } .cl li { width: auto; min-width: 0; margin-right: calc((1 - var(--k)) * 4rem); } }
+</style>

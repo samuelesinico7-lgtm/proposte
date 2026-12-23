@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import DaScattare from '../components/DaScattare.astro';
+import { destinatario } from '../posta';
+---
+<Base titolo="Contatti e preventivi serramenti, Altavilla Vicentina | Dall'Oste" descrizione="Dall'Oste Serramenti, Via Lago di Garda 32, 36077 Altavilla Vicentina (Vicenza). Tel. 0444 573499. Preventivi per finestre, scuri e porte.">
+  <Testata titolo="Preventivo per serramenti ad Altavilla Vicentina" testo="Scrivete cosa vi serve. Se avete due foto, allegatele all'e-mail: valgono più di una descrizione." />
+  <section class="sez"><div class="wrap con">
+    <form data-scena="richiesta" data-email={destinatario} data-oggetto="Richiesta di preventivo per serramenti" novalidate>
+      <div class="r2">
+        <div class="campo"><label for="f-l">Cosa vi serve</label><select id="f-l" name="lavoro" data-n="Lavoro"><option>Finestre e portefinestre</option><option>Scuri e balconi</option><option>Porte interne</option><option>Porta blindata o portoncino</option><option>Porte tagliafuoco</option><option>Altro</option></select></div>
+        <div class="campo"><label for="f-c">Comune dei lavori</label><input id="f-c" name="comune" data-n="Comune" /></div>
+      </div>
+      <div class="campo"><label for="f-g">Misure e dettagli</label><textarea id="f-g" name="messaggio" required data-manca="Scrivete due righe su cosa vi serve."></textarea><p class="err"></p></div>
+      <Persona />
+    </form>
+    <Recapiti />
+  </div></section>
+  <Mappa />
+  <section class="sez"><div class="wrap"><DaScattare cosa="l'ingresso da Via Lago di Garda" come="Facciata con l'insegna, di giorno, senza auto davanti. Serve a chi arriva per la prima volta." /></div></section>
+</Base>

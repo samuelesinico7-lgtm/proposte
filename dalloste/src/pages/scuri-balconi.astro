@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Foto from '../components/Foto.astro';
+import Stanza from '../components/Stanza.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Scuri e balconi in legno, Vicenza | Dall'Oste Serramenti" descrizione="Scuri, balconi e persiane in legno su misura con ferramenta in acciaio inox, ottone o verniciata RAL. Dall'Oste, Altavilla Vicentina (Vicenza).">
+  <Testata titolo="Scuri e balconi in legno a Vicenza" testo="Qui li chiamiamo balconi. Riparano dal sole, dalla grandine e dagli sguardi, e danno il colore alla facciata." />
+  <Stanza />
+  <section class="sez"><div class="wrap due">
+    <div class="tavole"><Foto n="scuro" alt="Uno scuro dogato verde visto da fuori, con le bandelle in ferro" sizes="22vw" /><Foto n="retro" alt="Lo stesso scuro visto da dentro, con le due traverse" sizes="22vw" /></div>
+    <div class="testo"><h2 class="t-xl" data-titolo>Fuori le doghe, dentro le traverse</h2><p class="lead" data-sale>Le doghe verticali fanno scorrere via l'acqua. Le traverse sul retro le tengono in piano quando il legno si muove con le stagioni.</p><p>Produciamo molte tipologie di scuri, balconi e persiane. [Modelli disponibili da elencare con foto]</p>
+      <h3>Ferramenta</h3><ul class="ferri" data-entra><li><i style="background:linear-gradient(135deg,#f3f3f3,#9da2a5 55%,#dcdfe0)"></i>Acciaio inox</li><li><i style="background:linear-gradient(135deg,#f3d98d,#a97b25 55%,#e6c469)"></i>Ottone</li><li><i style="background:#23282a"></i>Acciaio verniciato, colori RAL</li></ul></div>
+  </div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Rifarli o sistemarli?</h2><p class="lead">Se il legno è sano, spesso basta riverniciare. Se le doghe sono marce in basso o l'anta tocca terra, conviene rifarli.</p><p>Mandateci una foto dello scuro chiuso e una del punto più rovinato: ve lo diciamo prima di venire. [Servizio di riparazione da confermare]</p><p>Gli scuri hanno la marcatura CE secondo la norma UNI EN 13659.</p><p><a class="vai" href={u('/componi/?tipo=scuri')}>Disegnate i vostri scuri</a></p></div><DaScattare cosa="prima e dopo di una facciata" come="Stessa casa dallo stesso punto, prima e dopo il cambio degli scuri. Cielo coperto, niente auto davanti." /></div></section>
+  <Invito titolo="Quanti balconi avete?" testo="Contate le finestre, misurate larghezza e altezza del foro e mandateci una foto della facciata." />
+</Base>
+<style>
+  .tavole { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); max-width: 34rem; } .tavole :global(img) { border-radius: .3rem; }
+  .ferri { display: grid; gap: .8rem; } .ferri li { display: flex; align-items: center; gap: 1rem; font-weight: 580; } .ferri i { width: 5rem; height: 1.1rem; border-radius: .2rem; }
+</style>

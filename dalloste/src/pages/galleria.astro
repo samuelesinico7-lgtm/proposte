@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Lavori di serramenti e porte, Altavilla Vicentina | Dall'Oste" descrizione="Finestre, scuri e porte prodotti e montati da Dall'Oste ad Altavilla Vicentina e in provincia di Vicenza.">
+  <Testata titolo="I nostri lavori ad Altavilla Vicentina e dintorni" testo="Qui vanno le fotografie dei lavori finiti. Ogni riquadro spiega quale scattare e come." />
+  <section class="sez"><div class="wrap gal">
+    <DaScattare cosa="una facciata completa" come="Casa intera con tutti gli scuri aperti, ripresa dall'altro lato della strada, di mattina." />
+    <DaScattare forma="alto" cosa="una finestra da dentro" come="Anta aperta a metà e luce naturale, in una stanza arredata." />
+    <DaScattare forma="alto" cosa="un portoncino d'ingresso" come="Diritto, a porta chiusa, con il gradino visibile." />
+    <figure><div class="fot"><Foto n="stanza2" alt="Ricostruzione di una stanza con portafinestra in legno aperta sul giardino" sizes="(max-width: 860px) 100vw, 60vw" /></div><figcaption>Ricostruzione 3D, da sostituire con una stanza vera.</figcaption></figure>
+    <DaScattare cosa="la verniciatura" come="Ante appese ad asciugare nel reparto, in fila, senza persone in posa." />
+    <DaScattare cosa="la posa" come="Due montatori mentre mettono in bolla un telaio. Mani e livella in primo piano." />
+    <DaScattare cosa="il giunto d'angolo" come="Angolo di un'anta da vicino, prima della vernice: si devono vedere le fibre e l'incastro." />
+  </div></section>
+  <Invito />
+</Base>
+<style>.gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } .gal > :first-child, figure { grid-column: span 2; } .fot { aspect-ratio: 1.6; } @media (max-width: 860px) { .gal { grid-template-columns: minmax(0, 1fr); } .gal > :first-child, figure { grid-column: auto; } }</style>

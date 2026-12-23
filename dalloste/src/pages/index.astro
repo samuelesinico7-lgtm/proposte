@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Facciata from '../components/Facciata.astro';
+import Stanza from '../components/Stanza.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { ditta as d } from '../data/dati';
+---
+<Base titolo="Dall'Oste | Serramenti in legno Altavilla Vicentina, Vicenza" descrizione="Finestre in legno e legno-alluminio, scuri, porte interne e porte blindate. Dall'Oste produce e monta serramenti ad Altavilla Vicentina (Vicenza). Tel. 0444 573499.">
+  <section class="facciata" data-scena="scuri" style={`--intonaco:url(${u("/img/intonaco.webp")})`}>
+    <Facciata />
+    <div class="wrap">
+      <h1 class="t-xxl" data-titolo>Dall'Oste, serramenti in legno ad Altavilla Vicentina</h1>
+      <p class="lead" data-sale=".25">Finestre, scuri, porte interne e porte di sicurezza per la provincia di Vicenza. Li produciamo e li montiamo noi.</p>
+      <div class="azioni" data-sale=".35"><a class="btn" href={u('/contatti/')}>Richiedi preventivo</a><a class="btn linea" href={u('/componi/')}>Disegna la tua finestra</a></div>
+    </div>
+    <button class="btn comando" type="button" data-scuri>Chiudi gli scuri</button>
+  </section>
+
+  <section class="sez"><div class="wrap num">
+    <p class="grande t-xl" data-parole>In 35 anni abbiamo prodotto e montato oltre 100.000 serramenti, 55.000 porte interne e 25.000 chiusure di sicurezza.</p>
+    <p class="muted">Dati pubblicati dall'azienda. [Aggiornamento da confermare]</p>
+  </div></section>
+
+  <section>
+    <div class="wrap int"><h2 class="t-xl" data-titolo>Uno scuro decide la luce di una stanza</h2><p class="lead" data-sale>Prima di scegliere il colore, conviene pensare a quando li terrete aperti. Provate.</p></div>
+    <Stanza />
+  </section>
+
+  <section class="sez"><div class="wrap prod">
+    <a class="p1 tenue" href={u('/serramenti/')}><div><h2 class="t-l">Finestre in legno e legno-alluminio</h2><p>Dentro il calore del legno. Fuori, se volete, un guscio di alluminio che non va riverniciato.</p><span class="vai">Le finestre</span></div><Foto n="angolo" alt="Angolo di una finestra in legno-alluminio, tagliato per mostrare i profili e il doppio vetro" sizes="(max-width: 860px) 90vw, 45vw" /></a>
+    <a class="p2" href={u('/porte-interne/')}><div class="fot"><Foto n="porta" alt="Porta interna in legno socchiusa su una stanza illuminata" sizes="(max-width: 860px) 100vw, 38vw" /></div><h2 class="t-l">Porte interne</h2><p>Battente, legno, laccate. Le facciamo a misura del vostro foro.</p></a>
+    <a class="p3" href={u('/sicurezza/')}><div class="fot"><Foto n="portoncino" alt="Portoncino d'ingresso verde con maniglione in acciaio" sizes="(max-width: 860px) 100vw, 50vw" /></div><h2 class="t-l">Porte blindate e tagliafuoco</h2><p>Blindate fino alla classe 4 antieffrazione, con oltre 500 rivestimenti.</p></a>
+  </div></section>
+
+  <section class="sez accento comp"><div class="wrap">
+    <h2 class="t-xl" data-titolo>Disegnate la vostra finestra</h2>
+    <div data-sale><p class="lead">Scegliete tipo, misure e colore. Il disegno è in scala e la richiesta parte già compilata.</p><div class="azioni"><a class="btn" href={u('/componi/')}>Apri il disegno</a></div></div>
+    <ul aria-hidden="true">{['verde', 'naturale', 'bianco', 'noce'].map((c, i) => <li style={`background-image:url(${u(`/img/tinta-${c}.webp`)});--h:${[78, 100, 62, 88][i]}%`}></li>)}</ul>
+  </div></section>
+
+  <section class="sez"><div class="wrap due">
+    <div class="testo"><h2 class="t-xl" data-titolo>Dal legno alla posa</h2><p class="lead" data-sale>Produzione, finitura e assemblaggio si fanno in azienda, in Via Lago di Garda.</p><p data-sale><a class="vai" href={u('/chi-siamo/')}>Chi siamo</a></p></div>
+    <dl data-entra>
+      <div><dt>Misure</dt><dd>Ogni foro è diverso, soprattutto nelle case vecchie. Si parte dalle misure vere.</dd></div>
+      <div><dt>Produzione</dt><dd>Legno, legno-alluminio e materiali misti, a seconda di dove va il serramento.</dd></div>
+      <div><dt>Finitura</dt><dd>Vernice e ferramenta si scelgono insieme: un cardine in ottone cambia l'aspetto di uno scuro.</dd></div>
+      <div><dt>Montaggio</dt><dd>Una buona finestra posata male lascia passare aria. La posa conta quanto il prodotto.</dd></div>
+    </dl>
+  </div></section>
+  <Invito />
+</Base>
+<style>
+  .facciata { position: relative; min-height: calc(100svh - var(--sotto)); overflow: clip; background: #d8a24e var(--intonaco) 0 0 / 60rem; isolation: isolate; }
+  .facciata > .wrap { position: relative; z-index: 2; }
+  .comando { position: absolute; z-index: 3; background: #fff; color: var(--scuro); }
+  .t-xxl { max-width: 11ch; }
+  .facciata .lead { max-width: 30rem; margin-top: 1.5rem; font-weight: 500; }
+  @media (min-width: 1101px) and (min-aspect-ratio: 14 / 10) {
+    .facciata { --L: max(100vw, 160svh); height: calc(100svh - var(--sotto)); min-height: 36rem; }
+    .facciata :global(.palco) { right: 0; top: 50%; transform: translateY(-48.3%); }
+    .facciata > .wrap { height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: var(--nav); }
+    .t-xxl { font-size: clamp(2.8rem, min(5.3vw, 9.5svh), 6.4rem); }
+    .comando { right: var(--pad); bottom: 1.75rem; }
+  }
+  @media (max-width: 1100px), (max-aspect-ratio: 14 / 10) {
+    .facciata { --L: min(178vw, 132svh); display: flex; flex-direction: column; padding-top: calc(var(--nav) + 1rem); }
+    .facciata .t-xxl { font-size: clamp(2rem, min(9.4vw, 6svh), 5rem); max-width: 15ch; }
+    .facciata .lead { margin-top: .7rem; font-size: clamp(1rem, 2.6vw, 1.4rem); line-height: 1.4; } .facciata .azioni { margin-top: .9rem; }
+    .facciata > .wrap { order: -1; } .facciata :global(.palco) { position: relative; flex: none; left: calc(50% - var(--L) * .681); margin: calc(var(--L) * -.085) 0 calc(var(--L) * -.09); -webkit-mask: linear-gradient(transparent 4%, #000 17%); mask: linear-gradient(transparent 4%, #000 17%); }
+    .comando { bottom: 1rem; left: 50%; translate: -50% 0; min-height: 2.9rem; padding-block: .5rem; }
+  }
+  @media (max-width: 560px) { .facciata .linea { display: none; } }
+
+  .num { display: grid; gap: 1.5rem; } .num .grande { max-width: 24ch; font-size: clamp(2rem, 5vw, 5.4rem); }
+  .int { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem 6vw; align-items: end; padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .prod { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 5rem) var(--gap); }
+  .prod a { text-decoration: none; display: grid; gap: .8rem; align-content: start; }
+  .p1 { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: center; border-radius: var(--r); padding: clamp(1.5rem, 4vw, 4.5rem); }
+  .p1 div { display: grid; gap: 1rem; justify-items: start; } .p1 p { max-width: 26rem; } .p1 :global(img) { justify-self: center; width: min(100%, 40rem); margin-block: clamp(-5rem, -5vw, -2rem); }
+  .p2 { grid-column: 1 / 6; } .p3 { grid-column: 6 / -1; } .p2 .fot { aspect-ratio: .8; } .p3 .fot { aspect-ratio: 1.17; } .p3 :global(img) { object-position: 50% 46%; }
+  .prod .fot :global(img) { transition: transform 1s var(--ease); } @media (hover: hover) { .prod a:hover .fot :global(img) { transform: scale(1.035); } }
+  .comp { position: relative; overflow: clip; } .comp .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 5vw; align-items: end; }
+  .comp ul { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); align-items: end; height: clamp(11rem, 24vw, 24rem); margin-bottom: calc(var(--sez) * -1); margin-top: 1rem; } .comp li { height: var(--h); background-size: cover; border-radius: .3rem .3rem 0 0; }
+  dl div { padding: 1.3rem 0; border-top: 1.5px solid var(--rule); display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .4rem 1.5rem; } dt { font: 640 var(--t-m) / 1.2 var(--titoli); } dd { margin: 0; }
+  @media (max-width: 860px) { .int, .p1, .comp .wrap { grid-template-columns: minmax(0, 1fr); } .p1, .p2, .p3 { grid-column: 1 / -1; } .p2 .fot, .p3 .fot { aspect-ratio: 1; } .p2 :global(img) { object-position: 50% 60%; } .p1 :global(img) { margin: 1rem 0 0; } }
+  @media (max-width: 480px) { dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>
