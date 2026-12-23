@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { reparti } from '../data/dati';
+---
+<Base titolo="Prodotti per officina e industria, Vicenza | Teknika" descrizione="Utensileria, abrasivi, antinfortunistica, viteria, arredamento industriale e ferramenta. I reparti di Teknika ad Altavilla Vicentina (Vicenza).">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Forniture per officine a Vicenza</h1><p class="lead" data-sale=".15">Sei reparti e un altro marchio di casa: i limitatori di carico Danfos.</p></div></section>
+  <section class="sez"><div class="wrap"><ul>{reparti.map((r) => <li><a href={u(`/${r.id}/`)}><Foto n={r.id.split('-')[0]} alt={r.alt} sizes="(max-width: 700px) 100vw, 48vw" /><h2 class="t-l">{r.n}</h2><p>{r.testo}</p></a></li>)}</ul></div></section>
+  <section class="sez blu"><div class="wrap due"><h2 class="t-xl" data-titolo>Limitatori di carico Danfos</h2><div class="testo"><p class="lead">Per carroponti, paranchi e gru, con funi da 6 a 30 mm.</p><div class="azioni"><a class="btn" href={u('/limitatori-di-carico-danfos/')}>Vai ai limitatori</a></div></div></div></section>
+  <Invito />
+</Base>
+<style>ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 5rem) var(--gap); } a { display: grid; gap: .6rem; text-decoration: none; } li :global(img) { width: 100%; transition: transform .7s var(--ease); } @media (hover: hover) { li a:hover :global(img) { transform: translateY(-.5rem); } } @media (max-width: 700px) { ul { grid-template-columns: minmax(0, 1fr); } }</style>

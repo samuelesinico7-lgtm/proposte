@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { reparti, type Reparto } from '../data/dati';
+export const getStaticPaths = () => reparti.map((r) => ({ params: { reparto: r.id }, props: { r } }));
+const { r } = Astro.props as { r: Reparto }, i = reparti.indexOf(reparti.find((x) => x.id === r.id)!), poi = reparti[(i + 1) % reparti.length];
+---
+<Base titolo={r.titolo} descrizione={r.meta}>
+  <section class="testa tenue"><div class="wrap te"><div><h1 class="t-xxl" data-titolo>{r.h1}</h1><p class="lead" data-sale=".15">{r.testo}</p></div><Foto n={r.id.split('-')[0]} alt={r.alt} sizes="(max-width: 860px) 100vw, 55vw" subito /></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa trovate</h2><dl data-entra>{r.voci.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="sez accento"><div class="wrap"><h2 class="t-xl" data-titolo>Cosa vi chiederemo</h2><div class="tre" data-entra>{r.scegli.map(([a, b]) => <article><h3 class="t-l">{a}</h3><p>{b}</p></article>)}</div></div></section>
+  <section class="sez"><div class="wrap due"><div class="testo"><p class="lead">Non trovate quello che cercate? Mandateci un codice o una foto: spesso il pezzo c'è, anche se qui non è scritto.</p><p>[Marchi trattati in questo reparto da confermare]</p><p>Vai anche a <a class="vai" href={u(`/${poi.id}/`)}>{poi.n}</a></p></div><DaScattare cosa={r.foto[0]} come={r.foto[1]} /></div></section>
+  <Invito q={`?lavoro=${encodeURIComponent(r.n)}`} />
+</Base>
+<style>
+  .te { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem 4vw; align-items: center; } .te :global(img) { width: 100%; }
+  dl div { padding: 1.15rem 0; border-top: 1.5px solid var(--rule); display: grid; gap: .2rem; } dt { font: 780 1.7rem / 1.1 var(--titoli); } dd { margin: 0; } .tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(1.75rem, 3.5vw, 3rem); } article { border-top: 3px solid var(--scuro); padding-top: 1rem; display: grid; gap: .5rem; align-content: start; }
+  @media (max-width: 860px) { .te, .tre { grid-template-columns: minmax(0, 1fr); } }
+</style>

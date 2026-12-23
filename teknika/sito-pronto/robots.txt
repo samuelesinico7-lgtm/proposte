@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.teknika.biz/sitemap.xml

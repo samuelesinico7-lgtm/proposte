@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Azienda | Teknika e Danfos, forniture industriali, Altavilla Vicentina" descrizione="Teknika nasce nel 2002 ad Altavilla Vicentina (Vicenza) e serve oltre 1.500 clienti. Alla stessa sede lavora Danfos, limitatori di carico dal 1980.">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Dal 2002 al servizio delle officine di Vicenza</h1><p class="lead" data-sale=".15">Due nomi allo stesso indirizzo: Teknika per le forniture, Danfos per la sicurezza delle gru.</p></div></section>
+  <section class="sez"><div class="wrap due"><article class="testo"><h2 class="t-xl" data-titolo>Teknika</h2><p class="lead">La fondano nel 2002 Luca Rigodanzo e Gaetano Peretto. Oggi serve oltre 1.500 clienti.</p><p>Tra i marchi trattati ci sono Hartner, DC Swiss, Gedore, CUMSA, Pedrotti e ILEVEN. [Elenco aggiornato da confermare]</p></article><article class="testo"><h2 class="t-xl" data-titolo>Danfos</h2><p class="lead">Nasce nel 1980 da un'idea di Daniele Fossà, che brevetta il suo limitatore di carico.</p><p>[Rapporto tra le due aziende da descrivere con le parole giuste]</p></article></div></section>
+  <section class="sez blu"><div class="wrap"><h2 class="t-xl" data-titolo>Perché sceglierci</h2><div class="tre" data-entra><article><h3 class="t-l">Conosciamo le macchine</h3><p>Parliamo di giri, avanzamenti e materiali, non solo di codici.</p></article><article><h3 class="t-l">Siamo vicini</h3><p>Dalla zona industriale di Altavilla si arriva in fretta in tutto il Vicentino.</p></article><article><h3 class="t-l">Un ordine solo</h3><p>Utensili, guanti e viti nella stessa consegna e nella stessa fattura.</p></article></div></div></section>
+  <section class="sez"><div class="wrap due"><DaScattare forma="alto" cosa="le persone di Teknika" come="Tutta la squadra davanti all'ingresso di Via Lago di Tovel, insegna visibile." /><DaScattare forma="alto" cosa="il banco di taratura Danfos" come="Un limitatore in prova, con lo strumento che segna il tiro." /></div></section><Invito />
+</Base>
+<style>.tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3.5rem); } .tre article { border-top: 3px solid #fff; padding-top: 1rem; display: grid; gap: .5rem; align-content: start; } @media (max-width: 860px) { .tre { grid-template-columns: minmax(0, 1fr); } }</style>

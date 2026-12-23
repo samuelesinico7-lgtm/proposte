@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario } from '../posta';
+import { reparti, danfos } from '../data/dati';
+---
+<Base titolo="Contatti e preventivi, Altavilla Vicentina | Teknika e Danfos" descrizione="Teknika, Via Lago di Tovel 39, 36077 Altavilla Vicentina (Vicenza). Tel. 0444 378812, info@teknika.biz. Lunedì–venerdì 8.30–12.30 e 14.00–18.00.">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Preventivo per forniture industriali a Vicenza</h1><p class="lead" data-sale=".15">Va bene anche un elenco disordinato. Lo sistemiamo noi e vi mandiamo prezzi e tempi.</p></div></section>
+  <section class="sez"><div class="wrap con">
+    <form data-scena="richiesta" data-email={destinatario} data-oggetto="Richiesta di preventivo" novalidate>
+      <div class="campo"><label for="f-l">Di cosa si tratta</label><select id="f-l" name="lavoro" data-n="Argomento"><option>Più cose insieme</option>{reparti.map((r) => <option>{r.n}</option>)}<option>Limitatori di carico Danfos</option></select></div>
+      <div class="campo"><label for="f-g">Elenco o domanda</label><textarea id="f-g" name="messaggio" required data-manca="Scrivete cosa vi serve."></textarea><p class="err"></p></div>
+      <Persona />
+    </form>
+    <Recapiti><div><dt>Danfos</dt><dd><a href={`tel:${danfos.telUrl}`}>{danfos.tel}</a><br />Limitatori di carico</dd></div></Recapiti>
+  </div></section><Mappa />
+</Base>

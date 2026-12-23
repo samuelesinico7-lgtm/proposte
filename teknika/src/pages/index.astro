@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Gru from '../components/Gru.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { reparti } from '../data/dati';
+const img = (id: string) => id.split('-')[0];
+---
+<Base titolo="Teknika | Forniture industriali e utensileria, Altavilla Vicentina" descrizione="Utensileria, abrasivi, antinfortunistica, viteria e arredo officina con consegna in azienda. Teknika, forniture industriali ad Altavilla Vicentina (Vicenza).">
+  <section class="ape tenue" data-scena="cassetti">
+    <div class="wrap"><div class="tx"><h1 class="t-xxl" data-titolo>Teknika, forniture industriali ad Altavilla Vicentina</h1><div data-sale=".2"><p class="lead">Dalla punta al banco da lavoro, un solo fornitore per l'officina. Vi consigliamo cosa usare e ve lo portiamo in azienda.</p><div class="azioni"><a class="btn" href={u('/contatti/')}>Richiedi preventivo</a><a class="btn linea" href={u('/limitatori-di-carico-danfos/')}>Limitatori Danfos</a></div></div></div>
+      <div class="cas"><div class="vista">{reparti.map((r, i) => <div role="tabpanel" id={`c-${r.id}`} aria-labelledby={`t-${r.id}`} hidden={i > 0}><a href={u(`/${r.id}/`)} aria-label={`Vai a ${r.n}`}><Foto n={img(r.id)} alt={r.alt} sizes="(max-width: 900px) 100vw, 56vw" subito={i === 0} /></a></div>)}</div></div></div>
+    <div class="fronti" role="tablist" aria-label="Reparti">{reparti.map((r, i) => <button role="tab" id={`t-${r.id}`} aria-controls={`c-${r.id}`} aria-selected={i === 0} tabindex={i ? -1 : 0} type="button"><i></i><span>{r.n}</span></button>)}</div>
+  </section>
+
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Oltre 1.500 clienti, dal 2002</h2><div class="testo"><p class="lead" data-sale>Teknika nasce ad Altavilla da Luca Rigodanzo e Gaetano Peretto. Il lavoro è capire cosa serve a un'officina e farlo arrivare in fretta.</p><p><a class="vai" href={u('/azienda/')}>La nostra storia</a></p></div></div></section>
+
+  <section class="sez blu"><div class="wrap dan"><Gru /><div class="testo"><h2 class="t-xl" data-titolo>Danfos ferma la gru prima che sia tardi</h2><p class="lead" data-sale>I limitatori di carico Danfos misurano il tiro della fune. Se il peso supera la portata, bloccano la salita e lasciano libera la discesa.</p><p>Si montano su carroponti, paranchi e gru, nuovi o già in servizio. Provate ad alzare più di 5.000 kg.</p><div class="azioni"><a class="btn" href={u('/limitatori-di-carico-danfos/')}>Trovate il modello adatto</a></div></div></div></section>
+
+  <section class="sez"><div class="wrap"><div class="due"><h2 class="t-xl" data-titolo>Meno fornitori, meno tempo perso</h2><p class="lead" data-sale>Un'officina ordina decine di cose piccole ogni mese. Cercarle una per una costa più del pezzo.</p></div>
+    <div class="tre" data-entra><article><h3 class="t-l">Un consiglio prima</h3><p>Diteci materiale e macchina. A volte basta un utensile diverso per lavorare meglio e cambiarlo meno spesso.</p></article><article><h3 class="t-l">La consegna in azienda</h3><p>Portiamo la merce da voi, così nessuno deve lasciare il lavoro per andare a prenderla.</p></article><article><h3 class="t-l">Una persona da chiamare</h3><p>Dal lunedì al venerdì, 8.30–12.30 e 14.00–18.00.</p></article></div>
+    <DaScattare cosa="il magazzino" come="Corridoio con gli scaffali pieni, una persona che prepara un ordine, luce accesa." /></div></section>
+  <Invito />
+</Base>
+<style>
+  .ape { overflow: clip; display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - var(--sotto)); } .ape > .wrap { display: grid; grid-template-columns: 1fr 1.28fr; gap: 0 3vw; padding-top: var(--nav); } .tx { align-self: center; padding: 1.5rem 0; } .t-xxl { font-size: clamp(3rem, min(6.4vw, 12.5svh), 8rem); } .tx .lead { margin-top: 1.4rem; max-width: 31rem; }
+  .cas { align-self: end; margin-right: calc(var(--pad) * -.35); } .vista { overflow: hidden; aspect-ratio: 1.53; display: grid; } [role=tabpanel] { grid-area: 1 / 1; } [role=tabpanel][hidden] { display: none; } .vista a { display: block; height: 100%; } .vista :global(img) { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+  .fronti { display: grid; grid-template-columns: repeat(6, 1fr); background: var(--blu); color: #fff; position: relative; z-index: 1; } .fronti button { min-height: 5.6rem; padding: .8rem .5rem 1rem; display: grid; gap: .7rem; justify-items: center; align-content: center; box-shadow: inset 1px 0 rgb(255 255 255 / .28); font: 740 1.45rem / 1 var(--titoli); transition: background-color .25s; } .fronti i { width: 4.6rem; height: .6rem; border-radius: .3rem; background: #dbe5ff; box-shadow: 0 .22rem 0 rgb(0 0 0 / .28); transition: transform .35s var(--ease), background-color .25s; }
+  .fronti [aria-selected=true] { background: var(--scuro); } .fronti [aria-selected=true] i { background: var(--acc); transform: translateY(.18rem) scaleX(1.15); } @media (hover: hover) { .fronti button:hover i { transform: translateY(.18rem); } } .fronti button:focus-visible { outline-color: #fff; outline-offset: -5px; }
+  .dan { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 6vw; align-items: center; }
+  .tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); margin-block: clamp(2rem, 4vw, 3.5rem); } article { border-top: 4px solid var(--blu); padding-top: 1.2rem; display: grid; gap: .6rem; align-content: start; }
+  @media (max-width: 900px) {
+    .ape > .wrap { grid-template-columns: minmax(0, 1fr); } .tx { padding: 1rem 0 1.4rem; } .t-xxl { font-size: clamp(2.6rem, min(12.4vw, 8svh), 6.5rem); } .tx .lead { margin-top: .7rem; font-size: 1.1rem; line-height: 1.4; } .tx .azioni { margin-top: .9rem; } .cas { margin-inline: calc(var(--pad) * -.55); }
+    .fronti { grid-template-columns: repeat(3, 1fr); } .fronti button { min-height: 4.1rem; font-size: 1.15rem; gap: .5rem; padding: .6rem .3rem .75rem; box-shadow: inset 1px 1px rgb(255 255 255 / .28); } .fronti i { width: 3.4rem; height: .45rem; } .dan, .tre { grid-template-columns: minmax(0, 1fr); } .dan .testo { order: -1; }
+  }
+  @media (max-width: 560px) { .tx .linea { display: none; } }
+</style>

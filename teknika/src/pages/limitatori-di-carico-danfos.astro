@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Gru from '../components/Gru.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { limitatori as L, danfos } from '../data/dati';
+const n = (v: number) => v.toLocaleString('it-IT', { useGrouping: 'always' } as any);
+---
+<Base titolo="Limitatori di carico per gru e carroponti | Danfos, Altavilla Vicentina" descrizione="Limitatori di carico Danfos per funi da 6 a 30 mm e tiri fino a 15.000 kg. Trova il modello per la tua gru. Altavilla Vicentina (Vicenza), tel. 0444 370297.">
+  <section class="testa blu"><div class="wrap dan"><div><h1 class="t-xxl" data-titolo>Limitatori di carico Danfos, Vicenza</h1><p class="lead" data-sale=".15">Un carico troppo pesante rompe funi, travi e freni. Il limitatore se ne accorge prima e ferma la salita.</p><div class="azioni" data-sale=".2"><a class="btn" href="#scegli">Trova il modello</a><a class="btn linea" href={`tel:${danfos.telUrl}`}>Chiama {danfos.tel}</a></div></div><Gru /></div></section>
+  <section class="sez" id="scegli" data-scena="scegli" data-modelli={JSON.stringify(L.map(({ n, tipo, min, max, d1, d2 }) => ({ n, tipo, min, max, d1, d2 })))}><div class="wrap">
+    <h2 class="t-xl">Quale limitatore per la vostra gru?</h2>
+    <div class="sce"><form>
+      <div class="r2"><div class="campo"><label for="s-p">Portata della gru in kg</label><input id="s-p" name="portata" type="number" inputmode="numeric" min="100" max="100000" value="5000" /></div><div class="campo"><label for="s-f">Diametro della fune in mm</label><input id="s-f" name="fune" type="number" inputmode="decimal" step="any" min="4" max="40" value="12" /></div></div>
+      <fieldset><legend>Tratti di fune che reggono il gancio</legend><div class="sc">{[1, 2, 4, 6, 8].map((t) => <label><input type="radio" name="tratti" value={t} checked={t === 4} /><span>{t}</span></label>)}</div></fieldset>
+      <fieldset><legend>Dove si monta</legend><div class="sc"><label><input type="radio" name="tipo" value="fissa" checked /><span>Sulla fune ferma</span></label><label><input type="radio" name="tipo" value="mobile" /><span>Sulla fune che scorre</span></label></div></fieldset>
+    </form>
+    <div class="ris accento"><p>Tiro su ogni tratto: <b data-r="tiro"></b></p><p class="grande" data-r="modello" aria-live="polite">LC2</p><p data-r="perche"></p><a class="btn" href={u('/contatti/')} data-manda>Chiedete il preventivo</a></div></div>
+    <div class="tab"><table><caption class="sr">Modelli Danfos</caption><thead><tr><th scope="col">Modello</th><th scope="col">Fune</th><th scope="col">Diametro</th><th scope="col">Tiro sulla fune</th><th scope="col">Soglie</th><th scope="col">Peso</th></tr></thead><tbody>{L.map((m) => <tr data-m={m.n}><th scope="row">{m.n}</th><td>{m.tipo}</td><td>{m.d1}–{m.d2} mm</td><td>{n(m.min)}–{n(m.max)} kg</td><td>{m.soglie}</td><td>{m.peso}</td></tr>)}</tbody></table></div>
+    <p class="muted">Valori dalle schede pubblicate da Danfos. [Dati di LCM7 da confermare: le schede riportano valori diversi]</p>
+  </div></section>
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>Come funziona</h2><dl data-entra><div><dt>Si aggancia alla fune</dt><dd>Non serve tagliarla né smontare la gru.</dd></div><div><dt>Sente il tiro</dt><dd>Quando la fune si tende, il dispositivo misura la forza.</dd></div><div><dt>Interviene alla soglia</dt><dd>Un contatto apre il comando di salita. La discesa resta libera, così il carico torna a terra.</dd></div><div><dt>Si tara una volta</dt><dd>La taratura parte da portata divisa per numero di tratti, poi si verifica con un peso noto.</dd></div></dl></div></section>
+  <section class="sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Dal 1980, con un brevetto proprio</h2><p class="lead">Danfos nasce dal lavoro di Daniele Fossà. Il sistema si chiama DSS, Danfos Safety System.</p><p>I dispositivi hanno protezione IP65 e seguono la direttiva macchine 2006/42/CE. Non sono adatti ad ambienti ATEX.</p><p>[Certificati e manuali da scaricare: da ricevere dall'azienda]</p></div><DaScattare cosa="un limitatore montato" come="Il dispositivo sulla fune di un carroponte vero, da vicino, con la fune in diagonale." /></div></section>
+  <Invito titolo="Avete la targa della gru?" testo="Fotografatela e mandatecela insieme al diametro della fune: bastano per indicarvi il modello." q="?lavoro=Limitatori+di+carico+Danfos" />
+</Base>
+<style>
+  .dan { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 5vw; align-items: center; } #scegli { scroll-margin-top: calc(var(--nav) - 2rem); }
+  .sce { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--gap) clamp(2rem, 5vw, 5rem); margin-block: 2rem 3rem; } form { display: grid; gap: 1.4rem; align-content: start; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: .5rem; } .sc { display: flex; flex-wrap: wrap; gap: .5rem; } .sc label { position: relative; } .sc input { position: absolute; inset: 0; opacity: 0; } .sc span { display: grid; place-items: center; min-width: 3.4rem; min-height: 3.1rem; padding: .3rem 1.1rem; box-shadow: inset 0 0 0 2px var(--rule); border-radius: .3rem; font-weight: 640; cursor: pointer; } .sc input:checked + span { background: var(--blu); color: #fff; box-shadow: none; } .sc input:focus-visible + span { outline: 3px solid var(--acc); outline-offset: 2px; }
+  .ris { padding: clamp(1.4rem, 3vw, 2.75rem); border-radius: var(--r); display: grid; gap: .8rem; align-content: start; justify-items: start; } .ris .grande { font: 860 clamp(4rem, 9vw, 9rem) / .85 var(--titoli); } .ris p:nth-of-type(3) { min-height: 4.5em; }
+  .tab { overflow-x: auto; } table { width: 100%; min-width: 40rem; border-collapse: collapse; } th, td { text-align: left; padding: .85rem 1rem .85rem 0; border-bottom: 1.5px solid var(--rule); } tbody th { font: 780 1.5rem / 1 var(--titoli); padding-left: .7rem; } thead th:first-child { padding-left: .7rem; } tr { transition: background-color .25s; } tr:global(.su) { background: var(--acc); }
+  dl div { padding: 1.15rem 0; border-top: 1.5px solid var(--rule); display: grid; gap: .2rem; } dt { font: 780 1.7rem / 1.1 var(--titoli); } dd { margin: 0; }
+  @media (max-width: 860px) { .dan, .sce { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,18 @@
+---
+---
+<div class="gru" data-scena="gru" data-stato="giu">
+  <svg viewBox="0 0 600 500" role="img" aria-label="Disegno di un carroponte con limitatore di carico: la spia diventa rossa se il peso supera la portata">
+    <path d="M0 470H600" stroke="#fff" stroke-width="3" opacity=".6" />
+    <path d="M20 60H580V96H20z" fill="#ffb91a" /><path d="M20 60H580M20 96H580" stroke="#12182b" stroke-width="2" opacity=".35" /><text x="70" y="86" font-size="22" fill="#12182b">PORTATA 5.000 kg</text>
+    <path d="M225 40h150v22H225z" fill="#e8edf8" /><circle cx="248" cy="58" r="11" fill="#12182b" /><circle cx="352" cy="58" r="11" fill="#12182b" /><rect x="262" y="96" width="76" height="40" rx="6" fill="#e8edf8" /><circle cx="300" cy="116" r="12" fill="#8c96ab" />
+    {[276, 292, 308, 324].map((x) => <line data-fune x1={x} x2={x} y1="130" y2="322" stroke="#dbe5ff" stroke-width="3" />)}
+    <g><rect x="332" y="142" width="104" height="62" rx="8" fill="#12182b" /><path d="M324 160l12 -5v26l-12 -5z" fill="#8c96ab" /><circle data-luce cx="358" cy="173" r="11" fill="#8c96ab" /><text x="376" y="170" font-size="15" fill="#fff">DANFOS</text><text x="376" y="188" font-size="12" fill="#bcc6dc">LIMITATORE</text></g>
+    <g data-gancio><rect x="266" y="312" width="68" height="34" rx="8" fill="#ffb91a" /><circle cx="284" cy="329" r="7" fill="#12182b" /><circle cx="316" cy="329" r="7" fill="#12182b" /><path d="M300 346v12a11 11 0 1 1 -11 11" fill="none" stroke="#e8edf8" stroke-width="7" stroke-linecap="round" />
+      <g data-cassa transform="translate(300 460)"><path d="M0 -104L-82 -62M0 -104L82 -62" stroke="#dbe5ff" stroke-width="4" /><rect x="-92" y="-66" width="184" height="76" rx="4" fill="#e8edf8" /><path d="M-92 -44H92M-92 -12H92" stroke="#12182b" stroke-width="2" opacity=".25" /><text data-kg y="-18" font-size="32" text-anchor="middle" fill="#12182b">3.000 kg</text></g></g>
+  </svg>
+  <div class="com"><label for="gr-p">Peso sul gancio: <b data-peso>3.000 kg</b></label><input id="gr-p" type="range" min="500" max="8000" step="100" value="3000" /><button class="btn" type="button" data-alza>Alza il carico</button><p data-dice role="status"></p></div>
+</div>
+<style>
+  .gru { display: grid; gap: 1rem; } svg { width: 100%; font-family: var(--titoli); font-weight: 700; overflow: visible; } .com { display: grid; gap: .5rem; justify-items: start; } p { min-height: 3.2em; font-weight: 560; }
+  input { --k: 0%; appearance: none; -webkit-appearance: none; width: 100%; height: 2.75rem; margin: 0; background: linear-gradient(var(--acc) 0 0) 0 50% / var(--k) 6px no-repeat, linear-gradient(rgb(255 255 255 / .35) 0 0) 0 50% / 100% 6px no-repeat; cursor: grab; touch-action: pan-y; } input::-webkit-slider-thumb { -webkit-appearance: none; width: 2.3rem; height: 2.3rem; border-radius: .3rem; background: #fff; border: 0; } input::-moz-range-thumb { width: 2.3rem; height: 2.3rem; border-radius: .3rem; background: #fff; border: 0; }
+</style>

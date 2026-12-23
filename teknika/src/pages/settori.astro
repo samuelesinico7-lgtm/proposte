@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Forniture per officine meccaniche e carpenterie, Vicenza | Teknika" descrizione="Forniture per officine meccaniche, carpenterie, stampisti e manutenzione in provincia di Vicenza. Teknika, Altavilla Vicentina.">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Officine, carpenterie e manutenzione a Vicenza</h1><p class="lead" data-sale=".15">Ogni reparto consuma cose diverse. Questi sono i casi che incontriamo più spesso.</p></div></section>
+  <section class="sez"><div class="wrap casi" data-entra>{[['Officine meccaniche', 'Punte, maschi, frese e strumenti di misura. Contano la durata del tagliente e avere subito il ricambio.', '/utensileria/', 'Utensileria'], ['Carpenterie', 'Dischi, spazzole, guanti e visiere. Il consumo è alto, quindi conviene scegliere bene la grana.', '/abrasivi/', 'Abrasivi'], ['Stampisti', 'Componenti normalizzati e utensili per acciai duri.', '/utensileria/', 'Utensileria'], ['Manutenzione', 'Viti, cerniere, ruote e serrature. Serve il pezzo oggi, non tra una settimana.', '/ferramenta-industriale/', 'Ferramenta'], ['Magazzini e logistica', 'Scaffali, contenitori e protezioni per chi muove la merce.', '/arredamento-industriale/', 'Arredo officina'], ['Chi usa gru e paranchi', 'Limitatori di carico per lavorare dentro la portata.', '/limitatori-di-carico-danfos/', 'Limitatori Danfos']].map(([a, b, h, n]) => <article><h2 class="t-l">{a}</h2><p>{b}</p><p><a class="vai" href={u(h)}>{n}</a></p></article>)}</div></section>
+  <section class="sez tenue"><div class="wrap due"><DaScattare cosa="l'officina di un cliente" come="Il reparto durante il lavoro, con un prodotto fornito da voi in primo piano. Chiedete il permesso." /><DaScattare cosa="un prima e dopo" come="Lo stesso banco in disordine e poi con la cassettiera sagomata." /></div></section><Invito />
+</Base>
+<style>.casi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem) clamp(2rem, 6vw, 6.5rem); } article { border-top: 4px solid var(--blu); padding-top: 1.2rem; display: grid; gap: .6rem; align-content: start; } @media (max-width: 760px) { .casi { grid-template-columns: minmax(0, 1fr); } }</style>

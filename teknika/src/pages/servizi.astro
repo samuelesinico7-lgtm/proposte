@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Consulenza e consegne per officine, Vicenza | Teknika" descrizione="Consulenza su utensili e lavorazioni, consegna veloce in azienda e forniture ricorrenti. Teknika, Altavilla Vicentina (Vicenza).">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Consulenza e consegne in provincia di Vicenza</h1><p class="lead" data-sale=".15">Vendere un utensile è la parte facile. Quella utile è capire se è quello giusto.</p></div></section>
+  <section class="sez"><div class="wrap"><ol>{[['Consulenza tecnica', 'Se un utensile dura poco o lascia una brutta superficie, raccontateci la lavorazione. Cerchiamo la causa prima di proporvi altro.'], ['Consegna in azienda', 'Portiamo noi il materiale, in tempi brevi. [Giorni e zone di consegna da confermare]'], ['Ricerca di un pezzo', 'Avete solo un campione o un codice vecchio? Proviamo a trovare l’equivalente.'], ['Forniture ricorrenti', 'Per ciò che consumate ogni mese si possono fissare scorte e prezzi. [Condizioni da confermare]']].map(([a, b]) => <li><h2 class="t-xl" data-titolo>{a}</h2><p class="lead">{b}</p></li>)}</ol></div></section>
+  <section class="sez"><div class="wrap"><DaScattare cosa="una consegna" come="Il furgone davanti a un'officina e il passaggio della merce, con il logo ben visibile." /></div></section><Invito />
+</Base>
+<style>li { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 6vw; padding: clamp(1.75rem, 4vw, 4rem) 0; border-top: 4px solid var(--blu); } @media (max-width: 760px) { li { grid-template-columns: minmax(0, 1fr); } }</style>
