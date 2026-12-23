@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.coldovigo.com/sitemap.xml

@@ -1,0 +1,1 @@
+function e(e){let t=[...e.querySelectorAll(`.ft > div`)],n=[...e.querySelectorAll(`li a`)],r=0,i=e=>{e!==r&&(t.forEach(e=>e.classList.remove(`era`)),t[r].classList.remove(`su`),t[r].classList.add(`era`),t[e].classList.add(`su`),r=e)};n.forEach((e,t)=>{e.addEventListener(`pointerenter`,()=>i(t)),e.addEventListener(`focus`,()=>i(t))})}export{e as default};

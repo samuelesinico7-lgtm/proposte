@@ -1,0 +1,1 @@
+import{n as e,t}from"./Base.astro_astro_type_script_index_0_lang.FGWxYaH5.js";function n(n){[...n.querySelectorAll(`li`)].forEach(r=>t.create({trigger:r,start:`top 58%`,end:`bottom 58%`,onToggle:t=>{r.classList.toggle(`qui`,t.isActive),t.isActive&&e.to(n,{backgroundColor:r.dataset.c,duration:.9,overwrite:!0})}}))}export{n as default};

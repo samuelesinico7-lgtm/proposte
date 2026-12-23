@@ -1,0 +1,1 @@
+function e(e){new IntersectionObserver((t,n)=>{t.some(e=>e.isIntersecting)&&(e.classList.add(`su`),n.disconnect())},{threshold:.3}).observe(e)}export{e as default};

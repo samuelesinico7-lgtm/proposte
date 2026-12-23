@@ -1,0 +1,1 @@
+import{n as e}from"./Base.astro_astro_type_script_index_0_lang.D88i2W35.js";function t(t){if(matchMedia(`(prefers-reduced-motion: reduce)`).matches)return;let n=t.closest(`.inv`)?1:-1;e.fromTo(t.querySelector(`img`),{xPercent:45*n},{xPercent:0,ease:`none`,scrollTrigger:{trigger:t,start:`top 98%`,end:`top 32%`,scrub:.7}})}export{t as default};
