@@ -20,7 +20,7 @@ const col = [['bianco', '#fff'], ['grigio', '#9b9ba3'], ['nero', '#17151c'], ['m
         <div class="campo"><label for="c-r">Ordine</label><select id="c-r" name="ordine"><option value="">Per tipo</option><option value="su">Dal meno caro</option><option value="giu">Dal più caro</option></select></div>
       </form>
     </div></section>
-    <section class="ris"><div class="wrap"><p class="conta"><b data-quante aria-live="polite">{T.length} pezzi</b><button type="button" data-pulisci hidden>Togli i filtri</button></p><Griglia pietre={T} /><p class="lead" data-vuoto hidden>Nessun pezzo con questi filtri. Provane uno in meno, o scrivici cosa cerchi.</p></div></section>
+    <section class="ris"><div class="wrap"><p class="conta"><b data-quante aria-live="polite">{T.length} pezzi</b><button type="button" data-pulisci hidden>Togli i filtri</button></p><Griglia pietre={T} /><p class="altre"><button class="btn" type="button" data-altre hidden>Mostra altri pezzi</button></p><p class="lead" data-vuoto hidden>Nessun pezzo con questi filtri. Provane uno in meno, o scrivici cosa cerchi.</p></div></section>
   </div>
   <Invito /><Lista />
 </Base>
@@ -31,6 +31,7 @@ const col = [['bianco', '#fff'], ['grigio', '#9b9ba3'], ['nero', '#17151c'], ['m
   .col label { position: relative; min-width: 2.75rem; height: 2.75rem; display: grid; place-items: center; cursor: pointer; } .col input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
   .col i { width: 2.3rem; height: 2.3rem; border-radius: 50%; background: radial-gradient(circle at 34% 28%, rgb(255 255 255 / .65), transparent 34%), var(--c); box-shadow: inset 0 0 0 1px rgb(35 17 63 / .35), inset -.3rem -.35rem .6rem rgb(0 0 0 / .22); } .col span:not(.sr) { padding: 0 .9rem; height: 2.3rem; display: grid; place-items: center; border: 1.5px solid; border-radius: 2rem; font-weight: 600; }
   .col input:checked + i { outline: 3px solid var(--scuro); outline-offset: 3px; } .col input:checked + span:not(.sr) { background: var(--scuro); color: #fff; } .col input:focus-visible + * { outline: 3px solid var(--acc); outline-offset: 5px; }
+  .altre { display: grid; justify-content: center; margin-top: 2.4rem; }
   .ris { padding: 2.2rem 0 var(--sez); min-height: 80svh; } .conta { display: flex; justify-content: space-between; align-items: center; min-height: 2.75rem; border-top: 2px solid var(--scuro); padding-top: .8rem; margin-bottom: 1.6rem; font-size: 1.1875rem; } .conta button { text-decoration: underline; min-height: 2.75rem; font-weight: 600; } [hidden] { display: none !important; }
   @media (max-width: 1000px) { .filtri { grid-template-columns: 1fr 1fr; } .campo:first-of-type { grid-column: 1 / -1; } }
 </style>
