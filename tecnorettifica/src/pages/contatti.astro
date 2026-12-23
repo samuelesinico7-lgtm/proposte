@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import { u } from '../lib';
+import { ANTEPRIMA } from '../ambiente';
+import { ditta as d, mappa, mappaIncorporata, settori } from '../data/ntr';
+---
+<Base titolo="Contatti e preventivi, Altavilla Vicentina (VI) | Nuova Tecnorettifica" descrizione="Nuova Tecnorettifica, rettifica motori: Via dei Laghi 28, 36077 Altavilla Vicentina (Vicenza). Tel. 0444 371479. Richiedi un preventivo per il tuo motore.">
+  <section class="testa arancio"><div class="wrap te">
+    <h1 class="t-xxl" data-titolo>Preventivo per rettifica motori ad Altavilla Vicentina</h1>
+    <p class="rec" data-sale><a class="grande" href={`tel:${d.telUrl}`}>{d.tel}</a><a href={ANTEPRIMA ? 'mailto:' : `mailto:${d.email}`}>{d.email}</a></p>
+  </div></section>
+
+  <section class="sez"><div class="wrap g">
+    <form data-scena="richiesta" data-email={ANTEPRIMA ? '' : d.email} data-oggetto="Richiesta di preventivo dal sito" novalidate>
+      <h2 class="t-l">Raccontateci il guasto</h2>
+      <div class="r2">
+        <div class="campo"><label for="f-l">Cosa vi serve</label><select id="f-l" name="lavoro" data-n="Lavoro"><option>Rettifica motore</option><option>Revisione completa</option><option>Albero di trasmissione</option><option>Ricambio</option><option>Altro</option></select></div>
+        <div class="campo"><label for="f-z">Mezzo</label><select id="f-z" name="mezzo" data-n="Mezzo"><option value="">Scegliete</option>{settori.map((s) => <option>{s.nome}</option>)}<option>Altro</option></select></div>
+        <div class="campo"><label for="f-m">Marca e modello</label><input id="f-m" name="modello" data-n="Marca e modello" /></div>
+        <div class="campo"><label for="f-c">Codice motore, se lo avete</label><input id="f-c" name="codice" data-n="Codice motore" /></div>
+      </div>
+      <div class="campo"><label for="f-g">Cosa è successo</label><textarea id="f-g" name="messaggio" required data-manca="Scrivete due righe su cosa vi serve."></textarea><p class="err"></p></div>
+      <div class="r2">
+        <div class="campo"><label for="f-n">Nome</label><input id="f-n" name="nome" data-n="Nome" autocomplete="name" required data-manca="Scrivete il vostro nome." /><p class="err"></p></div>
+        <div class="campo"><label for="f-a">Azienda, se è per lavoro</label><input id="f-a" name="azienda" data-n="Azienda" autocomplete="organization" /></div>
+        <div class="campo"><label for="f-t">Telefono</label><input id="f-t" type="tel" name="telefono" data-n="Telefono" autocomplete="tel" required data-manca="Ci serve per richiamarvi." /><p class="err"></p></div>
+        <div class="campo"><label for="f-e">E-mail</label><input id="f-e" type="email" name="email" data-n="E-mail" autocomplete="email" /><p class="err"></p></div>
+      </div>
+      <div class="azioni"><button class="btn" type="submit">Prepara l'e-mail</button><button class="btn linea" type="submit" value="copia">Copia il testo</button></div>
+      <p class="muted" data-ok role="status">Si apre la vostra posta con il messaggio già scritto: lo rileggete e lo inviate voi. Potete allegare le foto del pezzo.</p>
+    </form>
+    <aside>
+      <h2 class="t-l">Dove siamo</h2>
+      <address>{d.soc}<br />{d.via}<br />{d.cap} {d.citta} ({d.prov})</address>
+      <dl><div><dt>Telefono</dt><dd><a href={`tel:${d.telUrl}`}>{d.tel}</a></dd></div><div><dt>Fax</dt><dd>{d.fax}</dd></div><div><dt>Orari</dt><dd>{d.orari}</dd></div><div><dt>WhatsApp</dt><dd>[Numero da confermare]</dd></div></dl>
+      <p><a class="vai" href={mappa} target="_blank" rel="noopener">Indicazioni su Google Maps</a></p>
+    </aside>
+  </div></section>
+
+  <section class="mappa grigio" data-mappa data-src={mappaIncorporata}>
+    <div class="wrap"><p class="grande t-l">Via dei Laghi 28, zona industriale</p><p>La mappa è di Google e si carica solo se lo chiedete.</p><button class="btn" type="button">Mostra la mappa</button></div>
+  </section>
+
+  <section class="sez"><div class="wrap"><DaScattare cosa="l'ingresso visto dalla strada" come="Facciata con l'insegna, ripresa da Via dei Laghi di giorno, senza auto davanti. Serve a chi arriva per la prima volta con il mezzo sul carro." /></div></section>
+</Base>
+<style>
+  .te { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.5rem 5vw; align-items: end; } .rec { display: grid; } .rec a { text-decoration: none; padding: .3rem 0; justify-self: start; overflow-wrap: anywhere; } .rec .grande { font-size: var(--t-l); }
+  .g { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(3rem, 6vw, 7rem); align-items: start; } form { display: grid; gap: 1.4rem; } .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; } form .azioni { margin: .3rem 0 0; }
+  aside { display: grid; gap: 1.3rem; } address { font-style: normal; font-size: var(--t-lead); line-height: 1.5; } dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .5rem; padding: .9rem 0; border-top: 1.5px solid var(--rule); } dt { font-weight: 720; } dd { margin: 0; } dd a { text-decoration: none; }
+  .mappa { min-height: 26rem; display: grid; align-items: center; } .mappa .wrap { display: grid; gap: .9rem; justify-items: start; } .mappa :global(iframe) { display: block; width: 100%; height: 30rem; border: 0; }
+  @media (max-width: 900px) { .te, .g { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 480px) { .r2 { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+  const m = document.querySelector<HTMLElement>('[data-mappa]')!;
+  m.querySelector('button')!.addEventListener('click', () => {
+    const f = Object.assign(document.createElement('iframe'), { src: m.dataset.src!, title: 'Mappa: Nuova Tecnorettifica, Via dei Laghi 28, Altavilla Vicentina', loading: 'lazy' });
+    m.replaceChildren(f); m.style.display = 'block';
+  });
+</script>

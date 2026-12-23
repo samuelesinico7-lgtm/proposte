@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Misura from '../components/Misura.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { gruppi } from '../data/ntr';
+---
+<Base titolo="Rettifica e revisione motori ad Altavilla Vicentina | Nuova Tecnorettifica" descrizione="Revisione completa di motori, rettifica di cilindri, testate e alberi motore ad Altavilla Vicentina, vicino a Vicenza. Come capire il guasto e chiedere un preventivo.">
+  <section class="testa arancio"><div class="wrap">
+    <h1 class="t-xxl" data-titolo>Rettifica e revisione motori ad Altavilla Vicentina</h1>
+    <p class="lead" data-sale>Un motore usurato di solito non è da buttare. Si smonta, si misura, si rifanno le superfici consumate e si rimonta con i pezzi della misura giusta.</p>
+  </div></section>
+
+  <section class="sez"><div class="wrap">
+    <div class="due"><h2 class="t-xl" data-titolo>Cosa vuol dire rettificare un cilindro</h2><p class="lead" data-sale>Spostate il cursore. Il foro consumato non è più rotondo: la rettifica toglie il materiale che basta per rifarlo rotondo, un po' più largo. Poi serve un pistone di quella misura.</p></div>
+    <Misura />
+  </div></section>
+
+  {gruppi.map((g, i) => (
+    <section class:list={['sez', 'gruppo', i === 1 && 'grigio']} id={g.id}><div class="wrap due">
+      <figure class="illustra"><div class="fot"><Foto n={g.foto} alt={g.alt} sizes="(max-width: 860px) 100vw, 45vw" /></div><figcaption>Immagine illustrativa.</figcaption></figure>
+      <div class="testo">
+        <h2 class="t-xl" data-titolo>{g.nome}</h2>
+        <p class="lead">{g.breve}</p>
+        <p>{g.testo}</p>
+        <h3>Quando sospettarlo</h3>
+        <ul class="segni" data-entra>{g.segnali.map((s) => <li>{s}</li>)}</ul>
+        <p><a class="vai" href={u(`/contatti/?lavoro=${encodeURIComponent('Rettifica motore')}&messaggio=${encodeURIComponent(g.nome + ': ')}`)}>Chiedi un preventivo per {g.nome.toLowerCase()}</a></p>
+      </div>
+    </div></section>
+  ))}
+
+  <section class="sez nero"><div class="wrap due">
+    <div class="testo"><h2 class="t-xl" data-titolo>Revisione completa</h2><p class="lead" data-sale>Se il motore ha molti chilometri o molte ore, conviene rifarlo tutto in una volta: smontarlo due volte costa di più.</p></div>
+    <dl data-entra>
+      <div><dt>Che motori</dt><dd>Motori endotermici di auto, veicoli industriali, mezzi agricoli, macchine movimento terra, natanti e locomotori.</dd></div>
+      <div><dt>Conviene?</dt><dd>Dipende dal valore del mezzo e da cosa si trova dentro. Prima il preventivo, poi decidete voi.</dd></div>
+      <div><dt>Tempi</dt><dd>[Tempi medi di lavorazione da confermare]</dd></div>
+      <div><dt>Garanzia</dt><dd>[Garanzia sui lavori da confermare]</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="sez"><div class="wrap">
+    <h2 class="t-xl" data-titolo>Cosa scriverci per il preventivo</h2>
+    <ol class="lista" data-entra>
+      <li><h3>Il mezzo</h3><p>Marca, modello, anno. Per trattori e macchine da cantiere, anche le ore di lavoro.</p></li>
+      <li><h3>Il codice motore</h3><p>È stampato sulla targhetta o sul blocco. Se non lo trovate, mandateci una foto della targhetta.</p></li>
+      <li><h3>Cosa è successo</h3><p>Se ha scaldato, se fa fumo e di che colore, se è fermo o gira ancora.</p></li>
+      <li><h3>Com'è adesso</h3><p>Motore ancora montato, già smontato, o solo il pezzo da lavorare.</p></li>
+    </ol>
+  </div></section>
+  <Invito />
+</Base>
+<style>
+  .gruppo { scroll-margin-top: 0; }
+  .gruppo:nth-of-type(even) figure { order: 2; }
+  .gruppo .fot { aspect-ratio: 1.25; }
+  .segni li { padding: .7rem 0; border-top: 1.5px solid var(--rule); font-weight: 560; }
+  .segni { width: 100%; }
+  dl { display: grid; }
+  dl div { padding: 1.3rem 0; border-top: 1.5px solid var(--rule); display: grid; grid-template-columns: 9rem 1fr; gap: .4rem 1.5rem; }
+  dt { font-weight: 720; } dd { margin: 0; }
+  .lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(2.5rem, 4vw, 4rem); }
+  .lista li { display: grid; gap: .6rem; align-content: start; border-top: 2px solid var(--nero); padding-top: 1.2rem; }
+  @media (max-width: 1000px) { .lista { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; } }
+  @media (max-width: 860px) { .gruppo:nth-of-type(even) figure { order: 0; } }
+  @media (max-width: 560px) { .lista, dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

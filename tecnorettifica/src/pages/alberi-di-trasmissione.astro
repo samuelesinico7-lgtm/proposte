@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Albero from '../components/Albero.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Alberi di trasmissione ad Altavilla Vicentina, Vicenza | Nuova Tecnorettifica" descrizione="Costruzione e riparazione di alberi di trasmissione con ricambi originali Unicardan. Officina ad Altavilla Vicentina, vicino a Vicenza. Preventivo su misura.">
+  <section class="testa arancio"><div class="wrap">
+    <h1 class="t-xxl" data-titolo>Alberi di trasmissione ad Altavilla Vicentina</h1>
+    <p class="lead" data-sale>Li costruiamo su misura e li ripariamo, con ricambi originali Unicardan. Partiamo dalle vostre misure o dal pezzo vecchio.</p>
+  </div></section>
+
+  <section class="sez"><div class="wrap">
+    <div class="due"><h2 class="t-xl" data-titolo>Quattro misure per partire</h2><p class="lead" data-sale>Prendete il metro e scrivete quello che leggete: il disegno segue le vostre misure e la richiesta si compila da sola.</p></div>
+    <Albero />
+  </div></section>
+
+  <section class="sez grigio"><div class="wrap due">
+    <figure class="illustra"><div class="fot"><Foto n="crociera" alt="Particolare di un giunto cardanico con la sua crociera" sizes="(max-width: 860px) 100vw, 45vw" /></div><figcaption>Immagine illustrativa.</figcaption></figure>
+    <div class="testo">
+      <h2 class="t-xl" data-titolo>Quando l'albero chiede aiuto</h2>
+      <p class="lead" data-sale>L'albero porta la forza dal cambio alle ruote, anche quando le sospensioni si muovono. Le crociere sono i pezzi che si consumano per primi.</p>
+      <ul class="segni" data-entra><li>Vibrazioni che aumentano con la velocità</li><li>Un colpo secco quando si parte o si cambia marcia</li><li>Cigolio che segue il giro delle ruote</li><li>Gioco che si sente muovendo l'albero a mano, a mezzo fermo</li></ul>
+      <p data-sale>Se sentite uno di questi segnali, fate controllare l'albero presto: una crociera che cede può danneggiare anche il resto.</p>
+    </div>
+  </div></section>
+
+  <section class="sez"><div class="wrap due">
+    <div class="testo">
+      <h2 class="t-xl" data-titolo>Riparare o rifare</h2>
+      <h3>Riparazione</h3><p>Se tubo e forcelle sono sani, si sostituiscono i pezzi consumati con ricambi originali Unicardan.</p>
+      <h3>Costruzione</h3><p>Se l'albero è piegato, rotto o non si trova più, lo costruiamo partendo dalle misure o dal pezzo vecchio.</p>
+      <h3>Equilibratura</h3><p>[Da confermare se eseguita in officina e fino a quale lunghezza]</p>
+    </div>
+    <DaScattare forma="alto" cosa="un albero finito sul banco" come="Albero di trasmissione appena costruito, ripreso di lato per tutta la lunghezza, su fondo sgombro e con luce naturale. Si devono leggere bene crociere e flange." />
+  </div></section>
+  <Invito titolo="Mandateci le misure" testo="Se non riuscite a misurarlo, basta una foto dell'albero intero e una delle flange." q="?lavoro=Albero%20di%20trasmissione" />
+</Base>
+<style>
+  .segni { width: 100%; } .segni li { padding: .7rem 0; border-top: 1.5px solid var(--rule); font-weight: 560; }
+  .testo h3 { margin-top: .8rem; } .fot { aspect-ratio: 1.15; }
+</style>

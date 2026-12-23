@@ -1,0 +1,85 @@
+---
+import { O, TILT, camma, stato } from '../motore';
+const s = stato(62);
+const valvole = [{ k: 'asp', x: 258, t: -TILT, v: s.asp }, { k: 'sca', x: 342, t: TILT, v: s.sca }];
+---
+<svg class="motore" viewBox="0 0 600 880" role="img" aria-label="Disegno in sezione di un motore a quattro tempi: valvole e testata in alto, pistone nel cilindro, biella e albero motore in basso">
+  <defs>
+    <pattern id="tratto" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V11" stroke="#12161b" stroke-width="1.6" /></pattern>
+    <pattern id="tratto-2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V9" stroke="#12161b" stroke-width="1.5" /></pattern>
+  </defs>
+  <g class="zoom">
+    <g class="fermo">
+      <path class="pieno" d="M138 690H462V712H440L428 800Q425 822 402 822H198Q175 822 172 800L160 712H138ZM176 690V712L188 796Q190 808 202 808H398Q410 808 412 796L424 712V690Z" fill-rule="evenodd" />
+      <path class="olio" d="M184 768H416L412 796Q410 808 398 808H202Q190 808 188 796Z" />
+    </g>
+    <path class="gas" data-gas d={`M216 284L300 250L384 284V${s.cielo}H216Z`} data-fase={s.fase} />
+
+    <g class="gr" data-gr="cilindri">
+      <path class="pieno" d="M150 290H450V540C450 560 462 575 462 600V690H138V600C138 575 150 560 150 540ZM216 290V541A130 130 0 0 0 180 690H420A130 130 0 0 0 384 541V290ZM176 308Q176 304 180 304H200Q204 304 204 308V446Q204 450 200 450H180Q176 450 176 446ZM396 308Q396 304 400 304H420Q424 304 424 308V446Q424 450 420 450H400Q396 450 396 446Z" fill-rule="evenodd" />
+      <path class="taglio" d="M150 290H450V540C450 560 462 575 462 600V690H138V600C138 575 150 560 150 540ZM216 290V541A130 130 0 0 0 180 690H420A130 130 0 0 0 384 541V290ZM176 308Q176 304 180 304H200Q204 304 204 308V446Q204 450 200 450H180Q176 450 176 446ZM396 308Q396 304 400 304H420Q424 304 424 308V446Q424 450 420 450H400Q396 450 396 446Z" fill-rule="evenodd" />
+    </g>
+
+    <g class="gr" data-gr="albero">
+      <g data-manovella transform={`translate(${O.x} ${O.y}) rotate(${s.manovella})`}>
+        <path class="pieno" d="M-34 -78Q0 -114 34 -78L44 18L104 56A118 118 0 0 1 -104 56L-44 18Z" />
+        <circle class="pieno" r="31" /><circle class="filo" r="22" /><circle class="nero" r="3.5" />
+      </g>
+    </g>
+
+    <g class="gr" data-gr="cilindri">
+      <g data-pistone transform={`translate(300 ${s.pistone})`}>
+        <path class="pieno" d="M-82 -62H-36Q0 -46 36 -62H82V58H66L64 -18Q60 -34 44 -36H-44Q-60 -34 -64 -18L-66 58H-82Z" />
+        <path class="taglio-2" d="M-82 -62H-36Q0 -46 36 -62H82V58H66L64 -18Q60 -34 44 -36H-44Q-60 -34 -64 -18L-66 58H-82Z" />
+        <path class="nero" d="M-84 -53H-70V-48H-84ZM70 -53H84V-48H70ZM-84 -42H-70V-37H-84ZM70 -42H84V-37H70ZM-84 -31H-72V-25H-84ZM72 -31H84V-25H72Z" />
+      </g>
+    </g>
+
+    <g class="gr" data-gr="albero">
+      <g data-biella transform={`translate(${s.perno.x} ${s.perno.y}) rotate(${s.biella})`}>
+        <path class="pieno" d="M-40 0A40 40 0 1 0 40 0Q38 -26 21 -40L13 -186A27 27 0 1 0 -13 -186L-21 -40Q-38 -26 -40 0Z" />
+        <path class="filo" d="M-9 -52L-5 -176H5L9 -52Z" />
+        <circle class="pieno" cy="-215" r="15" /><circle class="vuoto" cy="-215" r="7" />
+        <path class="filo" d="M-40 0H-27M27 0H40" />
+        <circle class="pieno" r="26" /><circle class="nero" r="3" />
+      </g>
+    </g>
+
+    <g class="gr" data-gr="testata">
+      <path class="pieno" d="M140 168H460V290H384V284L300 250L216 284V290H140Z" />
+      <path class="taglio" d="M140 168H460V290H384V284L300 250L216 284V290H140Z" />
+      <path class="condotto-b" d="M256 264C246 238 214 224 140 222M344 264C354 238 386 224 460 222" />
+      <path class="condotto" d="M256 266C246 238 214 224 137 222M344 266C354 238 386 224 463 222" />
+      {valvole.map(({ k, x, t, v }) => (
+        <g transform={`translate(${x} 267) rotate(${t})`}>
+          <path class="molla" data-molla={k} d="M-15 -106L15 -115L-15 -124L15 -133L-15 -142L15 -151L-15 -160L15 -166" />
+          <g data-valvola={k} transform={`translate(0 ${v.h})`}>
+            <path class="pieno" d="M-34 4V0Q-10 -8 -4 -32V-170H4V-32Q10 -8 34 0V4Z" />
+            <path class="pieno" d="M-21 -164V-183Q-21 -186 -18 -186H18Q21 -186 21 -183V-164Z" />
+          </g>
+          <g data-camma={k} transform={`translate(0 -210) rotate(${v.d})`}><polygon class="pieno" points={camma} /><circle class="nero" r="5" /></g>
+        </g>
+      ))}
+      <path class="pieno" d="M290 66H310V196L305 236V256H295V236L290 196Z" />
+      <path class="coperchio" d="M128 168V76Q128 10 194 10H406Q472 10 472 76V168H458V80Q458 24 402 24H198Q142 24 142 80V168Z" />
+    </g>
+  </g>
+</svg>
+
+<style is:global>
+  .motore { --f: #fff; --n: #12161b; display: block; width: 100%; height: 100%; overflow: visible; }
+  .motore .pieno { fill: var(--f); stroke: var(--n); stroke-width: 2.4; stroke-linejoin: round; transition: fill .5s; }
+  .motore .taglio, .motore .taglio-2 { fill: url(#tratto); opacity: .5; }
+  .motore .taglio-2 { fill: url(#tratto-2); }
+  .motore .filo, .motore .molla { fill: none; stroke: var(--n); stroke-width: 2; }
+  .motore .molla { stroke-width: 3.2; stroke-linejoin: round; }
+  .motore .nero { fill: var(--n); }
+  .motore .vuoto { fill: var(--n); }
+  .motore .coperchio { fill: var(--n); }
+  .motore .condotto-b { fill: none; stroke: var(--n); stroke-width: 45; }
+  .motore .condotto { fill: none; stroke: var(--sfondo, #ff5000); stroke-width: 40; transition: stroke .6s; }
+  .motore .olio { fill: #12161b; }
+  .motore .gas { transition: fill .25s; }
+  .motore .gas[data-fase='0'] { fill: #a9d3f5; } .motore .gas[data-fase='1'] { fill: #4f94cf; } .motore .gas[data-fase='2'] { fill: #ffd23e; } .motore .gas[data-fase='3'] { fill: #a7aeb5; }
+  .motore .zoom { transition: transform 1.1s cubic-bezier(.6, 0, .15, 1); }
+</style>

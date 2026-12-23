@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Motore from '../components/Motore.astro';
+import Mezzo from '../components/Mezzo.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { ditta as d, gruppi, settori, ricambi } from '../data/ntr';
+const strada = ['Locomotore', 'Camion', 'Barca', 'Escavatore', 'Trattore', 'Auto'].map((f) => settori.find((s) => s.forma === f)!);
+---
+<Base titolo="Nuova Tecnorettifica | Rettifica motori Altavilla Vicentina, Vicenza" descrizione="Rettifica e revisione motori ad Altavilla Vicentina (Vicenza) per auto, camion, trattori, movimento terra e barche. Alberi di trasmissione. Tel. 0444 371479.">
+  <section class="motori arancio" data-scena="motore">
+    <div class="wrap">
+      <div class="inizio">
+        <h1 class="t-xxl" data-titolo>Nuova Tecnorettifica, rettifica motori ad Altavilla Vicentina</h1>
+        <p class="lead" data-sale=".25">Revisioniamo motori di auto, camion, trattori, macchine movimento terra e barche. Costruiamo e ripariamo alberi di trasmissione.</p>
+        <div class="azioni" data-sale=".35"><a class="btn" href={u('/contatti/')}>Richiedi preventivo</a><a class="btn linea" href={`tel:${d.telUrl}`}>{d.tel}</a></div>
+      </div>
+      <div class="quadro"><Motore /><p class="fase" aria-hidden="true"><b data-fase-nome>Aspirazione</b></p></div>
+      <div class="passi">
+        {gruppi.map((g) => (
+          <article data-passo={g.id}>
+            <h2 class="t-xl">{g.nome}</h2>
+            <p class="lead">{g.breve}</p>
+            <h3>Quando sospettarlo</h3>
+            <ul>{g.segnali.map((s) => <li>{s}</li>)}</ul>
+            <p><a class="vai" href={u(`/rettifica-motori/#${g.id}`)}>{g.nome}: cosa si lavora</a></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sez servizi">
+    <div class="wrap due">
+      <div class="testo">
+        <h2 class="t-xl" data-titolo>Il motore e quello che porta la forza alle ruote</h2>
+        <p class="lead" data-sale>Quando un mezzo si ferma, il guasto non è sempre nel motore. Per questo lavoriamo su tutti e due: chi viene da noi non deve cercare due officine.</p>
+      </div>
+      <div class="elenco" data-entra>
+        <a href={u('/rettifica-motori/')}><h3>Rettifica e revisione motori</h3><p>Ricondizioniamo motori endotermici completi o singoli componenti: testata, cilindri, albero motore. Anche i pezzi più delicati.</p><span class="vai">Rettifica motori</span></a>
+        <a href={u('/alberi-di-trasmissione/')}><h3>Alberi di trasmissione</h3><p>Li costruiamo su misura e li ripariamo, con ricambi originali Unicardan.</p><span class="vai">Alberi di trasmissione</span></a>
+        <a href={u('/ricambi-in-offerta/')}><h3>Ricambi in offerta</h3><p>Motori e testate disponibili in officina, un pezzo alla volta.</p><span class="vai">Ricambi disponibili</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez grigio sett">
+    <div class="wrap">
+      <div class="due"><h2 class="t-xl" data-titolo>Dall'auto al locomotore</h2><p class="lead" data-sale>Cambia la grandezza, non il lavoro. Toccate il vostro mezzo: vi diciamo cosa ci serve per il preventivo.</p></div>
+      <ul class="strada" data-strada>
+        {strada.map((s) => <li style="--sf:var(--grigio)"><a href={u(`/settori/#${s.id}`)}><Mezzo forma={s.forma} /><span>{s.nome}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sez">
+    <div class="wrap due">
+      <figure class="illustra"><div class="fot"><Foto n="pistone" alt="Un pistone nel suo cilindro, visto dall'alto del blocco motore" sizes="(max-width: 860px) 100vw, 45vw" /></div><figcaption>Immagine illustrativa.</figcaption></figure>
+      <div class="testo">
+        <h2 class="t-xl" data-titolo>In officina dal 2001</h2>
+        <p class="lead" data-sale>L'azienda nasce dall'unione di due società che facevano già rettifica e meccanica di precisione. Nel 2016 diventa Nuova Tecnorettifica.</p>
+        <p data-sale>Da allora continuiamo a investire in macchinari e strumenti di misura: in questo mestiere un pezzo o è a misura, o non lo è.</p>
+        <p data-sale><a class="vai" href={u('/chi-siamo/')}>La nostra storia</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez ric">
+    <div class="wrap">
+      <h2 class="t-xl" data-titolo>Pronti in officina</h2>
+      <ul data-entra>{ricambi.map((r) => <li><a href={u('/ricambi-in-offerta/')}><div class="fot"><Foto n={r.foto} alt={r.alt} sizes="(max-width: 700px) 100vw, 48vw" /></div><h3>{r.nome}</h3></a></li>)}</ul>
+    </div>
+  </section>
+
+  <Invito />
+</Base>
+
+<style>
+  .motori > .wrap { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: 4vw; }
+  .inizio { grid-column: 1; min-height: calc(100svh - var(--sotto)); display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav) + 1rem) 0 3rem; }
+  .inizio .lead { max-width: 37rem; margin-top: 1.6rem; }
+  .quadro { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 0; height: calc(100svh - var(--sotto)); padding: calc(var(--nav) + .5rem) 0 1.25rem; --sfondo: var(--arancio); }
+  .quadro :global(.motore) { height: calc(100% - 2rem); }
+  .fase { height: 2rem; display: grid; place-items: end center; font-size: 1.0625rem; }
+  .passi { grid-column: 1; }
+  article { min-height: calc(100svh - var(--sotto)); display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; padding: 3rem 0; }
+  article .lead { max-width: 35rem; }
+  article h3 { margin-top: .8rem; }
+  article ul { display: grid; gap: .35rem; max-width: 35rem; }
+  article li { padding: .55rem 0; border-top: 1.5px solid var(--rule); font-weight: 560; }
+
+  /* Il testo che si legge accende il suo gruppo; gli altri restano disegnati sull'arancione. */
+  .motori[data-ora='testata'] :global(.gr:not([data-gr='testata'])),
+  .motori[data-ora='cilindri'] :global(.gr:not([data-gr='cilindri'])),
+  .motori[data-ora='albero'] :global(.gr:not([data-gr='albero'])) { --f: var(--arancio); }
+  @media (min-width: 901px) {
+    .motori[data-ora='testata'] :global(.zoom) { transform: translate(-150px, 60px) scale(1.5); }
+    .motori[data-ora='cilindri'] :global(.zoom) { transform: translate(-120px, -160px) scale(1.4); }
+    .motori[data-ora='albero'] :global(.zoom) { transform: translate(-135px, -390px) scale(1.45); }
+    .quadro { overflow: clip; overflow-clip-margin: 0px; }
+  }
+  @media (max-width: 900px) {
+    .motori > .wrap { grid-template-columns: minmax(0, 1fr); }
+    .inizio { min-height: 0; justify-content: start; padding: calc(var(--nav) + 1.1rem) 0 1.2rem; }
+    .inizio .lead { margin-top: 1rem; }
+    .inizio .azioni { margin-top: 1.25rem; }
+    .inizio h1 { font-size: clamp(2.2rem, 9.6vw, 4.5rem); }
+    .quadro { grid-column: 1; grid-row: auto; top: 0; height: 52svh; margin-inline: calc(var(--pad) * -1); padding: calc(var(--nav) + .25rem) 0 .5rem; background: linear-gradient(var(--arancio) calc(100% - 1.5rem), transparent); z-index: 1; overflow: hidden; margin-top: calc(var(--nav) * -1); }
+    .quadro :global(.motore) { height: 100%; }
+    .quadro :global(.zoom) { transform: translate(-105px, -10px) scale(1.35); }
+    .fase { display: none; }
+    .motori[data-ora='testata'] :global(.zoom) { transform: translate(-210px, 60px) scale(1.7); }
+    .motori[data-ora='cilindri'] :global(.zoom) { transform: translate(-165px, -260px) scale(1.55); }
+    .motori[data-ora='albero'] :global(.zoom) { transform: translate(-165px, -500px) scale(1.55); }
+    .inizio { position: relative; z-index: 2; }
+    article { min-height: 74svh; justify-content: start; padding: 1.25rem 0 5rem; gap: .8rem; }
+    article:last-child { min-height: 0; }
+  }
+
+  /* Sul telefono «Chiama» è già nella barra in alto. */
+  @media (max-width: 560px) { .inizio .linea { display: none; } }
+
+  .elenco { display: grid; }
+  .elenco a { display: grid; gap: .5rem; justify-items: start; padding: 1.6rem 0; border-top: 2px solid var(--nero); text-decoration: none; }
+  .elenco p { max-width: 34rem; }
+
+  .strada { --u: clamp(.5px, .0635vw, 1.14px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: clamp(2.5rem, 4vw, 4.5rem) 2vw; margin-top: clamp(3rem, 6vw, 6rem); }
+  .strada a { display: grid; gap: .9rem; text-decoration: none; }
+  .strada :global(.mezzo) { width: calc(var(--w) * var(--u)); transition: translate .5s var(--ease); }
+  .strada span { border-top: 3px solid var(--nero); padding-top: .7rem; font-weight: 640; }
+  .strada li:nth-child(2) { margin-right: auto; margin-left: 4vw; }
+  @media (hover: hover) { .strada a:hover :global(.mezzo) { translate: 12px 0; } }
+  @media (max-width: 700px) { .strada { --u: .148vw; gap: 2.4rem 1rem; } .strada li:nth-child(2) { margin: 0; } .strada li:nth-child(-n + 4) { width: 100%; } .strada li:nth-child(-n + 4) a { justify-items: start; } .strada li:nth-child(-n + 4) span { width: 100%; } }
+
+  .ric { padding-top: 0; }
+  .ric ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .ric a { display: grid; gap: 1rem; text-decoration: none; }
+  .ric .fot { aspect-ratio: 1.5; }
+  .ric :global(img) { transition: transform .9s var(--ease); }
+  @media (hover: hover) { .ric a:hover :global(img) { transform: scale(1.04); } }
+  @media (max-width: 700px) { .ric ul { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
+</style>

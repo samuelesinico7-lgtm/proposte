@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Mezzo from '../components/Mezzo.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { settori } from '../data/ntr';
+---
+<Base titolo="Motori di auto, camion, trattori e barche, Vicenza | Nuova Tecnorettifica" descrizione="Rettifica motori per auto, veicoli industriali, mezzi agricoli, movimento terra, natanti e locomotori. Officina ad Altavilla Vicentina, in provincia di Vicenza.">
+  <section class="testa arancio"><div class="wrap">
+    <h1 class="t-xxl" data-titolo>Rettifica motori a Vicenza, dall'auto al locomotore</h1>
+    <p class="lead" data-sale>Per ogni mezzo vi diciamo cosa conviene sapere e cosa scriverci per avere un preventivo preciso.</p>
+  </div></section>
+  <div class="wrap">
+    {settori.map((s) => (
+      <section id={s.id} data-strada>
+        <div class="fig"><Mezzo forma={s.forma} /></div>
+        <div class="testo">
+          <h2 class="t-l">{s.nome}</h2>
+          <p class="lead">{s.testo}</p>
+          <p><b>Per il preventivo ci serve:</b> {s.porta.charAt(0).toLowerCase() + s.porta.slice(1)}</p>
+          <p><a class="vai" href={u(`/contatti/?mezzo=${encodeURIComponent(s.nome)}`)}>Chiedi un preventivo per {s.q}</a></p>
+        </div>
+      </section>
+    ))}
+    <p class="nota">I mezzi sono disegnati in scala tra loro. In arancione, la zona del motore.</p>
+  </div>
+  <Invito titolo="Il vostro mezzo non è in elenco?" testo="Chiamateci: se ha un motore a scoppio, ne parliamo." />
+</Base>
+<style>
+  section[id] { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem 6vw; align-items: center; padding-block: clamp(3rem, 6vw, 6.5rem); border-bottom: 2px solid var(--nero); }
+  .fig { overflow: clip; overflow-clip-margin: 4px; } .fig :global(.mezzo) { width: calc(var(--w) / 580 * 100%); }
+  .nota { padding-block: 1.5rem clamp(4rem, 7vw, 7rem); color: var(--muted); }
+  @media (max-width: 860px) { section[id] { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,63 @@
+---
+import { u } from '../lib';
+import { ANTEPRIMA } from '../ambiente';
+import { ditta as d, pagine } from '../data/ntr';
+const qui = Astro.url.pathname;
+const attiva = (h: string) => (qui === u(h) ? 'page' : undefined);
+---
+<header class="barra" data-barra>
+  <div class="wrap">
+    <a class="casa" href={u('/')}><img src={u('/img/marchio.webp')} alt="" width="326" height="248" /><span>Nuova<br />Tecnorettifica</span></a>
+    <nav class="voci" aria-label="Principale">{pagine.map(([h, n]) => <a href={u(h)} aria-current={attiva(h)}>{n}</a>)}</nav>
+    <a class="btn tel" href={`tel:${d.telUrl}`}>Chiama</a>
+    <a class="btn cta" href={u('/contatti/')} aria-current={attiva('/contatti/')}>Richiedi preventivo</a>
+    <button class="apri" type="button" aria-expanded="false" aria-controls="menu" data-apri><span class="sr">Menu</span><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu arancio" id="menu" data-menu inert>
+  <nav class="wrap" aria-label="Menu">
+    {[['/', 'Inizio'], ...pagine, ['/contatti/', 'Contatti']].map(([h, n], i) => <a class="grande" href={u(h)} aria-current={attiva(h)} style={`--i:${i}`}><span>{n}</span></a>)}
+  </nav>
+  <p class="wrap"><a href={`tel:${d.telUrl}`}>{d.tel}</a><a href={ANTEPRIMA ? 'mailto:' : `mailto:${d.email}`}>{d.email}</a></p>
+</div>
+
+<style>
+  .barra { position: fixed; inset: 0 0 auto; z-index: 50; view-transition-name: barra; }
+  .barra::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; border-bottom: 1px solid var(--rule); transform: translateY(-102%); transition: transform .45s var(--ease); }
+  .barra:global(.giu)::before { transform: none; }
+  .barra:has(.apri[aria-expanded='true'])::before { transform: translateY(-102%); }
+  .barra > .wrap { height: var(--nav); display: flex; align-items: center; gap: .6rem; }
+  .casa { display: flex; align-items: center; gap: .7rem; margin-right: auto; text-decoration: none; font-weight: 760; line-height: 1.08; letter-spacing: -.015em; }
+  .casa img { width: auto; height: 3.1rem; }
+  .voci { display: flex; margin-right: .6rem; }
+  .voci a { text-decoration: none; font-weight: 580; font-size: 1rem; padding: .7rem .65rem; background: linear-gradient(currentColor, currentColor) .65rem calc(100% - .5rem) / 0 2px no-repeat; transition: background-size .4s var(--ease); }
+  .voci a[aria-current] { background-size: calc(100% - 1.3rem) 2px; }
+  @media (hover: hover) { .voci a:hover { background-size: calc(100% - 1.3rem) 2px; } }
+  .btn { min-height: 2.75rem; padding: .4rem 1.2rem; white-space: nowrap; }
+  .tel { display: none; }
+
+  .apri { display: none; width: 2.9rem; height: 2.9rem; position: relative; margin-right: -.6rem; }
+  .apri i { position: absolute; left: .55rem; right: .55rem; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; background: currentColor; transition: transform .5s var(--ease); }
+  .apri i:nth-of-type(1) { transform: translateY(-4.5px); }
+  .apri i:nth-of-type(2) { transform: translateY(4.5px); }
+  .apri[aria-expanded='true'] i:nth-of-type(1) { transform: rotate(45deg); }
+  .apri[aria-expanded='true'] i:nth-of-type(2) { transform: rotate(-45deg); }
+
+  .menu { position: fixed; inset: 0; z-index: 40; padding: calc(var(--nav) + 2svh) 0 calc(1.25rem + var(--sotto)); display: flex; flex-direction: column; justify-content: space-between; overflow: auto; visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .5s var(--ease-io), visibility 0s .5s; }
+  .menu:global(.su) { visibility: visible; clip-path: inset(0); transition: clip-path .55s var(--ease-io); }
+  .menu nav a { display: block; text-decoration: none; font-size: clamp(1.7rem, min(9vw, 6svh), 3.4rem); padding: clamp(.3rem, 1svh, .75rem) 0; overflow: hidden; }
+  .menu nav a span { display: block; transform: translateY(120%); transition: transform .6s var(--ease) calc(.18s + var(--i) * .04s); }
+  .menu:global(.su) nav a span { transform: none; }
+  .menu nav a[aria-current] span { text-decoration: underline; text-decoration-thickness: 3px; }
+  .menu p { display: grid; font-weight: 640; margin-top: 1rem; }
+  .menu p a { text-decoration: none; padding: .4rem 0; justify-self: start; }
+
+  @media (max-width: 1180px) { .voci { display: none; } .apri { display: block; } }
+  @media (max-width: 560px) {
+    .cta { display: none; }
+    .tel { display: inline-flex; padding-inline: 1rem; font-size: 1rem; }
+    .casa { gap: .5rem; font-size: .9375rem; }
+    .casa img { height: 2.6rem; }
+  }
+</style>

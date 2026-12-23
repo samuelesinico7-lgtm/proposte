@@ -1,0 +1,35 @@
+---
+// Sezione di un cilindro visto dall'alto. Il consumo è ingrandito perché si veda.
+---
+<div class="misura" data-scena="misura">
+  <svg viewBox="0 0 640 400" role="img" aria-label="Cilindro visto dall'alto: da ovale e rigato diventa rotondo e poco più largo">
+    <defs><pattern id="ghisa" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" stroke="#12161b" stroke-width="1.7" /></pattern></defs>
+    <path class="blocco" d="M70 40H570V360H70Z" /><path class="tratti" d="M70 40H570V360H70Z" />
+    <circle cx="112" cy="82" r="11" class="foro" /><circle cx="528" cy="82" r="11" class="foro" /><circle cx="112" cy="318" r="11" class="foro" /><circle cx="528" cy="318" r="11" class="foro" />
+    <path class="buco" data-buco d="" />
+    <circle class="nuovo" cx="320" cy="200" r="138" />
+    <circle class="pistone" data-pist cx="320" cy="200" r="116" /><circle class="cava" cx="320" cy="200" r="58" />
+    <g data-mola><path class="giro" d="M320 200m0 0" /><circle class="utensile" r="22" /><circle r="5" class="perno" /></g>
+  </svg>
+  <div class="com">
+    <p class="stato" aria-live="polite"><b data-stato>Consumato</b><span data-spiega>Il foro è ovale e le fasce non toccano ovunque: di lì passano olio e gas.</span></p>
+    <label for="m-r">Dal cilindro consumato a quello rettificato</label>
+    <input id="m-r" type="range" min="0" max="100" value="0" data-cursore />
+    <p class="muted">Disegno indicativo: il consumo vero si misura in centesimi di millimetro.</p>
+  </div>
+</div>
+<style>
+  .misura { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 5vw, 5.5rem); align-items: center; margin-top: clamp(2.5rem, 5vw, 5rem); }
+  svg { width: 100%; }
+  .blocco { fill: var(--grigio); stroke: var(--nero); stroke-width: 3; } .tratti { fill: url(#ghisa); opacity: .22; }
+  .foro { fill: #fff; stroke: var(--nero); stroke-width: 2.5; } .buco { fill: #fff; stroke: var(--nero); stroke-width: 3; }
+  .nuovo { fill: none; stroke: var(--arancio); stroke-width: 2.5; stroke-dasharray: 7 7; }
+  .pistone { fill: #c9ced4; stroke: var(--nero); stroke-width: 3; } .cava { fill: none; stroke: var(--nero); stroke-width: 2; }
+  .utensile { fill: var(--arancio); stroke: var(--nero); stroke-width: 3; } .perno { fill: var(--nero); } .giro { display: none; }
+  .com { display: grid; gap: 1.1rem; } .stato { min-height: 9.5rem; display: grid; gap: .5rem; align-content: start; } .stato b { font-size: var(--t-l); line-height: 1.1; letter-spacing: -.02em; } .stato span { font-size: var(--t-lead); line-height: 1.48; }
+  label { font-weight: 640; }
+  input { appearance: none; width: 100%; height: 2.9rem; background: transparent; cursor: grab; touch-action: pan-y; }
+  input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--arancio) var(--k, 0%), var(--rule) var(--k, 0%)); } input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rule); } input::-moz-range-progress { height: 6px; background: var(--arancio); }
+  input::-webkit-slider-thumb { appearance: none; width: 2.5rem; height: 2.5rem; margin-top: calc(-1.25rem + 3px); border-radius: 50%; background: var(--nero); border: .55rem solid var(--arancio); } input::-moz-range-thumb { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--nero); border: .55rem solid var(--arancio); }
+  @media (max-width: 860px) { .misura { grid-template-columns: minmax(0, 1fr); } .stato { min-height: 0; } }
+</style>

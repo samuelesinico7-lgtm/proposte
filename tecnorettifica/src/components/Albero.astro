@@ -1,0 +1,32 @@
+---
+// Albero di trasmissione che cambia con le misure scritte dal cliente.
+import { u } from '../lib';
+---
+<div class="alb" data-scena="albero">
+  <svg viewBox="0 0 1200 420" role="img" aria-label="Disegno di un albero di trasmissione con le misure da rilevare">
+    <g data-disegno></g>
+  </svg>
+  <form data-form action={u('/contatti/')} novalidate>
+    <div class="campo"><label for="a-l">A. Lunghezza tra le flange, in mm</label><input id="a-l" name="l" type="number" inputmode="numeric" min="200" max="6000" step="10" value="1200" /></div>
+    <div class="campo"><label for="a-t">B. Diametro del tubo, in mm</label><input id="a-t" name="t" type="number" inputmode="numeric" min="30" max="250" step="1" value="90" /></div>
+    <div class="campo"><label for="a-f">C. Diametro della flangia, in mm</label><input id="a-f" name="f" type="number" inputmode="numeric" min="50" max="400" step="1" value="150" /></div>
+    <div class="campo"><label for="a-n">D. Fori della flangia</label><select id="a-n" name="n"><option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select></div>
+    <p class="esito" aria-live="polite" data-esito></p>
+    <a class="btn" data-manda href={u('/contatti/')}>Chiedi il preventivo per questo albero</a>
+  </form>
+</div>
+<style>
+  .alb { display: grid; gap: clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2rem, 4vw, 4rem); }
+  svg { width: 100%; overflow: visible; }
+  svg :global(.p) { fill: #fff; stroke: var(--nero); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  svg :global(.tubo) { fill: var(--nero); }
+  svg :global(.cr) { fill: var(--arancio); stroke: var(--nero); stroke-width: 3; }
+  svg :global(.q) { fill: none; stroke: var(--nero); stroke-width: 1.8; }
+  svg :global(.asse) { stroke: var(--nero); stroke-width: 1.4; stroke-dasharray: 22 7 4 7; opacity: .6; }
+  svg :global(text) { font: 700 27px var(--font); fill: var(--nero); }
+  form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem var(--gap); align-items: end; }
+  .esito { grid-column: span 2; font-weight: 580; align-self: center; }
+  .btn { grid-column: span 2; justify-self: end; }
+  @media (max-width: 1000px) { form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { form { grid-template-columns: minmax(0, 1fr); } .esito, .btn { grid-column: 1; justify-self: stretch; } svg { margin-block: 1rem; } svg :global(text) { font-size: 32px; } }
+</style>

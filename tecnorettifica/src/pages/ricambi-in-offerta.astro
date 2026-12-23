@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { ricambi } from '../data/ntr';
+---
+<Base titolo="Ricambi motore in offerta, Altavilla Vicentina | Nuova Tecnorettifica" descrizione="Motori e testate revisionate disponibili in officina ad Altavilla Vicentina (Vicenza): testata BMW 320d revisionata, motore Ruggerini bicilindrico. Prezzo su richiesta.">
+  <section class="testa arancio"><div class="wrap">
+    <h1 class="t-xxl" data-titolo>Ricambi motore in offerta ad Altavilla Vicentina</h1>
+    <p class="lead" data-sale>Sono pezzi singoli: prima di venire, chiamate per sapere se ci sono ancora.</p>
+  </div></section>
+  <div class="wrap">
+    {ricambi.map((r) => (
+      <article class="sez">
+        <figure><div class="fot"><Foto n={r.foto} alt={r.alt} sizes="(max-width: 860px) 100vw, 60vw" /></div></figure>
+        <div class="testo"><h2 class="t-l" data-titolo>{r.nome}</h2><p class="lead">{r.testo}</p><p><a class="btn" href={u(`/contatti/?lavoro=Ricambio&messaggio=${encodeURIComponent(`Mi interessa: ${r.nome}. È ancora disponibile? `)}`)}>Chiedi prezzo e disponibilità</a></p></div>
+      </article>
+    ))}
+    <article class="sez"><DaScattare cosa="ogni nuovo pezzo in vendita" come="Tre scatti: il pezzo intero, la targhetta o il codice leggibile, il punto più consumato. Fondo sgombro e niente flash." /><div class="testo"><h2 class="t-l">Il prossimo pezzo</h2><p class="lead">Qui si aggiungono i ricambi man mano che si liberano, con foto, codice e prezzo.</p></div></article>
+  </div>
+  <Invito titolo="Cercate un pezzo preciso?" testo="Scriveteci codice motore e ricambio: vi diciamo se ce l'abbiamo." q="?lavoro=Ricambio" />
+</Base>
+<style>
+  article { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem 5vw; align-items: center; } article + article { border-top: 2px solid var(--nero); }
+  .fot { aspect-ratio: 1.5; } @media (max-width: 860px) { article { grid-template-columns: minmax(0, 1fr); } }
+</style>

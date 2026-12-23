@@ -1,0 +1,62 @@
+---
+// Profili dei mezzi, in scala tra loro (circa 44 unità per metro). Il motore è il blocco arancione.
+interface Props { forma: string }
+const { forma } = Astro.props;
+const larghezza: Record<string, number> = { Auto: 200, Camion: 446, Trattore: 206, Escavatore: 372, Barca: 446, Locomotore: 580 };
+const w = larghezza[forma];
+---
+<svg class="mezzo" viewBox={`0 0 ${w} 204`} style={`--w:${w}`} aria-hidden="true">
+  {forma === 'Auto' && <Fragment>
+    <path d="M4 184V166Q5 157 15 155L45 150Q62 136 78 134H124Q138 135 154 150L184 155Q195 157 196 168V180Q196 186 190 186H10Q4 186 4 184Z" />
+    <path class="v" d="M56 150Q68 141 80 140H95V150ZM101 140H122Q132 141 143 150H101Z" />
+    <circle class="v" cx="42" cy="186" r="19" /><circle class="v" cx="158" cy="186" r="19" />
+    <circle cx="42" cy="186" r="15" /><circle cx="158" cy="186" r="15" /><circle class="v" cx="42" cy="186" r="6" /><circle class="v" cx="158" cy="186" r="6" />
+    <rect class="m" x="148" y="156" width="30" height="13" rx="2" />
+  </Fragment>}
+  {forma === 'Camion' && <Fragment>
+    <rect x="0" y="36" width="312" height="122" rx="3" /><rect x="0" y="162" width="440" height="13" />
+    <path d="M322 175V62Q322 48 336 48H394Q408 48 413 62L430 112Q434 122 434 134V175Z" />
+    <path class="v" d="M372 64H394Q399 64 401 69L415 108H372Z" /><rect class="v" x="336" y="64" width="26" height="44" rx="2" />
+    <circle class="v" cx="62" cy="180" r="27" /><circle class="v" cx="118" cy="180" r="27" /><circle class="v" cx="390" cy="180" r="27" />
+    <circle cx="62" cy="180" r="22" /><circle cx="118" cy="180" r="22" /><circle cx="390" cy="180" r="22" />
+    <circle class="v" cx="62" cy="180" r="9" /><circle class="v" cx="118" cy="180" r="9" /><circle class="v" cx="390" cy="180" r="9" />
+    <rect class="m" x="332" y="122" width="54" height="30" rx="2" />
+  </Fragment>}
+  {forma === 'Trattore' && <Fragment>
+    <path d="M84 104H176Q190 105 191 120V152H84Z" /><path d="M28 74H106V82H100L104 112V156H52L24 126L36 82H28Z" />
+    <path class="v" d="M44 84H92L95 114H62Q46 114 38 122Z" /><path d="M126 104V70H132V104Z" />
+    <circle class="v" cx="50" cy="160" r="47" /><circle cx="50" cy="160" r="42" /><circle class="v" cx="50" cy="160" r="20" /><circle cx="50" cy="160" r="8" />
+    <circle class="v" cx="170" cy="176" r="30" /><circle cx="170" cy="176" r="26" /><circle class="v" cx="170" cy="176" r="12" />
+    <rect class="m" x="118" y="114" width="56" height="26" rx="2" />
+  </Fragment>}
+  {forma === 'Escavatore' && <Fragment>
+    <path d="M24 164H196Q216 164 216 183T196 202H24Q4 202 4 183T24 164Z" /><path class="v" d="M26 174H194Q205 174 205 183T194 192H26Q15 192 15 183T26 174Z" />
+    <circle cx="28" cy="183" r="8" /><circle cx="70" cy="183" r="6" /><circle cx="110" cy="183" r="6" /><circle cx="150" cy="183" r="6" /><circle cx="192" cy="183" r="8" />
+    <rect x="80" y="150" width="62" height="14" /><path d="M8 96Q8 90 16 90H134V56Q134 48 142 48H182Q190 48 192 56L200 100V150H22Q8 150 8 136Z" />
+    <path class="v" d="M145 60H179L186 100H145Z" />
+    <path d="M176 128L190 134Q236 60 282 42L330 76L322 128L312 158L334 172Q356 168 362 140L346 132L352 74Q352 64 344 58L290 16Q282 12 274 16Q208 52 176 128Z" />
+    <rect class="m" x="26" y="104" width="68" height="32" rx="2" />
+  </Fragment>}
+  {forma === 'Barca' && <Fragment>
+    <path d="M2 122L330 116Q396 112 442 100Q424 160 354 178H34Q10 176 2 122Z" /><path d="M78 118L104 76H250L306 116Z" />
+    <path class="v" d="M112 86H160V108H96ZM168 86H246L274 108H168Z" /><path d="M150 76V40H156V76ZM120 62H214V68H120Z" />
+    <rect class="m" x="52" y="134" width="84" height="28" rx="2" />
+    <path class="a" d="M0 168Q18 160 37 168T74 168T111 168T148 168T185 168T222 168T259 168T296 168T333 168T370 168T407 168T446 168V204H0Z" />
+  </Fragment>}
+  {forma === 'Locomotore' && <Fragment>
+    <rect x="8" y="146" width="564" height="16" /><path d="M34 146V84Q34 76 42 76H338V146Z" /><path d="M328 146V46Q328 34 340 32H434Q446 34 446 46V146Z" /><path d="M436 92H540Q550 93 550 102V146H436Z" />
+    <rect class="v" x="342" y="54" width="38" height="36" rx="2" /><rect class="v" x="394" y="54" width="38" height="36" rx="2" />
+    <path class="v" d="M56 92H60V132H56ZM68 92H72V132H68ZM80 92H84V132H80ZM92 92H96V132H92Z" />
+    <path d="M0 140H8V160H0ZM572 140H580V160H572Z" /><rect x="66" y="162" width="126" height="12" /><rect x="388" y="162" width="126" height="12" />
+    <circle cx="90" cy="180" r="21" /><circle cx="168" cy="180" r="21" /><circle cx="412" cy="180" r="21" /><circle cx="490" cy="180" r="21" />
+    <circle class="v" cx="90" cy="180" r="8" /><circle class="v" cx="168" cy="180" r="8" /><circle class="v" cx="412" cy="180" r="8" /><circle class="v" cx="490" cy="180" r="8" />
+    <rect class="m" x="118" y="90" width="186" height="42" rx="2" />
+  </Fragment>}
+</svg>
+
+<style>
+  .mezzo { display: block; fill: var(--nero); overflow: visible; }
+  .v { fill: var(--sf, #fff); }
+  .m { fill: var(--arancio); }
+  .a { fill: #a9d3f5; opacity: .82; }
+</style>

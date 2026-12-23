@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Galleria lavori di rettifica, Altavilla Vicentina | Nuova Tecnorettifica" descrizione="Motori e testate lavorati da Nuova Tecnorettifica, rettifica motori ad Altavilla Vicentina, in provincia di Vicenza.">
+  <section class="testa arancio"><div class="wrap">
+    <h1 class="t-xxl" data-titolo>Rettifica motori ad Altavilla Vicentina: i nostri lavori</h1>
+    <p class="lead" data-sale>Un pezzo rettificato si riconosce a occhio: le superfici tornano pulite e regolari.</p>
+  </div></section>
+  <section class="sez"><div class="wrap gal">
+    <figure class="g1"><div class="fot"><Foto n="testata-bmw" alt="Testata BMW 320d revisionata, vista dal lato delle valvole" sizes="(max-width: 860px) 100vw, 60vw" /></div><figcaption>Testata BMW 320d revisionata.</figcaption></figure>
+    <DaScattare forma="alto" cosa="prima e dopo di un cilindro" come="Stesso cilindro, stessa posizione e stessa luce: uno scatto quando il blocco arriva, uno dopo la rettifica." />
+    <DaScattare cosa="la rettificatrice al lavoro" come="Macchina in funzione su un albero motore, con l'operatore di spalle o di profilo. Ripresa da due metri." />
+    <DaScattare cosa="il controllo con il micrometro" come="Le mani di chi misura un perno, da vicino. Il numero sullo strumento si deve leggere." />
+    <DaScattare cosa="un motore grande" come="Motore di camion o di trattore sul banco, con una persona accanto per capire la dimensione." />
+    <figure class="g2"><div class="fot"><Foto n="motore-ruggerini" alt="Motore Ruggerini a due cilindri appoggiato su un telo verde" sizes="(max-width: 860px) 100vw, 60vw" /></div><figcaption>Motore Ruggerini bicilindrico.</figcaption></figure>
+    <DaScattare forma="alto" cosa="la squadra davanti all'officina" come="Tutte le persone che lavorano qui, in abiti da lavoro, davanti all'ingresso di Via dei Laghi 28, con l'insegna visibile." />
+  </div></section>
+  <Invito />
+</Base>
+<style>
+  .gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .g1, .g2 { grid-column: span 2; } .fot { aspect-ratio: 1.5; }
+  @media (max-width: 860px) { .gal { grid-template-columns: minmax(0, 1fr); } .g1, .g2 { grid-column: auto; } }
+</style>

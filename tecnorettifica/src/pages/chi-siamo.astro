@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Chi siamo: officina di rettifica ad Altavilla Vicentina | Nuova Tecnorettifica" descrizione="Nuova Tecnorettifica nasce nel 2001 dall'unione di due società di rettifica e meccanica di precisione. Officina in Via dei Laghi 28, Altavilla Vicentina (Vicenza).">
+  <section class="testa arancio"><div class="wrap">
+    <h1 class="t-xxl" data-titolo>Nuova Tecnorettifica, meccanica di precisione ad Altavilla Vicentina</h1>
+  </div></section>
+
+  <section class="sez"><div class="wrap">
+    <p class="grande t-l man" data-parole>Rimettiamo a misura motori e alberi di trasmissione. È un lavoro che si fa con macchine precise e strumenti ancora più precisi, perché qui si ragiona in centesimi di millimetro.</p>
+  </div></section>
+
+  <section class="sez nero anni"><div class="wrap">
+    <div class="anno"><p class="grande" data-conta>2001</p><div class="testo" data-entra><h2 class="t-l">Due officine diventano una</h2><p class="lead">Due società già attive da anni nella rettifica e nella meccanica di precisione si uniscono.</p></div></div>
+    <div class="anno"><p class="grande" data-conta>2016</p><div class="testo" data-entra><h2 class="t-l">Nasce Nuova Tecnorettifica</h2><p class="lead">Nuove idee e nuovi progetti portano al nome di oggi. Continuano gli investimenti in macchinari e strumenti di misura.</p></div></div>
+  </div></section>
+
+  <section class="sez"><div class="wrap">
+    <h2 class="t-xl" data-titolo>Perché portarlo da noi</h2>
+    <ul class="perche" data-entra>
+      <li><h3>Motore e trasmissione, stesso indirizzo</h3><p>Rettifica, revisione completa e alberi di trasmissione nella stessa officina.</p></li>
+      <li><h3>Mezzi di ogni misura</h3><p>Dalle auto ai locomotori, passando per camion, trattori, macchine movimento terra e barche.</p></li>
+      <li><h3>Ricambi originali Unicardan</h3><p>Li montiamo sugli alberi di trasmissione che costruiamo e ripariamo.</p></li>
+      <li><h3>Lavorazioni delicate</h3><p>Usiamo tecnologie avanzate, in parte esclusive, per i componenti più complessi del motore.</p></li>
+    </ul>
+  </div></section>
+
+  <section class="sez grigio"><div class="wrap due">
+    <div class="testo"><h2 class="t-xl" data-titolo>L'officina</h2><dl data-entra><div><dt>Persone</dt><dd>[Numero di persone da confermare]</dd></div><div><dt>Macchinari</dt><dd>[Elenco delle macchine principali da confermare]</dd></div><div><dt>Certificazioni</dt><dd>[Da indicare solo se presenti]</dd></div><div><dt>Dove siamo</dt><dd>Via dei Laghi 28, nella zona industriale di Altavilla Vicentina.</dd></div></dl><p><a class="vai" href={u('/contatti/')}>Come raggiungerci</a></p></div>
+    <DaScattare forma="alto" cosa="l'interno dell'officina" come="Vista d'insieme dall'ingresso, con le macchine in ordine e la luce accesa. Ripresa ad altezza occhi, in orizzontale." />
+  </div></section>
+  <Invito />
+</Base>
+<style>
+  .man { max-width: 24em; line-height: 1.2; font-weight: 620; }
+  .anni .wrap { display: grid; gap: clamp(3.5rem, 7vw, 7rem); }
+  .anno { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem 5vw; align-items: end; }
+  .anno > p { font-size: clamp(5.5rem, 19vw, 20rem); line-height: .8; letter-spacing: -.05em; color: var(--arancio); font-variant-numeric: tabular-nums; }
+  .perche { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap); margin-top: clamp(2.5rem, 4vw, 4rem); }
+  .perche li { border-top: 2px solid var(--nero); padding: 1.4rem 0 2.6rem; display: grid; gap: .6rem; align-content: start; } .perche p { max-width: 34rem; }
+  dl div { padding: 1.1rem 0; border-top: 1.5px solid var(--rule); display: grid; grid-template-columns: 8.5rem 1fr; gap: .3rem 1rem; } dt { font-weight: 720; } dd { margin: 0; }
+  @media (max-width: 760px) { .anno, .perche, dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>
