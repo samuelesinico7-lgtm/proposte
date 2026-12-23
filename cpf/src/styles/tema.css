@@ -1,0 +1,28 @@
+@font-face { font-family: 'Schibsted Grotesk'; src: url('@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+
+/* Acciaio lavorato, nero d'officina e il verde del marchio. */
+:root:root {
+  --scuro: #161a1c;
+  --su-scuro: #fff;
+  --muted-scuro: #b4bdc1;
+  --acc: #0c7434;
+  --su-acc: #fff;
+  --acciaio: #ccd3d6;
+  --carta: #fff;
+  --chiaro: #e9edee;
+  --muted-base: #4c575c;
+  --font: 'Schibsted Grotesk', system-ui, sans-serif;
+  --titoli: 'Schibsted Grotesk', system-ui, sans-serif;
+  --w-titoli: 800;
+  --ls-titoli: -.04em;
+  --lh-titoli: .96;
+  --t-xxl: clamp(2.7rem, 6.9vw, 8.4rem);
+  --t-xl: clamp(2.2rem, 4.8vw, 5.6rem);
+  --t-l: clamp(1.45rem, 2.1vw, 2.3rem);
+  --r: .2rem;
+  --h-marchio: 2.5rem;
+}
+body { font-size: 1.125rem; }
+.acciaio { background: var(--acciaio); }
+.btn { --btn-bg: #0c7434; --btn-fg: #fff; }
+body:has(main > .scuro:first-child) .barra:not(.giu):not(:has(.apri[aria-expanded='true'])) { color: #fff; }

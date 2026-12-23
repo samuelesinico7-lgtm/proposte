@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { valvole, misure } from '../data/dati';
+import { destinatario } from '../posta';
+---
+<Base titolo="Contatti e preventivi, Altavilla Vicentina | C.P.F. Meccanica" descrizione="C.P.F. Meccanica, Via Vicenza 244/246, 36077 Altavilla Vicentina (Vicenza). Tel. 0444 341806, info@cpfmeccanica.com. Preventivi per corpi valvola a disegno.">
+  <section class="testa acciaio"><div class="wrap"><h1 class="t-xxl" data-titolo>Preventivo per corpi valvola</h1><p class="lead" data-sale=".15">Compilate i dati e allegate il disegno all'e-mail prima di inviarla.</p></div></section>
+  <section class="sez"><div class="wrap con">
+    <form data-scena="richiesta" data-email={destinatario} data-oggetto="Richiesta di preventivo, corpi valvola" novalidate>
+      <div class="r2"><div class="campo"><label for="f-l">Tipo di valvola</label><select id="f-l" name="lavoro" data-n="Tipo di valvola">{valvole.map(([n, i]) => <option value={n}>{n}, {i.toLowerCase()}</option>)}<option>Altro pezzo a disegno</option></select></div><div class="campo"><label for="f-p">Misura</label><select id="f-p" name="misura" data-n="Misura"><option>Da disegno</option>{misure.map(([p]) => <option>{p} pollici</option>)}</select></div></div>
+      <div class="campo"><label for="f-g">Materiale, quantità e consegna</label><textarea id="f-g" name="messaggio" required data-manca="Scrivete almeno il materiale e quanti pezzi."></textarea><p class="err"></p></div>
+      <Persona />
+    </form><Recapiti />
+  </div></section><Mappa />
+</Base>

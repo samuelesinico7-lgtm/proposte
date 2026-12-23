@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+const M: [string, string][] = [['Centri di lavoro CNC', 'Fresatura, foratura e sedi con un solo piazzamento.'], ['Torni verticali', 'Per i corpi più larghi e pesanti.'], ['Torni orizzontali', 'Per pezzi lunghi e diametri esterni.'], ['Alesatrice', 'Per fori profondi e assi allineati.'], ['Trapano a bandiera', 'Per le forature sui pezzi che non conviene spostare.'], ['Sollevamento', 'Mezzi da 5.000 a 30.000 kg.']];
+---
+<Base titolo="Officina e macchine utensili, Altavilla Vicentina | C.P.F." descrizione="6.000 m² con centri di lavoro CNC, torni verticali e orizzontali, alesatrice e sollevamento fino a 30.000 kg. C.P.F. Meccanica, Altavilla Vicentina (Vicenza).">
+  <section class="testa acciaio"><div class="wrap"><h1 class="t-xxl" data-titolo>Un'officina da 6.000 m² ad Altavilla</h1><p class="lead" data-sale=".15">Macchine e mezzi di sollevamento pensati per pezzi grandi.</p></div></section>
+  <section class="sez"><div class="wrap due"><figure class="st"><div class="fot"><Foto n="lavorazione" alt="Flangia in lavorazione, con i trucioli sul basamento rosso" sizes="(max-width: 860px) 100vw, 46vw" /></div></figure><dl data-entra>{M.map(([n, d]) => <div><dt class="t-l grande">{n}</dt><dd>{d}</dd></div>)}<div><dt class="t-l grande">Marche e corse</dt><dd>[Modelli, corse utili e peso massimo per macchina da confermare]</dd></div></dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><DaScattare cosa="l'officina intera" come="Dall'alto o da una scala, con il tornio verticale in primo piano e una persona accanto a un corpo grande." /><DaScattare cosa="il sollevamento" come="La gru che muove un corpo valvola, con l'operatore a distanza di sicurezza." /></div></section>
+  <Invito titolo="Il vostro pezzo ci sta?" testo="Mandateci ingombro e peso: vi diciamo su quale macchina può andare." />
+</Base>
+<style>dl { display: grid; } dl div { border-top: 1.5px solid var(--rule); padding: 1.2rem 0; } dd { margin: .3rem 0 0; } dt { letter-spacing: -.03em; } @media (min-width: 861px) { .st { position: sticky; top: 7rem; align-self: start; } }</style>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+const F: [string, string, string, string, string][] = [
+  ['mandrino', 'Tornitura verticale', 'Il pezzo sta appoggiato in piano e gira su se stesso. Il peso aiuta a tenerlo fermo, per questo è la scelta giusta per corpi grandi e pesanti.', 'Flange, facce di tenuta e fori principali.', 'Grande corpo valvola sulla tavola del tornio'],
+  ['flange', 'Tornitura orizzontale', 'Per i pezzi più allungati e per le parti che si lavorano meglio tra mandrino e contropunta.', 'Diametri esterni, collari e superfici di accoppiamento.', 'Flange lucide appena tornite'],
+  ['lavorazione', 'Alesatura', 'L’utensile gira e il pezzo resta fermo. Si raggiungono fori profondi e assi che devono restare allineati.', 'Sedi interne, fori passanti e facce opposte.', 'Corpo saldato con flangia in lavorazione sull’alesatrice, tra i trucioli'],
+  ['attrezzaggio', 'Centri di lavoro CNC', 'Più operazioni con lo stesso piazzamento, quindi meno spostamenti e meno errori.', 'Fresature, sedi e forature ripetute su più pezzi.', 'Dettaglio di una flangia fissata per la lavorazione'],
+  ['forgiato', 'Foratura', 'Con il trapano a bandiera si forano anche pezzi grandi: il braccio si sposta e il pezzo resta al suo posto.', 'Fori per i tiranti delle flange e filettature.', 'Flangia con la corona di fori per i tiranti'],
+];
+---
+<Base titolo="Tornitura, alesatura e CNC per valvole, Vicenza | C.P.F." descrizione="Tornitura verticale e orizzontale, alesatura, centri di lavoro CNC e foratura di corpi valvola. C.P.F. Meccanica, Altavilla Vicentina (Vicenza).">
+  <section class="testa acciaio"><div class="wrap"><h1 class="t-xxl" data-titolo>Lavorazioni meccaniche per valvole</h1><p class="lead" data-sale=".15">Partiamo dal vostro disegno e portiamo a misura ogni superficie che deve accoppiarsi, chiudere o sigillare.</p></div></section>
+  <section class="sez"><div class="wrap li">{F.map(([n, t, d, c, a]) => <article><figure><div class="fot"><Foto n={n} alt={a} sizes="(max-width: 760px) 100vw, 46vw" /></div></figure><div class="testo"><h2 class="t-xl" data-titolo>{t}</h2><p class="lead">{d}</p><p><b>Cosa si lavora.</b> {c}</p></div></article>)}</div></section>
+  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa ci serve per un preventivo</h2><ul data-entra><li><b>Il disegno,</b> in PDF o DWG, con tolleranze e rugosità.</li><li><b>Il materiale</b> e chi lo fornisce.</li><li><b>Lo stato del pezzo:</b> forgiato, fuso o saldato.</li><li><b>Quantità e data</b> di consegna.</li><li><b>Controlli e certificati</b> richiesti. [Strumenti e controlli disponibili da confermare]</li></ul></div></section>
+  <Invito />
+</Base>
+<style>.li { display: grid; gap: clamp(3rem, 8vw, 8rem); } article { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 6vw, 7rem); align-items: center; } article:nth-child(2) { grid-template-columns: .7fr 1fr; } article:nth-child(4) { grid-template-columns: 1.3fr 1fr; } b { font-weight: 750; } li { border-top: 1.5px solid var(--rule); padding: 1rem 0; } @media (min-width: 761px) { article:nth-child(even) figure { order: 1; } article:nth-child(2) { grid-template-columns: 1fr .75fr; } article:nth-child(4) { grid-template-columns: 1fr 1.25fr; } } @media (max-width: 760px) { article:nth-child(n) { grid-template-columns: minmax(0, 1fr); } }</style>

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Scala from '../components/Scala.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { marchi } from '../data/dati';
+---
+<Base titolo="C.P.F. Meccanica | Lavorazione corpi valvola, Vicenza" descrizione="C.P.F. lavora corpi valvola a disegno da 2 a 48 pollici ad Altavilla Vicentina (Vicenza): tornitura verticale, alesatura, CNC. Dal 1975. Chiedete un preventivo.">
+  <section class="ape acciaio"><div class="wrap">
+    <div class="tx"><h1 class="t-xxl" data-titolo>C.P.F. lavora corpi valvola a Vicenza</h1><div data-sale=".15"><p class="lead">Da 2 a 48 pollici, sul vostro disegno. Dal 1975.</p><div class="azioni"><a class="btn" href={u('/contatti/')}>Richiedi preventivo</a><a class="btn linea" href={u('/lavorazioni/')}>Le lavorazioni</a></div></div></div>
+    <Scala />
+  </div></section>
+
+  <section class="gz scuro"><div class="ft"><Foto n="montaggio" alt="Corpo valvola con la superficie grezza arrugginita e la flangia già lavorata" sizes="(max-width: 860px) 100vw, 50vw" /></div><div class="tt"><h2 class="t-xl" data-titolo>Arriva grezzo. Riparte pronto da montare.</h2><p class="lead" data-sale>Il pezzo forgiato, fuso o saldato entra ruvido. Torni, alesatrici e centri di lavoro portano a misura flange, sedi e fori.</p><p data-sale><a class="vai" href={u('/lavorazioni/')}>Come si lavora un corpo valvola</a></p></div></section>
+
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Pezzi che non si spostano a mano</h2><div class="nu" data-entra><p><b data-conta="30000">30.000</b> kg, la portata massima dei mezzi di sollevamento</p><p><b data-conta="6000">6.000</b> m² di officina</p><p><b>1975</b> l'anno in cui abbiamo iniziato</p></div></div>
+    <div class="wrap tri"><figure class="a"><div class="fot"><Foto n="mandrino" alt="Corpo valvola lucido appena lavorato, fissato con le catene sulla macchina" sizes="(max-width: 700px) 100vw, 58vw" /></div></figure><figure><div class="fot"><Foto n="fronte" alt="Flangia vista di fronte durante la lavorazione" sizes="(max-width: 700px) 100vw, 36vw" /></div></figure></div><p class="wrap"><a class="vai" href={u('/officina/')}>Le macchine dell'officina</a></p></section>
+
+  <section class="sez acciaio"><div class="wrap due"><h2 class="t-xl" data-titolo>Nove tipi di valvola, un solo fornitore</h2><div class="testo"><p class="lead" data-sale>Gate, globe, check, swing check, control, choke, top entry, trunnion e through conduit. Anche in materiali diversi.</p><div class="azioni"><a class="btn" href={u('/corpi-valvola/')}>Trovate il vostro</a></div></div></div></section>
+
+  <section class="sez"><div class="wrap"><h2 class="t-l grande">Marchi per cui abbiamo lavorato</h2><p class="mar grande" data-parole>{marchi.join(', ')}.</p><p class="muted">[Elenco del sito attuale: da aggiornare e autorizzare]</p></div></section>
+  <Invito />
+</Base>
+<style>
+  .ape { overflow: clip; } .ape > .wrap { display: grid; grid-template-columns: .95fr 1.05fr; gap: 0 3vw; height: calc(100svh - var(--sotto)); min-height: 34rem; } .tx { align-self: center; padding-top: var(--nav); display: grid; gap: 1.5rem; } .tx h1 { font-size: clamp(2.7rem, min(6.5vw, 13svh), 8.4rem); } .tx .azioni { margin-top: 1.4rem; } .ape :global(.sca) { padding-top: calc(var(--nav) + 1rem); min-height: 0; }
+  .gz { display: grid; grid-template-columns: 1fr 1fr; } .ft :global(img) { width: 100%; height: 100%; min-height: 34rem; max-height: 54rem; object-fit: cover; } .tt { padding: clamp(2.5rem, 6vw, 7rem) var(--gap, 2rem) clamp(2.5rem, 6vw, 7rem) clamp(1.5rem, 5vw, 6rem); display: grid; gap: 1.4rem; align-content: center; } .tt .lead { max-width: 32rem; }
+  .nu { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2rem; margin: clamp(2rem, 4vw, 4rem) 0; } .nu p { max-width: 17rem; } b { display: block; font-size: clamp(3rem, 6.6vw, 7.6rem); line-height: 1; letter-spacing: -.055em; font-weight: 800; } .tri { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--gap); align-items: end; margin-bottom: 2rem; } .tri .a :global(.fot) { aspect-ratio: 4 / 3; } .tri :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .mar { font-size: clamp(1.7rem, 3.7vw, 4.2rem); line-height: 1.12; letter-spacing: -.03em; font-weight: 700; margin: 1.4rem 0; }
+  @media (max-width: 860px) { .ape > .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-height: 33rem; } .tx { align-self: start; padding-top: calc(var(--nav) + .5rem); gap: .8rem; } .tx h1 { font-size: clamp(2.2rem, min(11.4vw, 6.9svh), 5.4rem); } .tx .azioni { margin-top: .8rem; } .ape :global(.sca) { padding-top: .8rem; } .gz { grid-template-columns: minmax(0, 1fr); } .ft :global(img) { min-height: 0; height: 100vw; } .nu { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; } .nu p { max-width: none; } .tri { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .tx .linea { display: none; } }
+</style>

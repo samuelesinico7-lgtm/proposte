@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { valvole } from '../data/dati';
+---
+<Base titolo="Corpi valvola gate, globe, check, trunnion, Vicenza | C.P.F." descrizione="Corpi valvola gate, globe, check, control, choke, top entry, trunnion e through conduit da 2 a 48 pollici. C.P.F., Altavilla Vicentina (Vicenza).">
+  <section class="testa scuro"><div class="wrap due"><div><h1 class="t-xxl" data-titolo>Corpi valvola da 2 a 48 pollici</h1><p class="lead" data-sale=".15">Per petrolio, gas, energia e impianti industriali. [Settori da confermare]</p></div><Foto n="sfera" alt="Corpo valvola fuso di forma sferica con flange lavorate" sizes="(max-width: 860px) 100vw, 42vw" subito /></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Scegliete il tipo</h2><ul data-entra>{valvole.map(([n, i, f, c]) => <li><a href={u(`/contatti/?lavoro=${encodeURIComponent(n)}`)}><h3 class="t-l grande">{n}</h3><p><b>{i}.</b> {f}</p><p><b>Nel corpo contano:</b> {c.charAt(0).toLowerCase() + c.slice(1)}</p><span class="vai">Chiedi un prezzo</span></a></li>)}</ul></div></section>
+  <section class="sez acciaio"><div class="wrap due ce"><figure><div class="fot"><Foto n="serie" alt="Una serie di corpi valvola uguali sui bancali" sizes="(max-width: 860px) 100vw, 46vw" /></div></figure><div class="testo"><h2 class="t-xl" data-titolo>Un pezzo grande o una serie</h2><p class="lead" data-sale>In officina passano sia corpi singoli da muovere con la gru sia serie di pezzi uguali su bancale.</p><p>[Materiali lavorati e lotto minimo da confermare]</p></div></div></section>
+  <Invito />
+</Base>
+<style>.testa .due, .ce { align-items: center; } ul { margin-top: clamp(1.5rem, 3vw, 3rem); } li { border-top: 2px solid var(--scuro); } a { display: grid; grid-template-columns: 1fr 1.35fr 1.35fr auto; gap: .5rem 2.2rem; padding: 1.5rem 0; text-decoration: none; align-items: start; transition: background-color .25s, padding .4s var(--ease); } h3 { letter-spacing: -.035em; } b { font-weight: 700; } @media (hover: hover) { a:hover { background: var(--acciaio); padding-inline: 1rem; } } @media (max-width: 1000px) { a { grid-template-columns: 1fr 1.6fr; } a > p:nth-of-type(2), a > .vai { grid-column: 2; justify-self: start; } } @media (max-width: 620px) { a { grid-template-columns: minmax(0, 1fr); } a > p:nth-of-type(2), a > .vai { grid-column: 1; } }</style>

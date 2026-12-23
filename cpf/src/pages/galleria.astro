@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+const G: [string, string][] = [['mandrino', 'Due diametri diversi, un solo corpo'], ['forgiato', 'Flangia lavorata su corpo verniciato'], ['flange', 'Coppia di flange tornite'], ['sfera', 'Corpo fuso con rinforzi'], ['telaio', 'Corpo saldato con nervature'], ['fronte', 'Pezzo fissato con le catene'], ['serie', 'Una serie pronta sui bancali'], ['attrezzaggio', 'Il fissaggio prima della lavorazione'], ['montaggio', 'Superficie grezza e superficie finita'], ['lavorazione', 'Trucioli ancora sul basamento']];
+---
+<Base titolo="Corpi valvola lavorati: le fotografie | C.P.F., Vicenza" descrizione="Fotografie di corpi valvola lavorati nell'officina C.P.F. di Altavilla Vicentina (Vicenza): flange, corpi fusi, saldati e forgiati.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Corpi valvola usciti dalla nostra officina</h1><p class="lead" data-sale=".15">Flange, corpi fusi, forgiati e saldati, fotografati in officina. [Tipo, misura e materiale di ogni pezzo da aggiungere]</p></div></section>
+  <section class="wrap gr">{G.map(([n, t]) => <figure><div class="fot"><Foto n={n} alt={t} sizes="(max-width: 640px) 100vw, 60vw" /></div><figcaption>{t}</figcaption></figure>)}</section>
+  <Invito />
+</Base>
+<style>.gr { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.4rem, 2.6vw, 3rem) var(--gap); padding-bottom: var(--sez); align-items: end; } figure { grid-column: span 5; } figure:nth-child(4n + 1) { grid-column: span 7; } figure:nth-child(4n) { grid-column: span 7; } @media (max-width: 640px) { figure:nth-child(n) { grid-column: 1 / -1; } }</style>
