@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import Scaffale from '../components/Scaffale.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { vini } from '../data/vini'; import { u } from '../lib';
+---
+<Base titolo="I vini: Vespaiolo, Torcolato, Groppello, Suam | Col Dovigo" descrizione="I dodici vini della cantina Col Dovigo di Breganze: spumanti Perlena, bianchi, rossi e il Torcolato, con uve e abbinamenti.">
+  <div class="pr"><Scaffale testa="h1" /></div>
+  <section class="sez"><div class="wrap ta"><div><h2 class="t-xl" data-titolo>A tavola, a Breganze</h2><p class="lead" data-sale>La cucina vicentina e questi vini si conoscono da secoli.</p></div><ul data-entra>{vini.filter((v) => v.tavola).map((v) => <li><a href={u(`/vini/#${v.id}`)}><b class="t-m">{v.tavola}</b><span>{v.n}</span></a></li>)}</ul></div></section>
+  <figure data-espandi><Foto n="tutte" alt="Le bottiglie della cantina in fila su una botte, con le colline dietro" /></figure><Invito t="Meglio nel bicchiere" />
+</Base>
+<style>.pr { background: var(--notte); } .pr :global(.scf) { padding-top: calc(var(--nav) + 2.5rem); } .ta { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2.5rem 6vw; } .ta .lead { margin-top: 1rem; } li a { display: grid; grid-template-columns: 1.6fr 1fr; gap: .25rem 2rem; align-items: baseline; padding: 1.25rem 0; border-top: 1px solid var(--rule); text-decoration: none; transition: color .3s, padding .5s var(--ease); } li b { font: 400 var(--t-m) / 1.2 var(--tit); } @media (hover: hover) { li a:hover { color: var(--blu); padding-left: 1rem; } } figure :global(img) { width: 100%; } @media (max-width: 860px) { .ta, li a { grid-template-columns: minmax(0, 1fr); } }</style>

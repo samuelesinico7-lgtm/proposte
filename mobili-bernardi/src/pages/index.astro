@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import Apertura from '../components/home/Apertura.astro'; import Pezzi from '../components/home/Pezzi.astro'; import Finiture from '../components/home/Finiture.astro'; import Reparti from '../components/home/Reparti.astro'; import { u } from '../lib';
+---
+<Base titolo="Mobili Bernardi Amedeo, tavoli e mobili in noce a Rosà" descrizione="Tavoli allungabili su misura, credenze, comò, librerie e sedie in noce massello. Produzione artigianale italiana, negozio a Rosà vicino a Bassano del Grappa dal 1971.">
+  <Apertura />
+  <Pezzi />
+  <section class="sto sez"><div class="wrap"><p class="t-l fr" data-parole>Il 15 febbraio 1971 Amedeo Bernardi apre la sua attività di mobili d'arte. Oggi nove tavoli su dieci li facciamo ancora su misura, e il noce resta il nostro legno.</p></div><figure data-espandi><div class="fo"><Foto n="negozio-4" alt="Il negozio di Rosà dopo la ristrutturazione del 2023, con tavoli in noce e sedie laccate" /></div></figure></section>
+  <Finiture />
+  <Reparti />
+  <section class="sez co"><div class="wrap"><h2 class="t-xl" data-titolo>Dal negozio a casa vostra</h2><div class="gr" data-entra><div><h3>In Veneto</h3><p>Trasporto e montaggio gratuiti, con i nostri mezzi.</p></div><div><h3>Nel Nord Italia</h3><p>Consegniamo direttamente anche in Lombardia, Piemonte, Friuli, Emilia-Romagna e Trentino.</p></div><div><h3>In tutta Italia</h3><p>Con trasportatori specializzati in mobili, mai con corrieri standard.</p></div><div><h3>In Europa</h3><p>Per Svizzera e Gran Bretagna seguiamo anche le pratiche doganali.</p></div></div><div class="azioni" data-sale><a class="btn btn-linea" href={u('/consegna/')}>Tempi, costi e pagamenti</a></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .sto { padding-bottom: 0; } .fr { font-family: var(--tit); line-height: 1.22; letter-spacing: -.015em; max-width: 24ch; margin-bottom: clamp(3rem, 7vw, 7rem); } @media (min-width: 861px) { .fr { font-size: clamp(2.5rem, 4.7vw, 5rem); margin-left: 12vw; } } .fo { height: min(100svh, 62vw); } @media (max-width: 860px) { .fo { height: 74svh; } } .fo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .gr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: clamp(2.5rem, 5vw, 5rem); } .gr div { padding: 1.5rem 1.5rem 1.5rem 0; border-top: 2px solid var(--noce); } .gr p { margin-top: .5rem; color: var(--muted); } @media (max-width: 1000px) { .gr { grid-template-columns: 1fr 1fr; } } @media (max-width: 560px) { .gr { grid-template-columns: 1fr; } .gr div { padding-block: 1.1rem; } }
+</style>

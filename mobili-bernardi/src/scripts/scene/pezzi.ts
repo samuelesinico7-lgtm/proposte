@@ -1,0 +1,13 @@
+// Il tavolo si apre in pezzi: ogni voce dell'elenco solleva la sua parte.
+import gsap from 'gsap';
+import type { Object3D } from 'three';
+import { Tavolo } from '../tavolo';
+import { trascina } from './tavola';
+const K = ['piano', 'allunghi', 'sponde', 'gambe'];
+export default function (el: HTMLElement) {
+  const cv = el.querySelector<HTMLCanvasElement>('canvas')!, bt = [...el.querySelectorAll<HTMLButtonElement>('[data-k]')], moto = document.documentElement.classList.contains('mosso'); let t: Tavolo | undefined; const o = { a: 0, piano: 0, allunghi: 0, sponde: 0, gambe: 0 };
+  const pos = () => { if (!t) return; const p = (t as unknown as { pz: Record<string, Object3D> }).pz; for (const [k, q] of Object.entries(p)) { const c = q.userData.casa as { x: number; y: number; z: number } | undefined; if (!c) continue; const sx = Math.sign(c.x), sz = Math.sign(c.z); if (k === 'piano') q.position.set(0, c.y + .34 * o.a + .10 * o.piano, 0); else if (k[0] === 'a') { const s = Number(k.slice(1)); q.visible = o.a > .02; q.position.set(s * (.36 + .30 * o.a + .16 * o.allunghi), c.y - .034 + .19 * o.a, 0); } else if (k[0] === 'g') q.position.set(c.x + sx * (.10 * o.a + .12 * o.gambe), c.y, c.z + sz * (.10 * o.a + .12 * o.gambe)); else if (k[0] === 'l' || k[0] === 'c') q.position.set(c.x, c.y + .02 * o.a, c.z + sz * (.05 * o.a + .13 * o.sponde) + (k[0] === 'c' ? .10 * o.a + .09 * o.sponde : 0)); else if (k[0] === 't') q.position.set(c.x + sx * (.05 * o.a + .13 * o.sponde), c.y + .02 * o.a, c.z); } t.chiedi(); };
+  const va = (k: string, d = .8) => { bt.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === k))); gsap.to(o, { a: 1, ...Object.fromEntries(K.map((x) => [x, x === k ? 1 : 0])), duration: moto ? d : 0, ease: 'power3.inOut', onUpdate: pos, onComplete: pos, overwrite: true }); };
+  bt.forEach((b) => b.addEventListener('click', () => { gira = false; va(b.dataset.k!); })); let gira = moto, i = 0;
+  new IntersectionObserver(async (e, ob) => { if (!e.some((x) => x.isIntersecting)) return; ob.disconnect(); const k = new Tavolo(cv, { l: 1.2, p: 1.2, g: 'sciabola', piano: 'medio', base: 'medio', ap: 0, ant: 0, cass: 1, piatti: false }); k.giro = -.6; k.alto = .34; k.margine = 1.62; (cv as HTMLCanvasElement & { tavolo?: Tavolo }).tavolo = k; await k.pronto(); t = k; trascina(cv, k); new IntersectionObserver((v, q) => { if (!v.some((x) => x.isIntersecting)) return; q.disconnect(); va('piano', 1.5); if (moto) setInterval(() => { if (gira && !document.hidden) va(K[(i = (i + 1) % 4)]); }, 4200); }, { threshold: .45 }).observe(cv); }, { rootMargin: '300px' }).observe(cv);
+}

@@ -1,0 +1,23 @@
+---
+import '../styles/global.css'; import font from '@fontsource/young-serif/files/young-serif-latin-400-normal.woff2?url'; import testo from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import Barra from '../components/Barra.astro'; import Piede from '../components/Piede.astro'; import { u } from '../lib'; import { ANTEPRIMA } from '../ambiente'; import { ditta as m } from '../data/bernardi';
+interface Props { titolo: string; descrizione: string; noindex?: boolean; img?: string }
+const { titolo, descrizione, noindex, img } = Astro.props; const url = new URL(Astro.url.pathname, Astro.site).href;
+const org = { '@context': 'https://schema.org', '@type': 'FurnitureStore', name: m.nome, telephone: m.telUrl, email: m.email, foundingDate: '1971-02-15', address: { '@type': 'PostalAddress', streetAddress: m.via, postalCode: m.cap, addressLocality: m.citta, addressRegion: 'VI', addressCountry: 'IT' }, openingHours: ['Mo-Fr 08:30-12:00', 'Mo-Fr 14:30-19:30', 'Sa 08:30-12:00', 'Sa 15:00-19:00', 'Su 15:00-19:00'] };
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{ANTEPRIMA ? `Proposta | ${titolo}` : titolo}</title><meta name="description" content={descrizione} />
+    {ANTEPRIMA || noindex ? <meta name="robots" content="noindex,nofollow" /> : <><link rel="canonical" href={url} /><meta property="og:title" content={titolo} /><meta property="og:description" content={descrizione} /><meta property="og:image" content={new URL(img ?? u('/img/og.jpg'), Astro.site).href} /><script is:inline type="application/ld+json" set:html={JSON.stringify(org)} /></>}
+    <meta name="theme-color" content="#dbe5e6" /><link rel="icon" href={u('/icona.svg')} type="image/svg+xml" /><link rel="preload" href={font} as="font" type="font/woff2" crossorigin /><link rel="preload" href={testo} as="font" type="font/woff2" crossorigin />
+    <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mosso');setTimeout(function(){if(!window.__moto)document.documentElement.classList.remove('mosso')},4000)</script>
+  </head>
+  <body class:list={{ anteprima: ANTEPRIMA }} style={`--c-scuro:url(${u('/img/campione-scuro.webp')});--c-nat:url(${u('/img/campione-naturale.webp')})`}>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <Barra /><main id="contenuto" tabindex="-1"><slot /></main><Piede />
+    {ANTEPRIMA && <p class="avviso">Proposta grafica, non è il sito ufficiale di Mobili Bernardi</p>}
+    <script>import '../scripts/moto';</script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro'; import { ANTEPRIMA } from '../ambiente'; import { ditta as m, mappa } from '../data/bernardi'; import { u } from '../lib';
+---
+<Base titolo="Preventivo e contatti | Mobili Bernardi Amedeo" descrizione="Mandate a Mobili Bernardi la lista dei mobili che vi interessano: preventivo gratuito e senza impegno, per e-mail, WhatsApp o telefono.">
+  <section class="testa"><div class="wrap"><h1 class="t-xl" data-titolo>Chiedete il preventivo</h1><p class="lead" data-sale>È senza impegno. Diteci quali mobili e dove abitate, così calcoliamo anche il trasporto.</p></div></section>
+  <section class="chiaro sez"><div class="wrap gr">
+    <form data-scena="contatti" data-email={ANTEPRIMA ? '' : m.email} novalidate>
+      <div class="li"><h2 class="t-m">La vostra lista</h2><ul data-lista-ul></ul><p class="muted" data-vuota>È vuota. Aggiungete i mobili dal <a href={u('/catalogo/')}>catalogo</a> o <a href={u('/su-misura/')}>disegnate un tavolo</a>. Oppure scriveteci qui sotto cosa cercate.</p></div>
+      <div class="due"><label>Nome <input name="nome" autocomplete="name" required /></label><label>Telefono <input name="tel" type="tel" autocomplete="tel" inputmode="tel" /></label></div>
+      <label>Città o indirizzo di consegna <input name="dove" autocomplete="address-level2" /></label>
+      <label>Messaggio <textarea name="msg" rows="5"></textarea></label>
+      <p class="er" data-er role="alert" hidden></p>
+      <div class="azioni"><button class="btn" type="submit" name="via" value="mail">Prepara l'e-mail</button><button class="btn btn-linea" type="submit" name="via" value="copia">Copia il testo</button></div>
+      <p class="muted no" data-ok aria-live="polite">Si apre la vostra posta con il testo già scritto: controllate e inviate voi.</p>
+    </form>
+    <div class="co"><p><b>Telefono</b><a href={`tel:${m.telUrl}`}>{m.tel}</a></p><p><b>WhatsApp, solo messaggi</b><a href={m.wa} target="_blank" rel="noopener">{m.tel}</a></p><p><b>E-mail</b><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a></p><p><b>Negozio</b><a href={mappa} target="_blank" rel="noopener">{m.via}, {m.citta}</a></p></div>
+  </div></section>
+</Base>
+<style>
+  .gr { display: grid; grid-template-columns: 1.7fr 1fr; gap: 3rem 7vw; align-items: start; } form { display: grid; gap: 1.35rem; } label { display: grid; gap: .45rem; font-weight: 600; } input, textarea { width: 100%; min-height: 3.25rem; padding: .8rem 1rem; font-weight: 450; background: #fff; border: 1.5px solid color-mix(in srgb, var(--noce) 55%, transparent); border-radius: 3px; -webkit-appearance: none; appearance: none; } input[aria-invalid='true'] { border-color: #a3200f; } textarea { resize: vertical; } .due { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; } .azioni { margin: 0; } .er { color: #a3200f; font-weight: 600; } .no { font-size: .9375rem; }
+  .li { background: var(--gesso); padding: 1.5rem; border-radius: 3px; } .li p { margin-top: .5rem; } ul :global(li) { display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: .7rem 0; border-top: 1px solid var(--rule); } ul:not(:empty) { margin-top: 1rem; } ul :global(li b) { font-weight: 600; } ul :global(li button) { text-decoration: underline; text-underline-offset: .2em; padding: .5rem 0; flex: none; }
+  .co { display: grid; gap: 1.75rem; } .co p { display: grid; } .co b { font-weight: 450; color: var(--muted); } .co a { font: 400 clamp(1.125rem, 1.7vw, 1.625rem) / 1.35 var(--tit); text-decoration: none; padding: .2rem 0; overflow-wrap: anywhere; } .co a:hover { text-decoration: underline; } @media (max-width: 860px) { .gr, .due { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,6 @@
+---
+import { u } from '../lib'; import { ditta as m } from '../data/bernardi'; import Foto from './Foto.astro';
+interface Props { t?: string } const { t = 'Passate a toccarlo con mano' } = Astro.props;
+---
+<section class="inv azz sez"><div class="wrap"><div><h2 class="t-xl" data-titolo>{t}</h2><p class="lead" data-sale>Più di mille metri quadrati di esposizione in due negozi a Rosà, aperti anche la domenica pomeriggio.</p><div class="azioni" data-sale><a class="btn" href={u('/contatti/')}>Chiedete un preventivo</a><a class="btn btn-linea" href={`tel:${m.telUrl}`}>{m.tel}</a></div></div><figure><div class="fot"><Foto n="negozio-2" alt="Tavolo in noce con sedie nel negozio di Rosà" sizes="(max-width: 860px) 90vw, 45vw" /></div></figure></div></section>
+<style>.wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 7rem); align-items: center; } .lead { margin-top: 1.4rem; max-width: 30rem; } .fot { aspect-ratio: 5/4; } @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } }</style>

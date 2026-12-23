@@ -1,0 +1,5 @@
+---
+import { u } from '../lib'; import { ditta as m } from '../data/vini'; interface Props { t?: string } const { t = 'Venite ad assaggiare' } = Astro.props;
+---
+<section class="ambra sez inv"><div class="wrap"><h2 class="t-xxl" data-titolo>{t}</h2><div class="g"><p class="lead" data-sale>Vi accompagniamo in vigna, poi nella bottaia, e finiamo con i bicchieri in mano. Su prenotazione, in italiano o in inglese.</p><div class="azioni" data-sale=".1"><a class="btn" href={u('/visite/')}>Prenota una visita</a><a class="btn btn-linea" href={`tel:${m.telUrl}`}>{m.tel}</a></div></div></div></section>
+<style>h2 { max-width: 10ch; } .g { display: grid; grid-template-columns: 1fr auto; gap: 2rem 5vw; align-items: end; margin-top: clamp(2rem, 4vw, 4rem); } .lead { max-width: 34rem; } .azioni { margin: 0; } @media (max-width: 860px) { .g { grid-template-columns: minmax(0, 1fr); } }</style>

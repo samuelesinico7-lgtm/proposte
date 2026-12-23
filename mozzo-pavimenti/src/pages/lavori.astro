@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { lavori } from '../data/mozzo'; import misure from '../data/misure.json'; import { u, foto } from '../lib';
+const g = [['tutti', 'Tutti'], ['interni', 'Interni'], ['decori', 'Decori'], ['esterni', 'Esterni']]; const m = misure as Record<string, { w: number; h: number }>;
+---
+<Base titolo="Lavori: pavimenti, decori ed esterni | Mozzo Pavimenti alla Veneziana" descrizione="Trenta lavori fotografati: saloni, cucine, chiese, rose dei venti, bordi a volute, rampe e portici in ciottoli e opera incerta.">
+  <section class="testa"><div class="wrap"><h1 class="t-xl" data-titolo>Ogni pavimento esiste una volta sola</h1><p class="lead" data-sale>Miscele originali, colori esclusivi e decori su misura. Toccate una fotografia per vederla grande.</p></div></section>
+  <section class="gal" data-scena="galleria"><div class="wrap">
+    <div class="filtri" role="group" aria-label="Filtra i lavori">{g.map(([i, n], k) => <button type="button" data-filtro={i} aria-pressed={k ? 'false' : 'true'}>{n}</button>)}</div>
+    <ul class="muro">{lavori.map((x, i) => <li data-g={x.g} style={`--r:${(m[x.n].w / m[x.n].h).toFixed(3)}`}><button type="button" data-apri={i} data-grande={foto(x.n).src} aria-label={`Ingrandisci: ${x.t}`}><span class="fot"><Foto n={x.n} alt={x.alt} sizes="(max-width: 700px) 50vw, 34vw" /></span><span class="n">{x.t}</span></button></li>)}</ul></div>
+    <dialog aria-label="Fotografia ingrandita"><img alt="" /><p></p><div class="com"><button type="button" data-p>Precedente</button><button type="button" data-s>Successiva</button><button type="button" data-c>Chiudi</button></div></dialog>
+  </section>
+  <section class="sez marmo poi"><div class="wrap"><h2 class="t-l" data-titolo>Vi piace un bordo, ma in un altro colore?</h2><a class="btn" href={u('/simulatore/')} data-sale>Provatelo nel simulatore</a></div></section>
+  <Invito />
+</Base>
+<style>
+  .gal { padding-bottom: var(--sez); } .filtri { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; } .filtri button { min-height: 3rem; padding: 0 1.25rem; font-weight: 680; box-shadow: inset 0 0 0 1.5px var(--rule); transition: background-color .3s, color .3s; } .filtri button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .muro { display: flex; flex-wrap: wrap; gap: var(--gap); } .muro::after { content: ''; flex: 100 1 0; } li { flex: calc(var(--r) * 100) 1 calc(var(--r) * 21rem); min-width: 0; } li button { display: block; width: 100%; text-align: left; } .muro .fot { display: block; aspect-ratio: var(--r); } .fot :global(img) { transition: transform 1.1s var(--ease); } .n { display: block; margin-top: .6rem; font-weight: 620; line-height: 1.3; } @media (hover: hover) { li button:hover :global(img) { transform: scale(1.045); } }
+  dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: clamp(1rem, 3vw, 2.5rem); background: var(--ink); color: #fff; } dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 1rem; justify-items: center; } dialog img { width: 100%; height: 100%; object-fit: contain; } dialog p { font-weight: 620; font-size: 1.125rem; } .com { display: flex; gap: .5rem; } .com button { min-height: 3rem; padding: 0 1.1rem; font-weight: 660; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .5); }
+  .poi .wrap { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: end; } .poi h2 { max-width: 16ch; }
+  @media (max-width: 700px) { li { flex-basis: calc(var(--r) * 10.5rem); } .n { font-size: .9375rem; } dialog { padding-bottom: 3rem; } }
+</style>

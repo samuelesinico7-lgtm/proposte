@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import { foto, u } from '../lib'; import Quando from '../components/Quando.astro'; const f = foto('villa');
+const l = [['50 m', 'Museo della Guerra', 'È in centro a Canove, a due passi dalla villa. Anche trincee e percorsi storici si raggiungono in poco tempo.'], ['3 km', 'Asiago a piedi', 'La Strada del Trenino parte dall’hotel. È la pedonale più bella dell’Altopiano e arriva in centro, tra negozi e locali.'], ['Sull’Altopiano', 'Neve e sentieri', 'Sci alpino, sci da fondo e ciaspolate. Quando la neve va via, tanto sport all’aria aperta.'], ['In giornata', 'Venezia e le Ville Venete', 'Anche la Pedemontana è comoda: si parte la mattina e si torna per cena.']];
+---
+<Base titolo="Dintorni: Asiago, Strada del Trenino, neve | Villa Ciardi" descrizione="Cosa fare vicino a Villa Ciardi: Museo della Guerra a 50 metri, Strada del Trenino fino ad Asiago, sci e ciaspole, Ville Venete e Venezia in giornata.">
+  <section class="top apre scuro bosco"><div class="im" data-par="5"><img src={f.src} srcset={f.srcset} sizes="150vw" width={f.w} height={f.h} alt="I prati e i boschi dell'Altopiano visti da Villa Ciardi" fetchpriority="high" /></div><div class="wrap"><h1 class="t-xxl">Fuori c’è l’Altopiano</h1></div></section>
+  <section class="sez"><div class="wrap"><ul class="dist">{l.map(([d, n, t]) => <li><p class="d" data-titolo>{d}</p><div data-sale><h2>{n}</h2><p class="lead">{t}</p></div></li>)}</ul></div></section>
+  <section class="ten prato sez"><div class="wrap"><h2 class="t-xl" data-titolo>O restate qui</h2><p class="lead" data-sale>C’è il campo da tennis, il giardino, la terrazza. E la <a href={u('/spa/')}>spa</a>, se piove.</p></div></section>
+  <Quando />
+</Base>
+<style>
+  .top { position: relative; height: 92svh; min-height: 32rem; display: grid; align-items: end; overflow: hidden; } .im { position: absolute; inset: 0; } .im img { position: absolute; width: 165%; max-width: none; height: 165%; left: 0; top: 0; object-fit: cover; object-position: 0 0; } .top::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(18 28 21 / .5), transparent 26%), linear-gradient(0deg, rgb(18 28 21 / .8), transparent 60%); } .top .wrap { position: relative; z-index: 1; padding-bottom: clamp(2rem, 4vw, 4rem); }
+  .dist li { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem clamp(2rem, 5vw, 6rem); align-items: baseline; padding: clamp(1.75rem, 3.5vw, 3.5rem) 0; border-top: 1px solid var(--rule); } .d { font: 400 var(--t-xl) / 1.02 var(--tit); letter-spacing: -.02em; color: var(--vino); } .dist h2 { font-size: var(--t-m); line-height: 1.2; } .dist .lead { margin-top: .75rem; max-width: 34rem; } .ten .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: end; } @media (max-width: 860px) { .dist li, .ten .wrap { grid-template-columns: 1fr; } }
+</style>

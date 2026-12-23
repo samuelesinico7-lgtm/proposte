@@ -1,0 +1,6 @@
+---
+// Una fila di prodotti sul nastro: scorre da sola e accelera con lo scroll.
+import Dolce from './Dolce.astro'; interface Props { d: string[]; class?: string } const { d, class: c } = Astro.props;
+---
+<div class:list={['nas', c]} data-scena="nastro" aria-hidden="true"><div class="fila" data-fila>{[0, 1].map(() => <div class="gr">{d.map((n) => <span><Dolce n={n} subito /></span>)}</div>)}</div><i class="maglie" data-maglie></i></div>
+<style>.nas { overflow: hidden; position: relative; } .fila { display: flex; width: max-content; position: relative; z-index: 1; will-change: transform; } .gr { display: flex; } .gr span { width: clamp(9rem, 17vw, 19rem); height: clamp(7.5rem, 13.5vw, 15rem); display: grid; place-items: end center; padding: 0 9%; } .gr img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; margin-bottom: -.75rem; } .maglie { display: block; height: clamp(1.75rem, 3vw, 3rem); }</style>

@@ -1,0 +1,10 @@
+---
+import { u } from '../lib'; import { mozzo as m } from '../data/mozzo'; import Foto from './Foto.astro';
+---
+<section class="inv scuro"><div class="fondo" data-apre data-par="7"><Foto n="campionario" alt="Il campionario di Mozzo: decine di lastre di terrazzo in colori e grane diverse" /></div>
+  <div class="wrap"><h2 class="t-xl" data-titolo>Toccate i campioni</h2><div data-sale><p class="lead">Il campionario si visita in {m.via} a {m.citta}, su appuntamento. Sopralluogo e preventivo sono gratuiti.</p><div class="azioni"><a class="btn" href={u('/contatti/')}>Chiedete un sopralluogo</a><a class="btn btn-linea" href={`tel:${m.telUrl}`}>{m.tel}</a></div></div></div>
+</section>
+<style>
+  .inv { --bg: #1f1b19; position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; } .fondo { position: absolute; inset: 0; } .fondo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; } .fondo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(31 27 25 / .95) 8%, rgb(31 27 25 / .74) 46%, rgb(31 27 25 / .1) 80%); }
+  .inv .wrap { position: relative; padding-block: 8rem clamp(3rem, 6vw, 6rem); } .lead { max-width: 34rem; margin-top: 1.5rem; }
+</style>

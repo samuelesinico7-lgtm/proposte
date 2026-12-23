@@ -1,0 +1,17 @@
+---
+import { u } from '../lib'; interface Props { h?: 'h1' | 'h2'; completo?: boolean } const { h: H = 'h2', completo } = Astro.props;
+---
+<section class="let cielo sez" class:list={{ prima: H === 'h1' }} data-scena="letto" data-vai={u('/contatti/')}><div class="wrap">
+  <div class="su"><H class="t-xl">Chi dorme con voi?</H><p class="lead">Aggiungete chi viene: gli sconti sono quelli del nostro listino, in camera con due adulti.</p></div>
+  <div class="due"><svg viewBox="0 0 900 520" data-disegno role="img" aria-label="Disegno: chi dorme nella vostra camera"></svg>
+    <div class="com"><p class="esito" data-esito aria-live="polite"></p><ul data-chi></ul>
+      <div class="agg" role="group" aria-label="Aggiungete una persona"><button type="button" data-piu="0">Fino a 2 anni</button><button type="button" data-piu="1">3–6 anni</button><button type="button" data-piu="2">7–12 anni</button><button type="button" data-piu="3">Un altro adulto</button><button type="button" data-cane aria-pressed="false">Il cane</button></div>
+      <p class="nt" data-nota></p><a class="btn" data-chiedi href={u('/contatti/')}>Chiedete il prezzo</a>{!completo && <a class="tutti" href={u('/prezzi/')}>Tutti gli sconti e i supplementi</a>}</div></div>
+</div></section>
+<style>
+  .let.prima { padding-top: calc(var(--nav) + 3rem); } .su { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem 3rem; align-items: end; } .due { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(2rem, 4vw, 5rem); align-items: center; margin-top: clamp(1.5rem, 3vw, 3rem); } svg { width: 100%; overflow: visible; }
+  .esito { font: 700 var(--t-l) / 1.02 var(--tit); letter-spacing: -.03em; min-height: 2.05em; } [data-chi] { margin: 1.25rem 0; display: grid; gap: .4rem; } [data-chi] :global(li) { display: flex; align-items: center; gap: .75rem; min-height: 3rem; padding: .3rem .5rem .3rem 1.1rem; background: #fff; border-radius: 1.5rem; font-weight: 600; } [data-chi] :global(b) { margin-left: auto; font-weight: 750; padding-right: .6rem; } [data-chi] :global(button) { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--oliva); color: #fff; font-size: 1.25rem; line-height: 1; }
+  .agg { display: flex; flex-wrap: wrap; gap: .5rem; } .agg button { min-height: 3rem; padding: .4rem 1.15rem; border-radius: 1.5rem; background: var(--oliva); color: #fff; font-weight: 650; transition: transform .4s var(--molla), background-color .25s; } .agg button:active { transform: scale(.93); } .agg button::before { content: '+ '; } .agg button:disabled { background: #6f8791; cursor: default; } .agg [aria-pressed='true'] { background: var(--sole); color: var(--ink); } .agg [aria-pressed='true']::before { content: '✓ '; }
+  .nt { margin: 1.1rem 0 1.4rem; min-height: 3.1em; color: var(--muted); font-weight: 550; } .tutti { display: block; margin-top: 1rem; font-weight: 700; padding: .4rem 0; }
+  @media (max-width: 860px) { .su, .due { grid-template-columns: 1fr; } .due { gap: 1.25rem; } .btn { width: 100%; } }
+</style>

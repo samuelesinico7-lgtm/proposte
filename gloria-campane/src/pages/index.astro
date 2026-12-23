@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro'; import Torre from '../components/home/Torre.astro'; import Accorda from '../components/home/Accorda.astro'; import Bucarest from '../components/home/Bucarest.astro'; import Elenco from '../components/home/Elenco.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib'; import { referenze } from '../data/gloria';
+---
+<Base titolo="Gloria Campane, Vicenza | Campane, orologi da torre, riparazioni" descrizione="Installazione, automazione, accordatura e riparazione di campane, orologi da torre e protezione dei campanili. Gloria Srl, Vicenza.">
+  <Torre /><Accorda /><Elenco /><Bucarest />
+  <section class="scuro sez rip"><div class="wrap"><h2 class="t-xl" data-titolo>Campane che erano rotte</h2><ol data-entra>{referenze.riparate.map(([a, l]) => <li><b data-conta>{a}</b><span>{l}</span></li>)}</ol></div></section>
+  <section class="fl"><figure data-espandi><Foto n="seppia" alt="Una campana antica con iscrizioni in rilievo" /></figure><div class="wrap"><p class="t-l" data-parole>«I primi ricordi che ho d'infanzia sono di me alla finestra che guardo la campana che suona alle ore 12.»</p><p class="lead">Flavio Zambotto, fondatore. Ha iniziato a suonare a sei anni. <a href={u('/storia/')}>La sua storia</a></p></div></section>
+  <Invito />
+</Base>
+<style>
+  .fl a { display: inline-block; padding: .3rem 0; } .rip ol { margin-top: clamp(2.5rem, 5vw, 5rem); } .rip li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; border-top: 1px solid var(--rule); padding: .6rem 0; } .rip b { font: 400 clamp(3.5rem, 10vw, 10rem) / 1 var(--tit); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .rip span { font: 400 var(--t-m) / 1.2 var(--tit); }
+  .fl figure :global(img) { width: 100%; height: min(90svh, 62vw); object-fit: cover; } .fl .wrap { padding-block: clamp(3rem, 6vw, 6rem) var(--sez); display: grid; gap: 2rem; } .fl .t-l { font-family: var(--tit); line-height: 1.2; max-width: 24ch; } @media (max-width: 860px) { .fl figure :global(img) { height: 78vw; } }
+</style>

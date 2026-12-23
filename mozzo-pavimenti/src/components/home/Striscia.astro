@@ -1,0 +1,11 @@
+---
+import { u } from '../../lib'; import Foto from '../Foto.astro'; import { lavori } from '../../data/mozzo';
+const l = ['salone-1', 'cucina-fascia', 'fiore', 'terrazzo-1', 'bagno', 'volute', 'fioriera', 'chiesa'].map((n) => lavori.find((x) => x.n === n)!);
+---
+<section class="sez marmo str"><div class="wrap cima"><h2 class="t-l" data-titolo>Case, ville, chiese</h2><a class="link" href={u('/lavori/')}>Tutti i lavori</a></div>
+  <ul class="nastro" data-scena="nastro" tabindex="0" aria-label="Lavori realizzati, scorribile in orizzontale">{l.map((x, i) => <li><figure><div class="fot"><Foto n={x.n} alt={x.alt} sizes="(max-width: 700px) 78vw, 40vw" /></div><figcaption>{x.t}</figcaption></figure></li>)}</ul>
+</section>
+<style>
+  .cima { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: clamp(1.75rem, 3.5vw, 3.5rem); } .nastro { display: flex; gap: var(--gap); overflow-x: auto; padding: 0 var(--pad) .5rem; scroll-snap-type: x proximity; scrollbar-width: none; cursor: grab; } .nastro::-webkit-scrollbar { display: none; } .nastro:global(.presa) { cursor: grabbing; scroll-snap-type: none; }
+  li { flex: none; scroll-snap-align: center; } li .fot { height: clamp(20rem, 46vw, 38rem); aspect-ratio: 4 / 3; } li:nth-child(3n) .fot { aspect-ratio: 1; } li:nth-child(3n+1) .fot { aspect-ratio: 4 / 5; } @media (max-width: 700px) { li .fot, li:nth-child(n) .fot { width: 78vw; height: auto; aspect-ratio: 4 / 5; } }
+</style>

@@ -1,0 +1,5 @@
+---
+import { u } from '../lib'; import { marmi } from '../pavimento/materiali';
+const { nome, titolo } = Astro.props;
+---
+<fieldset class="col" data-dentro><legend>{titolo}</legend>{marmi.map((m) => <label title={m.nome}><input type="radio" name={nome} value={m.id} /><i style={`background-image:url(${u(`/img/p-m-${m.id}.webp`)})`}></i><span class="sr">{m.nome}</span></label>)}</fieldset>

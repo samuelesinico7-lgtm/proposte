@@ -1,0 +1,26 @@
+---
+import { u } from '../../lib';
+const F = [['Il disco', 0], ['Imbutitura', 9], ['Rifilatura', 40], ['Bordatura', 60], ['Il pezzo', 75]] as const;
+const T = ['', 'Il punzone spinge il disco nella matrice. In un colpo solo la lamiera piana diventa un fondo con le pareti.', 'Il bordo esce irregolare. I rulli lo tagliano alla misura giusta e l\'anello di scarto cade.', 'Altri rulli arrotolano il bordo su sé stesso. Ora è liscio, robusto e non taglia.', 'Tre lavorazioni, due macchine Omera. Da qui passano pentole, bombole, lavelli e parti d\'auto.'];
+---
+<section class="film rosso apre" data-scena="film" data-base={u('/film/')} data-n="84" data-durata="11"><div class="sta">
+  <div class="scritte">
+    <div data-fase="0" class="su"><h1 class="g">La lamiera prende forma</h1><p class="lead">Presse, rifilatrici bordatrici e linee automatiche per deformare la lamiera. Dal 1951.</p><div class="azioni"><a class="btn" href="#macchine">Le macchine</a><a class="btn btn-linea" href="#pezzo">Il vostro pezzo</a></div></div>
+    {F.slice(1).map(([n], i) => <div data-fase={i + 1}><p class="g larga">{n}</p><p class="lead">{T[i + 1]}</p></div>)}
+  </div>
+  <canvas width="1200" height="1200" role="img" aria-label="Illustrazione 3D: un disco di lamiera viene imbutito, rifilato e bordato fino a diventare una pentola."></canvas>
+  <div class="fasi" role="group" aria-label="Fasi della lavorazione">{F.map(([n, f], i) => <button type="button" data-vai={f} aria-current={i === 0 ? 'true' : 'false'}><i></i>{n}</button>)}</div>
+</div></section>
+<style>
+  .film { position: relative; } .sta { position: relative; min-height: calc(100svh - var(--sotto)); display: flex; flex-direction: column; overflow: clip; padding: calc(var(--nav) + 1svh) var(--pad) 1rem; }
+  .scritte { display: grid; } .scritte > div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; } .scritte > div.su { opacity: 1; visibility: visible; transition: opacity .35s .12s, visibility 0s; } .g { font-size: clamp(2.35rem, 11.4vw, 4.5rem); line-height: .96; font-stretch: 108%; transition: font-stretch .9s var(--ease); max-width: 9em; } .mosso .scritte > div:not(.su) .g { font-stretch: 50%; } .scritte .lead { margin-top: 1rem; max-width: 27rem; } .azioni { margin-top: 1.25rem; flex-wrap: nowrap; }
+  canvas { width: min(100vw, 56svh); aspect-ratio: 1; margin: auto; flex: 0 1 auto; }
+  .fasi { display: flex; gap: .4rem; } .fasi button { flex: 1; text-align: left; font-size: .8125rem; font-weight: 600; padding: .5rem 0; line-height: 1.2; white-space: nowrap; min-height: 2.9rem; } .fasi i { display: block; height: 3px; margin-bottom: .5rem; background: linear-gradient(#fff, #fff) 0 0 / calc(var(--q, 0) * 100%) 100% no-repeat rgb(255 255 255 / .35); }
+  @media (min-width: 861px) {
+    .sta { min-height: 0; height: calc(100svh - var(--sotto)); padding-bottom: 1.5rem; } .scritte { flex: 1; } .scritte > div { display: flex; flex-direction: column; justify-content: center; } .g { font-size: clamp(3rem, min(6.7vw, 13svh), 8.5rem); font-stretch: 140%; line-height: .94; max-width: 7.4em; } p.g { max-width: none; font-size: clamp(2.5rem, min(4.9vw, 11svh), 6.5rem); font-stretch: 125%; } .scritte .lead { max-width: 25rem; margin-top: 1.6rem; } .azioni { margin-top: 2rem; }
+    canvas { position: absolute; right: clamp(-6rem, -2vw, 0rem); top: 50%; width: min(96svh, 58vw); translate: 0 -50%; } .fasi { position: relative; max-width: 46rem; gap: .75rem; } .fasi button { font-size: 1rem; }
+  }
+  @media (min-width: 861px) and (hover: hover) { :global(.mosso) .film { height: 460svh; } :global(.mosso) .sta { position: sticky; top: 0; } }
+  @media (max-height: 560px) and (max-width: 1000px) and (orientation: landscape) { .sta { min-height: 100svh; padding-right: 48vw; } canvas { position: absolute; right: 0; top: 50%; translate: 0 -46%; width: min(50vw, 92svh); } .g { font-size: 2.1rem; } .fasi { margin-top: auto; } .fasi button { font-size: .6875rem; } .scritte .lead { font-size: 1rem; } }
+  @media (max-width: 860px) and (orientation: portrait) { .sta { min-height: 0; height: max(calc(100svh - var(--sotto)), 34rem); } canvas { width: 100%; aspect-ratio: auto; height: auto; flex: 1 1 0; min-height: 12.5rem; object-fit: contain; margin: 0; } .scritte .lead { margin-top: .6rem; line-height: 1.35; } .azioni { margin-top: .9rem; } }
+</style>

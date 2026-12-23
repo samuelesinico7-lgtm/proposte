@@ -1,0 +1,14 @@
+---
+import { u } from '../lib'; import { ANTEPRIMA } from '../ambiente'; import { ditta as m, mappa, orari } from '../data/bernardi'; import Foto from './Foto.astro';
+---
+<footer class="scuro"><div class="wrap">
+  <div class="t"><Foto n="targhetta" alt="Targhetta di ottone Mobili Bernardi Amedeo su un'anta di noce" sizes="(max-width: 860px) 90vw, 30vw" /></div>
+  <p>{m.via}<br />{m.cap} {m.citta} ({m.prov}), strada statale 47<br /><a href={mappa} target="_blank" rel="noopener">Apri la mappa</a></p>
+  <p><a href={`tel:${m.telUrl}`}>{m.tel}</a><br /><a href={m.wa} target="_blank" rel="noopener">WhatsApp, solo messaggi</a><br /><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a></p>
+  <dl>{orari.map(([g, a, b]) => <div><dt>{g}</dt><dd>{a}<br />{b}</dd></div>)}</dl>
+  <p class="nota">{m.soc} P. IVA {m.piva}. Fotografie di Mobili Bernardi Amedeo. Il tavolo in 3D e i campioni di finitura sono simulazioni: i colori reali si vedono in negozio.</p>
+</div></footer>
+<style>
+  footer { padding: clamp(4rem, 7vw, 7rem) 0 calc(2.5rem + var(--sotto)); } .wrap { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr 1.3fr; gap: clamp(2rem, 4vw, 4.5rem); align-items: start; line-height: 1.85; } .t :global(img) { width: 100%; } a { text-decoration: none; } a:hover { text-decoration: underline; } dl { display: grid; gap: .6rem; } dl div { display: grid; grid-template-columns: 1fr auto; gap: 1rem; line-height: 1.5; } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); } .nota { grid-column: 1 / -1; color: var(--muted); font-size: .9375rem; line-height: 1.55; max-width: 60rem; }
+  @media (max-width: 1080px) { .wrap { grid-template-columns: 1fr 1fr; } } @media (max-width: 640px) { .wrap { grid-template-columns: 1fr; } p:not(.nota) a { display: inline-block; padding: .15rem 0; } }
+</style>

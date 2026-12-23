@@ -1,0 +1,15 @@
+---
+import { u } from '../../lib';
+---
+<section class="scuro fru" data-scena="fruttaio" data-base={u('/uva/')}><div class="st"><canvas aria-hidden="true"></canvas><i></i><div class="wrap">
+  <div class="tx"><h1 class="t-xxl" data-titolo>Breganze appesa a un filo</h1><p class="lead" data-sale=".2">L'uva Vespaiola asciuga annodata a due corde, finché diventa Torcolato. Siamo una cantina di famiglia, qui dal 1923.</p><div class="azioni" data-sale=".3"><a class="btn" href={u('/vini/')}>I nostri vini</a><a class="btn btn-linea" href={u('/visite/')}>Visite e assaggi</a></div></div>
+  <label class="gi" data-sale=".5"><span>appena appesa</span><input type="range" min="0" max="1000" value="0" aria-label="Appassimento dell'uva" /><span>appassita</span></label>
+</div></div></section>
+<style>
+  .fru { position: relative; background: linear-gradient(100deg, #10296a, var(--blu) 45%, #2a55b4); } .st { position: relative; height: 100svh; min-height: 38rem; overflow: hidden; } canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+  i { position: absolute; inset: 0 0 auto; height: 7.5rem; background: linear-gradient(var(--blu-2) 35%, transparent); pointer-events: none; }
+  .wrap { position: relative; height: 100%; display: grid; grid-template-rows: 1fr auto; padding-bottom: calc(2rem + var(--sotto)); pointer-events: none; } .tx { align-self: center; padding-top: var(--nav); max-width: 46vw; } .tx .lead { max-width: 27rem; margin-top: 1.5rem; } a, .gi { pointer-events: auto; }
+  .gi { justify-self: end; margin-right: 1vw; width: min(44vw, 40rem); display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; font-weight: 600; background: var(--notte); border-radius: 2rem; padding: .3rem 1.5rem; } input { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; background: linear-gradient(90deg, #cfdc62, var(--ambra) 55%, #8a4a1c) center / 100% 5px no-repeat; cursor: grab; touch-action: pan-y; } input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #fff; border: 0; } input::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #fff; border: 0; }
+  @media (max-width: 860px) { .st { height: auto; min-height: max(100svh, 52rem); display: grid; } .wrap { grid-template-rows: auto 1fr; } .tx { max-width: none; align-self: start; padding-top: calc(var(--nav) + 1.25rem); } .tx h1 { font-size: clamp(3rem, 14.500vw, 5.5rem); } .tx .lead { margin-top: 1rem; } .azioni { margin-top: 1.25rem; } .gi { width: 100%; align-self: end; font-size: .9375rem; gap: .75rem; } }
+  @media (max-height: 520px) and (min-width: 700px) { .st { min-height: 30rem; height: 30rem; } .tx { max-width: 48vw; align-self: center; } .tx h1 { font-size: 3.25rem; } .gi { width: 46vw; justify-self: end; } }
+</style>

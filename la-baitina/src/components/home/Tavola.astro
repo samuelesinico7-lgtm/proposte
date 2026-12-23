@@ -1,0 +1,11 @@
+---
+import Foto from '../Foto.astro'; import { sapori } from '../../data/baitina'; import { u } from '../../lib'; interface Props { link?: boolean } const { link = true } = Astro.props;
+---
+<section class="tav scuro rosso sez" data-scena="tavola"><div class="wrap"><h2 class="t-m">A tavola, i sapori dell’Altopiano</h2><ul>{sapori.map((s) => <li><span>{s}</span></li>)}</ul>{link && <a class="btn btn-sole" href={u('/ristorante/')}>Il ristorante</a>}</div>
+  <div class="p p1" data-piatto="1"><Foto n="piatto-1" alt="Tortino con crema di formaggio e fette di salame" sizes="(max-width: 860px) 70vw, 44vw" /></div><div class="p p2" data-piatto="-1"><Foto n="piatto-2" alt="Dolce bianco con arancia e cioccolato" sizes="(max-width: 860px) 55vw, 30vw" /></div>
+</section>
+<style>
+  .tav { position: relative; overflow: hidden; } .wrap { position: relative; z-index: 2; pointer-events: none; } .btn { pointer-events: auto; margin-top: 2.5rem; } ul { margin-top: 1.5rem; } li { overflow: hidden; } li span { display: inline-block; font: 700 clamp(3rem, 9.4vw, 9.5rem) / 1 var(--tit); letter-spacing: -.04em; padding-bottom: .08em; }
+  .p { position: absolute; will-change: transform; } .p :global(img) { width: 100%; border-radius: 50%; } .p1 { width: clamp(17rem, 43vw, 46rem); right: -5vw; top: 6%; } .p2 { width: clamp(13rem, 29vw, 32rem); right: 21vw; bottom: 5%; }
+  @media (max-width: 860px) { .tav { padding-bottom: calc(var(--sez) + 74vw); } li span { font-size: 13.4vw; } .p1 { width: 74vw; top: auto; bottom: 3rem; right: -14vw; } .p2 { width: 50vw; right: auto; left: -9vw; bottom: 2rem; } }
+</style>

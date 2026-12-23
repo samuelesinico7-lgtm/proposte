@@ -1,0 +1,4 @@
+// La campana cresce da una misura da cappella fino ai 335 cm di Bucarest, accanto a una persona.
+import gsap from 'gsap';
+export default function (el: HTMLElement) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const c = el.querySelector('.cam')!, [b, i] = c.querySelectorAll('img'), m = el.querySelector<HTMLElement>('[data-metri]')!, q = m.parentElement!, o = { k: .18 }; const f = () => { gsap.set(c, { scale: o.k, transformOrigin: '50% 87%' }); m.textContent = String(Math.round(335 * o.k)); q.style.opacity = String(Math.min(1, Math.max(0, (o.k - .3) * 5))); }; f();
+  gsap.to(o, { k: 1, ease: 'none', onUpdate: f, scrollTrigger: { trigger: el.querySelector('.sc'), start: 'top 82%', end: 'bottom 96%', scrub: .5 } }); gsap.fromTo([i], { rotation: -5 }, { rotation: 5, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 }); gsap.fromTo([b], { rotation: 9 }, { rotation: -9, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 }); }

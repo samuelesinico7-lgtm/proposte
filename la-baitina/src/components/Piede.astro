@@ -1,0 +1,13 @@
+---
+import { u } from '../lib'; import { ANTEPRIMA } from '../ambiente'; import { hotel as m, mappa } from '../data/baitina'; import Fiore from './Fiore.astro';
+---
+<footer class="scuro oliva"><Fiore class="gran" /><div class="wrap">
+  <p class="nome">la baitina</p>
+  <p>{m.via}<br />{m.cap} {m.citta} ({m.prov})<br /><a href={mappa} rel="noopener" target="_blank">Apri la mappa</a></p><p><a href={`tel:${m.telUrl}`}>{m.tel}</a><br /><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a></p>
+  <p class="nota">{m.soc} P. IVA {m.piva}. Le fotografie sono de La Baitina. I disegni sono illustrazioni.</p>
+</div></footer>
+<style>
+  footer { position: relative; overflow: hidden; padding: clamp(4rem, 8vw, 8rem) 0 calc(2.5rem + var(--sotto)); line-height: 1.9; font-weight: 550; } footer :global(.gran) { position: absolute; width: clamp(22rem, 46vw, 46rem); right: -9vw; top: -22%; color: #4a442c; animation: gira 90s linear infinite; } @keyframes gira { to { transform: rotate(1turn); } }
+  .wrap { position: relative; display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2.5rem; align-items: end; } .nome { font: 700 var(--t-xl) / .9 var(--tit); letter-spacing: -.04em; } a { text-decoration: none; } a:hover { text-decoration: underline; } .nota { grid-column: 1 / -1; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; gap: 1.5rem; } a { display: inline-block; padding: .2rem 0; } }
+</style>

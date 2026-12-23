@@ -1,0 +1,1503 @@
+[
+{
+"id": "articoli-casalinghi",
+"pezzi": [
+{
+"n": "Paiolo tondo",
+"d": "Produzione di paioli per polenta in due versioni: con bordo semplice arricciato, o rinforzato con anima metallica interna.",
+"v": [
+{
+"t": "MODELLO SEMPLICE ARRICCIATO",
+"pezzo": "Imbutito con flangia",
+"mat": "Rame",
+"lav": "Rifilatura / Invito - Arricciatura - in alternativa, Doppio Ricciolo",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "MODELLO RINFORZATO CON ANIMA PREPARAZIONE DEL BORDO - 1° Piazzamento",
+"pezzo": "Imbutito con flangia",
+"mat": "Rame",
+"lav": "Rifilatura / Invito - Risvoltatura della flangia",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "INSERIMENTO DELL'ANIMA METALLICA - 2° Piazzamento",
+"pezzo": "Imbutito con flangia risvoltata e anima metallica inserita",
+"mat": "Rame e Acciaio normale",
+"lav": "Aggraffatura dell'anima metallica",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"A-1-10-1",
+"A-1-10-2"
+]
+},
+{
+"n": "Pentola tonda",
+"d": "Produzione di pentole tonde.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura - Smussatura del bordo - Arricciatura",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"A-1-1-1",
+"A-1-1-2"
+]
+},
+{
+"n": "Fondello pentola tonda",
+"d": "Produzione di fondelli per ricopertura del doppio fondo su pentole tonde.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia; in alternativa, Imbutito con flangia ridotta per ridurre gli sfridi",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura - eventuale Smussatura del bordo",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"A-1-1-4"
+]
+},
+{
+"n": "Pentola ovale",
+"d": "Produzione di pentole ovali.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura e Arricciatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"A-1-2-1"
+]
+},
+{
+"n": "Pentola pressione tonda",
+"d": "Produzione di pentole per cottura sotto pressione.",
+"v": [
+{
+"t": "MODELLO BORDATO",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox",
+"lav": "Bordatura - Rifilatura - Sbavatura - SemiArricciatura",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "MODELLO FLANGIATO",
+"pezzo": "Imbutito con flangia ridotta",
+"mat": "Alluminio",
+"lav": "Rifilatura - Flangiatura",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"A-1-3-1",
+"A-1-3-2"
+]
+},
+{
+"n": "Coperchio tondo",
+"d": "Produzione di coperchi per pentole tonde.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia; in alternativa, Imbutito con flangia ridotta per ridurre gli sfridi",
+"mat": "Acciaio Inox",
+"lav": "Bordatura - Rifilatura - eventuale Sbavatura del bordo",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"A-1-4-2"
+]
+},
+{
+"n": "Coperchio ovale",
+"d": "Produzione di coperchi per pentole ovali.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox",
+"lav": "Bordatura - Rifilatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"A-1-5-1"
+]
+},
+{
+"n": "Piatto vassoio tondo",
+"d": "Produzione di piatti o vassoi tondi.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox - Ottone - Argento",
+"lav": "Rifilatura - Smussatura del bordo - Arricciatura - eventuale Sagomatura o Godronatura del bordo",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"A-1-6-2",
+"A-1-6-1"
+]
+},
+{
+"n": "Vassoio ovale",
+"d": "Produzione di vassoi ovali.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox - Ottone - Argento",
+"lav": "Eventuale Scantonatura - Rifilatura / Invito - Arricciatura - eventuale Sagomatura o Godronatura del bordo",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"A-1-8-1",
+"A-1-8-2"
+]
+},
+{
+"n": "Vassoio rettangolare",
+"d": "Produzione di vassoi rettangolari, quadrangolari o altre forme poligonali.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox - Ottone - Argento",
+"lav": "Eventuale Scantonatura - Rifilatura / Invito - Arricciatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"A-1-8-1",
+"A-1-8-2"
+]
+},
+{
+"n": "Casseruola rettangolare",
+"d": "Produzione di casseruole rettangolari o altra forma poligonale.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale - Acciaio Inox",
+"lav": "Eventuale Scantonatura - Rifilatura / Invito - Arricciatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"A-1-9-2"
+]
+},
+{
+"n": "Caffettiera",
+"d": "Produzione di parti inferiori per caffettiera.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia; in alternativa Imbutito con flangia ridotta per ridurre gli sfridi",
+"mat": "Acciaio Inox",
+"lav": "Bordatura - Rifilatura - eventuale Sbavatura del bordo",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"A-2-1-1"
+]
+},
+{
+"n": "Bollitore",
+"d": "Produzione di bollitori per acqua.",
+"v": [
+{
+"t": "",
+"pezzo": "Corpo imbutito con flangia tranciata; Fondello imbutito con flangia eventualmente tranciata",
+"mat": "Acciaio Inox; in alternativa, Alluminio",
+"lav": "Eventuale Rifilatura / Invito del fondello - PreAggraffatura - Aggraffatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"A-2-2-2"
+]
+}
+]
+},
+{
+"id": "articoli-giardinaggio",
+"pezzi": [
+{
+"n": "Piani per tavoli da giardino",
+"d": "Produzione di piani tondi e quadri per tavoli da giardino con varie lavorazioni del bordo.",
+"v": [
+{
+"t": "TAVOLO TONDO CON BORDO FLANGIATO",
+"pezzo": "Disco piano",
+"mat": "Alluminio",
+"lav": "FluoTornitura verticale del bordo - Flangiatura interna",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "TAVOLO TONDO CON BORDO ARRICCIATO",
+"pezzo": "Imbutito con flangia",
+"mat": "Alluminio",
+"lav": "Rifilatura - Arricciatura interna",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "TAVOLO QUADRO CON BORDO FLANGIATO",
+"pezzo": "Imbutito senza flangia",
+"mat": "Alluminio",
+"lav": "Rifilatura / Flangiatura - Eventuale rottura in due parti dello sfrido",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"K-4-1-2",
+"K-4-1-3"
+]
+}
+]
+},
+{
+"id": "articoli-edilizia",
+"pezzi": [
+{
+"n": "Carriole",
+"d": "Produzione di carriole di varie forme e dimensioni.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale",
+"lav": "Scantonatura (per ottenere la rottura dello sfrido in più pezzi) - Rifilatura - PreArricciatura - Arricciatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"K-2-1-1",
+"K-2-1-2"
+]
+}
+]
+},
+{
+"id": "condutture-aria-fumi",
+"pezzi": [
+{
+"n": "Aereazione - Giunti con guarnizione",
+"d": "Produzione di giunti, curve, T, riduzioni ecc. per impianti di aereazione ai quali viene aggraffata una guarnizione di tenuta.",
+"v": [
+{
+"t": "",
+"pezzo": "Tubo con giunzione longitudinale sovrapposta, saldato a rulli; con guarnizione premontata",
+"mat": "Acciaio normale zincato",
+"lav": "Bordatura / Sflangiatura - Posizionamento della guarnizione - Aggraffatura della guarnizione",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"E-1-1-1"
+]
+},
+{
+"n": "Fumi - Giunti con guarnizione",
+"d": "Produzione di giunti, curve, T, riduzioni ecc. per fumi sui quali viene ricavata una sede per guarnizione di tenuta.",
+"v": [
+{
+"t": "",
+"pezzo": "Tubo con giunzione longitudinale saldata di testa",
+"mat": "Acciaio Inox",
+"lav": "Sbordatura / Invito del bordo",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"E-2-1-1"
+]
+},
+{
+"n": "Fumi - Giunti filettati con guarnizione",
+"d": "Produzione di giunti, curve, T, riduzioni ecc. per fumi sui quali viene ricavata una filettatura e la sede per guarnizione di tenuta",
+"v": [
+{
+"t": "",
+"pezzo": "Tubo con giunzione longitudinale saldata di testa",
+"mat": "Acciaio Inox",
+"lav": "Filettatura / eventuale Marcatura - Nervatura per sede guarnizione",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"E-2-1-2"
+]
+},
+{
+"n": "Fumi - Spicchio curva sflangiato",
+"d": "Produzione di spicchi curve per fumi sui quali viene ricavata una flangia atta a comporre curve di vario angolo e direzione, previo montaggio di una fascetta stringitubo.",
+"v": [
+{
+"t": "",
+"pezzo": "Tubo con giunzione longitudinale saldata di testa",
+"mat": "Acciaio normale",
+"lav": "Sflangiatura - Tornitura del bordo",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+}
+],
+"img": [
+"E-2-2-1"
+]
+},
+{
+"n": "Fumi - Spicchio curva sbordato",
+"d": "Produzione di spicchi curve per fumi sui quali viene ricavata una sbordatura atta a comporre curve di vario angolo e direzione, previo montaggio di una fascetta stringitubo.",
+"v": [
+{
+"t": "",
+"pezzo": "Tubo con giunzione longitudinale saldata di testa",
+"mat": "Acciaio Inox",
+"lav": "Sbordatura del bordo",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+}
+],
+"img": []
+}
+]
+},
+{
+"id": "calotte-fondi",
+"pezzi": [
+{
+"n": "Fondo interno caldaia (tipo bordato)",
+"d": "Produzione di fondi interni bordati per caldaie.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Bordatura",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"D-1-1-4"
+]
+},
+{
+"n": "Fondo interno caldaia (tipo sbordato)",
+"d": "Produzione di fondi interni sbordati per caldaie.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia (ed eventuale bordo sagomato)",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Eventuale Sbordatura",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"D-1-1-5"
+]
+},
+{
+"n": "Fondo interno caldaia (tipo bordato inclinato)",
+"d": "Produzione di fondi interni sbordati per caldaie.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia (ed eventuale bordo sagomato)",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Eventuale Sbordatura",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"D-1-1-6"
+]
+}
+]
+},
+{
+"id": "elettrodomestici",
+"pezzi": [
+{
+"n": "Cestelli lavatrice e/o asciugatrice",
+"d": "Produzione di cestelli per lavatrice e/o asciugatrice composti da fasciame sagomato, fondello e oblò aggraffati insieme.",
+"v": [
+{
+"t": "",
+"pezzo": "Fasciame sagomato con giunzione longitudinale aggraffata; Fondello imbutito con flangia tranciata; Oblò con foro centrale e flangia tranciata",
+"mat": "Acciaio Inox",
+"lav": "PreAggraffatura - Aggraffatura a 5 spessori",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità; in alternativa, SemiAutomatico, con unico piazzamento previa personalizzazione speciale"
+}
+],
+"img": [
+"B-2-1-2",
+"B-2-1-3"
+]
+},
+{
+"n": "Compressori frigo ovali",
+"d": "Produzione di calotte imbutite con flangia per involucri di compressori frigo.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale",
+"lav": "Rifilatura",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "Trattasi di compressori frigo scarti. L'operazione consiste nell'apertura dell'involucro per il recupero del compressore interno.",
+"pezzo": "Imbutiti saldati fra loro",
+"mat": "Acciaio normale",
+"lav": "Taglio per incisione",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"B-3-1-4"
+]
+},
+{
+"n": "Compressori frigo tondi",
+"d": "Produzione di calotte imbutite con flangia per involucri di compressori frigo.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale",
+"lav": "Rifilatura",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "Trattasi di compressore frigo scarti. L'operazione consiste nell'apertura dell'involucro per il recupero del compressore interno.",
+"pezzo": "Imbutiti saldati fra loro",
+"mat": "Acciaio normale",
+"lav": "Taglio per incisione",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"B-3-1-2",
+"B-3-1-3"
+]
+},
+{
+"n": "Forni microonde",
+"d": "Produzione di involucri interni di forno a microonde composti da fasciame e fondello rettangolari, aggraffati insieme.",
+"v": [
+{
+"t": "",
+"pezzo": "Corpo sagomato con giunzione longitudinale aggraffata; Fondello imbutito con flangia tranciata",
+"mat": "Alluminio anodizzato",
+"lav": "PreAggraffatura - Aggraffatura a 3 spessori",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"C-4-1-2",
+"C-4-1-3"
+]
+},
+{
+"n": "Piani da stiro",
+"d": "Produzione di piani da stiro.",
+"v": [
+{
+"t": "MODELLO NERVATO",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Nervatura",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "MODELLO FLANGIATO",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Flangiatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"C-3-1-1",
+"C-3-1-2"
+]
+},
+{
+"n": "Piani cottura",
+"d": "Produzione di piani cottura di varie forme e dimensioni.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura - Flangiatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"B-1-1-1",
+"B-1-1-2"
+]
+},
+{
+"n": "Vasca lavatrice e/o asciugatrice",
+"d": "Produzione di vasche per lavatrice e/o asciugatrice composte da fasciame sagomato e fondello aggraffati insieme.",
+"v": [
+{
+"t": "PREPARAZIONE DEL FASCIAME 1° Piazzamento",
+"pezzo": "Fasciame sagomato con lembi sovrapposti e saldati a rulli",
+"mat": "Acciaio Inox",
+"lav": "Sflangiatura del bordo inferiore - Nervatura intermedia",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+},
+{
+"t": "2° Piazzamento",
+"pezzo": "Fasciame sagomato con lembi sovrapposti e saldati a rulli",
+"mat": "Acciaio Inox",
+"lav": "Sflangiatura del bordo superiore",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+},
+{
+"t": "UNIONE DEL FASCIAME CON IL FONDELLO",
+"pezzo": "Fasciame sagomato con lembi sovrapposti e saldati a rulli; Fondello imbutito con flangia tranciata",
+"mat": "Acciaio Inox",
+"lav": "PreAggraffatura - Aggraffatura a 5 spessori",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"B-2-2-1",
+"B-2-2-2"
+]
+}
+]
+},
+{
+"id": "lavelli",
+"pezzi": [
+{
+"n": "Lavelli tondi - quadri - rettangolari",
+"d": "Produzione di lavelli per cucine di varie forme.",
+"v": [
+{
+"t": "MODELLO TONDO",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio inox",
+"lav": "Rifilatura / Invito - Arricciatura - Schiacciatura del ricciolo con eventuale aggraffatura delle staffe di fissaggio",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "MODELLO QUADRO",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura / Invito - Arricciatura - Schiacciatura del ricciolo con eventuale aggraffatura delle staffe di fissaggio",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "MODELLO RETTANGOLARE",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"L-2-1-1",
+"L-1-1-2"
+]
+}
+]
+},
+{
+"id": "riscaldamento",
+"pezzi": [
+{
+"n": "Fasciame interno caldaia - Tipo bordato",
+"d": "Produzione di fasciami interni per caldaie.",
+"v": [
+{
+"t": "",
+"pezzo": "Fasciame con giunzione longitudinale saldato di testa",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Bordatura",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+}
+],
+"img": [
+"D-1-1-2"
+]
+},
+{
+"n": "Fasciame interno caldaia - Tipo sbordato",
+"d": "Produzione di fasciami interni per caldaie.",
+"v": [
+{
+"t": "1° Piazzamento",
+"pezzo": "Fasciame con giunzione longitudinale saldato di testa",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Bordatura",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+},
+{
+"t": "2° Piazzamento",
+"pezzo": "Fasciame con giunzione longitudinale saldato di testa",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Bordatura superiore",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+}
+],
+"img": [
+"D-1-1-3"
+]
+},
+{
+"n": "Fasciame esterno scaldabagno - Tipo tondo",
+"d": "Produzione di fasciami esterni per scaldabagni tondi.",
+"v": [
+{
+"t": "",
+"pezzo": "Fasciame con lembi sovrapposti saldato a rulli",
+"mat": "Acciaio normale",
+"lav": "Bordatura sagomata",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+},
+{
+"t": "Soluzione con UNICO PIAZZAMENTO",
+"pezzo": "Fasciame sagomato con lembi sovrapposti saldato a rulli",
+"mat": "Acciaio normale",
+"lav": "Bordatura sagomata contemporanea sui due bordi",
+"ciclo": "SemiAutomatico con unico piazzamento, previo l'utilizzo di una contornatrice a due teste"
+}
+],
+"img": [
+"D-2-2-1"
+]
+},
+{
+"n": "Fasciame esterno scaldabagno - Tipo quadrangolare",
+"d": "Produzione di fasciami esterni per scaldabagni quadrangolari.",
+"v": [
+{
+"t": "",
+"pezzo": "Fasciame sagomato con lembi sovrapposti saldato a rulli",
+"mat": "Acciaio normale",
+"lav": "Bordatura sagomata",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+},
+{
+"t": "Soluzione con UNICO PIAZZAMENTO",
+"pezzo": "Fasciame sagomato con lembi sovrapposti saldato a rulli",
+"mat": "Acciaio normale",
+"lav": "Bordatura sagomata contemporanea sui due bordi",
+"ciclo": "SemiAutomatico con unico piazzamento, previo l'utilizzo di una contornatrice a due teste"
+}
+],
+"img": []
+},
+{
+"n": "Calotta esterna scaldabagno - Tipo tondo",
+"d": "Produzione di calotte esterne per scaldabagni tondi.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale",
+"lav": "Rifilatura / Flangiatura - Risvoltatura verso l'alto della flangia",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"D-2-2-3"
+]
+}
+]
+},
+{
+"id": "pompe-sommerse",
+"pezzi": [
+{
+"n": "Motori, pompe sommerse e accessori",
+"d": "Produzione di componenti vari per pompe sommerse per acqua.",
+"v": [
+{
+"t": "CORPO MOTORE",
+"pezzo": "Tubo saldato di testa",
+"mat": "Acciaio Inox",
+"lav": "Bordatura bordo inferiore - Sbavatura bordo inferiore",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+},
+{
+"t": "CORPO POMPA",
+"pezzo": "Tubo saldato di testa",
+"mat": "Acciaio Inox",
+"lav": "Filettatura",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "STADIO INTERMEDIO",
+"pezzo": "Imbutito con flangia ridotta",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura - Flangiatura",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "CORPO GIRANTE",
+"pezzo": "Imbutito / Tranciato",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura della calotta superiore",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"U-1-1-1",
+"U-1-2-1",
+"U-2-1-1",
+"U-2-2-1"
+]
+}
+]
+},
+{
+"id": "vasi-espansione",
+"pezzi": [
+{
+"n": "Vaso ad espansione - Tipo rettangolare",
+"d": "Produzione di componenti per vasi ad espansione rettangolari.",
+"v": [
+{
+"t": "PREPARAZIONE DEL SEMIGUSCIO FEMMINA",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale",
+"lav": "Rifilatura del bordo",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "ASSEMBLAGGIO",
+"pezzo": "Semiguscio femmina imbutito e rifilato; Semiguscio maschio imbutito tranciato; Membrana stampata",
+"mat": "Acciaio normale - Gomma",
+"lav": "Aggraffatura della membrana",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"D-1-3-9",
+"D-1-3-10"
+]
+},
+{
+"n": "Vaso ad espansione - Tipo tondo",
+"d": "Produzioni di vasi ad espansione tondi, con vari sistemi di fissaggio della membrana.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Bordatura - eventuale Nervatura esterna per il fissaggio della membrana",
+"ciclo": "SemiAutomatico, specifico per lavorare alternativamente ed in sequenza il semiguscio maschio e femmina"
+}
+],
+"img": [
+"D-1-3-1",
+"D-1-3-2"
+]
+}
+]
+},
+{
+"id": "virole-ventilatori",
+"pezzi": [
+{
+"n": "Ventilatori - Virole flangiate",
+"d": "Produzione di particolari per ventilatori industriali.",
+"v": [
+{
+"t": "DOPPIA FLANGIATURA",
+"pezzo": "Fasciame con giunzione longitudinale saldata di testa",
+"mat": "Acciaio normale",
+"lav": "Sflangiatura del bordo - Smussatura - SemiArricciatura",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+},
+{
+"t": "SINGOLA FLANGIATURA",
+"pezzo": "Fasciame con giunzione longitudinale saldata di testa",
+"mat": "Acciaio normale",
+"lav": "Sflangiatura del bordo",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"F-1-1-1",
+"F-1-1-2"
+]
+}
+]
+},
+{
+"id": "accessori-auto",
+"pezzi": [
+{
+"n": "Componenti per ammortizzatori auto",
+"d": "Preparazione e assemblaggio mediante cianfrinatura di supporti per ammortizzatori, composti da boccola e flangia.",
+"v": [
+{
+"t": "PREPARAZIONE DELLA BOCCOLA",
+"pezzo": "Imbutito sagomato con flangia tranciata",
+"mat": "Acciaio normale",
+"lav": "Nervature - Arricciatura del bordo",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "ASSEMBLAGGIO",
+"pezzo": "Boccola imbutita sagomata - Flangia imbutita sagomata",
+"mat": "Acciaio normale",
+"lav": "Cianfrinatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"G-11-1-1",
+"G-11-1-2"
+]
+},
+{
+"n": "Protezioni per giunti auto",
+"d": "Assemblaggio mediante cianfrinatura di cuffie di protezione per giunti auto, composte da boccola metallica e cuffia in gomma.",
+"v": [
+{
+"t": "",
+"pezzo": "Boccola imbutita sagomata - Cuffia sagomata in gomma",
+"mat": "Acciaio normale - Gomma",
+"lav": "Cianfrinatura dei due componenti",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": []
+},
+{
+"n": "Silenziatore tondo per auto",
+"d": "Assemblaggio mediante aggraffatura a 3 o 5 spessori di silenziatori per auto, composti da fasciame, due fondelli e componenti interni.",
+"v": [
+{
+"t": "MODELLO CON AGGRAFFATURA A 5 SPESSORI",
+"pezzo": "Fasciame sagomato con lembi sovrapposti e saldati a rulli ed estremità flangiate; Fondelli imbutiti con flangia tranciata con invito; Componenti interni",
+"mat": "Acciaio normale",
+"lav": "PreAggraffatura - Aggraffatura a 5 spessori",
+"ciclo": "SemiAutomatico, con due piazzamenti in sequenza per lavorare le due estremità"
+},
+{
+"t": "MODELLO CON AGGRAFFATURA A 3 SPESSORI",
+"pezzo": "Fasciame sagomato con lembi sovrapposti e saldati a rulli; Fondelli imbutiti con flangia tranciata con invito; Componenti interni",
+"mat": "Acciaio normale",
+"lav": "Aggraffatura a 3 spessori",
+"ciclo": "SemiAutomatico, con due piazzamenti in sequenza per lavorare le due estremità"
+},
+{
+"t": "Soluzione con UNICO PIAZZAMENTO",
+"pezzo": "Fasciame sagomato con lembi sovrapposti e saldati a rulli e/o estremità flangiate; Fondelli imbutiti con flangia tranciata con invito; Componenti interni",
+"mat": "Acciaio normale",
+"lav": "PreAggraffatura e/o Aggraffatura a 3 o 5 spessori, contemporanee sui due bordi",
+"ciclo": "SemiAutomatico con unico piazzamento, previo l'utilizzo di una contornatrice a due teste"
+}
+],
+"img": [
+"G-2-2-1",
+"G-2-2-3"
+]
+},
+{
+"n": "Silenziatore ovale per auto",
+"d": "Assemblaggio mediante aggraffatura a 5 spessori di silenziatori per auto, composti da fasciame, due fondelli e componenti interni.",
+"v": [
+{
+"t": "",
+"pezzo": "Fasciame sagomato con lembi sovrapposti e saldati a rulli ed estremità flangiate; Fondelli imbutiti con flangia tranciata con invito; Componenti interni",
+"mat": "Acciaio normale",
+"lav": "PreAggraffatura - Aggraffatura a 5 spessori",
+"ciclo": "SemiAutomatico, con due piazzamenti in sequenza per lavorare le due estremità"
+},
+{
+"t": "Soluzione con UNICO PIAZZAMENTO",
+"pezzo": "Fasciame sagomato con lembi sovrapposti e saldati a rulli ed estremità flangiate; Fondelli imbutiti con flangia tranciata con invito; Componenti interni",
+"mat": "Acciaio normale",
+"lav": "PreAggraffatura - Aggraffatura a 5 spessori, contemporanee sui due bordi",
+"ciclo": "SemiAutomatico con unico piazzamento, previo l'utilizzo di una contornatrice a due teste"
+}
+],
+"img": [
+"G-2-2-2"
+]
+},
+{
+"n": "Filtro olio per auto - Tipo cianfrinato",
+"d": "Assemblaggio mediante cianfrinatura di filtri olio per auto, composti da imbutito, fondello in alluminio e componenti interni.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia ridotta; Fondello in alluminio; Componenti interni",
+"mat": "Acciaio normale - Alluminio",
+"lav": "Cianfrinatura del bordo imbutito sul fondello in alluminio",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"G-3-1-1"
+]
+},
+{
+"n": "Filtro olio per auto - Tipo aggraffato",
+"d": "Assemblaggio mediante aggraffatura a 5 spessori di filtri olio per auto, composti da imbutito, fondello e componenti interni.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia tranciata; Fondello imbutito con flangia tranciata con invito; Componenti interni",
+"mat": "Acciaio normale",
+"lav": "PreAggraffatura - Aggraffatura a 5 spessori",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"G-3-1-2"
+]
+},
+{
+"n": "Serbatoio per carburanti",
+"d": "Preparazione e assemblaggio mediante aggraffatura a 5 spessori di serbatoi per carburanti rettangolari, composti da fasciame, due fondelli e componenti interni.",
+"v": [
+{
+"t": "PREPARAZIONE DEL FASCIAME",
+"pezzo": "Fasciame sagomato con lembi sovrapposti saldato a rulli",
+"mat": "Acciaio normale",
+"lav": "Sflangiatura",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+},
+{
+"t": "ASSEMBLAGGIO",
+"pezzo": "Fasciame sagomato con lembi sovrapposti saldato a rulli e sflangiato alle estremità",
+"mat": "Acciaio normale",
+"lav": "PreAggraffatura - Aggraffatura a 5 spessori",
+"ciclo": "SemiAutomatico, con due piazzamenti per lavorare in sequenza le due estremità"
+},
+{
+"t": "Soluzione con UNICO PIAZZAMENTO",
+"pezzo": "Fasciame sagomato con lembi sovrapposti saldato a rulli e sflangiato alle estremità",
+"mat": "Acciaio normale",
+"lav": "PreAggraffatura - Aggraffatura a 5 spessori, contemporanee sui due bordi",
+"ciclo": "SemiAutomatico con unico piazzamento, previo l'utilizzo di una contornatrice a due teste"
+}
+],
+"img": [
+"G-7-1-1",
+"G-7-1-2"
+]
+},
+{
+"n": "Anelli di tenuta per alberi rotanti",
+"d": "Assemblaggio e finitura di anelli di tenuta per alberi rotanti, composti da anello metallico e guarnizione.",
+"v": [
+{
+"t": "",
+"pezzo": "Anello imbutito sagomato - Guarnizione",
+"mat": "Acciaio normale - Gomma",
+"lav": "Smussatura del bordo - Cianfrinatura dei due componenti - Tornitura in tolleranza del diametro esterno",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"S-1-1-1"
+]
+},
+{
+"n": "Involucri per manometri",
+"d": "Produzione di involucri per manometri.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia ridotta",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura - Nervatura - Sflangiatura del bordo",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"T-1-1-3"
+]
+}
+]
+},
+{
+"id": "bombole-estintori",
+"pezzi": [
+{
+"n": "Semibombole per gas",
+"d": "Produzione di bombole gas per uso domestico.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia ridotta",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Rifilatura / Bordatura per lavorare alternativamente ed in sequenza il semiguscio maschio e quello femmina",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"H-4-1-1"
+]
+},
+{
+"n": "Semigusci e fondelli per estintori",
+"d": "Produzione di componenti per estintori.",
+"v": [
+{
+"t": "SEMIGUSCIO (Femmina)",
+"pezzo": "Imbutito con flangia ridotta",
+"mat": "Acciaio normale",
+"lav": "Rifilatura",
+"ciclo": "SemiAutomatico, in alternativa, Automatico inserito in una linea di produzione completa"
+},
+{
+"t": "FONDELLO (Maschio)",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Bordatura",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": [
+"H-6-1-3"
+]
+}
+]
+},
+{
+"id": "alimentare",
+"pezzi": [
+{
+"n": "Semigusci per fusti birra",
+"d": "Produzione di semigusci per fusti birra.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura - Nervatura esterna",
+"ciclo": "SemiAutomatico; in alternativa, Automatico inserito in una linea di produzione completa"
+}
+],
+"img": []
+},
+{
+"n": "Piedi per fusti birra",
+"d": "Produzione di piedi (semplici ed impilabili) per fusti birra.",
+"v": [
+{
+"t": "PIEDE (semplice)",
+"pezzo": "Anello calandrato e saldato di testa",
+"mat": "Acciaio Inox",
+"lav": "Piegatura / Invito del bordo",
+"ciclo": "SemiAutomatico con due piazzamenti in sequenza per lavorare le due estremità"
+},
+{
+"t": "PIEDE (impilabile)",
+"pezzo": "Anello calandrato, sagomato e saldato di testa",
+"mat": "Acciaio Inox",
+"lav": "Piegatura / Invito contemporaneo dei due bordi",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"H-3-1-1"
+]
+},
+{
+"n": "Contenitori per scorie nucleari",
+"d": "Produzione di fasciami per contenitori di scorie nucleari.",
+"v": [
+{
+"t": "",
+"pezzo": "Fasciame calandrato e saldato di testa",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura - N° 2 Nervature",
+"ciclo": "SemiAutomatico, con due piazzamenti in sequenza per lavorare le due estremità"
+}
+],
+"img": [
+"H-8-1-1"
+]
+},
+{
+"n": "Secchio cilindrico",
+"d": "Produzione di secchi cilindrici per liquidi, composti da fasciame sagomato e fondello aggraffati insieme.",
+"v": [
+{
+"t": "PREPARAZIONE DEL FASCIAME",
+"pezzo": "Fasciame sagomato con lembi sovrapposti e saldati a rulli",
+"mat": "Acciaio normale zincato",
+"lav": "Sflangiatura del bordo inferiore",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "FINITURA E UNIONE DEL FASCIAME CON IL FONDELLO",
+"pezzo": "Fasciame sflangiato e sagomato con lembi sovrapposti e saldati a rulli; Fondello imbutito con flangia tranciata",
+"mat": "Acciaio normale zincato",
+"lav": "Nervature Intermedie - PreAggraffatura - Aggraffatura a 4 spessori - Arricciatura del bordo",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"J-1-1-1",
+"J-1-1-2"
+]
+},
+{
+"n": "Contenitore olio",
+"d": "Produzione di componenti vari di contenitore per olio composto da fasciame sagomato, fondo e calotta aggraffati insieme, e tappo di chiusura.",
+"v": [
+{
+"t": "PREPARAZIONE DEL TAPPO",
+"pezzo": "Imbutito con flangia tranciata con invito",
+"mat": "Acciaio Inox",
+"lav": "Filettatura maschio",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "PREPARAZIONE DELLA BOCCA",
+"pezzo": "Imbutito con flangia tranciata con invito",
+"mat": "Acciaio Inox",
+"lav": "SemiArricciatura del bordo - Filettatura femmina - Rifilatura della calotta superiore",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "AGGRAFFATURA DEL FASCIAME CON LA CALOTTA",
+"pezzo": "Fasciame sflangiato e sagomato con lembi saldati di testa; Calotta imbutita con flangia tranciata con invito, completa di bocca",
+"mat": "Acciaio Inox",
+"lav": "PreAggraffatura - Aggraffatura a 4 spessori",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "AGGRAFFATURA DEL FASCIAME CON IL FONDO",
+"pezzo": "Fasciame sflangiato completo di calotta e bocca su fondo imbutito con flangia tranciata con invito",
+"mat": "Acciaio Inox",
+"lav": "PreAggraffatura - Aggraffatura a 5 spessori",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"J-2-1-2",
+"J-2-1-3",
+"J-2-1-4",
+"J-2-1-5"
+]
+},
+{
+"n": "Vasche per impastatrici",
+"d": "Produzione di vasche per impastatrici.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio Inox",
+"lav": "Rifilatura - Smussatura - Arricciatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"J-2-3-1"
+]
+},
+{
+"n": "Cassetta",
+"d": "Produzione di cassette rettangolari per materiali vari, composte da contenitore e coperchio.",
+"v": [
+{
+"t": "COPERCHIO",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale o Inox",
+"lav": "Rifilatura del bordo - Eventuale rottura in due parti dello sfrido, se questo è passante",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "CONTENITORE",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale o Inox",
+"lav": "Rifilatura - Bordatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"J-3-1-1"
+]
+},
+{
+"n": "Serbatoio (con giunzione intermedia)",
+"d": "Produzione di serbatoi rettangolari con giunzione intermedia per liquidi vari, composti da semiparte maschio e femmina.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutiti maschio e femmina con bordo sagomato e tranciato",
+"mat": "Acciaio normale",
+"lav": "PreAggraffatura - Aggraffatura a 5 spessori - Eventuale stesura di un sigillante",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"J-3-3-1"
+]
+},
+{
+"n": "Serbatoio (con giunzione sulla base)",
+"d": "Produzione di serbatoi rettangolari con giunzione sulla base per liquidi vari, composti da contenitore e fondello.",
+"v": [
+{
+"t": "",
+"pezzo": "Contenitore imbutito con flangia tranciata; Fondello imbutito con flangia tranciata con invito",
+"mat": "Acciaio normale",
+"lav": "PreAggraffatura - Aggraffatura a 5 spessori",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"J-3-3-2"
+]
+},
+{
+"n": "Serbatoio per aerografo",
+"d": "Produzione di serbatoi per aerografi con varie lavorazioni della bocca.",
+"v": [
+{
+"t": "BOCCA ARRICCIATA",
+"pezzo": "Imbutito con bocca ristretta e rifilata",
+"mat": "Alluminio",
+"lav": "Sbavatura del bordo - Arricciatura esterna",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "BOCCA DOPPIATA",
+"pezzo": "Imbutito con bocca ristretta e rifilata",
+"mat": "Alluminio",
+"lav": "Sbavatura del bordo - Arricciatura esterna - Schiacciatura del ricciolo",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "BOCCA FILETTATA",
+"pezzo": "Imbutito con bocca ristretta e rifilata",
+"mat": "Alluminio",
+"lav": "Filettatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"J-3-4-1",
+"J-3-4-2",
+"J-3-4-3"
+]
+}
+]
+},
+{
+"id": "illuminazione",
+"pezzi": [
+{
+"n": "Parabole per lampade",
+"d": "Produzione di parabole e plafoniere per lampade, di forma varia e con varie lavorazioni del bordo.",
+"v": [
+{
+"t": "PLAFONIERA RETTANGOLARE PER LAMPADE AL NEON",
+"pezzo": "Imbutito con flangia",
+"mat": "Acciaio normale",
+"lav": "Bordatura - Rifilatura",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "FARETTO TONDO",
+"pezzo": "Imbutito senza flangia",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Arricciatura interna",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "PARABOLA TONDA",
+"pezzo": "Imbutito con flangia ridotta",
+"mat": "Alluminio",
+"lav": "Rifilatura del bordo - Filettatura del fondello",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "LAMPIONE STRADALE (preparazione del corpo)",
+"pezzo": "Imbutito con flangia",
+"mat": "Alluminio",
+"lav": "Rifilatura del bordo",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "LAMPIONE STRADALE (aggraffatura dell'insieme)",
+"pezzo": "Imbutito con flangia rifilata; parabola lampada in policarbonato e guarnizione in gomma",
+"mat": "Alluminio",
+"lav": "Aggraffatura della parabola con guarnizione sul corpo della lampada",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"M-1-1-1",
+"M-1-2-1",
+"M-1-3-1"
+]
+}
+]
+},
+{
+"id": "segnali-stradali",
+"pezzi": [
+{
+"n": "Segnali stradali",
+"d": "Produzione di segnali stradali, di varie forme e dimensioni.",
+"v": [
+{
+"t": "SEGNALE TONDO",
+"pezzo": "Disco piano",
+"mat": "Alluminio",
+"lav": "FluoTornitura verticale del bordo - Flangiatura interna",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "SEGNALE RETTANGOLARE (in alternativa: QUADRO, TRIANGOLARE, FRECCIA)",
+"pezzo": "Imbutito con flangia ridotta",
+"mat": "Alluminio",
+"lav": "Rifilatura / Flangiatura del bordo",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": []
+}
+]
+},
+{
+"id": "varie",
+"pezzi": [
+{
+"n": "Contatori gas metano (aggraffatura a 3 spessori)",
+"d": "Produzione di particolari per contatori gas metano con aggraffatura intermedia a 3 spessori, composti da apparecchiatura interna, semiguscio maschio e femmina.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito maschio con flangia tranciata - Imbutito femmina con flangia tranciata e sagomata - Apparecchiatura interna",
+"mat": "Acciaio normale",
+"lav": "Aggraffatura a 3 spessori dei due semigusci",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"H-7-1-1"
+]
+},
+{
+"n": "Contatori gas metano (aggraffatura a 4 spessori)",
+"d": "Produzione di particolari per contatori gas metano con aggraffatura intermedia a 4 spessori, composti da apparecchiatura interna, due semigusci e fascetta di giunzione.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito superiore e inferiore con flangia tranciata - Fascetta di giunzione sagomata - Apparecchiatura interna",
+"mat": "Acciaio normale",
+"lav": "Aggraffatura a 4 spessori dei due semigusci",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"H-7-2-1"
+]
+},
+{
+"n": "Carter poligonale",
+"d": "Produzione di carter \"Tipo\" di varie forme e dimensioni.",
+"v": [
+{
+"t": "",
+"pezzo": "Imbutito con flangia ridotta",
+"mat": "Acciaio normale",
+"lav": "Rifilatura - Rottura dello sfrido in due parti",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"J-3-6-1"
+]
+},
+{
+"n": "Maschere antigas",
+"d": "Produzione di componenti vari con diverse lavorazioni, per maschere antigas.",
+"v": [
+{
+"t": "BOCCA - Preparazione",
+"pezzo": "Imbutito rifilato",
+"mat": "Alluminio anodizzato",
+"lav": "Filettatura",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "FILTRO inferiore e superiore - Preparazione",
+"pezzo": "Imbutito rifilato - Materiale filtrante - Diaframma forato",
+"mat": "Alluminio anodizzato",
+"lav": "Cianfrinatura del diaframma sulla bocca",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "1° ASSEMBLAGGIO",
+"pezzo": "Bocca - Filtro",
+"mat": "Alluminio anodizzato",
+"lav": "Cianfrinatura del filtro sulla bocca",
+"ciclo": "SemiAutomatico"
+},
+{
+"t": "2° ASSEMBLAGGIO",
+"pezzo": "Bocca e filtro superiore assemblati - Filtro inferiore - Fondello",
+"mat": "Alluminio anodizzato",
+"lav": "Aggraffatura intermedia a 3 spessori delle due semiparti",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"J-3-7-6",
+"J-3-7-7",
+"J-3-7-8",
+"J-3-7-9"
+]
+},
+{
+"n": "Flange per bobine avvolgicavo",
+"d": "Produzione di flange per bobine avvolgicavo, di varie forme e dimensioni.",
+"v": [
+{
+"t": "",
+"pezzo": "Disco stampato con nervature varie",
+"mat": "Acciaio normale",
+"lav": "Smussatura del bordo - Arricciatura",
+"ciclo": "SemiAutomatico"
+}
+],
+"img": [
+"P-1-1-1",
+"P-1-1-2",
+"P-1-2-1"
+]
+}
+]
+}
+]

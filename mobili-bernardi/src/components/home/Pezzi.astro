@@ -1,0 +1,11 @@
+---
+const P = [['Coperchio', 'Riquadrato: la cornice è di noce massello, il centro è listellare di abete massello rivestito di noce da 2 mm. Così resta stabile.', 'piano'], ['Allunghi', 'Stanno sotto il piano e si estraggono dalle due teste. Sono da 50 cm.', 'allunghi'], ['Sponde', 'Noce massello, con un cassettino se serve.', 'sponde'], ['Gambe', 'Noce massello, a sciabola. Su richiesta anche tornite, a spillo o curve.', 'gambe']];
+---
+<section class="pe" data-scena="pezzi"><div class="ap"><div class="wrap">
+  <div class="tx"><h2 class="t-l" data-titolo>Smontiamo un tavolo TA01</h2><ol>{P.map(([t, d, k], i) => <li><button type="button" data-k={k} aria-pressed={i === 0}><h3>{t}</h3><p>{d}</p></button></li>)}</ol></div>
+  <canvas data-tavolo role="img" aria-label="Tavolo in noce scomposto nei suoi pezzi"></canvas>
+</div></div></section>
+<style>
+  .pe { background: linear-gradient(#cbd8da, var(--gesso) 40%); } .ap { min-height: 100svh; display: grid; align-items: center; padding-block: var(--sez); } .wrap { display: grid; grid-template-columns: minmax(20rem, 1fr) 1.9fr; gap: 3vw; align-items: center; } canvas { width: 100%; height: min(78svh, 50rem); cursor: grab; touch-action: pan-y; } h2 { margin-bottom: 2rem; } li { border-top: 1px solid var(--rule); } li:last-child { border-bottom: 1px solid var(--rule); } button { display: block; width: 100%; text-align: left; padding: 1.1rem 0; opacity: .62; transition: opacity .4s, padding .5s var(--ease); } button p { display: grid; max-height: 0; overflow: hidden; transition: max-height .55s var(--ease); } button[aria-pressed='true'] { opacity: 1; } button[aria-pressed='true'] p { max-height: 9rem; } button[aria-pressed='true'] h3 { margin-bottom: .4rem; } @media (hover: hover) { button:hover { opacity: 1; padding-left: .5rem; } }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } canvas { grid-row: 1; height: 62svh; } }
+</style>

@@ -1,0 +1,5 @@
+---
+import { u } from '../lib'; import { hotel as m } from '../data/baitina'; import Fiore from './Fiore.astro';
+---
+<section class="inv sole sez"><div class="f" data-deriva="60"><Fiore /></div><div class="wrap"><h2 class="t-xxl" data-titolo>La finestra è aperta</h2><div class="azioni" data-sale><a class="btn" href={u('/contatti/')}>Chiedete una camera</a><a class="btn btn-linea" href={`tel:${m.telUrl}`}>{m.tel}</a></div></div></section>
+<style>.inv { position: relative; overflow: hidden; } .f { position: absolute; right: -8vw; bottom: -14vw; width: clamp(18rem, 42vw, 42rem); color: #fff; } .f :global(svg) { animation: gira 60s linear infinite; } @keyframes gira { to { transform: rotate(1turn); } } .wrap { position: relative; } h2 { max-width: 9ch; } @media (max-width: 860px) { .inv { padding-bottom: calc(var(--sez) + 34vw); } }</style>

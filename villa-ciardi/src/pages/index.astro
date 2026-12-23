@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Giornata from '../components/home/Giornata.astro'; import Melo from '../components/home/Melo.astro'; import Trenino from '../components/home/Trenino.astro'; import Rotonda from '../components/home/Rotonda.astro'; import Acqua from '../components/Acqua.astro'; import Quando from '../components/Quando.astro'; import { u } from '../lib';
+---
+<Base titolo="Villa Ciardi, wellness hotel e ristorante a Canove di Roana, Altopiano di Asiago" descrizione="Hotel a conduzione familiare con spa, ristorante con prodotti dell'orto e accesso diretto alla Strada del Trenino, a pochi chilometri dal centro di Asiago.">
+  <Giornata />
+  <section class="fam alba sez"><div class="wrap"><p class="chi" data-parole>Paolo, Teresa, Marco ed Elena vi accolgono nella loro casa.</p><p class="lead" data-sale>Un piccolo hotel di famiglia, rinnovato di recente: camere, ristorante e una spa interna aperta nel 2021.</p></div></section>
+  <Melo />
+  <section class="orto bosco scuro"><div class="fot" data-lato="s"><Foto n="tavola" alt="Tavolo apparecchiato con calici di cristallo davanti alle vetrate sul giardino" sizes="(max-width: 860px) 100vw, 50vw" /></div><div class="tx"><h2 class="t-l" data-titolo>L’orto lo coltiva Marco</h2><p class="lead" data-sale>È biologico, e quando arrivate potete visitarlo. Quello che raccoglie finisce a colazione, a pranzo e a cena: piatti genuini, a metri zero.</p><a class="btn btn-linea" href={u('/ristorante/')} data-sale>A tavola da noi</a></div></section>
+  <Trenino />
+  <Acqua><Fragment slot="titolo">Poi si scende nell’acqua</Fragment><p class="lead">Idromassaggio, bagno turco, due saune e docce emozionali.</p><a class="link" href={u('/spa/')}>Entrate nella spa</a></Acqua>
+  <Rotonda />
+  <Quando />
+</Base>
+<style>
+  .chi { font: 400 var(--t-xl) / 1.06 var(--tit); letter-spacing: -.02em; max-width: 15ch; } .fam .lead { margin: 2.5rem 0 0 auto; max-width: 30rem; }
+  .orto { display: grid; grid-template-columns: 1fr 1fr; align-items: center; } .orto .fot { height: clamp(28rem, 58vw, 54rem); } .tx { padding: 4rem var(--pad) 4rem clamp(2rem, 6vw, 7rem); } .tx .lead { margin-block: 1.5rem 2rem; max-width: 30rem; } @media (max-width: 860px) { .orto { grid-template-columns: 1fr; } .orto .fot { height: 112vw; } .tx { padding: 3rem var(--pad) 4.5rem; } }
+</style>

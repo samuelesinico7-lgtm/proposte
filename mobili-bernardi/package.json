@@ -1,0 +1,23 @@
+{
+  "name": "mobili-bernardi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Proposta di nuovo sito per Mobili Bernardi Amedeo",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
+    "astro": "^7.5.3",
+    "gsap": "^3.15.1",
+    "sharp": "^0.35.6",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0"
+  }
+}

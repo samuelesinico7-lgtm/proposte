@@ -1,0 +1,3 @@
+export const villa = { nome: 'Villa Ciardi', cosa: 'Wellness Hotel & Ristorante', via: 'Via Bellocchio 1', citta: 'Canove di Roana', prov: 'VI', tel: '0424 692017', telUrl: '+390424692017', cell: '347 015 2437', cellUrl: '+393470152437', email: 'info@albergociardi.it', fb: 'https://www.facebook.com/VILLACIARDIASIAGO', ig: 'https://www.instagram.com/villaciardi.asiago/' };
+export const mappa = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Villa Ciardi, Via Bellocchio 1, Canove di Roana VI');
+export const spa = ['Piscina idromassaggio', 'Bagno turco', 'Sauna finlandese', 'Sauna a infrarossi al sale dell’Himalaya', 'Docce emozionali', 'Zona lounge'];

@@ -1,0 +1,2 @@
+import gsap from 'gsap';
+export default function (el: HTMLElement) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const i = el.querySelector('img')!, h = el.querySelector('h2')!; gsap.fromTo(i, { scale: 1.22 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top top', scrub: true } }); gsap.fromTo(h, { yPercent: 70 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 70%', end: 'top 5%', scrub: .4 } }); }

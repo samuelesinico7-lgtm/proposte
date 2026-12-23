@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import Acqua from '../components/Acqua.astro'; import Quando from '../components/Quando.astro'; import { spa } from '../data/ciardi'; const c = ['#1d3f78', '#46606b', '#8a3a1e', '#8c3f4a', '#1f5a6b', '#3b2b5e'];
+---
+<Base titolo="Spa | Villa Ciardi, Canove di Roana" descrizione="Spa interna del 2021: piscina idromassaggio, bagno turco, sauna finlandese, sauna a infrarossi al sale dell'Himalaya, docce emozionali e zona lounge.">
+  <Acqua titolo="h1"><Fragment slot="titolo">La spa, dentro casa</Fragment><p class="lead">Realizzata nel 2021 per i nostri ospiti. Provate la luce che preferite.</p></Acqua>
+  <section class="cal scuro" data-scena="calore"><div class="wrap"><h2 class="sr">Cosa trovate nella spa</h2><ul>{spa.map((s, i) => <li data-c={c[i]}>{s}</li>)}</ul></div></section>
+  <section class="mas alba sez"><div class="wrap"><h2 class="t-l" data-titolo>Massaggi e trattamenti</h2><p class="lead" data-sale>Si fanno su richiesta. Diteci cosa desiderate quando scrivete per la camera, così li organizziamo prima del vostro arrivo.</p></div></section>
+  <Quando />
+</Base>
+<style>
+  .cal { background: #1d3f78; padding-block: 34svh; } li { font: 400 clamp(2.5rem, 8vw, 8.5rem) / 1.02 var(--tit); letter-spacing: -.025em; padding-block: clamp(1.25rem, 3.2vw, 3rem); transition: opacity .5s; text-wrap: balance; } :global(.mosso) li:not(:global(.qui)) { opacity: .34; } .mas .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 6vw, 7rem); align-items: end; } @media (max-width: 860px) { .mas .wrap { grid-template-columns: 1fr; } }
+</style>

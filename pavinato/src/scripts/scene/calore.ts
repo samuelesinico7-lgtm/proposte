@@ -1,0 +1,3 @@
+// Confronto prima/dopo: si apre da solo una volta, poi comanda chi trascina.
+import gsap from 'gsap';
+export default function (el: HTMLElement) { const im = el.querySelector<HTMLElement>('[data-im]')!, r = im.querySelector('input')!, o = { x: 50 }, fai = (x: number) => im.style.setProperty('--x', `${x}%`); let t: gsap.core.Tween | undefined; r.addEventListener('input', () => { t?.kill(); fai(+r.value); }); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; o.x = 100; fai(100); t = gsap.to(o, { keyframes: [{ x: 12, duration: 1.8 }, { x: 55, duration: 1.1 }], ease: 'power2.inOut', scrollTrigger: { trigger: im, start: 'top 55%', once: true }, onUpdate: () => { fai(o.x); r.value = String(o.x); } }); }

@@ -1,0 +1,20 @@
+// Configuratore: ogni scelta ridisegna il tavolo e la frase che finisce nel preventivo.
+import gsap from 'gsap';
+import { FINITURE, Tavolo, type Gamba } from '../tavolo';
+import { trascina } from './tavola';
+import { aggiungi } from '../lista';
+const GN: Record<string, string> = { sciabola: 'gambe a sciabola', spillo: 'gambe a spillo', tornita: 'gambe tornite', curva: 'gambe curve' }, AN = ['poco anticato', 'anticatura normale', 'molto anticato'];
+export default async function (el: HTMLElement) {
+  const f = el.querySelector('form')!, cv = el.querySelector('canvas')!, q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!, L = f.elements.namedItem('l') as HTMLInputElement, P = f.elements.namedItem('p') as HTMLInputElement, ap = q<HTMLInputElement>('[name=ap]'), v = (n: string) => (f.elements.namedItem(n) as RadioNodeList).value, moto = document.documentElement.classList.contains('mosso'), url = new URLSearchParams(location.search);
+  for (const n of ['l', 'p', 'g', 'piano', 'base', 'ant', 'cass']) { const x = url.get(n), i = f.elements.namedItem(n); if (!x || !i) continue; if (i instanceof RadioNodeList) { if ([...i].some((r) => (r as HTMLInputElement).value === x)) i.value = x; } else (i as HTMLInputElement).value = x; } if (url.get('ap')) ap.value = String(Number(url.get('ap')) * 100);
+  // I limiti sono quelli dell'articolo TA01: quadrato da 90 a 150 cm, rettangolare da 120x80 a 250x120.
+  const limiti = () => { const l = +L.value; P.min = l < 120 ? '90' : '80'; P.max = String(l > 150 ? 120 : Math.min(150, l)); };
+  const stato = () => ({ l: +L.value / 100, p: +P.value / 100, g: v('g') as Gamba, piano: v('piano'), base: v('base'), ant: +v('ant'), cass: +v('cass') }); limiti();
+  const t = new Tavolo(cv, { ...stato(), ap: +ap.value / 100, piatti: false }); (cv as HTMLCanvasElement & { tavolo?: Tavolo }).tavolo = t; const sist = () => { t.margine = innerWidth <= 860 ? 1.12 : 1.22; t.centro = innerWidth <= 860 ? [0, -.06] : [0, -.02]; t.chiedi(); }; sist(); addEventListener('resize', sist);
+  const ql = q('[data-ql]'), qp = q('[data-qp]'); t.quotaCb = ({ a, b, c, d }) => { const m = (e: HTMLElement, x: number[], y: number[], n: number) => { e.textContent = `${Math.round(n * 100)}`; e.style.transform = `translate(${Math.min(cv.clientWidth - e.offsetWidth - 6, Math.max(6, (x[0] + y[0]) / 2 - e.offsetWidth / 2))}px, ${Math.min(cv.clientHeight - 100, (x[1] + y[1]) / 2 - 12)}px)`; }; m(ql, a, b, t.totale()); m(qp, c, d, t.st.p); };
+  const frase = () => { const s = stato(), tot = Math.round(s.l * 100 + 200 * t.allungo()), una = s.piano === s.base; return `Tavolo ${L.value} × ${P.value} cm, ${s.l >= 1.2 ? `aperto ${tot} cm, ` : ''}${GN[s.g]}, ${una ? FINITURE[s.piano].n.toLowerCase() : `piano ${FINITURE[s.piano].n.toLowerCase()} e base ${FINITURE[s.base].n.toLowerCase()}`}, ${AN[s.ant]}, ${['senza cassetti', '1 cassetto', '2 cassetti'][s.cass]}`; };
+  const scrivi = () => { q('[data-l]').textContent = L.value + ' cm'; q('[data-p]').textContent = P.value + ' cm'; for (const n of ['piano', 'base']) q(`[data-n=${n}]`).textContent = FINITURE[v(n)].n; const k = +ap.value; q('[data-apt]').textContent = k < 3 ? 'chiuso' : k > 97 ? 'aperto' : `+${Math.round(2 * t.allungo() * k)} cm`; q('[data-ri]').textContent = frase() + '.'; const u = new URLSearchParams(Object.entries(stato()).map(([a, b]) => [a, a === 'l' || a === 'p' ? String(Math.round(+b * 100)) : String(b)])); history.replaceState(null, '', '?' + u); };
+  f.addEventListener('input', () => { limiti(); t.set(stato()); scrivi(); }); ap.addEventListener('input', () => { t.set({ ap: +ap.value / 100 }); scrivi(); });
+  f.addEventListener('submit', (e) => { e.preventDefault(); aggiungi({ k: 'Su misura', t: frase() }); const b = q('.btn'), testo = b.textContent; b.textContent = 'Aggiunto'; q('[data-vai]').hidden = false; setTimeout(() => (b.textContent = testo), 1800); });
+  scrivi(); await t.pronto(); trascina(cv, t, true); if (moto) { const o = { g: t.giro - 1.1, m: 0 }; gsap.to(o, { g: t.giro, m: 1, duration: 1.9, ease: 'power2.out', onUpdate: () => { t.giro = o.g; t.monta = o.m; t.disponi(); } }); }
+}

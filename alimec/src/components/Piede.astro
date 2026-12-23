@@ -1,0 +1,11 @@
+---
+import { u } from '../lib'; import { ANTEPRIMA } from '../ambiente'; import { ditta as m, mappa, linee } from '../data/alimec';
+---
+<footer class="scuro"><div class="wrap">
+  <p class="casa">Alimec</p>
+  <ul>{linee.map((v) => <li><a href={u(`/${v.id}/`)}>{v.n}</a></li>)}</ul>
+  <ul><li><a href={u('/#componi')}>Componi la linea</a></li><li><a href={u('/azienda/')}>Azienda</a></li><li><a href={u('/contatti/')}>Contatti</a></li></ul>
+  <p>{m.via}<br />{m.cap} {m.citta} ({m.prov})<br /><a href={mappa} target="_blank" rel="noopener">Apri la mappa</a><br /><a href={`tel:${m.telUrl}`}>{m.tel}</a><br /><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a></p>
+  <p class="nota">{m.soc} {m.reg} Le fotografie di macchine e prodotti sono di Alimec. La teglia di muffin in apertura è un'illustrazione 3D. Forni e surgelatori mostrati nel compositore non sono di produzione Alimec.</p>
+</div></footer>
+<style>footer { padding: clamp(4rem, 7vw, 7rem) 0 calc(2.5rem + var(--sotto)); } .wrap { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.2fr; gap: clamp(2rem, 4vw, 4.5rem); line-height: 1.95; align-items: start; } .casa { font: 800 clamp(3.5rem, 8vw, 8.5rem)/.8 var(--tit); letter-spacing: -.06em; color: var(--burro); } a { text-decoration: none; } @media (hover: hover) { a:hover { text-decoration: underline; } } .nota { grid-column: 1 / -1; color: var(--muted); font-size: 1rem; line-height: 1.5; max-width: 60rem; } @media (max-width: 900px) { .wrap { grid-template-columns: 1fr 1fr; } .casa { grid-column: 1 / -1; } } @media (max-width: 460px) { .wrap { grid-template-columns: 1fr; } ul a, p:not(.nota) a { display: inline-block; padding: .1rem 0; } }</style>

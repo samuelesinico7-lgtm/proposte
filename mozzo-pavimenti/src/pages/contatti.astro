@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import { mozzo as m, mappa } from '../data/mozzo'; import { ANTEPRIMA } from '../ambiente'; import { u } from '../lib';
+---
+<Base titolo="Contatti, campionario e preventivo gratuito | Mozzo Pavimenti alla Veneziana" descrizione="Mozzo Pavimenti alla Veneziana, Via Cantarana 77, Torri di Quartesolo (VI). Telefono 335 337558. Campionario su appuntamento, preventivo gratuito.">
+  <section class="testa"><div class="wrap cima"><h1 class="t-xl" data-titolo>Parliamone in cantiere</h1><address data-sale><a class="tel" href={`tel:${m.telUrl}`}>{m.tel}</a><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a><p>{m.via}, {m.cap} {m.citta} ({m.prov})</p><a href={mappa} target="_blank" rel="noopener">Apri la mappa</a></address></div></section>
+  <section class="marmo sez"><div class="wrap gr"><div><h2 class="t-l" data-titolo>Preventivo gratuito</h2><p class="lead">Scrivete quello che sapete già. Si apre un’e-mail pronta da inviare, oppure un messaggio WhatsApp.</p></div>
+    <form data-scena="richiesta" data-a={ANTEPRIMA ? '' : m.email} data-tel={ANTEPRIMA ? '' : m.telUrl.slice(1)}>
+      <div class="comp tutta" data-comp hidden><div><h3>Il pavimento che avete composto</h3><ul></ul><a class="link" data-torna href={u('/simulatore/')}>Modificatelo</a></div><canvas width="640" height="400"></canvas></div>
+      <label>Cosa vi serve<select name="lavoro"><option>Pavimento nuovo</option><option>Restauro</option><option>Decoro o scritta</option><option>Pavimento esterno</option></select></label><label>Metri quadrati, circa<input name="mq" type="text" inputmode="decimal" placeholder="Es. 45" /></label>
+      <label>Comune<input name="comune" type="text" placeholder="Es. Vicenza" autocomplete="address-level2" /></label><label>Il vostro nome<input name="nome" type="text" autocomplete="name" /></label><label class="tutta">Note<textarea name="note" rows="4" placeholder="Stanze, tempi, stato del pavimento attuale"></textarea></label>
+      <div class="tutta azioni"><button class="btn" type="submit">Apri l’e-mail</button><button class="btn btn-linea" type="button" data-wa>Apri WhatsApp</button></div><p class="tutta" data-stato role="status"></p><p class="tutta muted nota">{ANTEPRIMA ? 'In questa proposta i messaggi si aprono senza destinatario. ' : ''}Il sito non raccoglie i dati che scrivete qui.</p><noscript><p class="tutta">Per preparare la richiesta serve JavaScript. Potete telefonare al {m.tel}.</p></noscript>
+    </form></div></section>
+  <section class="camp"><div class="fot" data-espandi><Foto n="sede" alt="La sala del campionario: pannelli di terrazzo a parete e su espositori" /></div><div class="wrap"><h2 class="t-l" data-titolo>Il campionario</h2><p class="lead" data-sale>I colori sullo schermo ingannano. In {m.via} trovate le lastre vere, da toccare e accostare. Vi aspettiamo su appuntamento.</p></div></section>
+</Base>
+<style>
+  .cima { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: end; } address { font-style: normal; display: grid; justify-items: start; gap: .3rem; font-size: 1.125rem; } address a { padding: .35rem 0; font-weight: 640; } .tel { font: 400 var(--t-m) / 1.2 var(--tit); text-decoration: none; }
+  .gr { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; } .gr .lead { margin-top: 1.25rem; } form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem var(--gap); } .tutta { grid-column: 1 / -1; } form label { display: grid; gap: .45rem; font-weight: 680; } form .azioni { margin: 0; } [data-stato]:empty { display: none; }
+  input, select, textarea { width: 100%; min-height: 3.5rem; padding: .85rem 1rem; background: #fff; border: 1.5px solid #85827b; border-radius: 0; font-weight: 440; } textarea { resize: vertical; } ::placeholder { color: #6a6761; opacity: 1; } .nota { font-size: 1rem; }
+  .comp { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem; background: var(--calce); padding: 1.5rem; } .comp canvas { width: 100%; height: auto; } .comp ul { margin: .6rem 0; font-size: 1rem; }
+  .camp { background: var(--calce); padding-bottom: var(--sez); } .camp .fot { height: clamp(18rem, 39vw, 44rem); } .camp .lead { margin-top: 1.25rem; max-width: 38rem; } .camp .wrap { padding-top: clamp(2rem, 4vw, 4rem); }
+  @media (max-width: 860px) { .cima, .gr { grid-template-columns: 1fr; } } @media (max-width: 560px) { form, .comp { grid-template-columns: 1fr; } }
+</style>

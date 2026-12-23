@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import Letto from '../components/Letto.astro'; import Invito from '../components/Invito.astro';
+const S = [['Fino a 2 anni, in culla', '€ 15 a notte'], ['Da 3 a 6 anni', '−50%'], ['Da 7 a 12 anni', '−30%'], ['3° e 4° letto adulto', '−10%']], P = [['Doppia uso singola', '€ 10 a notte'], ['Suite', '€ 10 a persona, a notte'], ['Una sola notte', '€ 15'], ['Animali', '€ 20 a soggiorno'], ['Ingresso alle 11, se disponibile', '€ 20'], ['Uscita alle 17, se disponibile', '€ 30 a camera']];
+---
+<Base titolo="Prezzi, sconti e supplementi | La Baitina, Asiago" descrizione="Sconti per bambini, letti aggiunti e supplementi de La Baitina ad Asiago. Calcolate quante quote paga la vostra famiglia.">
+  <Letto h="h1" completo />
+  <section class="sez"><div class="wrap li"><h2 class="t-l" data-titolo>Sconti</h2><dl>{S.map(([a, b]) => <div data-sale><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p class="n">In camera con due adulti.</p><h2 class="t-l" data-titolo>Supplementi</h2><dl>{P.map(([a, b]) => <div data-sale><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="oliva scuro sez"><div class="wrap ore"><div data-sale><p class="t-xl num">14:00</p><p class="lead">Da quest’ora la camera è vostra.</p></div><div data-sale=".1"><p class="t-xl num">10:00</p><p class="lead">Entro quest’ora si lascia la camera.</p></div><div data-sale=".2"><p class="t-xl num">€ 1,50</p><p class="lead">Tassa di soggiorno, a persona al giorno, per un massimo di 10 giorni. Non è compresa nel prezzo.</p></div></div><p class="wrap alta">In alta stagione può essere richiesto un soggiorno minimo di 4 notti.</p></section>
+  <Invito />
+</Base>
+<style>
+  .li { display: grid; grid-template-columns: 1fr 1.7fr; gap: 1rem 3rem; } .li dl { grid-column: 2; } .li h2:not(:first-child) { margin-top: 5rem; } .li h2:not(:first-child) + dl { margin-top: 5rem; } .li .n { grid-column: 2; color: var(--muted); font-weight: 600; } dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 1.15rem 0; border-bottom: 2px solid var(--rule); font-size: var(--t-lead); font-weight: 550; } dd { font: 700 var(--t-m) / 1.1 var(--tit); text-align: right; }
+  .ore { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(1.5rem, 4vw, 5rem); } .num { font: 700 var(--t-xl) / 1 var(--tit); letter-spacing: -.04em; color: var(--sole); margin-bottom: .75rem; } .alta { margin-top: 3rem; font-weight: 600; } @media (max-width: 860px) { .li, .ore { grid-template-columns: 1fr; } .li dl, .li .n { grid-column: 1; } .li h2:not(:first-child) { margin-top: 3rem; } .li h2:not(:first-child) + dl { margin-top: 0; } }
+</style>

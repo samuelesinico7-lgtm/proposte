@@ -1,0 +1,7 @@
+---
+import { u } from '../lib'; import { villa as m } from '../data/ciardi';
+---
+<section class="qu sera sez"><div class="wrap"><h2 class="t-xl" data-titolo>Quando venite?</h2><form action={u('/richiesta/')} method="get" data-scena="date"><label>Arrivo<input type="date" name="arrivo" /></label><label>Partenza<input type="date" name="partenza" /></label><label>Adulti<select name="adulti"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><button class="btn">Chiedete disponibilità</button></form><p>Oppure telefonate: <a href={`tel:${m.telUrl}`}>{m.tel}</a></p></div></section>
+<style>
+  form { display: grid; grid-template-columns: 1fr 1fr .6fr auto; gap: 1rem; align-items: end; margin: clamp(2rem, 4vw, 4rem) 0 1.5rem; } label { display: grid; gap: .5rem; font-weight: 620; } input, select { width: 100%; min-width: 0; min-height: 4rem; padding: .75rem 1.1rem; border: 0; border-radius: 1rem; background: #fdf6e8; font-size: 1.125rem; } .btn { min-height: 4rem; border-radius: 2rem; } p { font-weight: 560; } p a { display: inline-block; padding: .4rem 0; } @media (max-width: 860px) { form { grid-template-columns: 1fr 1fr; } form label:nth-child(3), .btn { grid-column: 1 / -1; } input, select { padding-inline: .8rem; font-size: 1rem; } }
+</style>

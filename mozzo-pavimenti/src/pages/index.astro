@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Apertura from '../components/home/Apertura.astro'; import Fasi from '../components/home/Fasi.astro'; import Mosaico from '../components/home/Mosaico.astro'; import Vetrina from '../components/home/Vetrina.astro'; import Striscia from '../components/home/Striscia.astro'; import Confronto from '../components/Confronto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib'; import { referenze } from '../data/mozzo';
+---
+<Base titolo="Mozzo Pavimenti alla Veneziana, Torri di Quartesolo (Vicenza)" descrizione="Progettazione, realizzazione e restauro di terrazzi e pavimenti alla veneziana in provincia di Vicenza, dal 1995. Componete il vostro pavimento con il simulatore.">
+  <Apertura />
+  <section class="sez dice"><div class="wrap"><p class="t-l grande" data-parole>Marmo, mani e tempo. Solo materiali naturali, niente resine. È uno dei pavimenti più pregiati che ci siano, e uno dei più resistenti all’usura.</p></div></section>
+  <Fasi /><Mosaico /><Vetrina /><Striscia />
+  <section class="res scuro verde"><div class="wrap"><div class="tx"><h2 class="t-l" data-titolo>Sotto il grigio c’è ancora il vostro pavimento</h2><p class="lead" data-sale>Riconoscere un danno in anticipo è mestiere. Conviene muoversi presto: una crepa lasciata lì si allarga, e il costo sale.</p><a class="link" href={u('/lavorazioni/#restauro')} data-sale>Come lavoriamo sul restauro</a></div><Confronto /></div></section>
+  <section class="fuori"><div class="fot" data-lato="s"><Foto n="ciottoli-stella" alt="Stella di ciottoli scuri dentro un ciottolato chiaro" sizes="(max-width: 860px) 100vw, 58vw" /></div><div class="tx"><h2 class="t-l" data-titolo>Anche all’aperto</h2><p class="lead" data-sale>Ciottoli di fiume, marmo in opera incerta e ghiaino lavato, per cortili, portici e rampe.</p><a class="link" href={u('/lavori/#esterni')} data-sale>I lavori all’esterno</a></div></section>
+  <section class="sez ref marmo"><div class="wrap"><h2 class="t-l" data-titolo>Dove camminate già sui nostri pavimenti</h2><ul data-entra>{referenze.map(([n, d]) => <li><span>{n}</span><small>{d}</small></li>)}</ul></div></section>
+  <Invito />
+</Base>
+<style>
+  .grande { font: 400 var(--t-l) / 1.12 var(--tit); letter-spacing: -.015em; max-width: 22ch; max-width: min(100%, 74rem); } .res .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: var(--sez); } .tx .lead { margin-top: 1.5rem; max-width: 32rem; } .tx .link { margin-top: 1.25rem; }
+  .fuori { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; } .fuori .fot { height: clamp(24rem, 52vw, 46rem); } .fuori .tx { padding: 3rem var(--pad) 3rem clamp(2rem, 5vw, 5rem); }
+  .ref ul { margin-top: clamp(2rem, 4vw, 4rem); columns: 2; column-gap: clamp(2rem, 5vw, 5rem); } .ref li { break-inside: avoid; display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 1.1rem 0; border-top: 1.5px solid var(--rule); } .ref span { font-size: 1.25rem; font-weight: 680; line-height: 1.25; } small { font-size: 1rem; color: var(--muted); text-align: right; }
+  @media (max-width: 860px) { .res .wrap, .fuori { grid-template-columns: 1fr; } .fuori .tx { padding: 2.5rem var(--pad) 4rem; } .ref ul { columns: 1; } .ref li { display: grid; gap: .2rem; } small { text-align: left; } }
+</style>

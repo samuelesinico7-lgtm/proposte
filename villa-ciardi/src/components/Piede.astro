@@ -1,0 +1,14 @@
+---
+import { u } from '../lib'; import { ANTEPRIMA } from '../ambiente'; import { villa as m, mappa } from '../data/ciardi'; import Logo from './Logo.astro';
+---
+<footer class="piede scuro bosco"><div class="wrap">
+  <Logo />
+  <p>{m.via}, {m.citta}<br />Altopiano di Asiago ({m.prov})<br /><a href={mappa} rel="noopener" target="_blank">Apri la mappa</a></p>
+  <p><a href={`tel:${m.telUrl}`}>{m.tel}</a><br /><a href={`tel:${m.cellUrl}`}>{m.cell}</a><br /><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a></p>
+  <p><a href={m.fb} rel="noopener" target="_blank">Facebook</a><br /><a href={m.ig} rel="noopener" target="_blank">Instagram</a><br /><a href={u('/contributi/')}>Contributi europei</a></p>
+  <p class="nota">Le fotografie sono di Villa Ciardi. Il cambio di luce, il melo e i paesaggi disegnati sono illustrazioni.</p>
+</div></footer>
+<style>
+  .piede { padding: 5rem 0 calc(2.5rem + var(--sotto)); line-height: 1.95; } .wrap { display: grid; grid-template-columns: 1.4fr 1.4fr 1.2fr .9fr; gap: 2.5rem; align-items: start; } a { text-decoration: none; } a:hover { text-decoration: underline; } .nota { grid-column: 1 / -1; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; gap: 1.75rem; } a { display: inline-block; padding: .2rem 0; } }
+</style>

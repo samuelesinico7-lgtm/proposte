@@ -1,0 +1,12 @@
+<html><body style="margin:0;background:#888"><canvas id="c" style="width:1300px;height:812px;display:block"></canvas><div id="x"></div>
+<script>
+import '@fontsource/yesteryear'; import { apriStanza } from '../pavimento/stanza'; import { pavimento, base } from '../pavimento/pavimento';
+(window as any).fai = async (o: any, lato = 4096) => { const s = { ...base, ...o }; const t0 = performance.now(); const p = pavimento(s, lato); const t1 = performance.now(); let st = (window as any).st; if (!st) st = (window as any).st = apriStanza(document.querySelector('#c')!); st.misura(); await st.stanza(s.stanza); st.mostra(p, s.lucido / 100, true); return [Math.round(t1 - t0), p.width, p.height]; };
+(window as any).alto = (o: any, lato = 1100) => { const p = pavimento({ ...base, ...o }, lato, true); document.querySelector('#x')!.append(p); return [p.width, p.height]; };
+(window as any).pronta = 1;
+</script></body></html>
+<script>
+import { campo, tela, mosaico, incerta } from '../pavimento/motore'; import { miscele, esterni, marmi } from '../pavimento/materiali'; import { bordo } from '../pavimento/disegni'; import { intarsi } from '../pavimento/pavimento';
+(window as any).piastrelle = () => { const o: any = {}, q = (c: HTMLCanvasElement) => c.toDataURL('image/png'); for (const m of miscele) o[m.id] = q(campo(m, 'media', 560 / 1100)); for (const e of esterni) { if (e.stile === 'incerta') { const t = tela(420); incerta(t.getContext('2d')!, 1400, 1400, .3, e); o['e-' + e.id] = q(t); } else o['e-' + e.id] = q(campo(e, e.stile, e.stile === 'ghiaino' ? .7 : .33)); } for (const m of marmi) o['m-' + m.id] = q(mosaico(m.c, .5)); 
+  for (const [n, f, a] of [['greca', 'rosso', 'nero'], ['greca2', 'avorio', 'verde']]) { const k = .28, W = 4200, t = tela(W * k, 560 * k), c = t.getContext('2d')!; const pa = c.createPattern(campo(miscele.find((x) => x.id === f)!, 'media', k), 'repeat')!; c.fillStyle = pa; c.fillRect(0, 0, t.width, t.height); c.scale(k, k); bordo(c, 'greca', [-1155 - 355, -75, 1155 + 355 + 210 * 40, 9000], intarsi(c, k), { a: marmi.find((x) => x.id === a)!.c, b: '#efece2', c: '#000' }); o[n] = q(t); } return o; };
+</script>

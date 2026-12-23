@@ -1,0 +1,3 @@
+// I tre prodotti in apertura saltano fuori come dallo stampo, poi seguono lo scroll a velocità diverse.
+import gsap from 'gsap';
+export default function (el: HTMLElement) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; [...el.children].forEach((s, i) => { const m = s.querySelector('img'); gsap.fromTo(m, { yPercent: 60, scale: .2, rotate: [-25, 30, -35][i] }, { yPercent: 0, scale: 1, rotate: 0, duration: 1.1, delay: .15 + i * .12, ease: 'back.out(1.7)' }); gsap.to(s, { y: [-70, -170, -240][i], rotate: [5, -10, 12][i], ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: .6 } }); }); }

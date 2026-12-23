@@ -1,0 +1,3 @@
+// Le date partono da oggi e la partenza segue sempre l'arrivo.
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export default function (el: HTMLElement) { const f = el as HTMLFormElement, a = f.elements.namedItem('arrivo') as HTMLInputElement, p = f.elements.namedItem('partenza') as HTMLInputElement, dopo = (s: string) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + 1); return iso(d); }; a.min = iso(new Date()); p.min = dopo(a.min); a.addEventListener('change', () => { if (!a.value) return; p.min = dopo(a.value); if (p.value && p.value < p.min) p.value = p.min; }); }

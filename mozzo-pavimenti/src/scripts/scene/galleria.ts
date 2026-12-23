@@ -1,0 +1,11 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+export default function (el: HTMLElement) {
+  const voci = [...el.querySelectorAll<HTMLElement>('li')], filtri = [...el.querySelectorAll<HTMLButtonElement>('[data-filtro]')], d = el.querySelector('dialog')!, im = d.querySelector('img')!, p = d.querySelector('p')!, ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches; let i = 0;
+  const filtra = (g: string, anima = true) => { filtri.forEach((f) => f.setAttribute('aria-pressed', String(f.dataset.filtro === g))); voci.forEach((v) => (v.hidden = g !== 'tutti' && v.dataset.g !== g)); if (anima && !ridotto) gsap.fromTo(voci.filter((v) => !v.hidden).slice(0, 12), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .6, stagger: .04, clearProps: 'all', overwrite: true }); ScrollTrigger.refresh(); };
+  filtri.forEach((f) => f.addEventListener('click', () => { filtra(f.dataset.filtro!); history.replaceState(null, '', f.dataset.filtro === 'tutti' ? location.pathname : '#' + f.dataset.filtro); }));
+  const daIndirizzo = () => { const h = location.hash.slice(1); if (filtri.some((f) => f.dataset.filtro === h)) { filtra(h, false); el.scrollIntoView(); } }; daIndirizzo(); addEventListener('hashchange', daIndirizzo);
+  const visibili = () => voci.filter((v) => !v.hidden), mostra = (n: number) => { const l = visibili(); i = (n + l.length) % l.length; const b = l[i].querySelector('button')!, q = b.querySelector('img')!; im.src = b.dataset.grande!; im.alt = q.alt; p.textContent = `${b.querySelector('.n')!.textContent}, ${i + 1} di ${l.length}`; };
+  voci.forEach((v) => v.querySelector('button')!.addEventListener('click', () => { mostra(visibili().indexOf(v)); d.showModal(); }));
+  d.querySelector('[data-p]')!.addEventListener('click', () => mostra(i - 1)); d.querySelector('[data-s]')!.addEventListener('click', () => mostra(i + 1)); d.querySelector('[data-c]')!.addEventListener('click', () => d.close()); d.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') mostra(i + 1); if (e.key === 'ArrowLeft') mostra(i - 1); }); let x = 0; im.addEventListener('touchstart', (e) => (x = e.touches[0].clientX), { passive: true }); im.addEventListener('touchend', (e) => { const q = e.changedTouches[0].clientX - x; if (Math.abs(q) > 45) mostra(i + (q < 0 ? 1 : -1)); });
+}

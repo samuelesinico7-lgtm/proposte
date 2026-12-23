@@ -1,0 +1,11 @@
+---
+import { u } from '../lib'; import { ANTEPRIMA } from '../ambiente'; import { ditta as m, mappa, macchine } from '../data/omera';
+---
+<footer class="scuro"><div class="wrap">
+  <p class="larga casa">Omera</p>
+  <ul>{macchine.map((v) => <li><a href={u(`/${v.id}/`)}>{v.n}</a></li>)}</ul>
+  <ul><li><a href={u('/lavorazioni/')}>Lavorazioni</a></li><li><a href={u('/azienda/')}>Azienda</a></li><li><a href={u('/assistenza/')}>Assistenza</a></li><li><a href={u('/contatti/')}>Contatti</a></li></ul>
+  <p>{m.via}<br />{m.cap} {m.citta} ({m.prov})<br /><a href={mappa} target="_blank" rel="noopener">Apri la mappa</a><br /><a href={`tel:${m.telUrl}`}>{m.tel}</a><br /><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a></p>
+  <p class="nota">{m.soc} {m.reg} Fotografie, render delle macchine e disegni delle lavorazioni sono di Omera. Il pezzo sotto la pressa e quello del configuratore sono illustrazioni 3D.</p>
+</div></footer>
+<style>footer { padding: clamp(4rem, 7vw, 7rem) 0 calc(2.5rem + var(--sotto)); } .wrap { display: grid; grid-template-columns: 1.7fr 1fr .8fr 1.1fr; gap: clamp(2rem, 4vw, 4.5rem); line-height: 2; align-items: start; } .casa { font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 900; font-stretch: 150%; text-transform: uppercase; letter-spacing: -.055em; line-height: .9; } a { text-decoration: none; } @media (hover: hover) { a:hover { text-decoration: underline; } } .nota { grid-column: 1 / -1; color: var(--muted); font-size: .9375rem; line-height: 1.55; max-width: 60rem; } @media (max-width: 900px) { .wrap { grid-template-columns: 1fr 1fr; } .casa { grid-column: 1 / -1; } } @media (max-width: 460px) { .wrap { grid-template-columns: 1fr; } ul a, p:not(.nota) a { display: inline-block; padding: .1rem 0; } }</style>

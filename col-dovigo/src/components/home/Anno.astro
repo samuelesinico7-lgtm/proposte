@@ -1,0 +1,7 @@
+---
+import Foto from '../Foto.astro'; import { stagioni } from '../../data/vini'; import { u } from '../../lib';
+---
+<section class="anno" aria-label="Un anno in vigna">{stagioni.map((s, i) => <article class="scuro" data-scena="stagione"><Foto n={s.f} alt={s.a} /><div class="wrap"><h2 class="t-xxl">{s.t}</h2><div><p class="lead">{s.p}</p>{i === stagioni.length - 1 && <a class="btn" href={u('/vigna/')}>Scopri la vigna</a>}</div></div></article>)}</section>
+<style>
+  article:not(:last-child) { margin-bottom: 40svh; } article { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; background: var(--notte); display: grid; } article > :global(img) { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; } article::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgb(8 18 46 / .82)); } .wrap { position: relative; z-index: 1; align-self: end; padding-bottom: calc(clamp(2rem, 5vw, 4.5rem) + var(--sotto)); display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem 5vw; align-items: end; } .lead { max-width: 30rem; } .btn { margin-top: 1.25rem; } @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>

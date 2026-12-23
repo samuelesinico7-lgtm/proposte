@@ -1,0 +1,13 @@
+import { apriLuce } from '../luce';
+export default async function (el: HTMLElement) {
+  const cv = el.querySelector('canvas')!, r = el.querySelector<HTMLInputElement>('input')!, q = el.querySelector<HTMLElement>('[data-ora]')!, f = el.querySelector<HTMLElement>('[data-cosa]')!, ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches, piccolo = innerWidth * Math.min(devicePixelRatio, 2) < 1300;
+  const cose: [number, string][] = [[5, 'Sull’Altopiano fa giorno'], [7.5, 'Colazione, anche con i prodotti dell’orto'], [9.5, 'In cammino sulla Strada del Trenino'], [12, 'Pranzo sotto il melo'], [14.5, 'Un’ora in terrazza'], [17, 'Idromassaggio e sauna'], [19.5, 'Cena nella Sala Nuova Perla'], [21.75, 'Luci basse nella Camera Rotonda']];
+  const st = await apriLuce(cv, { foto: el.dataset[piccolo ? 'media' : 'grande']!, m: el.dataset.m!, d: el.dataset.d! }, (a) => (a < 1 ? [.515, .36, 1.02] : a < 1.5 ? [.56, .4, 1.04] : [.6, .30, 1.13])); if (!st) return;
+  let ora = ridotto ? 10 : 4.6, mano = false, vivo = true, prima = 0, t = 0, quadro = 0, scroll = 0, ultima = '';
+  const scrivi = () => { const o = (ora + 24) % 24, h = Math.floor(o), m = Math.floor((o % 1) * 4) * 15, x = `${h}:${String(m).padStart(2, '0')}`; if (x !== ultima) { ultima = x; q.textContent = x; r.setAttribute('aria-valuetext', 'ore ' + x); const c = cose.filter((k) => k[0] <= ora).at(-1)?.[1] ?? cose[0][1]; if (f.textContent !== c) f.textContent = c; } if (!mano) r.value = String(ora); el.style.setProperty('--p', `${((ora - 4.5) / 18.5) * 100}%`); el.classList.toggle('buio', ora < 6 || ora > 19.4); };
+  const passo = (now: number) => { quadro = 0; const dt = Math.min(60, now - (prima || now)) / 1000; prima = now; t += dt; if (!mano && !ridotto) { ora += dt * (ora < 10 ? 1.25 : ora > 18 && ora < 21 ? .55 : .8); if (ora > 23) ora = 4.5; } st.disegna(ora, t, 1 + .05 * scroll, .05 * scroll); scrivi(); if (vivo && !ridotto) quadro = requestAnimationFrame(passo); };
+  st.misura(); passo(performance.now()); el.classList.add('pronto'); new ResizeObserver(() => { st.misura(); st.disegna(ora, t); }).observe(cv);
+  new IntersectionObserver(([e]) => { vivo = e.isIntersecting; prima = 0; if (vivo && !quadro && !ridotto) quadro = requestAnimationFrame(passo); }).observe(el);
+  r.addEventListener('input', () => { mano = true; ora = Number(r.value); scrivi(); if (ridotto) st.disegna(ora, t); }); addEventListener('scroll', () => (scroll = Math.min(1, scrollY / innerHeight)), { passive: true });
+  (window as any).__giornata = (o: number) => { mano = true; ora = o; r.value = String(o); if (ridotto) st.disegna(ora, t); };
+}

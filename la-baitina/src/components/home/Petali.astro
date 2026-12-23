@@ -1,0 +1,15 @@
+---
+import { petali } from '../../data/baitina'; interface Props { h?: 'h1' | 'h2' } const { h: H = 'h2' } = Astro.props;
+---
+<section class="pet scuro oliva" class:list={{ prima: H === 'h1' }} data-scena="petali"><div class="wrap">
+  <svg class="fiore" viewBox="-330 -330 660 660" aria-hidden="true"><g data-gira>{petali.map((_, i) => <path data-petalo={i} d="M0 -46C62 -118 70 -226 0 -316C-70 -226 -62 -118 0 -46Z" transform={`rotate(${i * 45})`} />)}</g><g class="cuore"><circle r="13" />{[...Array(9)].map((_, i) => <circle r="7.5" cy="-27" transform={`rotate(${i * 40})`} />)}</g></svg>
+  <div class="tx"><H class="t-m">Otto petali, otto modi di stare fuori</H><div class="uno">{petali.map(([n, d], i) => <div data-uno={i} hidden={!!i}><svg viewBox="0 0 100 100" aria-hidden="true"><path d={d} pathLength="1" /></svg><p class="t-xl">{n}</p></div>)}</div>
+    <div class="scelte" role="group" aria-label="Scegliete un'attività">{petali.map(([n], i) => <button type="button" data-scegli={i} aria-pressed={i ? 'false' : 'true'}>{n}</button>)}</div></div>
+</div></section>
+<style>
+  .pet { padding-block: var(--sez); overflow: hidden; } .pet.prima { padding-top: calc(var(--nav) + 3rem); } .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 6rem); align-items: center; } .fiore { width: 118%; max-width: none; margin-left: -18%; overflow: visible; }
+  .fiore path { fill: transparent; stroke: #fff; stroke-width: 3; cursor: pointer; transition: fill .5s; } .fiore path:global(.pieno) { fill: #fff; } .fiore path:global(.ora) { fill: var(--sole); stroke: var(--sole); } .cuore { fill: var(--sole); }
+  .uno { min-height: calc(var(--t-xl) * 2 + 10rem); margin: 1.5rem 0 1rem; display: grid; align-items: center; } .uno svg { width: 7.5rem; height: 7.5rem; margin-bottom: 1rem; overflow: visible; } .uno svg path { fill: none; stroke: var(--sole); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; } .uno p { font: 700 var(--t-xl) / .98 var(--tit); letter-spacing: -.03em; }
+  .scelte { display: flex; flex-wrap: wrap; gap: .5rem; } .scelte button { min-height: 2.9rem; padding: .4rem 1.1rem; border-radius: 1.5rem; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .45); font-weight: 650; transition: background-color .25s, color .25s; } .scelte button[aria-pressed='true'] { background: var(--sole); color: var(--ink); box-shadow: none; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; gap: 2rem; } .fiore { width: 92%; margin-inline: auto; } .uno { min-height: 13.5rem; } .uno svg { width: 5.5rem; height: 5.5rem; } }
+</style>

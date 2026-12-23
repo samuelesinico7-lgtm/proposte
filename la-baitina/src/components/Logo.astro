@@ -1,0 +1,5 @@
+---
+import Fiore from './Fiore.astro';
+---
+<span class="logo"><Fiore /><b>la baitina</b></span>
+<style>.logo { display: inline-flex; align-items: center; gap: .5rem; } .logo :global(svg) { width: 2.35rem; height: 2.35rem; transition: transform 1s var(--ease); } b { font: 700 1.5rem / 1 var(--tit); letter-spacing: -.025em; } @media (hover: hover) { :global(a:hover) > .logo :global(svg) { transform: rotate(180deg); } }</style>

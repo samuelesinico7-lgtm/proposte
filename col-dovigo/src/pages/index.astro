@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import Fruttaio from '../components/home/Fruttaio.astro'; import Calice from '../components/home/Calice.astro'; import Anno from '../components/home/Anno.astro'; import Scaffale from '../components/Scaffale.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+---
+<Base titolo="Cantina Col Dovigo, Breganze | Torcolato, Vespaiolo e visite" descrizione="Cantina di famiglia a Breganze dal 1923. Torcolato, Vespaiolo, Groppello e i rossi delle colline vulcaniche. Visite e degustazioni su prenotazione.">
+  <Fruttaio /><Calice /><Anno /><Scaffale />
+  <section class="bl"><figure data-apre><Foto n="botti" alt="Botti di rovere nella penombra della bottaia" /></figure><div class="scuro"><div class="wrap"><h2 class="t-xl" data-titolo>La Stanza blu</h2><div><p class="lead" data-sale>È l'antica bottaia, al piano di sotto. Le pareti sono blu e il silenzio fa bene al vino: qui riposano il Suam e il Torcolato.</p><a class="btn" href={u('/cantina/')}>Entra in cantina</a></div></div></div></section>
+  <section class="sez"><div class="wrap fa"><figure><div class="fot"><Foto n="famiglia" alt="La famiglia davanti alla casa, in una vecchia fotografia in bianco e nero" sizes="(max-width: 860px) 92vw, 40vw" /></div></figure><div><h2 class="t-l" data-titolo>Dovighi, quelli venuti da fuori</h2><p class="lead">Così Breganze chiamò Caterina e la sua famiglia, arrivati nel 1923. Il soprannome è rimasto, e oggi è sull'etichetta.</p><figure class="tr"><div class="fot"><Foto n="tre" alt="Tre uomini brindano davanti alle vigne" sizes="(max-width: 860px) 92vw, 45vw" /></div></figure></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .bl figure :global(img) { width: 100%; height: min(100svh, 66vw); object-fit: cover; } .bl { background: var(--blu); } .bl .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem 5vw; padding-block: clamp(3.5rem, 7vw, 7rem); align-items: end; } .bl .btn { margin-top: 1.5rem; } .fa { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem 6vw; align-items: end; } .fa .lead { margin-top: 1.25rem; max-width: 32rem; } .tr { margin-top: clamp(2.5rem, 5vw, 5rem); } @media (max-width: 860px) { .bl .wrap, .fa { grid-template-columns: minmax(0, 1fr); } .bl figure :global(img) { height: 90vw; } }
+</style>

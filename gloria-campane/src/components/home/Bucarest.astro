@@ -1,0 +1,12 @@
+---
+import { u } from '../../lib';
+---
+<section class="buc pietra" data-scena="bucarest"><div class="wrap"><div class="t"><h2 class="t-xl" data-titolo>25.190 chili che oscillano</h2><p class="lead" data-sale>La campana di Bucarest ha un diametro di 335 centimetri ed è la più grande del mondo a battaglio volante. Flavio Zambotto, fondatore di Gloria, ne ha seguito la realizzazione per la fonderia Grassmayr.</p><a class="via" href={u('/referenze/')}>Tutte le referenze</a></div>
+  <div class="sc" role="img" aria-label="Confronto tra una persona e una campana di 3,35 metri di diametro"><div class="cam"><img src={u('/torre/battaglio.webp')} alt="" width="939" height="1200" loading="lazy" /><img src={u('/torre/campana.webp')} alt="" width="939" height="1200" loading="lazy" /></div><svg class="uomo" viewBox="0 0 60 175" aria-hidden="true"><path d="M30 0a12 12 0 0 1 12 12c0 7-4 12-7 14v4c9 2 16 5 17 14l5 45c1 5-6 6-7 1l-6-32-1 30 2 82c0 5-11 5-12 0l-3-68-3 68c-1 5-12 5-12 0l2-82-1-30-6 32c-1 5-8 4-7-1l5-45c1-9 8-12 17-14v-4c-3-2-7-7-7-14A12 12 0 0 1 30 0z" fill="var(--notte)" /></svg><p class="q"><span data-metri>335</span> cm</p></div>
+</div></section>
+<style>
+  .buc { overflow: hidden; } .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem 4vw; align-items: center; } .t { padding-block: var(--sez); } .lead { margin-top: 1.5rem; max-width: 32rem; } .via { display: inline-block; margin-top: 1.4rem; font-weight: 650; text-decoration-thickness: 2px; text-decoration-color: var(--cuore); padding: .4rem 0; }
+  /* 1 m = --m. La bocca della campana è l'88,9% della larghezza dell'immagine. */
+  .sc { --m: clamp(4.2rem, 11.5vw, 13rem); position: relative; align-self: end; height: calc(var(--m) * 4.9); margin-bottom: 5rem; } .cam { position: absolute; right: calc(var(--m) * .1); bottom: calc(var(--m) * -.05); width: calc(var(--m) * 3.77); aspect-ratio: 1.8 / 2.3; transform-origin: 50% 88%; } .cam img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 17%; } .uomo { position: absolute; bottom: 0; left: calc(var(--m) * .1); height: calc(var(--m) * 1.75); width: auto; } .q { position: absolute; right: calc(var(--m) * .3); width: calc(var(--m) * 3.35); top: calc(100% + .75rem); text-align: center; font: 400 clamp(1.75rem, 3vw, 3rem) / 1.3 var(--tit); border-top: 2px solid var(--cuore); }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } .t { padding-bottom: 2rem; } .sc { --m: 20.5vw; height: calc(var(--m) * 4.7); margin-bottom: 4.5rem; } }
+</style>

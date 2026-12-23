@@ -1,0 +1,15 @@
+---
+import { u } from '../lib'; import { ANTEPRIMA } from '../ambiente'; import { mozzo as m, mappa } from '../data/mozzo'; import Logo from './Logo.astro';
+---
+<div class="fascia" style={`--f:url(${u('/img/p-greca2.webp')})`} aria-hidden="true"></div>
+<footer class="piede scuro verde"><div class="wrap">
+  <Logo />
+  <p>{m.nome}<br />{m.di}<br />{m.via}, {m.cap} {m.citta} ({m.prov})<br /><a href={mappa} rel="noopener" target="_blank">Apri la mappa</a></p>
+  <p><a href={`tel:${m.telUrl}`}>{m.tel}</a><br /><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a><br /><a href={m.fb} rel="noopener" target="_blank">Facebook</a></p>
+  <p><a href={u('/simulatore/')}>Simulatore</a><br /><a href={u('/lavori/')}>Lavori</a><br /><a href={u('/lavorazioni/')}>Lavorazioni</a><br /><a href={u('/contatti/')}>Contatti</a></p>
+  <p class="nota">P. IVA {m.piva}. Le fotografie mostrano lavori di Mozzo Pavimenti. Le stanze del simulatore, i pavimenti che genera e le animazioni sono illustrazioni: colori e disegno definitivi si scelgono dal vero, sul campionario.</p>
+</div></footer>
+<style>
+  .piede { padding: 4.5rem 0 calc(2.5rem + var(--sotto)); font-size: 1rem; line-height: 1.9; } .wrap { display: grid; grid-template-columns: 1.2fr 1.6fr 1.3fr .8fr; gap: 2.5rem; align-items: start; } a { text-decoration: none; } a:hover { text-decoration: underline; }
+  .nota { grid-column: 1 / -1; color: var(--muted); line-height: 1.5; font-size: .9375rem; max-width: 48rem; } @media (max-width: 800px) { .wrap { grid-template-columns: 1fr; gap: 1.75rem; } a { display: inline-block; padding: .2rem 0; } }
+</style>

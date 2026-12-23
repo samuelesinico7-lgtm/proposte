@@ -1,0 +1,2 @@
+import type { APIContext } from 'astro'; import { mobili } from '../data/bernardi'; import { u } from '../lib';
+export const GET = (c: APIContext) => new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/catalogo/', '/su-misura/', '/legni/', '/consegna/', '/negozio/', '/contatti/', ...mobili.map((m) => `/catalogo/${m.s}/`)].map((p) => `<url><loc>${new URL(u(p), c.site).href}</loc></url>`).join('')}</urlset>`, { headers: { 'Content-Type': 'application/xml' } });

@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro'; import Foto from '../../components/Foto.astro'; import Invito from '../../components/Invito.astro'; import { servizi, type Servizio } from '../../data/gloria'; import { u } from '../../lib';
+export const getStaticPaths = () => servizi.map((x, i) => ({ params: { s: x.s }, props: { x, dopo: servizi[(i + 1) % servizi.length] } }));
+const { x, dopo } = Astro.props as { x: Servizio; dopo: Servizio }; const [a, ...f] = x.foto;
+---
+<Base titolo={`${x.n} | Gloria Campane, Vicenza`} descrizione={x.intro}>
+  <section class="testa"><div class="wrap"><p class="su"><a href={u('/servizi/')}>Servizi</a> / {x.n}</p><h1 class="t-xl" data-titolo>{x.t}</h1><p class="lead" data-sale>{x.intro}</p></div></section>
+  <figure class="gr" data-apre><Foto n={a[0]} alt={a[1]} subito /></figure>
+  <section class="sez"><div class="wrap vo"><h2 class="t-l" data-titolo>Cosa facciamo</h2><dl data-entra>{x.voci.map(([t, d]) => <div><dt class="t-m">{t}</dt><dd>{d}</dd></div>)}</dl></div></section>
+  <section class="ga"><div class="wrap">{f.map(([n, d], i) => <figure data-deriva={['0', '40', '-25'][i]}><div class="fot"><Foto n={n} alt={d} sizes="(max-width: 860px) 92vw, 45vw" /></div><figcaption>{d}</figcaption></figure>)}</div></section>
+  <a class="nx pietra" href={u(`/servizi/${dopo.s}/`)}><span class="wrap"><span>Scendi di un piano</span><b class="t-xl">{dopo.n}</b></span></a>
+  <Invito />
+</Base>
+<style>
+  .testa h1 { max-width: 15ch; } .su { margin-bottom: 1rem; font-weight: 600; } .su a { display: inline-block; padding: .4rem 0; } .gr { background: var(--alba); } .gr :global(img) { width: 100%; height: min(92svh, 60vw); object-fit: cover; }
+  .vo { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem 6vw; } dl div { border-top: 1px solid var(--rule); padding: 1.4rem 0; } dt { font-family: var(--tit); line-height: 1.2; } dd { margin: .3rem 0 0; color: var(--muted); max-width: 40rem; }
+  .ga { padding-bottom: var(--sez); } .ga .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 5vw, 5rem) var(--gap); align-items: start; } .ga figure:nth-child(1) .fot { aspect-ratio: 4 / 3; } .ga figure:nth-child(2) .fot { aspect-ratio: 4 / 5; } .ga figure:nth-child(3) { grid-column: 1 / -1; width: 62%; } .ga figure:nth-child(3) .fot { aspect-ratio: 16 / 10; }
+  .nx { display: block; padding: clamp(3rem, 6vw, 6rem) 0; text-decoration: none; transition: color .4s; } .nx .wrap { display: grid; gap: .5rem; } .nx b { font-weight: 400; font-family: var(--tit); line-height: 1.05; transition: transform .7s var(--ease); } @media (hover: hover) { .nx:hover { color: var(--cuore); } .nx:hover b { transform: translateY(.18em); } } @media (max-width: 860px) { .vo, .ga .wrap { grid-template-columns: minmax(0, 1fr); } .ga figure:nth-child(3) { width: auto; } .gr :global(img) { height: 88vw; } }
+</style>

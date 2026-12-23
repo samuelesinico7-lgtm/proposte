@@ -1,0 +1,17 @@
+---
+import { u, foto } from '../../lib'; const f = foto('panorama');
+---
+<section class="hero apre scuro oliva" data-scena="finestra">
+  <div class="fuori"><img src={f.src} srcset={f.srcset} sizes="(max-aspect-ratio: 2/1) 215vh, 100vw" width={f.w} height={f.h} alt="L'Altopiano di Asiago visto dall'alto: prati verdi, boschi, il paese e le montagne" fetchpriority="high" /></div>
+  <div class="stanza" aria-hidden="true"><div class="fin"><img src={u('/img/finestra.webp')} width="2000" height="1333" alt="" fetchpriority="high" /></div><p>Buongiorno.</p></div>
+  <div class="wrap tx"><h1>Cullati dal verde, accarezzati dal cielo.</h1><div class="piu"><p class="lead">Hotel e ristorante ad Asiago, con l’Altopiano fuori dalla finestra.</p><div class="azioni"><a class="btn btn-sole" href={u('/contatti/')}>Prenotate</a><a class="btn btn-linea" href={u('/camere/')}>Le camere</a></div></div></div>
+</section>
+<style>
+  .hero { position: relative; height: 100svh; min-height: 34rem; overflow: hidden; display: grid; align-items: end; } .fuori { position: absolute; inset: 0; } .fuori img { position: absolute; left: 50%; top: 0; height: 100%; width: auto; min-width: 104%; max-width: none; object-fit: cover; transform: translateX(-50%); }
+  .fuori::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 30 8 / .82), rgb(20 30 8 / .42) 38%, transparent 66%); }
+  .stanza { display: none; position: absolute; inset: 0; z-index: 2; overflow: hidden; } :global(.mosso) .stanza { display: block; } .fin { --w: max(100vw, min(200vw, 150svh)); position: absolute; width: var(--w); left: calc(50% - var(--w) * .507); top: calc(44svh - var(--w) * .278); transform-origin: 50.7% 41.7%; will-change: transform; } .fin img { width: 100%; height: auto; max-width: none; } .fin::before { content: ''; position: absolute; inset: 1px; box-shadow: 0 0 0 220vmax #000; pointer-events: none; }
+  .stanza p { position: absolute; inset: auto 0 calc(9svh + var(--sotto)); text-align: center; font: 700 var(--t-l) / 1 var(--tit); letter-spacing: -.03em; }
+  .tx { position: relative; z-index: 3; padding-bottom: calc(clamp(1.75rem, 3.6vw, 3.5rem) + var(--sotto)); display: grid; grid-template-columns: 1.65fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 6rem); align-items: end; } h1 { font-size: clamp(2.875rem, min(7.4vw, 14svh), 8rem); } .azioni { margin-top: 1.35rem; } :global(.mosso) .tx { visibility: hidden; }
+  @media (max-width: 860px) { .tx { grid-template-columns: 1fr; } h1 { font-size: clamp(2.75rem, 13.4vw, 5rem); } }
+  @media (max-height: 480px) { .hero { min-height: 100svh; } h1 { font-size: 2.6rem; } .tx { grid-template-columns: 1.1fr 1fr; } }
+</style>

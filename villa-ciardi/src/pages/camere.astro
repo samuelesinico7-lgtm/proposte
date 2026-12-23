@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Quando from '../components/Quando.astro';
+---
+<Base titolo="Camere | Villa Ciardi, Canove di Roana" descrizione="Camere moderne, raffinate, eleganti. La Camera Rotonda con letto circolare, doccia in cristallo e vista sulle montagne dell'Altopiano.">
+  <section class="testa alba"><div class="wrap cima"><h1 class="t-xxl" data-titolo>Dormire bene</h1><p class="lead" data-sale>Camere moderne, raffinate, eleganti. Il riposo merita il meglio.</p></div></section>
+  <section class="alba pan"><div class="nastro" data-scena="nastro" tabindex="0" aria-label="Panoramica della Camera Rotonda, scorribile in orizzontale"><Foto n="rotonda-panorama" alt="Vista panoramica della Camera Rotonda: armadi chiari, letto circolare, specchi e finestre" sizes="250vw" subito /></div></section>
+  <section class="rt sez"><div class="wrap gr"><div class="a"><h2 class="t-xl" data-titolo>Camera Rotonda</h2><p class="lead" data-sale>Il letto è un cerchio, al centro della stanza. Intorno, tre finestre in legno guardano i tetti di Canove e le montagne.</p></div>
+    <figure class="b"><div class="fot"><Foto n="rotonda-vetro" alt="Letto con testiera chiara e, dietro, una parete di cristallo" sizes="(max-width: 860px) 100vw, 55vw" /></div><figcaption>Un muretto basso e un vetro dividono il letto dal bagno</figcaption></figure>
+    <figure class="c"><div class="fot"><Foto n="bagno" alt="Due lavabi decorati d'argento sotto uno specchio con cornice a rilievo" sizes="(max-width: 860px) 100vw, 38vw" /></div><figcaption>Due lavabi decorati</figcaption></figure></div></section>
+  <section class="amp" data-espandi><Foto n="rotonda-ampia" alt="La Camera Rotonda con doccia in cristallo a sinistra e letto circolare a destra" /></section>
+  <section class="bal bosco scuro"><div class="tx"><h2 class="t-l" data-titolo>Letto a baldacchino</h2><p class="lead" data-sale>Legno, testiera imbottita e pareti dalla finitura antica: un’altra camera, un’altra atmosfera.</p><ul data-entra><li>Wi-Fi in tutta la struttura</li><li>TV LED</li><li>Colazione, pranzo e cena anche con prodotti dell’orto</li></ul></div><div class="fot" data-lato="d"><Foto n="baldacchino" alt="Camera con letto a baldacchino in legno e testiera imbottita" sizes="(max-width: 860px) 100vw, 55vw" /></div></section>
+  <Quando />
+</Base>
+<style>
+  .cima { display: grid; grid-template-columns: 1.7fr 1fr; gap: 2rem; align-items: end; } .pan { padding-bottom: 0; } .nastro { overflow-x: auto; scrollbar-width: none; cursor: grab; } .nastro::-webkit-scrollbar { display: none; } .nastro:global(.presa) { cursor: grabbing; } .nastro :global(img) { height: clamp(22rem, 66vh, 46rem); width: auto; max-width: none; pointer-events: none; }
+  .gr { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(3rem, 6vw, 7rem) var(--gap); align-items: end; } .a { grid-column: 1 / 6; align-self: center; } .a .lead { margin-top: 1.5rem; max-width: 28rem; } .b { grid-column: 6 / 13; } .b .fot { aspect-ratio: 5 / 4; } .c { grid-column: 2 / 7; } .c .fot { aspect-ratio: 4 / 3; } .amp :global(img) { width: 100%; height: min(100svh, 58vw); min-height: 26rem; object-fit: cover; }
+  .bal { display: grid; grid-template-columns: 1fr 1.25fr; align-items: center; } .bal .fot { height: clamp(28rem, 62vw, 58rem); } .bal :global(img) { object-position: 30% 60%; } .tx { padding: 4rem clamp(2rem, 5vw, 6rem) 4rem var(--pad); } .tx .lead { margin: 1.5rem 0 2.5rem; max-width: 28rem; } li { padding: .95rem 0; border-top: 1px solid var(--rule); font-weight: 560; }
+  @media (max-width: 860px) { .cima, .bal { grid-template-columns: 1fr; } .a, .b, .c { grid-column: 1 / -1; } .bal .fot { height: 100vw; order: -1; } .tx { padding: 3rem var(--pad) 4rem; } .amp :global(img) { height: 78vw; min-height: 0; } }
+</style>

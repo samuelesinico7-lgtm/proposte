@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro'; import Petali from '../components/home/Petali.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro';
+---
+<Base titolo="Cosa fare sull'Altopiano di Asiago | La Baitina" descrizione="Mountain bike, escursionismo, golf, parchi avventura, equitazione, hockey, pattinaggio, sci e nuoto: cosa fare sull'Altopiano di Asiago partendo da La Baitina.">
+  <Petali h="h1" />
+  <section class="pan" aria-label="Panorama dell'Altopiano"><div class="nastro" data-scena="nastro" tabindex="0" aria-label="Panorama dell'Altopiano, scorribile in orizzontale"><Foto n="panorama" alt="Panorama dell'Altopiano di Asiago con i prati, i boschi e il paese" sizes="215vh" /></div></section>
+  <section class="cielo sez"><div class="wrap"><p class="gr" data-parole>Una terrazza naturale: a sud si affaccia sulla Pianura Padana, a nord la proteggono le cime.</p></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>E poi si scende in centro</h2><p class="lead" data-sale>Negozi, bar e pasticcerie, birrerie, discoteche. Asiago è un paese sempre in festa, d’estate come d’inverno.</p></div></section>
+  <Invito />
+</Base>
+<style>
+  .pan { background: var(--oliva); } .nastro { overflow-x: auto; scrollbar-width: none; cursor: grab; } .nastro::-webkit-scrollbar { display: none; } .nastro:global(.presa) { cursor: grabbing; } .nastro :global(img) { height: max(88svh, 58vw); width: auto; max-width: none; pointer-events: none; } .gr { font: 600 clamp(1.875rem, 5vw, 5.25rem) / 1.08 var(--tit); letter-spacing: -.03em; max-width: 22ch; } .due { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem 3rem; align-items: end; } @media (max-width: 860px) { .due { grid-template-columns: 1fr; } .nastro :global(img) { height: 78svh; } }
+</style>

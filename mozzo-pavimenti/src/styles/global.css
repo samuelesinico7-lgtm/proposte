@@ -1,0 +1,39 @@
+@font-face { font-family: 'Hanken'; src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Dela'; src: url('@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Yesteryear'; src: url('@fontsource/yesteryear/files/yesteryear-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Dela Fallback'; src: local('Arial Black'); size-adjust: 96%; ascent-override: 100%; }
+:root {
+  /* I colori sono quelli dei marmi nelle loro fotografie: calce, nero, rosso mattone, oro, verde. */
+  --calce: #e9ebe7; --marmo: #f7f8f5; --ink: #1f1b19; --grigio: #5b5a55; --rosso: #8f3b24; --oro: #dba548; --verde: #1d2c25;
+  --bg: var(--calce); --fg: var(--ink); --muted: var(--grigio); --rule: rgb(31 27 25 / .2);
+  --font: 'Hanken', system-ui, sans-serif; --tit: 'Dela', 'Dela Fallback', sans-serif;
+  --t-xl: clamp(2.5rem, 7.4vw, 7.5rem); --t-l: clamp(2rem, 4.6vw, 4.5rem); --t-m: clamp(1.375rem, 2.1vw, 2rem); --t-lead: clamp(1.1875rem, 1.55vw, 1.5rem);
+  --pad: clamp(1.25rem, 4.4vw, 4.5rem); --max: 100rem; --gap: clamp(1rem, 2vw, 2rem); --sez: clamp(5.5rem, 11vw, 11rem); --nav: 4.25rem; --sotto: 0rem;
+  --ease: cubic-bezier(.2, .75, .15, 1); --ease-io: cubic-bezier(.7, 0, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; } * { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--nav) + 1.5rem); background: var(--calce); }
+body { font: 440 1.0625rem / 1.55 var(--font); color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; } body.anteprima { --sotto: 1.75rem; }
+[hidden] { display: none !important; } img, svg, canvas { display: block; max-width: 100%; } img { height: auto; } a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5px; } ul, ol { list-style: none; padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; } button { background: none; border: 0; padding: 0; cursor: pointer; } fieldset { border: 0; padding: 0; min-width: 0; }
+main { overflow-x: clip; } main:focus { outline: none; } h1, h2 { font: 400 1em / 1.04 var(--tit); letter-spacing: -.015em; text-wrap: balance; } h3 { font-weight: 720; line-height: 1.2; } p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--rosso); outline-offset: 3px; } .scuro :focus-visible, .menu :focus-visible { outline-color: var(--oro); } ::selection { background: var(--oro); color: #000; }
+.scuro { --fg: #f3f2ec; --muted: #b3bcb4; --rule: rgb(255 255 255 / .2); color: var(--fg); background: var(--bg); } .verde { --bg: var(--verde); } .rosso { --bg: var(--rosso); --muted: #efd3c6; } .marmo { --bg: var(--marmo); background: var(--bg); }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); } .sez { padding-block: var(--sez); }
+.t-xl { font-size: var(--t-xl); } .t-l { font-size: var(--t-l); } .t-m { font-size: var(--t-m); } .lead { font-size: var(--t-lead); line-height: 1.45; } .muted { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 200; background: #fff; color: #000; padding: .75rem 1.25rem; } .skip:focus { top: .75rem; }
+.azioni { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+/* Pulsante: sotto la superficie c'è il seminato. */
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .8rem 1.6rem; background: var(--fg); color: var(--bg); font-weight: 700; line-height: 1.15; text-decoration: none; text-align: center; touch-action: manipulation; transition: color .3s; }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(31 27 25 / .62), rgb(31 27 25 / .62)), var(--t-corallo) 0 0 / 240px; clip-path: circle(0 at var(--mx, 50%) var(--my, 50%)); transition: clip-path .6s var(--ease); } .btn:active { scale: .985; }
+.btn-linea { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 2px currentColor; }
+@media (hover: hover) { .btn:hover { color: #fff; } .btn:hover::before { clip-path: circle(150% at var(--mx, 50%) var(--my, 50%)); } }
+.link { display: inline-block; font-weight: 700; padding: .6rem 0; }
+.fot { overflow: hidden; background: #d4d5cf; } .fot img { width: 100%; height: 100%; object-fit: cover; } figcaption { margin-top: .7rem; font-size: .9375rem; line-height: 1.4; color: var(--muted); }
+.fascia { height: clamp(3.5rem, 6vw, 6rem); background: var(--f) 0 50% / auto 100% repeat-x; }
+.testa { padding: calc(var(--nav) + clamp(3rem, 7vw, 7rem)) 0 clamp(2.5rem, 5vw, 5rem); } .testa .lead { max-width: 40rem; margin-top: 1.5rem; }
+.mosso [data-titolo], .mosso [data-entra] > *, .mosso [data-sale] { visibility: hidden; } .rg-mask { padding-block: .1em .2em; margin-block: -.1em -.2em; }
+.avviso { position: fixed; inset: auto 0 0; z-index: 90; height: 1.75rem; display: grid; place-items: center; background: #fff; color: #1f1b19; font-size: .8125rem; font-weight: 600; pointer-events: none; border-top: 1px solid #ccc; }
+@view-transition { navigation: auto; } ::view-transition-old(root) { animation: esci .28s ease both; } ::view-transition-new(root) { animation: entra .5s var(--ease) both; } ::view-transition-group(barra) { z-index: 10; } @keyframes esci { to { opacity: 0; } } @keyframes entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }

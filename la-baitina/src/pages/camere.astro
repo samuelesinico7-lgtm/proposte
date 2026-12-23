@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Letto from '../components/Letto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+---
+<Base titolo="Camere con vista ad Asiago | La Baitina" descrizione="Camere in stile montano nell'edificio principale con ascensore e nella dépendance rinnovata. Bagno privato, telefono, TV e Wi-Fi gratuito.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Svegliarsi quassù</h1><p class="lead" data-sale>Camere confortevoli in stile montano. In molte c’è il balcone, con la vista su tutto l’Altopiano.</p></div></section>
+  <section class="uno" data-espandi><Foto n="camera-verde" alt="Camera mansardata con letto matrimoniale e finestra affacciata sui prati" subito /></section>
+  <section class="sez"><div class="wrap gr"><figure><div class="fot"><Foto n="camera-cuori" alt="Letto con testiera in legno intagliato e tenda bianca alla finestra" sizes="(max-width: 860px) 100vw, 58vw" /></div><figcaption>Testiera intagliata e travi a vista</figcaption></figure><figure class="b"><div class="fot"><Foto n="bagno" alt="Bagno con doccia e piastrelle a mosaico" sizes="(max-width: 860px) 100vw, 34vw" /></div><figcaption>Il bagno è sempre privato</figcaption></figure></div></section>
+  <section class="case scuro verde colle"><div class="wrap"><h2 class="t-xl" data-titolo>Due edifici, nello stesso verde</h2><div class="due"><div data-sale><h3>Edificio principale</h3><p class="lead">In stile tipicamente montano, con l’ascensore.</p></div><div data-sale=".12"><h3>Dépendance</h3><p class="lead">Completamente rinnovata.</p></div></div></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-l" data-titolo>In ogni camera</h2><ul class="gomma" data-entra><li>Bagno privato</li><li>Telefono</li><li>TV</li><li>Wi-Fi gratuito</li></ul><p class="lead cani" data-sale>Viaggiate con un cane? Abbiamo alcune stanze dedicate: sono poche, <a href={u('/contatti/?con=c')}>ditecelo subito</a>.</p></div></section>
+  <Letto />
+  <Invito />
+</Base>
+<style>
+  .uno :global(img) { width: 100%; height: min(94svh, 62vw); object-fit: cover; object-position: 50% 40%; } .gr { display: grid; grid-template-columns: 1.7fr 1fr; gap: 3rem var(--gap); align-items: end; } .gr .fot { aspect-ratio: 4 / 3; } .b .fot { aspect-ratio: 4 / 5; }
+  .case { padding-block: var(--sez) 2rem; } .due { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 7rem); margin-top: clamp(2.5rem, 4vw, 4rem); } .due .lead { margin-top: .6rem; max-width: 28rem; }
+  .gomma { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; } .gomma li { font: 700 clamp(1.5rem, 3.6vw, 3.5rem) / 1 var(--tit); letter-spacing: -.025em; padding: .55em .85em .6em; border-radius: 2em; background: var(--cielo); } .gomma li:nth-child(2) { background: var(--sole); } .gomma li:nth-child(3) { background: #cfe3bd; } .gomma li:nth-child(4) { background: var(--oliva); color: #fff; } .cani { margin-top: 2.5rem; }
+  @media (max-width: 860px) { .gr, .due { grid-template-columns: 1fr; } .uno :global(img) { height: 78vw; } }
+</style>

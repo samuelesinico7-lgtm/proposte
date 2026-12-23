@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro'; import { ANTEPRIMA } from '../ambiente'; import { ditta as m, mappa, servizi } from '../data/gloria';
+---
+<Base titolo="Contatti | Gloria Campane, Vicenza" descrizione="Scrivete a Gloria Campane per installazioni, riparazioni, orologi da torre e manutenzione. Viale Trieste 29/C, Vicenza.">
+  <section class="testa"><div class="wrap"><h1 class="t-xl" data-titolo>Dove si trova il campanile?</h1><p class="lead" data-sale>Rispondete a poche domande: prepariamo noi l'e-mail, voi la controllate e la inviate.</p></div></section>
+  <section class="sez"><div class="wrap gr">
+    <form data-scena="contatti" data-email={ANTEPRIMA ? '' : m.email} novalidate>
+      <fieldset><legend>Scrivete per</legend><div class="ra">{['Una parrocchia', 'Un Comune o un ente', 'Uno studio tecnico', 'Altro'].map((n, i) => <label><input type="radio" name="chi" value={n} checked={!i} /><span>{n}</span></label>)}</div></fieldset>
+      <label>Di cosa si tratta <select name="cosa"><option value="">Non saprei, ditemi voi</option>{servizi.map((s) => <option value={s.n}>{s.n}</option>)}</select></label>
+      <div class="due"><label>Chiesa o edificio <input name="dove" /></label><label>Comune <input name="comune" autocomplete="address-level2" /></label></div>
+      <label>Cosa succede <textarea name="msg" rows="5" required></textarea></label>
+      <div class="due"><label>Nome <input name="nome" autocomplete="name" required /></label><label>Telefono <input name="tel" type="tel" autocomplete="tel" inputmode="tel" /></label></div>
+      <p class="er" data-er role="alert" hidden></p><div class="azioni"><button class="btn" type="submit">Prepara l'e-mail</button><button class="btn btn-linea" type="submit" value="copia">Copia il testo</button></div><p class="muted" data-ok aria-live="polite"></p>
+    </form>
+    <div class="co"><p><b>Telefono</b><a href={`tel:${m.telUrl}`}>{m.tel}</a></p><p><b>E-mail</b><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a></p><p><b>Sede</b><a href={mappa} target="_blank" rel="noopener">{m.via}, {m.cap} {m.citta}</a></p></div>
+  </div></section>
+</Base>
+<style>
+  .testa h1 { max-width: 13ch; } .gr { display: grid; grid-template-columns: 1.7fr 1fr; gap: 3rem 7vw; align-items: start; } form { display: grid; gap: 1.5rem; } form > label, .due label { display: grid; gap: .45rem; font-weight: 600; } fieldset { border: 0; padding: 0; min-width: 0; } legend { font-weight: 600; margin-bottom: .6rem; padding: 0; } .ra { display: flex; flex-wrap: wrap; gap: .5rem; } .ra label { position: relative; } .ra input { position: absolute; inset: 0; min-height: 0; opacity: 0; } .ra span { display: block; padding: .8rem 1.15rem; background: var(--pietra); cursor: pointer; transition: background-color .3s, color .3s; font-weight: 550; } .ra input:checked + span { background: var(--notte); color: #fff; } .ra input:focus-visible + span { outline: 3px solid var(--cuore); outline-offset: 3px; }
+  input, select, textarea { width: 100%; min-height: 3.25rem; padding: .8rem 1rem; font-weight: 450; background: #fff; border: 1.5px solid #6b7889; border-radius: 0; -webkit-appearance: none; appearance: none; } select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2314243a' stroke-width='1.8'/%3E%3C/svg%3E") right 1rem center / 12px no-repeat; padding-right: 2.5rem; } [aria-invalid='true'] { border-color: var(--cuore); } textarea { resize: vertical; } .due { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; } .azioni { margin: 0; } .er { color: var(--cuore); font-weight: 600; }
+  .co { display: grid; gap: 1.75rem; } .co p { display: grid; } .co b { font-weight: 450; color: var(--muted); } .co a { font: 400 clamp(1.25rem, 1.8vw, 1.75rem) / 1.35 var(--tit); text-decoration: none; padding: .2rem 0; overflow-wrap: anywhere; } .co a:hover { color: var(--cuore); } @media (max-width: 860px) { .gr, .due { grid-template-columns: minmax(0, 1fr); } }
+</style>

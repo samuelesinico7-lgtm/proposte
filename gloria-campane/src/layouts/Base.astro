@@ -1,0 +1,23 @@
+---
+import '../styles/global.css'; import font from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url'; import testo from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import Barra from '../components/Barra.astro'; import Piede from '../components/Piede.astro'; import { u } from '../lib'; import { ANTEPRIMA } from '../ambiente'; import { ditta as m } from '../data/gloria';
+interface Props { titolo: string; descrizione: string; noindex?: boolean; img?: string }
+const { titolo, descrizione, noindex, img } = Astro.props; const url = new URL(Astro.url.pathname, Astro.site).href;
+const org = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: m.nome, legalName: m.soc, telephone: m.telUrl, email: m.email, vatID: m.piva, address: { '@type': 'PostalAddress', streetAddress: m.via, postalCode: m.cap, addressLocality: m.citta, addressRegion: 'VI', addressCountry: 'IT' } };
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{ANTEPRIMA ? `Proposta | ${titolo}` : titolo}</title><meta name="description" content={descrizione} />
+    {ANTEPRIMA || noindex ? <meta name="robots" content="noindex,nofollow" /> : <><link rel="canonical" href={url} /><meta property="og:title" content={titolo} /><meta property="og:description" content={descrizione} /><meta property="og:image" content={new URL(img ?? u('/img/og.jpg'), Astro.site).href} /><script is:inline type="application/ld+json" set:html={JSON.stringify(org)} /></>}
+    <meta name="theme-color" content="#6fa6da" /><link rel="icon" href={u('/icona.svg')} type="image/svg+xml" /><link rel="preload" href={font} as="font" type="font/woff2" crossorigin /><link rel="preload" href={testo} as="font" type="font/woff2" crossorigin />
+    <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mosso');setTimeout(function(){if(!window.__moto)document.documentElement.classList.remove('mosso')},4000)</script>
+  </head>
+  <body class:list={{ anteprima: ANTEPRIMA }} style={`--parete:url(${u('/torre/parete-1000.webp')})`}>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <Barra /><main id="contenuto" tabindex="-1"><slot /></main><Piede />
+    {ANTEPRIMA && <p class="avviso">Proposta grafica, non è il sito ufficiale di Gloria Campane</p>}
+    <script>import '../scripts/moto';</script>
+  </body>
+</html>

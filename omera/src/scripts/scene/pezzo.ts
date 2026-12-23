@@ -1,0 +1,46 @@
+// Un pezzo imbutito da misurare: il profilo si trasforma da una lavorazione all'altra e gira attorno al suo asse. Un quarto è tolto per far vedere la sezione.
+import * as T from 'three';
+type P = [number, number];
+const arco = (cx: number, cy: number, r: number, a: number, b: number, n = 14): P[] => Array.from({ length: n + 1 }, (_, i) => { const g = ((a + (b - a) * i / n) * Math.PI) / 180; return [cx + r * Math.cos(g), cy + r * Math.sin(g)]; });
+// Bordi, in unità: 0,0 è la parete tre unità sotto il filo; verso destra è l'esterno.
+const B: Record<string, P[]> = {
+  rifilatura: [[0, 0], [0, 3]], flangiatura: [[0, 0], [0, 2.1], ...arco(.5, 2.1, .5, 180, 90), [2, 2.6]], bordatura: [[0, 0], [0, .9], ...arco(.32, .9, .32, 180, 90, 8), ...arco(.32, 1.54, .32, -90, 0, 8), [.64, 3]],
+  nervatura: [[0, 0], [0, .7], ...Array.from({ length: 21 }, (_, i): P => [.62 * Math.sin((Math.PI * i) / 20) ** 1.3, .7 + (1.5 * i) / 20]), [0, 3]], arricciatura: [[0, 0], [0, 2.15], ...arco(.62, 2.15, .62, 180, -135, 30)], aggraffatura: [[0, 0], [0, 2.4], ...arco(.27, 2.4, .27, 180, 0), [.54, 1.1], ...arco(.81, 1.1, .27, 180, 360), [1.08, 2.15]],
+};
+const campiona = (p: P[], n: number): P[] => { const l = [0]; for (let i = 1; i < p.length; i++) l.push(l[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); const o: P[] = []; let k = 1; for (let i = 0; i < n; i++) { const s = (l.at(-1)! * i) / (n - 1); while (k < p.length - 1 && l[k] < s) k++; const f = (s - l[k - 1]) / (l[k] - l[k - 1] || 1); o.push([p[k - 1][0] + (p[k][0] - p[k - 1][0]) * f, p[k - 1][1] + (p[k][1] - p[k - 1][1]) * f]); } return o; };
+const NB = 80, NC = 34, M = NB + NC, SG = 96, GIRO = Math.PI * 1.5; const bordi = Object.fromEntries(Object.entries(B).map(([k, v]) => [k, campiona(v, NB)]));
+
+export default function (el: HTMLElement) {
+  const cv = el.querySelector('canvas')!, fermo = matchMedia('(prefers-reduced-motion: reduce)').matches; let r: T.WebGLRenderer | undefined; try { r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch { cv.hidden = true; }
+  const v: Record<string, number> = { d: 420, h: 260, s: 1.2 }, ora = { ...v }; let op = 'arricciatura', bordo = bordi[op].map((p) => [...p] as P);
+  // Scena: acciaio, luci lunghe da studio, pavimento a quadretti da dieci centimetri.
+  const sc = new T.Scene(), cam = new T.PerspectiveCamera(30, 1.18, .1, 60), g = new T.Group(); sc.add(g); let geo: T.BufferGeometry, pos: Float32Array, nor: Float32Array, tag: T.BufferGeometry, tp: Float32Array, gr: T.GridHelper;
+  if (r) {
+    r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.35; r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const st = new T.Scene(); st.background = new T.Color(.2, .215, .24); const lu = (x: number, y: number, z: number, a: number, b: number, c: number, k: number, q = 0xffffff) => { const m = new T.Mesh(new T.BoxGeometry(a, b, c), new T.MeshBasicMaterial({ color: new T.Color(q).multiplyScalar(k) })); m.position.set(x, y, z); m.lookAt(0, 0, 0); st.add(m); }; lu(-6, 3, 4, 1.6, 9, .1, 9); lu(6, 2, 3, 1, 8, .1, 7, 0xdfe9ff); lu(0, 8, 0, 7, 3, .1, 6); lu(2, 1, -7, 9, 2.5, .1, 3); lu(-3, -4, 5, 6, 1.4, .1, .35, 0xff5040);
+    const pm = new T.PMREMGenerator(r); sc.environment = pm.fromScene(st, .015).texture; pm.dispose();
+    const n = M * 2 * (SG + 1); pos = new Float32Array(n * 3); nor = new Float32Array(n * 3); geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('normal', new T.BufferAttribute(nor, 3)); const ix: number[] = []; for (let l = 0; l < 2; l++) for (let i = 0; i < M - 1; i++) for (let s = 0; s < SG; s++) { const a = (l * M + i) * (SG + 1) + s, b = a + SG + 1; l ? ix.push(a, a + 1, b, b, a + 1, b + 1) : ix.push(a, b, a + 1, b, b + 1, a + 1); } geo.setIndex(ix);
+    const acc = new T.MeshPhysicalMaterial({ color: 0xc9cdd2, metalness: 1, roughness: .23, side: T.DoubleSide }); const me = new T.Mesh(geo, acc); me.frustumCulled = false; g.add(me);
+    tp = new Float32Array(2 * M * 2 * 3); tag = new T.BufferGeometry(); tag.setAttribute('position', new T.BufferAttribute(tp, 3)); const it: number[] = []; for (let q = 0; q < 2; q++) for (let i = 0; i < M - 1; i++) { const a = q * M * 2 + i * 2; it.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } it.push(); tag.setIndex(it); const ta = new T.Mesh(tag, new T.MeshBasicMaterial({ color: 0xf0202c, side: T.DoubleSide, toneMapped: false })); ta.frustumCulled = false; g.add(ta);
+    gr = new T.GridHelper(60, 60, 0x6a727c, 0x3a414a); (gr.material as T.Material).transparent = true; (gr.material as T.Material).opacity = .8; sc.add(gr); sc.fog = new T.Fog(0x14181d, 6.5, 11);
+  }
+  const lente = el.querySelector<SVGPathElement>('[data-lente]')!;
+  const costruisci = () => {
+    const R = ora.d / 2, H = ora.h, e = Math.min(R * .3, H * .22, 34), sp = Math.max(ora.s, Math.max(ora.d, H) * .009), cr = Math.min(R * .35, (H - 3 * e) * .5, 90), y0 = Math.max(cr, H - 3 * e);
+    const corpo = campiona([[0, 0], [R - cr, 0], ...arco(R - cr, cr, cr, -90, 0, 12), [R, y0]], NC + 1).slice(0, NC), L: P[] = [...corpo, ...bordo.map(([x, y]): P => [R + x * e, y0 + (y * (H - y0)) / 3])];
+    lente.setAttribute('d', 'M' + bordo.map(([x, y]) => `${(x * 24 - 14).toFixed(1)} ${(46 - y * 27).toFixed(1)}`).join('L')); lente.setAttribute('stroke-width', String(2.5 + ora.s * .75));
+    if (!r) return; const k = 2.5 / Math.max(ora.d * 1.12, H * 1.35); g.position.y = 0; gr.scale.setScalar(k * 100);
+    for (let i = 0; i < M; i++) { const a = L[Math.max(0, i - 1)], b = L[Math.min(M - 1, i + 1)], q = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / q, ny = -(b[0] - a[0]) / q;
+      for (let l = 0; l < 2; l++) { const z = l ? -1 : 1, x = Math.max(0, L[i][0] + nx * z * sp * .5), y = L[i][1] + sp * .5 + ny * z * sp * .5; for (let s = 0; s <= SG; s++) { const f = (GIRO * s) / SG, c = Math.cos(f), n = Math.sin(f), o = ((l * M + i) * (SG + 1) + s) * 3; pos[o] = x * c * k; pos[o + 1] = y * k; pos[o + 2] = x * n * k; nor[o] = nx * z * c; nor[o + 1] = ny * z; nor[o + 2] = nx * z * n; } for (let t = 0; t < 2; t++) { const f = t * GIRO, o = (t * M * 2 + i * 2 + l) * 3; tp[o] = x * Math.cos(f) * k; tp[o + 1] = y * k; tp[o + 2] = x * Math.sin(f) * k; } } }
+    geo.attributes.position.needsUpdate = geo.attributes.normal.needsUpdate = tag.attributes.position.needsUpdate = true; alt = H * k;
+  };
+  let alt = 1, vista = false, ang = -1.78, spinta = 0, mano = false, ferma = 0, sporco = true, t0 = 0;
+  const misura = () => { if (!r) return; const w = cv.clientWidth, h = cv.clientHeight; if (w && (cv.width !== Math.round(w * r.getPixelRatio()) || cam.aspect !== w / h)) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); sporco = true; } };
+  const giro = (t: number) => { if (!vista) return; requestAnimationFrame(giro); const dt = Math.min(.05, (t - t0) / 1000 || .016); t0 = t; let m = false; const f = fermo ? 1 : 1 - Math.exp(-dt * 7); for (const k in v) if (Math.abs(ora[k] - v[k]) > v[k] * .0008) { ora[k] += (v[k] - ora[k]) * f; m = true; } const z = bordi[op]; for (let i = 0; i < NB; i++) for (let j = 0; j < 2; j++) { const q = z[i][j] - bordo[i][j]; if (Math.abs(q) > .0015) { bordo[i][j] += q * f; m = true; } } if (m || sporco) costruisci();
+    if (!mano) { ferma += dt; spinta *= .94; ang += spinta; if (!fermo && ferma > 1.2) { ang += Math.sin(t / 2600) * dt * .16; sporco = true; } } misura(); if (r && (m || sporco || Math.abs(spinta) > .0001)) { g.rotation.y = ang; cam.position.set(0, 2.15 + alt * .35, 5.6); cam.lookAt(0, alt * .46, 0); r.render(sc, cam); } sporco = false; };
+  const via = () => { if (!vista) { vista = true; t0 = performance.now(); sporco = true; requestAnimationFrame(giro); } }; new IntersectionObserver((e) => { e[0].isIntersecting ? via() : (vista = false); }, { rootMargin: '10%' }).observe(cv); addEventListener('resize', () => (sporco = true));
+  let px = 0; cv.addEventListener('pointerdown', (e) => { mano = true; px = e.clientX; cv.setPointerCapture(e.pointerId); }); cv.addEventListener('pointermove', (e) => { if (!mano) return; spinta = (e.clientX - px) * .006; ang += spinta; px = e.clientX; sporco = true; }); const su = () => { mano = false; ferma = 0; }; cv.addEventListener('pointerup', su); cv.addEventListener('pointercancel', su);
+  const det = el.querySelector<HTMLElement>('[data-det]')!, D: Record<string, string> = JSON.parse(el.dataset.testi || '{}'), a = el.querySelector<HTMLAnchorElement>('[data-chiedi]')!, base = el.dataset.contatti!, num = (n: number) => n.toLocaleString('it-IT');
+  const agg = () => { el.querySelectorAll<HTMLInputElement>('[data-c]').forEach((c) => { const k = c.dataset.c!; v[k] = +c.value; c.style.setProperty('--p', `${((+c.value - +c.min) / (+c.max - +c.min)) * 100}%`); el.querySelector(`[data-o=${k}]`)!.textContent = `${num(v[k])} mm`; }); const i = el.querySelector<HTMLInputElement>('[name=op]:checked')!; op = i.value; if (D[op]) det.textContent = D[op]; a.href = `${base}?${new URLSearchParams({ lavorazione: i.dataset.n!, diametro: `${num(v.d)} mm`, altezza: `${num(v.h)} mm`, spessore: `${num(v.s)} mm` })}`; if (!r) { Object.assign(ora, v); bordo = bordi[op].map((p) => [...p] as P); costruisci(); } };
+  el.addEventListener('input', agg); agg(); costruisci();
+}

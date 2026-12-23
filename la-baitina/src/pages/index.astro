@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro'; import Finestra from '../components/home/Finestra.astro'; import Petali from '../components/home/Petali.astro'; import Tavola from '../components/home/Tavola.astro'; import Letto from '../components/Letto.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+---
+<Base titolo="La Baitina | Hotel e ristorante con vista sull'Altopiano di Asiago" descrizione="Uno storico locale dell'Altopiano di Asiago, a gestione familiare: camere con vista, cucina del territorio, terrazza solarium. A due passi dal bosco.">
+  <Finestra />
+  <section class="sez chi"><div class="wrap"><p class="gr" data-parole>Uno storico locale dell’Altopiano, a gestione familiare. Immerso nel verde, a due passi dal bosco, rimasto volutamente fedele alle sue origini.</p></div></section>
+  <section class="ter" data-espandi><Foto n="terrazza" alt="La terrazza solarium con sdraio e ombrellone bianco, davanti ai prati e alle montagne" /></section>
+  <section class="dop verde scuro colle"><div class="wrap"><h2 class="t-xl" data-titolo>Il sole si prende sulla terrazza</h2><p class="lead" data-sale>Sdraio, ombrellone e tutto l’Altopiano davanti. <a href={u('/servizi/')}>Cosa trovate in hotel</a></p></div></section>
+  <section class="cam sez"><div class="wrap"><h2 class="t-xl" data-titolo>Camere di montagna, davvero</h2><p class="lead" data-sale>Legno, piumoni e, in molte, un balcone con vista panoramica.</p></div>
+    <div class="nastro" data-scena="nastro" tabindex="0" aria-label="Fotografie delle camere, scorribili in orizzontale"><div><Foto n="camera-cuori" alt="Camera con testiera in legno intagliato e travi a vista" sizes="(max-width: 860px) 120vw, 60vw" /><Foto n="camera-verde" alt="Camera mansardata con la finestra sui prati" sizes="(max-width: 860px) 120vw, 60vw" /><Foto n="camera-letto-castello" alt="Camera con letto rialzato, scaletta e travi in legno" sizes="(max-width: 860px) 120vw, 60vw" /></div></div>
+    <div class="wrap"><a class="btn" href={u('/camere/')}>Le camere</a></div></section>
+  <Tavola />
+  <Letto />
+  <Petali />
+  <section class="sera scuro oliva apre"><div class="im" data-par="6"><Foto n="sera" alt="La sala bar illuminata vista dalla terrazza, di notte, con le luci del paese in lontananza" /></div><div class="wrap"><h2 class="t-xl" data-titolo>La sera, le luci del paese sono laggiù</h2></div></section>
+  <Invito />
+</Base>
+<style>
+  .gr { font: 600 clamp(1.875rem, 4.6vw, 4.75rem) / 1.1 var(--tit); letter-spacing: -.028em; max-width: 25ch; } .ter :global(img) { width: 100%; height: min(100svh, 62vw); min-height: 24rem; object-fit: cover; object-position: 50% 75%; }
+  .dop { padding-block: clamp(3rem, 5vw, 5rem) clamp(1rem, 2vw, 2rem); } .dop .wrap, .cam > .wrap:first-child { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.25rem 3rem; align-items: end; }
+  .nastro { overflow-x: auto; scrollbar-width: none; cursor: grab; margin: clamp(2rem, 4vw, 4rem) 0; } .nastro:global(.presa) { cursor: grabbing; } .nastro::-webkit-scrollbar { display: none; } .nastro > div { display: flex; gap: var(--gap); width: max-content; padding-inline: var(--pad); } .nastro :global(img) { height: clamp(17rem, 40vw, 40rem); width: auto; max-width: none; border-radius: var(--r); pointer-events: none; }
+  .sera { position: relative; height: 100svh; min-height: 30rem; display: grid; align-items: end; overflow: hidden; } .im { position: absolute; inset: 0; } .im :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; } .sera::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 14 4 / .85), transparent 55%); } .sera .wrap { position: relative; z-index: 1; padding-bottom: clamp(2.5rem, 5vw, 5rem); } .sera h2 { max-width: 13ch; }
+  @media (max-width: 860px) { .im :global(img) { object-position: 62% 50%; } .dop .wrap, .cam > .wrap:first-child { grid-template-columns: 1fr; } .ter :global(img) { height: 80svh; object-position: 42% 50%; } }
+</style>

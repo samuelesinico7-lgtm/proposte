@@ -1,0 +1,4 @@
+---
+interface Props { class?: string } const { class: c } = Astro.props;
+---
+<svg class={c} viewBox="-100 -100 200 200" aria-hidden="true" fill="currentColor">{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <path d="M0 -12C13 -34 15 -64 0 -92C-15 -64 -13 -34 0 -12Z" transform={`rotate(${a}) scale(${a % 90 ? .74 : 1})`} />)}<circle r="4.5" />{[0, 60, 120, 180, 240, 300].map((a) => <circle r="2.6" cy="-9" transform={`rotate(${a})`} />)}</svg>

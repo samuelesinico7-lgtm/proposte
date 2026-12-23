@@ -1,0 +1,14 @@
+---
+import { u } from '../../lib';
+const F = [['scuro', 'Noce scuro'], ['medio', 'Noce medio'], ['chiaro', 'Noce chiaro'], ['naturale', 'Noce naturale'], ['ciliegio', 'Tinta ciliegio'], ['bianco', 'Bianco anticato'], ['tortora', 'Tortora'], ['nero', 'Nero']];
+---
+<section class="scuro sez fi" data-scena="finiture"><div class="wrap"><h2 class="t-xl" data-titolo>Lo stesso noce, mai lo stesso colore</h2><p class="lead" data-sale>Dal biondo quasi naturale allo scurissimo, liscio o molto anticato. Si può partire anche da un vostro cassetto: ne riproduciamo il tono.</p></div>
+  <div class="assi" role="radiogroup" aria-label="Finitura del tavolo">{F.map(([k, n], i) => <button type="button" role="radio" aria-checked={i === 1} data-f={k} class={['bianco', 'tortora', 'naturale'].includes(k) ? 'c' : ''} style={`--i:url(${u(`/img/campione-${k}.webp`)})`}><span>{n}</span></button>)}</div>
+  <div class="wrap g"><canvas data-tavolo role="img" aria-label="Tavolo in tre dimensioni nella finitura scelta"></canvas><div class="d"><p class="t-m" data-nome aria-live="polite">Noce medio</p><p class="muted">I colori sullo schermo sono indicativi. Se siete lontani, spediamo piccoli campioni di legno già verniciati.</p><a class="btn" href={u('/legni/')}>Legni e finiture</a></div></div>
+</section>
+<style>
+  .lead { max-width: 36rem; margin-top: 1.4rem; color: var(--muted); } h2 { max-width: 14ch; }
+  .assi { display: flex; height: clamp(20rem, 52vh, 34rem); margin-top: clamp(2.5rem, 5vw, 5rem); } button { flex: 1 1 0; min-width: 0; position: relative; background: var(--i) center / cover; transition: flex-grow .8s var(--ease); overflow: hidden; } button[aria-checked='true'] { flex-grow: 4.2; } span { position: absolute; left: 1.1rem; bottom: 1rem; font: 400 1.375rem / 1.1 var(--tit); color: #fff; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); transition: none; } .c span { color: var(--noce); } button[aria-checked='true'] span { writing-mode: horizontal-tb; transform: none; font-size: var(--t-l); } button:focus-visible { outline-offset: -6px; outline-color: #fff; } @media (hover: hover) { button:not([aria-checked='true']):hover { flex-grow: 1.5; } }
+  .g { display: grid; grid-template-columns: 1.9fr 1fr; gap: 3vw; align-items: end; } canvas { width: 100%; aspect-ratio: 16/8.4; margin-top: clamp(1rem, 3vw, 3rem); cursor: grab; touch-action: pan-y; } .d { display: grid; gap: 1.1rem; justify-items: start; padding-bottom: 3vw; }
+  @media (max-width: 860px) { .assi { flex-direction: column; height: 34rem; } span, button[aria-checked='true'] span { writing-mode: horizontal-tb; transform: none; left: var(--pad); bottom: .85rem; font-size: 1.1875rem; } button[aria-checked='true'] span { font-size: 2rem; } .g { grid-template-columns: minmax(0, 1fr); } canvas { aspect-ratio: 1.25; } }
+</style>

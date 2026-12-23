@@ -1,0 +1,9 @@
+---
+import { u } from '../../lib'; import Foto from '../Foto.astro';
+---
+<section class="rot" data-scena="rotonda"><div class="fermo"><h2 class="t-xl">La Camera Rotonda</h2><div class="obl"><Foto n="rotonda-letto" alt="La Camera Rotonda: un letto circolare davanti a tre finestre sulle montagne" /><p class="t-xl tit" aria-hidden="true">La Camera Rotonda</p></div><div class="giu wrap"><p class="lead">Un letto circolare, la doccia dietro il cristallo e le finestre sulle montagne.</p><a class="btn" href={u('/camere/')}>Vedete le camere</a></div></div></section>
+<style>
+  .rot { height: 210svh; background: var(--alba); } .fermo { position: sticky; top: 0; height: 100svh; overflow: hidden; color: #fff; } .obl { position: absolute; inset: 0; } .obl :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 40% 60%; } .obl::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(25 15 10 / .72), transparent 45%), linear-gradient(180deg, rgb(25 15 10 / .55), transparent 42%); }
+  h2, .tit { position: absolute; inset: calc(var(--nav) + 4svh) 0 auto; text-align: center; padding-inline: var(--pad); } .tit { font: 400 var(--t-xl) / 1.02 var(--tit); letter-spacing: -.02em; color: #fff; z-index: 1; } h2 { color: var(--ink); } .giu { position: absolute; inset: auto 0 calc(clamp(2rem, 5vw, 4.5rem) + var(--sotto)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; } .lead { max-width: 28rem; } .btn { background: #fff; color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .rot { height: 100svh; } }
+</style>

@@ -1,0 +1,15 @@
+<section class="fasi sez" data-scena="fasi"><div class="wrap">
+  <div class="tela"><canvas width="900" height="900" role="img" aria-label="Animazione: massetto e rete, semina dei marmi, levigatura e lucidatura"></canvas></div>
+  <div class="passi"><header><h2 class="t-l" data-titolo>Tre fasi, e il tempo di diventare pietra</h2><p class="lead" data-sale>Tra una fase e l’altra si aspetta: i materiali devono solidificarsi e formare un unico blocco. Il metodo è rimasto lo stesso per secoli.</p></header>
+    <article data-fase><h3 class="t-m">Si posa</h3><p>Il massetto, poi la rete elettrosaldata, poi il terrazzo. La semina dei marmi si fa a mano.</p></article>
+    <p class="attesa"><b data-conta>28 giorni</b> <span>circa 24–28, perché il getto indurisca</span></p>
+    <article data-fase><h3 class="t-m">Si leviga</h3><p>Mole diamantate, prima grana 60 e poi 120. La stuccatura chiude i piccoli vuoti rimasti.</p></article>
+    <p class="attesa"><b data-conta>7 giorni</b> <span>circa 5–7, prima dell’ultima mano</span></p>
+    <article data-fase><h3 class="t-m">Si lucida</h3><p>Mole 300 e 600, poi pasta lucidante. Infine olio di lino crudo e cera.</p></article>
+  </div></div></section>
+<style>
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 7rem); } .tela { position: sticky; top: calc(var(--nav) + 6svh); align-self: start; } canvas { width: 100%; height: auto; aspect-ratio: 1; max-height: 76svh; object-fit: cover; background: #a89f92; }
+  .lead { margin-top: 1.5rem; max-width: 34rem; } article { padding-block: clamp(3rem, 15svh, 9rem); max-width: 30rem; transition: opacity .5s; } article p { margin-top: .75rem; font-size: var(--t-lead); line-height: 1.45; } :global(.mosso) article:not(:global(.qui)) { opacity: .38; }
+  .attesa { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; padding: 1.1rem 0; border-block: 2px solid var(--fg); font-weight: 600; } .attesa b { font: 400 var(--t-m) / 1.1 var(--tit); color: var(--rosso); min-width: 9.5ch; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; gap: 0; } .tela { top: var(--nav); z-index: 2; order: 0; margin-inline: calc(-1 * var(--pad)); } canvas { height: 38svh; aspect-ratio: auto; } .passi { padding-top: 2.5rem; } }
+</style>

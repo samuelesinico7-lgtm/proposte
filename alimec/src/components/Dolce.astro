@@ -1,0 +1,4 @@
+---
+import { dolce } from '../data/alimec'; interface Props { n: string; alt?: string; subito?: boolean; class?: string; style?: string } const { n, alt = '', subito, ...r } = Astro.props; const i = dolce(n);
+---
+<img {...r} src={i.src} width={i.w} height={i.h} alt={alt} loading={subito ? 'eager' : 'lazy'} decoding="async" />

@@ -1,0 +1,17 @@
+---
+import { u } from '../../lib'; import { macchine } from '../../data/omera';
+const D = [['Pezzi fino a 2000 mm di diametro'], ['Fino a 30.000 kN'], ['Fino a 20.000 kN'], ['Chiavi in mano']];
+---
+<section class="salone sala" id="macchine" data-scena="salone"><div class="sta">
+  <div class="cima wrap"><h2 class="t-l">Quattro famiglie, una sola sala</h2><p class="muted tira">Trascinate per visitarla.</p></div>
+  <div class="vista" tabindex="0" role="region" aria-label="Salone delle macchine, scorre di lato"><div class="binario" data-binario>
+    <picture><source media="(max-width: 860px)" srcset={u('/img/salone-m.webp')} /><img src={u('/img/salone.webp')} alt="Le macchine Omera in fila: rifilatrice bordatrice, presse idrauliche, pressa meccanica, linea automatica." width="5220" height="900" loading="lazy" draggable="false" /></picture>
+    {macchine.map((m, i) => { const x = m.id === 'linee-automatiche' ? 72.4 : m.x; return <a class="tar" href={u(`/${m.id}/`)} style={`left:${x}%;width:${m.w - 1}%`}><h3 class="larga">{m.n}</h3><p>{D[i][0]}</p><span class="fre">Scopri</span></a>; })}
+  </div></div>
+</div></section>
+<style>
+  .salone { --bg: #d0d1da; padding-top: clamp(4rem, 9vw, 8rem); background: linear-gradient(#fff, #d6d7df 7rem); } .cima { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; }
+  .vista { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; margin-top: 1rem; -webkit-overflow-scrolling: touch; } .vista::-webkit-scrollbar { display: none; } .binario { position: relative; width: max-content; padding-top: 10.5rem; background: linear-gradient(#d6d7df00, #cfd0d9 10.5rem, #cfd0d9); } .binario img { height: min(47svh, 26rem); width: auto; max-width: none; user-select: none; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+  .tar { position: absolute; top: 0; bottom: 0; padding: 1.5rem 0 0 var(--pad); text-decoration: none; color: var(--ferro); } .tar h3 { font-size: clamp(1.5rem, 2.6vw, 2.75rem); font-weight: 780; line-height: 1; } .tar p { margin: .5rem 0 .4rem; } .tar .fre { font-weight: 620; }
+  @media (min-width: 861px) and (hover: hover) { :global(.mosso) .salone { height: var(--alto, 400svh); padding-top: 0; background: #d6d7df; } :global(.mosso) .sta { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; overflow: clip; padding-top: calc(var(--nav) + 2svh); } :global(.mosso) .vista { overflow: visible; margin-top: auto; } :global(.mosso) .binario { padding-top: 9rem; will-change: transform; } :global(.mosso) .binario img { height: calc(100svh - var(--nav) - 9rem - 11svh); } :global(.mosso) .tira { display: none; } }
+</style>

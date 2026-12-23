@@ -1,0 +1,31 @@
+@font-face { font-family: 'Marcellus'; src: url('@fontsource/marcellus/files/marcellus-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Albert'; src: url('@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root {
+  /* Una giornata: rosa dell'alba, prato, oro della sera, notte viola della spa. Il bronzo è quello dello stemma. */
+  --alba: #efd8cf; --mattina: #f6f5f1; --prato: #d9e3c2; --sera: #dba35c; --notte: #191430; --bosco: #26352b; --ink: #2a2519; --bronzo: #6b6046; --vino: #7a2f38;
+  --bg: var(--mattina); --fg: var(--ink); --muted: #5e5743; --rule: rgb(42 37 25 / .2);
+  --font: 'Albert', system-ui, sans-serif; --tit: 'Marcellus', Georgia, serif;
+  --t-xxl: clamp(3.25rem, 10.5vw, 11rem); --t-xl: clamp(2.875rem, 7.6vw, 8rem); --t-l: clamp(2.25rem, 4.8vw, 4.75rem); --t-m: clamp(1.5rem, 2.3vw, 2.25rem); --t-lead: clamp(1.1875rem, 1.5vw, 1.5rem);
+  --pad: clamp(1.25rem, 5vw, 5.5rem); --max: 104rem; --gap: clamp(1rem, 2vw, 2rem); --sez: clamp(5.5rem, 11vw, 11rem); --nav: 4.75rem; --sotto: 0rem; --ease: cubic-bezier(.2, .75, .15, 1); --ease-io: cubic-bezier(.7, 0, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; } * { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--nav) + 1rem); background: var(--mattina); }
+body { font: 420 1.0625rem / 1.6 var(--font); color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; } body.anteprima { --sotto: 1.75rem; }
+[hidden] { display: none !important; } img, svg, canvas { display: block; max-width: 100%; } img { height: auto; } a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; } ul, ol { list-style: none; padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; } button { background: none; border: 0; padding: 0; cursor: pointer; } fieldset { border: 0; padding: 0; min-width: 0; }
+main { overflow-x: clip; } main:focus { outline: none; } h1, h2 { font: 400 1em / 1.02 var(--tit); letter-spacing: -.02em; text-wrap: balance; } h3 { font-weight: 640; line-height: 1.25; } p { text-wrap: pretty; }
+:focus-visible { outline: 2.5px solid var(--vino); outline-offset: 4px; } .scuro :focus-visible, .menu :focus-visible { outline-color: var(--sera); } ::selection { background: var(--sera); color: #000; }
+.scuro { --fg: #f5f0e6; --muted: #c6bfd2; --rule: rgb(255 255 255 / .22); color: var(--fg); background: var(--bg); } .notte { --bg: var(--notte); } .bosco { --bg: var(--bosco); --muted: #bccabd; } .alba { --bg: var(--alba); background: var(--bg); } .prato { --bg: var(--prato); background: var(--bg); } .sera { --bg: var(--sera); --muted: #4d3411; background: var(--bg); }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); } .sez { padding-block: var(--sez); }
+.t-xxl { font-size: var(--t-xxl); } .t-xl { font-size: var(--t-xl); } .t-l { font-size: var(--t-l); } .t-m { font-size: var(--t-m); } .lead { font-size: var(--t-lead); line-height: 1.5; } .muted { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .skip { position: fixed; left: 1rem; top: -5rem; z-index: 200; background: #fff; color: #000; padding: .75rem 1.25rem; } .skip:focus { top: .75rem; }
+.azioni { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.btn { --b: var(--fg); --c: var(--bg); position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: .8rem 1.9rem; border-radius: 1.75rem; background: var(--b); color: var(--c); font-weight: 620; line-height: 1.15; text-decoration: none; touch-action: manipulation; transition: color .35s; }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--vino); clip-path: circle(0 at var(--mx, 50%) var(--my, 50%)); transition: clip-path .6s var(--ease); } .btn:active { scale: .985; } .btn-linea { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1.5px currentColor; } @media (hover: hover) { .btn:hover { color: #fff; } .btn:hover::before { clip-path: circle(150% at var(--mx, 50%) var(--my, 50%)); } }
+.link { display: inline-block; font-weight: 620; padding: .6rem 0; }
+.fot { overflow: hidden; } .fot img { width: 100%; height: 100%; object-fit: cover; } figcaption { margin-top: .75rem; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+.testa { padding: calc(var(--nav) + clamp(2.5rem, 6vw, 6rem)) 0 clamp(2rem, 4vw, 4rem); } .testa .lead { max-width: 40rem; }
+.mosso [data-titolo], .mosso [data-entra] > *, .mosso [data-sale] { visibility: hidden; } .rg-mask { padding-block: .08em .18em; margin-block: -.08em -.18em; }
+.avviso { position: fixed; inset: auto 0 0; z-index: 90; height: 1.75rem; display: grid; place-items: center; background: #fff; color: #2a2519; font-size: .8125rem; font-weight: 600; pointer-events: none; border-top: 1px solid #ccc; }
+@view-transition { navigation: auto; } ::view-transition-old(root) { animation: esci .3s ease both; } ::view-transition-new(root) { animation: entra .55s var(--ease) both; } ::view-transition-group(barra) { z-index: 10; } @keyframes esci { to { opacity: 0; } } @keyframes entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }

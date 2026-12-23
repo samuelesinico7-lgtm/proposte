@@ -1,0 +1,14 @@
+---
+import { u } from '../../lib';
+const idee = [{ n: 'Rosa dei venti su bruno', stanza: 'ingresso', miscela: 'bruno', bordo: 'sagomata', decoro: 'rosa', cb: 'nero', cd: 'nero', ce: 'bianco' }, { n: 'Greca su rosso mattone', stanza: 'ingresso', miscela: 'rosso', grana: 'media', bordo: 'greca', cb: 'nero', decoro: 'nome', nome: 'Rocca' }, { n: 'Volute su bianco', stanza: 'ingresso', miscela: 'bianco', grana: 'media', bordo: 'volute', cb: 'rosso', decoro: 'fiore', cd: 'nero', ce: 'oro' }, { n: 'Fascia verde su avorio', stanza: 'ingresso', miscela: 'avorio', grana: 'media', bordo: 'fascia', cb: 'verde', decoro: 'stella', cd: 'verde', ce: 'oro' }];
+---
+<section class="ve" data-scena="vetrina" data-idee={JSON.stringify(idee)}>
+  <div class="wrap testo"><h2 class="t-xl" data-titolo>Vedetelo prima di posarlo</h2><div data-sale><p class="lead">Scegliete marmi, grana, bordo e decoro. Il pavimento si stende nella stanza, con la luce e i riflessi del lucido.</p></div></div>
+  <div class="st" data-espandi><canvas role="img" aria-label="Un ingresso con portone in legno: il pavimento cambia miscela, bordo e decoro"></canvas></div>
+  <div class="wrap sotto"><div class="idee" role="group" aria-label="Quattro composizioni di esempio">{idee.map((x, i) => <button type="button" data-idea aria-pressed={i ? 'false' : 'true'}><i style={`background-image:url(${u(`/img/p-${x.miscela}.webp`)})`}></i>{x.n}</button>)}</div><a class="btn" data-vai href={u('/simulatore/')}>Aprite il simulatore</a></div>
+</section>
+<style>
+  .ve { padding-block: var(--sez) clamp(4rem, 8vw, 8rem); } .testo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 4rem); } canvas { width: 100%; height: clamp(24rem, 62vw, 92svh); background: #b9b4aa; }
+  .sotto { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; justify-content: space-between; align-items: center; margin-top: 1.5rem; } .idee { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; } .idee button { display: flex; align-items: center; gap: .7rem; min-height: 3.25rem; font-weight: 640; text-align: left; } .idee i { width: 2.75rem; height: 2.75rem; background-size: 150px; box-shadow: 0 0 0 0 var(--ink); transition: box-shadow .3s; } .idee button[aria-pressed='true'] i { box-shadow: 0 0 0 2px var(--calce), 0 0 0 5px var(--ink); }
+  @media (max-width: 860px) { .testo { grid-template-columns: 1fr; } canvas { height: 66svh; } .idee { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; width: 100%; } .idee button { font-size: .9375rem; line-height: 1.25; } .btn { width: 100%; } }
+</style>

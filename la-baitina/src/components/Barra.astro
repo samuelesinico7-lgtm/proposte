@@ -1,0 +1,27 @@
+---
+import { u } from '../lib'; import { ANTEPRIMA } from '../ambiente'; import { hotel as m } from '../data/baitina'; import Logo from './Logo.astro';
+const voci = [['/camere/', 'Camere'], ['/ristorante/', 'Ristorante'], ['/servizi/', 'Servizi'], ['/altopiano/', 'Altopiano'], ['/prezzi/', 'Prezzi'], ['/contatti/', 'Contatti']]; const qui = Astro.url.pathname;
+---
+<header class="barra" data-barra><div class="wrap">
+  <a class="casa" href={u('/')} aria-label="La Baitina, pagina iniziale"><Logo /></a>
+  <nav class="voci" aria-label="Principale">{voci.map(([h, n]) => <a href={u(h)} aria-current={qui === u(h) ? 'page' : undefined}>{n}</a>)}</nav>
+  <a class="tel btn" href={u('/contatti/')}>Prenotate</a>
+  <button class="apri" type="button" aria-expanded="false" aria-controls="menu" data-apri><span class="sr">Menu</span><i></i><i></i></button>
+</div></header>
+<div class="menu" id="menu" data-menu inert>
+  <nav class="wrap" aria-label="Menu">{voci.map(([h, n], i) => <a href={u(h)} aria-current={qui === u(h) ? 'page' : undefined} style={`--i:${i}`}><span>{n}</span></a>)}</nav>
+  <p class="wrap"><a href={`tel:${m.telUrl}`}>{m.tel}</a><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a></p>
+</div>
+<style>
+  /* Una pastiglia bianca che galleggia sul paesaggio. */
+  .barra { position: fixed; inset: .75rem 0 auto; z-index: 50; padding-inline: clamp(.75rem, 3vw, 3rem); color: var(--ink); view-transition-name: barra; pointer-events: none; }
+  .barra .wrap { pointer-events: auto; max-width: 84rem; height: 4rem; padding: 0 .5rem 0 1.1rem; display: flex; align-items: center; gap: 1.75rem; background: #fff; border-radius: 2rem; box-shadow: 0 .5rem 2rem rgb(38 35 15 / .16); } .casa { margin-right: auto; text-decoration: none; padding: .4rem 0; }
+  .voci { display: flex; gap: .15rem; } .voci a { text-decoration: none; font-weight: 650; padding: .6rem .95rem; border-radius: 1.4rem; transition: background-color .25s; } .voci a[aria-current] { background: var(--cielo); } @media (hover: hover) { .voci a:not([aria-current]):hover { background: #eef0e6; } } .tel { min-height: 3rem; padding: .5rem 1.5rem; font-size: 1.0625rem; background: var(--oliva); color: #fff; }
+  .apri { display: none; width: 3rem; height: 3rem; position: relative; border-radius: 50%; background: var(--sole); } .apri i { position: absolute; left: .85rem; right: .85rem; top: calc(50% - 1.5px); height: 3px; border-radius: 2px; background: var(--ink); transition: transform .45s var(--molla); } .apri i:nth-of-type(1) { transform: translateY(-4.5px); } .apri i:nth-of-type(2) { transform: translateY(4.5px); }
+  .apri[aria-expanded='true'] i:nth-of-type(1) { transform: rotate(45deg); } .apri[aria-expanded='true'] i:nth-of-type(2) { transform: rotate(-45deg); }
+  .menu { position: fixed; inset: 0; z-index: 40; background: var(--prato); color: #fff; padding: calc(var(--nav) + 3svh) 0 calc(2rem + var(--sotto)); display: flex; flex-direction: column; justify-content: space-between; overflow: auto; visibility: hidden; clip-path: circle(0 at calc(100% - 3rem) 2.75rem); transition: clip-path .65s var(--ease-io), visibility 0s .65s; }
+  .menu:global(.su) { visibility: visible; clip-path: circle(150% at calc(100% - 3rem) 2.75rem); transition: clip-path .75s var(--ease-io); }
+  .menu nav a { display: block; text-decoration: none; font: 700 clamp(2rem, min(11vw, 8.6svh), 4rem) / 1.28 var(--tit); letter-spacing: -.03em; } .menu nav a[aria-current] { color: var(--sole); } .menu nav a span { display: inline-block; transform: scale(.4); opacity: 0; transform-origin: 0 50%; transition: transform .6s var(--molla), opacity .3s; transition-delay: calc(.18s + var(--i) * .05s); } .menu:global(.su) nav a span { transform: none; opacity: 1; }
+  .menu p { display: grid; gap: .1rem; font-weight: 700; } .menu p a { text-decoration: none; padding: .45rem 0; justify-self: start; }
+  @media (max-width: 1080px) { .voci, .tel { display: none; } .apri { display: block; } }
+</style>

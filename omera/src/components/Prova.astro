@@ -1,0 +1,14 @@
+---
+// I disegni ufficiali hanno il pezzo prima della lavorazione a sinistra e dopo a destra: qui diventano un solo riquadro che cambia.
+import { u } from '../lib'; interface Props { id: string; alt: string } const { id, alt } = Astro.props;
+---
+<div class="prova" data-prova><div class="q" role="img" aria-label={`Disegno: ${alt}, prima e dopo la lavorazione`}><span class="a"><img src={u(`/prove/${id}.webp`)} alt="" width="1000" height="400" loading="lazy" /></span><span class="b"><img src={u(`/prove/${id}.webp`)} alt="" width="1000" height="400" loading="lazy" /></span><i></i></div><button type="button" aria-pressed="false" aria-label={`${alt}: mostra dopo la lavorazione`}><span>Prima</span><span>Dopo</span></button></div>
+<style>
+  .prova { position: relative; background: #fff; } .q { position: relative; aspect-ratio: 1.25; overflow: hidden; } .q span { position: absolute; inset: 0; background: #fff; } .q img { width: 200%; max-width: none; height: 100%; } .b { clip-path: inset(0 100% 0 0); transition: clip-path .8s var(--ease-io); } .b img { transform: translateX(-50%); } .prova:global(.dopo) .b { clip-path: inset(0); } .q i { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--rosso); opacity: 0; transition: left .8s var(--ease-io), opacity .2s .65s; } .prova:global(.dopo) .q i { left: 100%; } .prova:global(.corre) .q i { opacity: 1; transition: left .8s var(--ease-io), opacity .1s; }
+  button { display: flex; margin: .5rem auto 0; border: 1.5px solid var(--ferro); border-radius: .3rem; font-size: .9375rem; font-weight: 600; } button span { padding: .55rem 1rem; transition: background-color .3s, color .3s; } button span:first-child { background: var(--ferro); color: #fff; } .prova:global(.dopo) button span:first-child { background: transparent; color: var(--ferro); } .prova:global(.dopo) button span:last-child { background: var(--rosso); color: #fff; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-prova]').forEach((p) => { const b = p.querySelector('button')!; let toccato = false, t = 0; const vai = (s: boolean) => { if (p.classList.contains('dopo') === s) return; p.classList.add('corre'); p.classList.toggle('dopo', s); b.setAttribute('aria-pressed', String(s)); clearTimeout(t); t = window.setTimeout(() => p.classList.remove('corre'), 850); };
+    b.addEventListener('click', () => { toccato = true; vai(!p.classList.contains('dopo')); }); p.querySelector('.q')!.addEventListener('click', () => { toccato = true; vai(!p.classList.contains('dopo')); });
+    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); setTimeout(() => { if (!toccato) vai(true); }, 900); } }, { threshold: .7 }).observe(p); });
+</script>

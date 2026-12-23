@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'; import Film from '../components/home/Film.astro'; import Presse from '../components/home/Presse.astro'; import Percorso from '../components/home/Percorso.astro'; import Calore from '../components/Calore.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+---
+<Base titolo="Fonderie Pavinato | Pressofusione di alluminio e zama a Thiene" descrizione="Pressofusione di alluminio e zama dal 1947: 24 presse, sbavatura robotizzata, sabbiatura e lavorazioni meccaniche. Il pezzo completo, da un solo fornitore.">
+  <Film />
+  <section class="bianco sez chi"><div class="wrap"><p class="larga t-xl" data-parole>Ci portate lo stampo. Noi fondiamo, sbaviamo, sabbiamo, lavoriamo e consegniamo.</p><dl data-entra><div><dt>persone</dt><dd class="larga" data-conta>160</dd></div><div><dt>presse automatiche</dt><dd class="larga" data-conta>24</dd></div><div><dt>metri quadri coperti</dt><dd class="larga" data-conta>11.000</dd></div><div><dt>anni di fonderia nel 2027</dt><dd class="larga" data-conta>80</dd></div></dl></div></section>
+  <Presse />
+  <Percorso />
+  <Calore />
+  <section class="sole"><div class="im" data-par="6"><Foto n="tetto" alt="I pannelli solari sul tetto dello stabilimento, con le montagne sullo sfondo" /></div><div class="wrap"><h2 class="t-xl" data-titolo>438 kW dal tetto</h2><p class="lead" data-sale>Due impianti fotovoltaici, il secondo acceso nel giugno 2024. E l'acqua piovana la raccogliamo e la riusiamo.</p><p data-sale=".1"><a class="fre" href={u('/qualita/#ambiente')}>Ambiente e certificazioni</a></p></div></section>
+  <Invito />
+</Base>
+<style>
+  .chi .larga.t-xl { max-width: 15ch; } dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem var(--gap); margin-top: clamp(3rem, 7vw, 7rem); } dl div { display: grid; align-content: start; border-top: 2px solid var(--rule); padding-top: 1.1rem; } dd { margin: 0; order: -1; font-size: clamp(3.75rem, 8.2vw, 9.5rem); color: var(--blu-m); } dt { margin-top: .6rem; line-height: 1.3; }
+  .sole { position: relative; min-height: 115svh; display: flex; overflow: clip; color: #fff; background: #2d6fb0; } .sole .im { position: absolute; inset: 0; } .sole .im::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(12 60 118 / .8), rgb(12 60 118 / .5) 45%, transparent 68%); } .sole .im :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; } .sole .wrap { position: relative; padding-top: clamp(6rem, 9vw, 10rem); } .sole h2 { font-size: var(--t-xxl); } .sole .lead { max-width: 32rem; margin: 1.25rem 0; } @media (max-width: 860px) { dl { grid-template-columns: 1fr 1fr; } .sole { min-height: 105svh; } }
+</style>

@@ -1,0 +1,3 @@
+// Un oblò che si allarga: prima si vede solo il letto rotondo, poi tutta la camera.
+import gsap from 'gsap';
+export default function (el: HTMLElement) { const f = el.querySelector<HTMLElement>('.obl')!, i = f.querySelector('img')!; if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top 70%', end: 'bottom bottom', scrub: .4 } }); tl.fromTo(f, { clipPath: 'circle(16vmin at 50% 56%)' }, { clipPath: 'circle(110vmax at 50% 56%)', duration: 1 }, 0).fromTo(i, { scale: 1.35, rotate: -5 }, { scale: 1, rotate: 0, duration: 1 }, 0).fromTo(el.querySelector('.giu'), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .2 }, .8); }

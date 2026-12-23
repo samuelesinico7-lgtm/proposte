@@ -1,0 +1,11 @@
+---
+import { u } from '../lib'; import { ANTEPRIMA } from '../ambiente'; import { ditta as m, mappa, voci, reparti } from '../data/pavinato';
+---
+<footer class="scuro"><div class="wrap">
+  <p class="casa">Pavinato</p>
+  <ul>{reparti.map((r) => <li><a href={u(`/reparti/#${r.id}`)}>{r.n}</a></li>)}</ul>
+  <ul>{[...voci, ['/contatti/', 'Contatti']].map(([h, n]) => <li><a href={u(h)}>{n}</a></li>)}</ul>
+  <p>{m.via}<br />{m.cap} {m.citta} ({m.prov})<br /><a href={mappa} target="_blank" rel="noopener">Apri la mappa</a><br /><a href={`tel:${m.telUrl}`}>{m.tel}</a><br /><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a></p>
+  <p class="nota">{m.soc} {m.reg} Le fotografie sono di Fonderie Pavinato. Lo stampo e il getto in apertura sono un'illustrazione 3D, non un pezzo prodotto dall'azienda.</p>
+</div></footer>
+<style>footer { padding: clamp(4rem, 7vw, 7rem) 0 calc(2.5rem + var(--sotto)); } .wrap { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.2fr; gap: clamp(2rem, 4vw, 4.5rem); line-height: 1.95; align-items: start; } .casa { font: 880 clamp(4.5rem, 11vw, 12.5rem)/.72 var(--tit); letter-spacing: -.01em; } a { text-decoration: none; } @media (hover: hover) { a:hover { text-decoration: underline; } } .nota { grid-column: 1 / -1; color: var(--muted); line-height: 1.5; font-size: 1rem; max-width: 62rem; } @media (max-width: 900px) { .wrap { grid-template-columns: 1fr 1fr; } .casa { grid-column: 1 / -1; } } @media (max-width: 460px) { .wrap { grid-template-columns: 1fr; } ul a, p:not(.nota) a { display: inline-block; padding: .1rem 0; } }</style>
