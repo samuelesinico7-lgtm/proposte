@@ -1,0 +1,16 @@
+---
+import { u } from '../lib';
+import { euro, type Pietra } from '../data/dati';
+import mis from '../data/pietremis.json';
+interface Props { p: Pietra; subito?: boolean }
+const { p, subito } = Astro.props;
+const [w, h] = (mis as unknown as Record<string, [number, number]>)[p.id] ?? [240, 240];
+---
+<li class="sch" data-id={p.id} data-c={p.c} data-col={p.col} data-o={p.o} data-p={p.p} data-flip-id={p.id}>
+  <a href={u(`/${p.c}/`) + '#p-' + p.id} id={'p-' + p.id} data-apri-pietra={p.id}>
+    <span class="im"><img src={u(`/img/p/${p.id}-240.webp`)} srcset={`${u(`/img/p/${p.id}-240.webp`)} 240w, ${u(`/img/p/${p.id}-480.webp`)} 480w`} sizes="(max-width: 700px) 42vw, 15rem" width={w} height={h} alt="" loading={subito ? 'eager' : 'lazy'} decoding="async" /></span>
+    <span class="nm">{p.n}</span>
+    <span class="dv">{p.o || p.m || ' '}</span>
+  </a>
+  <p><b>{euro(p.p)}</b><button type="button" data-aggiungi={p.id} aria-pressed="false" aria-label={`Metti in lista: ${p.n}`}><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path class="piu" d="M12 5v14M5 12h14" /><path class="ok" d="M5 12.5l5 5L19 7" /></svg></button></p>
+</li>

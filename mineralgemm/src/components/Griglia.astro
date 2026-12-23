@@ -1,0 +1,25 @@
+---
+import Scheda from './Scheda.astro';
+import type { Pietra } from '../data/dati';
+interface Props { pietre: Pietra[]; class?: string }
+const { pietre, class: c } = Astro.props;
+---
+<ul class:list={['griglia', c]} data-griglia>{pietre.map((p, i) => <Scheda p={p} subito={i < 4} />)}</ul>
+<style is:global>
+  .griglia { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: clamp(1.8rem, 3vw, 3rem) clamp(.9rem, 2vw, 2rem); position: relative; }
+  @media (max-width: 520px) { .griglia { grid-template-columns: 1fr 1fr; } }
+  .sch { display: flex; flex-direction: column; min-width: 0; }
+  .sch[hidden] { display: none; }
+  .sch a { text-decoration: none; display: grid; gap: .1rem; line-height: 1.3; }
+  .sch .im { display: grid; place-items: end center; height: clamp(9rem, 14vw, 12rem); margin-bottom: 1rem; background: radial-gradient(48% 9% at 50% 97%, rgb(35 17 63 / .3), transparent 70%); }
+  .sch img { max-width: 88%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; transition: transform .5s var(--ease); transform-origin: 50% 100%; }
+  .sch .nm { font-family: var(--titoli); font-size: 1.1875rem; font-weight: 560; letter-spacing: -.015em; }
+  .sch .dv { color: var(--muted); font-size: 1rem; }
+  .sch p { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: .35rem; }
+  .sch b { font-size: 1.125rem; }
+  .sch button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid currentColor; transition: background .25s, color .25s; }
+  .sch button path, .dettaglio path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .sch button .ok { stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .35s var(--ease); } .sch button .piu { transition: opacity .15s; }
+  .sch button[aria-pressed='true'] { background: #0d5b47; border-color: #0d5b47; color: #fff; } .sch button[aria-pressed='true'] .ok { stroke-dashoffset: 0; } .sch button[aria-pressed='true'] .piu { opacity: 0; }
+  @media (hover: hover) { .mosso .sch a:hover img { transform: translateY(-6px) rotate(-3deg); } .sch button:hover { background: var(--acc); border-color: var(--acc); color: #fff; } .sch button[aria-pressed='true']:hover { background: #0d5b47; } }
+</style>

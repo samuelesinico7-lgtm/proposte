@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Mappa from '../components/Mappa.astro';
+import Invito from '../components/Invito.astro';
+import { ditta as d } from '../data/dati';
+---
+<Base titolo="Negozio di minerali ad Altavilla Vicentina, Vicenza | Mineralgemm" descrizione="Il negozio Mineralgemm in Via Lago di Tovel 48 ad Altavilla Vicentina (Vicenza). Fondato nel 1995 da Bruno, ex minatore, con il figlio Enrico. Orari e storia.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Il negozio di minerali ad Altavilla Vicentina</h1><p class="lead" data-sale=".15">Una pietra si capisce tenendola in mano: il peso, il freddo, come cambia alla luce.</p></div></section>
+  <section class="wrap"><figure><Foto n="ingresso" alt="L'ingresso del negozio Mineralgemm: la porta a vetri con l'insegna, gli orari e il cartellone" sizes="100vw" subito /></figure></section>
+  <section class="sez"><div class="wrap due2"><h2 class="t-xl" data-titolo>Dalla miniera al banco</h2><div class="testo" data-sale><p class="lead">Mineralgemm nasce nel 1995. La fondano Bruno, ex minatore ed esperto di mineralogia, e il figlio Enrico.</p><p>Oggi ci lavorano Enrico e la moglie Olga. Vendono ai privati e ai negozi, e una parte dei gioielli la fanno loro, a mano, con le stesse pietre che trovi in catalogo.</p></div></div></section>
+  <section class="sez scuro"><div class="wrap or"><h2 class="t-xl" data-titolo>Quando venire</h2><dl data-entra><div><dt>Lunedì</dt><dd>15–19</dd></div><div><dt>Da martedì a sabato</dt><dd>9–12 e 15–19</dd></div><div><dt>Domenica</dt><dd>Chiuso</dd></div></dl><p class="muted">Sono gli orari scritti sulla porta. Prima di fare strada, una telefonata allo <a href={`tel:${d.telUrl}`}>{d.tel}</a>.</p></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Dentro</h2><div class="fo"><DaScattare forma="alto" cosa="il banco con le ciotole di pietre burattate" come="Dall'alto, con una mano che ne sceglie una. Luce naturale dalla porta." /><DaScattare forma="alto" cosa="Enrico con la grande ammonite" come="La tiene con due mani, sorride, si vede quanto è grande." /><DaScattare forma="alto" cosa="Olga mentre infila un bracciale" come="Da vicino, sulle mani, con le sfere pronte sul tavolo." /><DaScattare cosa="la vetrina dei minerali" come="Dritta, con tutte le luci accese e i cartellini leggibili." /><DaScattare cosa="Bruno in miniera" come="Una vecchia fotografia di famiglia, se c'è. Vale più di tutte le altre." /></div></div></section>
+  <Invito /><Mappa />
+</Base>
+<style>
+  .due2 { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem 6vw; } .testo { display: grid; gap: 1.2rem; }
+  .or { display: grid; gap: 2rem; } dl { margin: 0; } dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 2rem; padding: 1rem 0; border-top: 1.5px solid var(--rule); font-family: var(--titoli); font-size: var(--t-l); line-height: 1.2; } dd { margin: 0; }
+  .fo { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2rem; margin-top: 2.5rem; } .fo > :global(*) { grid-column: span 2; } .fo > :global(:nth-child(n + 4)) { grid-column: span 3; }
+  @media (max-width: 860px) { .due2 { grid-template-columns: minmax(0, 1fr); } .fo { grid-template-columns: minmax(0, 1fr); } .fo > :global(*), .fo > :global(:nth-child(n + 4)) { grid-column: 1; } }
+</style>

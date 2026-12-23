@@ -1,0 +1,45 @@
+---
+// Scheda della pietra e «La tua lista»: si ricorda le scelte su questo dispositivo e prepara il messaggio per il negozio.
+import { u } from '../lib';
+import { ANTEPRIMA } from '../ambiente';
+import { ditta as d, nomeCat, pietreTutte } from '../data/dati';
+import { destinatario } from '../posta';
+const dati = pietreTutte.map((p) => [p.id, p.n, nomeCat(p.c), p.o, p.m, p.p, p.k]);
+---
+<div data-scena="lista" data-img={u('/img/p/')} data-wa={ANTEPRIMA ? '' : d.waUrl} data-mail={destinatario}>
+  <button class="apri-lista btn" type="button" data-apri-lista hidden>La tua lista <b data-n>0</b></button>
+  <dialog class="dettaglio" data-dettaglio aria-label="Scheda della pietra">
+    <button class="x" type="button" data-chiudi aria-label="Chiudi"><svg viewBox="0 0 24 24" width="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+    <div class="fo"><img data-foto alt="" /></div>
+    <div class="te"><h2 class="t-l" data-nome tabindex="-1"></h2><dl data-dati></dl><p class="prezzo t-l" data-prezzo></p><div class="azioni"><button class="btn" type="button" data-metti>Metti in lista</button><a class="btn linea" data-chiedi target="_blank" rel="noopener">Chiedi su WhatsApp</a></div></div>
+  </dialog>
+  <dialog class="lista" data-lista aria-label="La tua lista">
+    <button class="x" type="button" data-chiudi aria-label="Chiudi"><svg viewBox="0 0 24 24" width="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+    <h2 class="t-l">La tua lista</h2><ul data-voci></ul>
+    <p class="tot"><span>Totale</span><b data-tot></b></p>
+    <p class="muted">Il messaggio è già scritto: lo rileggi e lo invii tu. Il negozio risponde con la disponibilità e il totale definitivo.</p>
+    <div class="azioni"><a class="btn" data-wa-lista target="_blank" rel="noopener">Invia su WhatsApp</a><a class="btn linea" data-mail-lista>Invia per e-mail</a></div>
+  </dialog>
+  <script type="application/json" data-catalogo set:html={JSON.stringify(dati).replace(/</g, '\\u003c')} />
+</div>
+<style>
+  .apri-lista { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(1rem + var(--sotto)); z-index: 30; background: #0d5b47; color: #fff; gap: .7rem; box-shadow: 0 .6rem 2rem rgb(35 17 63 / .3); }
+  .apri-lista[hidden] { display: none; }
+  .apri-lista b { display: grid; place-items: center; min-width: 1.7rem; height: 1.7rem; border-radius: 1rem; background: #fff; color: #0d5b47; padding: 0 .4rem; }
+  dialog { border: 0; padding: 0; color: var(--scuro); background: #f6f4fa; overscroll-behavior: contain; } dialog::backdrop { background: rgb(35 17 63 / .62); }
+  .x { position: absolute; top: .8rem; right: .8rem; z-index: 2; width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 50%; } .x path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  .dettaglio { width: min(62rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 2rem); border-radius: 1.4rem; margin: auto; overflow: auto; }
+  .dettaglio[open] { display: grid; grid-template-columns: 1.1fr 1fr; }
+  .fo { background: #e5e0ee; display: grid; place-items: center; padding: 2.5rem; min-height: 26rem; } .fo img { max-width: 100%; max-height: 24rem; min-height: 0; filter: drop-shadow(0 1.2rem 1rem rgb(35 17 63 / .28)); }
+  .te { padding: clamp(1.5rem, 3vw, 2.75rem); display: grid; gap: 1.2rem; align-content: center; } .te h2 { padding-right: 2.5rem; outline: 0; }
+  dl { margin: 0; } dl :global(div) { display: grid; grid-template-columns: 7rem 1fr; padding: .55rem 0; border-top: 1px solid rgb(35 17 63 / .18); } dl :global(dt) { font-weight: 680; } dl :global(dd) { margin: 0; }
+  .lista { width: min(29rem, 100vw); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 1.3rem clamp(1.1rem, 3vw, 2rem) calc(1.5rem + var(--sotto)); }
+  .lista[open] { display: flex; flex-direction: column; gap: 1rem; overflow: auto; }
+  .lista ul { list-style: none; margin: 0; padding: 0; } .lista ul :global(li) { display: grid; grid-template-columns: 3.6rem 1fr auto auto; gap: .8rem; align-items: center; padding: .7rem 0; border-top: 1px solid rgb(35 17 63 / .18); line-height: 1.25; } .lista ul :global(img) { width: 3.6rem; height: 3.2rem; object-fit: contain; }
+  .lista ul :global(button) { width: 2.75rem; height: 2.75rem; margin-right: -.6rem; font-size: 1.6rem; line-height: 1; }
+  .tot { display: flex; justify-content: space-between; font-size: 1.35rem; border-top: 2px solid; padding-top: .8rem; }
+  .btn.linea { color: inherit; }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+  @media (max-width: 700px) { .dettaglio[open] { grid-template-columns: minmax(0, 1fr); } .dettaglio { margin: auto 0 0; width: 100vw; max-width: none; border-radius: 1.4rem 1.4rem 0 0; max-height: 92dvh; } .fo { min-height: 0; padding: 1.8rem; } .fo img { max-height: 32dvh; } }
+  @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: su .4s var(--ease); } .lista[open] { animation-name: lato; } @keyframes su { from { transform: translateY(2.5rem); opacity: 0; } } @keyframes lato { from { transform: translateX(100%); } } }
+</style>

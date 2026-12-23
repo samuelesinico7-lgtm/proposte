@@ -1,0 +1,31 @@
+@font-face { font-family: 'Literata'; src: url('@fontsource-variable/literata/files/literata-latin-wght-normal.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Albert Sans'; src: url('@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Ametista: il fondo è il viola chiarissimo della sua polvere, il buio è quello dentro il geode. */
+:root:root {
+  --scuro: #23113f;
+  --su-scuro: #fff;
+  --muted-scuro: #cbbfe0;
+  --acc: #4b2191;
+  --su-acc: #fff;
+  --carta: #e5e0ee;
+  --chiaro: #d8d1e6;
+  --muted-base: #554867;
+  --font: 'Albert Sans', system-ui, sans-serif;
+  --titoli: 'Literata', Georgia, serif;
+  --w-titoli: 520;
+  --ls-titoli: -.032em;
+  --lh-titoli: 1.02;
+  --t-xxl: clamp(2.5rem, 6.4vw, 7.2rem);
+  --t-xl: clamp(2.1rem, 4.5vw, 5rem);
+  --t-l: clamp(1.6rem, 2.5vw, 2.6rem);
+  --btn-bg: #4b2191;
+  --btn-fg: #fff;
+  --btn-r: 2rem;
+  --r: 1.2rem;
+}
+body { font-size: 1.125rem; }
+.scuro { --btn-bg: #ffbf5e; --btn-fg: #23113f; }
+.accento { --btn-bg: #fff; --btn-fg: #23113f; }
+/* Sulle testate viola la barra passa al bianco finché non si scorre. */
+body:has(main > .accento:first-child) .barra:not(.giu):not(:has(.apri[aria-expanded='true'])), .barra:has(.apri[aria-expanded='true']) { color: #fff; --btn-bg: #fff; --btn-fg: #23113f; }

@@ -1,0 +1,12 @@
+// Prepara il testo della richiesta e apre la posta di chi scrive; «Copia» lo mette negli appunti.
+export default function (el: HTMLElement) {
+  const f = el as HTMLFormElement, ok = f.querySelector<HTMLElement>('[data-ok]')!, C = [...f.querySelectorAll<HTMLInputElement>('input:not([type=radio]):not([type=checkbox]), select, textarea')];
+  const q = new URLSearchParams(location.search); q.forEach((v, k) => { const c = f.elements.namedItem(k); if (c instanceof RadioNodeList) c.value = v; else if (c) (c as HTMLInputElement).value = v; });
+  const err = (c: HTMLInputElement) => { const v = c.value.trim(), e = c.required && !v ? (c.dataset.manca || 'Compila questo campo.') : c.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Controlla l\'indirizzo: manca qualcosa.' : '', s = c.closest('.campo')?.querySelector<HTMLElement>('.err'); c.setAttribute('aria-invalid', String(!!e)); if (s) s.textContent = e; return !e; };
+  C.forEach((c) => c.addEventListener('blur', () => { if (c.value.trim() || c.getAttribute('aria-invalid') === 'true') err(c); }));
+  C.forEach((c) => c.addEventListener('input', () => { if (c.getAttribute('aria-invalid') === 'true') err(c); }));
+  f.addEventListener('submit', async (e) => { e.preventDefault(); const no = C.filter((c) => !err(c)); if (no.length) { ok.textContent = 'Manca qualcosa: guarda i campi segnati.'; no[0].focus(); return; }
+    const r = f.querySelector<HTMLInputElement>('input[type=radio]:checked'), og = r?.dataset.n || f.dataset.oggetto || 'Richiesta dal sito', righe = ['Buongiorno,', '']; if (r) righe.push(og, ''); C.forEach((c) => { if (c.value.trim()) righe.push(c.tagName === 'TEXTAREA' ? '\n' + c.value.trim() + '\n' : `${c.dataset.n || c.name}: ${c.value.trim()}`); }); const t = righe.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (((e as SubmitEvent).submitter as HTMLButtonElement | null)?.value === 'copia') { try { await navigator.clipboard.writeText(t); ok.textContent = 'Testo copiato: incollalo in un\'e-mail o in un messaggio.'; } catch { ok.textContent = 'Il telefono non permette la copia: usa il pulsante per l\'e-mail.'; } return; }
+    ok.textContent = 'Si è aperta la tua posta? Se non succede nulla, usa «Copia il testo».'; location.href = `mailto:${f.dataset.email}?subject=${encodeURIComponent(og)}&body=${encodeURIComponent(t)}`; });
+}

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Griglia from '../components/Griglia.astro';
+import Lista from '../components/Lista.astro';
+import Invito from '../components/Invito.astro';
+import { categorie, pietreTutte as T } from '../data/dati';
+const paesi = [...new Set(T.map((p) => p.o).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'it'));
+const col = [['bianco', '#fff'], ['grigio', '#9b9ba3'], ['nero', '#17151c'], ['marrone', '#7a4a2b'], ['rosso', '#b3261e'], ['arancio', '#e0791b'], ['giallo', '#e3bb2f'], ['verde', '#2c8a5a'], ['azzurro', '#6cc0cf'], ['blu', '#1f4aa8'], ['viola', '#7b45bd'], ['rosa', '#e79bab']].filter(([c]) => T.some((p) => p.col === c));
+---
+<Base titolo="Catalogo di minerali e gioielli in pietra | Mineralgemm, Vicenza" descrizione={`${T.length} pezzi con prezzi e misure: minerali, fossili, gemme, bracciali e pendenti in pietra dura. Filtra per colore, paese e prezzo. Altavilla Vicentina (Vicenza).`}>
+  <div data-scena="filtri">
+    <section class="testa"><div class="wrap">
+      <h1 class="t-xxl" data-titolo>Catalogo di minerali e gioielli in pietra</h1>
+      <form class="filtri" aria-label="Filtra il catalogo">
+        <fieldset class="col"><legend>Colore</legend><label><input type="radio" name="col" value="" checked /><span>Tutti</span></label>{col.map(([n, h]) => <label title={n}><input type="radio" name="col" value={n} /><i style={`--c:${h}`}></i><span class="sr">{n}</span></label>)}</fieldset>
+        <div class="campo"><label for="c-t">Cerca</label><input id="c-t" type="search" name="t" placeholder="ametista" /></div>
+        <div class="campo"><label for="c-c">Tipo</label><select id="c-c" name="c"><option value="">Tutti</option>{categorie.map((c) => <option value={c.s}>{c.n}</option>)}</select></div>
+        <div class="campo"><label for="c-o">Paese</label><select id="c-o" name="o"><option value="">Tutti</option>{paesi.map((p) => <option>{p}</option>)}</select></div>
+        <div class="campo"><label for="c-p">Prezzo</label><select id="c-p" name="p"><option value="">Tutti</option><option value="0-10">Fino a 10 €</option><option value="10.01-30">Da 11 a 30 €</option><option value="30.01-100">Da 31 a 100 €</option><option value="100.01-99999">Oltre 100 €</option></select></div>
+        <div class="campo"><label for="c-r">Ordine</label><select id="c-r" name="ordine"><option value="">Per tipo</option><option value="su">Dal meno caro</option><option value="giu">Dal più caro</option></select></div>
+      </form>
+    </div></section>
+    <section class="ris"><div class="wrap"><p class="conta"><b data-quante aria-live="polite">{T.length} pezzi</b><button type="button" data-pulisci hidden>Togli i filtri</button></p><Griglia pietre={T} /><p class="lead" data-vuoto hidden>Nessun pezzo con questi filtri. Provane uno in meno, o scrivici cosa cerchi.</p></div></section>
+  </div>
+  <Invito /><Lista />
+</Base>
+<style>
+  .testa { padding-bottom: 0; } h1.t-xxl { font-size: var(--t-xl); }
+  .filtri { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 1rem 1.2rem; margin-top: 2rem; }
+  .col { grid-column: 1 / -1; border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; } legend { font-weight: 640; margin-bottom: .5rem; }
+  .col label { position: relative; min-width: 2.75rem; height: 2.75rem; display: grid; place-items: center; cursor: pointer; } .col input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .col i { width: 2.3rem; height: 2.3rem; border-radius: 50%; background: radial-gradient(circle at 34% 28%, rgb(255 255 255 / .65), transparent 34%), var(--c); box-shadow: inset 0 0 0 1px rgb(35 17 63 / .35), inset -.3rem -.35rem .6rem rgb(0 0 0 / .22); } .col span:not(.sr) { padding: 0 .9rem; height: 2.3rem; display: grid; place-items: center; border: 1.5px solid; border-radius: 2rem; font-weight: 600; }
+  .col input:checked + i { outline: 3px solid var(--scuro); outline-offset: 3px; } .col input:checked + span:not(.sr) { background: var(--scuro); color: #fff; } .col input:focus-visible + * { outline: 3px solid var(--acc); outline-offset: 5px; }
+  .ris { padding: 2.2rem 0 var(--sez); min-height: 80svh; } .conta { display: flex; justify-content: space-between; align-items: center; min-height: 2.75rem; border-top: 2px solid var(--scuro); padding-top: .8rem; margin-bottom: 1.6rem; font-size: 1.1875rem; } .conta button { text-decoration: underline; min-height: 2.75rem; font-weight: 600; } [hidden] { display: none !important; }
+  @media (max-width: 1000px) { .filtri { grid-template-columns: 1fr 1fr; } .campo:first-of-type { grid-column: 1 / -1; } }
+</style>

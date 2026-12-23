@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { categorie } from '../data/dati';
+import { destinatario } from '../posta';
+---
+<Base titolo="Contatti e orari del negozio di minerali, Vicenza | Mineralgemm" descrizione="Mineralgemm, Via Lago di Tovel 48, 36077 Altavilla Vicentina (Vicenza). Tel. 0444 572844, WhatsApp 338 7171003. Orari, indicazioni e richieste su minerali e gioielli.">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Cerchi un minerale? Scrivi al negozio di Vicenza</h1><p class="lead" data-sale=".15">Scrivi il nome della pietra, o descrivila. Se hai una foto, allegala al messaggio.</p></div></section>
+  <section class="sez"><div class="wrap con">
+    <form data-scena="richiesta" data-email={destinatario} data-oggetto="Richiesta dal sito" novalidate>
+      <div class="r2"><div class="campo"><label for="f-l">Cosa cerchi</label><select id="f-l" name="lavoro" data-n="Cerco">{categorie.map((c) => <option>{c.n}</option>)}<option>Un regalo</option><option>Forniture per negozio</option></select></div><div class="campo"><label for="f-c">Quanto vuoi spendere</label><input id="f-c" name="spesa" data-n="Spesa indicativa" /></div></div>
+      <div class="campo"><label for="f-g">Messaggio</label><textarea id="f-g" name="messaggio" required data-manca="Scrivi due righe su cosa cerchi."></textarea><p class="err"></p></div>
+      <Persona />
+    </form>
+    <Recapiti><div><dt>Telegram</dt><dd>338 7171003</dd></div></Recapiti>
+  </div></section><Mappa />
+</Base>

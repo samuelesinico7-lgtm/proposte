@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+const V: [string, string][] = [['Come si ordina', 'Metti i pezzi in lista dal catalogo e invia il messaggio su WhatsApp o per e-mail. Il negozio controlla che siano disponibili e risponde con il totale.'], ['Quanto costa la spedizione', 'In Italia è gratuita. Per i pezzi molto grandi o fragili, come quadri e mobili, la consegna si decide insieme.'], ['Come si paga', 'Con PayPal o con bonifico, dopo la conferma. In negozio: [metodi di pagamento da confermare].'], ['Se cambio idea', 'Hai 14 giorni da quando ricevi il pacco. Rispedisci il pezzo integro, con lo scontrino o la fattura, a tue spese. Oggi il negozio riconosce un buono dello stesso importo. [Condizioni da far verificare: per gli acquisti a distanza la legge prevede il rimborso]'], ['La foto è proprio del mio pezzo?', 'Per minerali, fossili e gioielli singoli, chiedi conferma prima di ordinare. Per le pietre burattate la foto mostra il tipo: forma e venature cambiano.'], ['Vendete anche ai negozi?', 'Sì, anche all\'ingrosso. Scrivici cosa ti serve e in che quantità.']];
+---
+<Base titolo="Come acquistare: spedizioni, pagamenti, resi | Mineralgemm, Vicenza" descrizione="Come comprare da Mineralgemm, Altavilla Vicentina (Vicenza): ordine su WhatsApp o e-mail, spedizione gratuita in Italia, PayPal o bonifico, reso entro 14 giorni.">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Comprare minerali da Vicenza, in tutta Italia</h1><p class="lead" data-sale=".15">Scegli dal catalogo, scrivi, ricevi a casa. Oppure vieni a scegliere di persona.</p><div class="azioni"><a class="btn" href={u('/catalogo/')}>Vai al catalogo</a></div></div></section>
+  <section class="sez"><div class="wrap ris">{V.map(([a, b]) => <div data-sale><h2 class="t-l">{a}</h2><p>{b}</p></div>)}</div></section>
+  <Invito />
+</Base>
+<style>.ris { display: grid; } .ris div { display: grid; grid-template-columns: 1fr 1.6fr; gap: .8rem 5vw; padding: clamp(1.5rem, 2.6vw, 2.4rem) 0; border-top: 2px solid var(--scuro); font-size: 1.1875rem; } .ris p { max-width: 40rem; } @media (max-width: 760px) { .ris div { grid-template-columns: minmax(0, 1fr); } }</style>

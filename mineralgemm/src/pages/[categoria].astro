@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Griglia from '../components/Griglia.astro';
+import Lista from '../components/Lista.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { categorie, pietreTutte } from '../data/dati';
+export const getStaticPaths = () => categorie.map((c) => ({ params: { categoria: c.s }, props: { c } }));
+const { c } = Astro.props, L = pietreTutte.filter((p) => p.c === c.s);
+---
+<Base titolo={c.titolo} descrizione={c.meta}>
+  <section class="testa accento"><div class="wrap te"><div><h1 class="t-xxl" data-titolo>{c.h1}</h1><p class="lead" data-sale=".15">{c.testo}</p></div><img src={u(`/img/p/${c.foto}-480.webp`)} alt="" width="480" height="480" data-sale=".25" /></div></section>
+  <section class="sez"><div class="wrap"><p class="su"><b>{L.length} pezzi</b><a class="vai" href={u('/catalogo/') + `?c=${c.s}`}>Filtra per colore o prezzo</a></p><Griglia pietre={L} /></div></section>
+  <section class="sez tenue"><div class="wrap"><h2 class="t-xl" data-titolo>Buono a sapersi</h2><div class="tre" data-entra>{c.sapere.map(([a, b]) => <div><h3 class="t-l">{a}</h3><p>{b}</p></div>)}</div><nav class="altre" aria-label="Altre categorie">{categorie.filter((x) => x !== c).map((x) => <a href={u(`/${x.s}/`)}>{x.n}</a>)}</nav></div></section>
+  <Invito /><Lista />
+</Base>
+<style>
+  .te { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem 5vw; align-items: end; } .te > div { display: grid; gap: 1.3rem; } .te img { width: auto; max-width: 100%; height: clamp(9rem, 26vw, 22rem); object-fit: contain; justify-self: end; margin-bottom: calc(clamp(1.5rem, 5vw, 4rem) * -1); filter: drop-shadow(0 1.5rem 1.2rem rgb(10 0 30 / .45)); }
+  .su { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 2.5rem; font-size: 1.125rem; }
+  .tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 4vw; margin-top: 2.5rem; } .tre div { display: grid; gap: .6rem; align-content: start; border-top: 2px solid; padding-top: 1.1rem; }
+  .altre { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 3.5rem; } .altre a { min-height: 2.75rem; display: inline-flex; align-items: center; padding: .3rem 1.1rem; border: 1.5px solid; border-radius: 2rem; text-decoration: none; font-weight: 600; }
+  @media (hover: hover) { .altre a:hover { background: var(--scuro); color: #fff; } }
+  @media (max-width: 860px) { .te, .tre { grid-template-columns: minmax(0, 1fr); } }
+</style>
