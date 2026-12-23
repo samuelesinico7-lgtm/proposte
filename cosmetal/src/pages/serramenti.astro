@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Serramenti in alluminio e alluminio-legno, Vicenza | Cos.Metal" descrizione="Finestre e scorrevoli in alluminio e alluminio-legno su misura, anche con effetto legno. Cos.Metal, Altavilla Vicentina (Vicenza). Rilievo e montaggio.">
+  <Testata titolo="Serramenti in alluminio a Vicenza" testo="Finestre, portefinestre e grandi scorrevoli su misura, per abitazioni e capannoni." foto="serramenti" alt="Ricostruzione di un grande scorrevole in alluminio scuro su un soggiorno illuminato" />
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Quale materiale, e dove</h2>
+    <dl data-entra>
+      <div><dt>Alluminio</dt><dd>Leggero e rigido: con profili sottili regge vetri grandi. Non arrugginisce e non va riverniciato ogni pochi anni.</dd></div>
+      <div><dt>Alluminio-legno</dt><dd>Legno verso la stanza, alluminio verso la pioggia.</dd></div>
+      <div><dt>Alluminio effetto legno</dt><dd>Una verniciatura che riproduce le venature. Utile dove la facciata chiede il legno ma nessuno vuole la manutenzione.</dd></div>
+      <div><dt>Acciaio</dt><dd>Per porte e vetrate che devono essere robuste, soprattutto nelle aziende.</dd></div>
+      <div><dt>PVC</dt><dd>[Disponibilità e modelli da confermare]</dd></div>
+    </dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Cosa chiedere in un preventivo</h2><p class="lead">Due finestre uguali a vederle possono avere prezzi diversi. Controllate che ci siano scritte queste voci.</p>
+    <ul class="ck"><li>Isolamento termico della finestra intera, non solo del vetro</li><li>Tipo di vetro e distanziale</li><li>Come viene sigillato il telaio al muro</li><li>Smontaggio e smaltimento dei vecchi serramenti</li><li>Documenti per le detrazioni, se vi spettano</li></ul><p>[Valori termici dei sistemi usati da inserire]</p></div><DaScattare forma="alto" cosa="uno scorrevole in una casa vera" come="Da dentro verso il giardino, con un'anta aperta a metà, così si vede quanto è sottile il profilo." /></div></section>
+  <Invito titolo="Quante finestre dovete cambiare?" testo="Bastano numero, misure e una foto. Le quote esatte le prendiamo noi." q="?lavoro=Serramenti" />
+</Base>
+<style>dl div { padding: 1.3rem 0; border-top: 1.5px solid var(--rule); display: grid; gap: .3rem; } dt { font: 680 var(--t-m) / 1.2 var(--font); font-stretch: 116%; } dd { margin: 0; } .ck { display: grid; gap: .7rem; } .ck li { padding-left: 1.8rem; position: relative; } .ck li::before { content: ''; position: absolute; left: 0; top: .32em; width: .8rem; height: .8rem; background: var(--scuro); }</style>

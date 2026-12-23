@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Ringhiere, inferriate e basculanti, Vicenza | Cos.Metal" descrizione="Ringhiere per balconi e terrazzi, inferriate in ferro battuto e basculanti per garage su misura. Cos.Metal, Altavilla Vicentina (Vicenza).">
+  <Testata titolo="Ringhiere, inferriate e basculanti a Vicenza" testo="Lavori in ferro che proteggono la casa e si vedono ogni giorno. Li disegniamo sulla vostra facciata." />
+  {[
+    ['ringhiere', 'ringhiera', 'Ringhiera di un terrazzo con tagli verticali irregolari', 'Ringhiere', "Per balconi, terrazzi e scale esterne. Devono reggere la spinta di chi ci si appoggia e non lasciare spazi in cui passi un bambino.", "Si possono fare a tondini, a piatti o con pannelli tagliati al laser, come il cancello.", '/disegna/?tipo=ringhiera', 'Disegnatene una'],
+    ['inferriate', 'grata', 'Inferriata in ferro battuto con riccioli davanti a una finestra', 'Inferriate', "Il ferro battuto è il lavoro con cui l'azienda è nata nel 1977. Riccioli, incroci e punte si adattano alle case vecchie.", 'Se la casa è moderna, bastano montanti dritti e sottili. [Classe antieffrazione da confermare]', '/contatti/?lavoro=Ringhiera+o+inferriata', 'Chiedete un preventivo'],
+    ['basculanti', 'basculante', 'Portone basculante da garage rivestito a doghe color legno', 'Basculanti', 'Il portone del garage occupa mezza facciata, quindi conviene che somigli al resto. Possiamo rivestirlo a doghe, nel colore dei serramenti.', "Per misurarlo servono larghezza, altezza e lo spazio libero sopra l'apertura. [Motorizzazione da confermare]", '/contatti/?lavoro=Basculante', 'Chiedete un preventivo'],
+  ].map(([id, f, a, t, x, y, h, v], i) => <section class:list={['sez', i % 2 && 'tenue']} id={id}><div class:list={['wrap riga', i % 2 && 'inv']}><figure><div class="fot"><Foto n={f} alt={a} sizes="(max-width: 860px) 100vw, 55vw" /></div></figure><div class="testo"><h2 class="t-xl" data-titolo>{t}</h2><p class="lead">{x}</p><p>{y}</p><p><a class="vai" href={u(h)}>{v}</a></p></div></div></section>)}
+  <section class="sez"><div class="wrap"><DaScattare cosa="un'inferriata da vicino" come="Un ricciolo e il suo punto di saldatura, luce di lato. Serve a far vedere come è fatta." /></div></section>
+  <Invito />
+</Base>
+<style>
+  .riga { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem 6vw; align-items: center; } .fot { height: clamp(20rem, 42vw, 42rem); } .inv figure { order: 2; } .inv { grid-template-columns: 1fr 1.25fr; } section { scroll-margin-top: var(--nav); }
+  @media (max-width: 860px) { .riga, .inv { grid-template-columns: minmax(0, 1fr); } .inv figure { order: 0; } .fot { height: 80vw; } }
+</style>

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { motivi } from '../data/dati';
+import { forme, traccia } from '../scripts/tracciati';
+---
+<Base titolo="Disegna cancello, recinzione o ringhiera | Cos.Metal, Vicenza" descrizione="Scegli motivo, misure e colore del pannello tagliato al laser, vedilo in scala di giorno e di sera e chiedi il preventivo a Cos.Metal, Altavilla Vicentina (Vicenza).">
+  <section class="com" data-scena="disegna"><div class="wrap">
+    <h1 class="t-xl">Disegnate il vostro pannello</h1>
+    <div class="dis"><svg viewBox="-300 -230 600 270" role="img" aria-label="Disegno in scala del pannello, con una persona alta 170 centimetri per confronto"><rect class="terra" x="-3000" y="0" width="6000" height="3000" /><g data-uomo><circle cy="-158" r="11.500" /><path d="M-15 -141q15 -7 30 0l5 58h-9l-4 -36v36l-3 82h-7l-1 -72l-1 72h-7l-3 -82v-36l-4 36h-9z" /></g><g data-pannello></g></svg><button class="btn" type="button" data-notte>Vedi di sera</button></div>
+    <form>
+      <fieldset><legend>Cosa vi serve</legend><div class="sc">{[['scorrevole', 'Scorrevole'], ['battente', 'Due ante'], ['recinzione', 'Recinzione'], ['ringhiera', 'Ringhiera']].map(([v, n], i) => <label><input type="radio" name="tipo" value={v} checked={!i} /><span>{n}</span></label>)}</div></fieldset>
+      <fieldset><legend>Motivo</legend><div class="mo">{motivi.map(([m, n], i) => <label><input type="radio" name="motivo" value={m} checked={!i} /><span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d={'M0 0h100v100H0z' + forme(m as any).map((p) => traccia(p)).join('')} /></svg></span>{n}</label>)}</div></fieldset>
+      <div class="mis">{[['l', 'Larghezza', 400], ['h', 'Altezza', 180]].map(([k, n, v]) => <div class="campo"><label for={`d-${k}`}>{n} in cm</label><div class="pm"><button type="button" data-di={k} data-piu="-10" aria-label={`${n}: 10 centimetri in meno`}>−</button><input id={`d-${k}`} type="number" inputmode="numeric" value={v} /><button type="button" data-di={k} data-piu="10" aria-label={`${n}: 10 centimetri in più`}>+</button></div></div>)}</div>
+      <p class="nota" data-nota role="status"></p>
+      <fieldset><legend>Grandezza del disegno</legend><div class="sc"><label><input type="radio" name="grana" value="1" checked /><span>Grande</span></label><label><input type="radio" name="grana" value="2" /><span>Fitto</span></label></div></fieldset>
+      <fieldset><legend>Colore</legend><div class="col">{[['#22262d', 'Antracite'], ['#6d3b26', 'Corten'], ['#3b4d3f', 'Verde'], ['#8d949e', 'Grigio'], ['#e9e6df', 'Bianco']].map(([c, n], i) => <label><input type="radio" name="colore" value={n} data-c={c} data-n={n} checked={!i} /><span style={`background:${c}`}></span>{n}</label>)}</div></fieldset>
+      <p class="fr" data-frase aria-live="polite"></p>
+      <a class="btn" href={u('/contatti/')} data-manda>Chiedete il preventivo per questo</a>
+      <p class="pic">Il disegno è indicativo. Motivi, misure e colori definitivi si decidono con l'ufficio tecnico.</p>
+    </form>
+  </div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Avete un disegno vostro?</h2><div class="testo"><p class="lead">Mandatecelo anche fatto a mano. Il nostro ufficio tecnico lo prepara per il taglio.</p><p>L'unica regola è che ogni parte resti attaccata al pannello: se un pezzo è circondato da vuoto, cade.</p></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .com { padding: calc(var(--nav) + 1.5rem) 0 clamp(3rem, 5vw, 5rem); background: var(--chiaro); } .com .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem clamp(2rem, 4vw, 4rem); align-items: start; } h1 { grid-column: 1 / -1; }
+  .dis { position: sticky; top: calc(var(--nav) + 1rem); background: linear-gradient(#a9cbe4, #eef1ee 80%); transition: background 0s; overflow: hidden; } .dis svg { overflow: visible; width: 100%; height: min(38rem, 100svh - var(--nav) - 5rem); display: block; padding: 1rem; } .dis .btn { position: absolute; right: 1rem; top: 1rem; min-height: 2.9rem; --btn-bg: #fff; --btn-fg: var(--scuro); }
+  .com:global(.sera) .dis { background: radial-gradient(60% 55% at 55% 62%, #ffb57e, #f08a5a 34%, transparent 75%), linear-gradient(#262b48, #6d4a62 70%); } [data-uomo] { fill: #15171c; opacity: .4; } .terra { fill: #b9b7b0; } .com:global(.sera) .terra { fill: #2c2a33; }
+  .dis :global(.q) { stroke: #15171c; stroke-width: 1.4; fill: none; } .dis :global(text) { font: 640 15px var(--font); fill: #15171c; } .com:global(.sera) .dis :global(.q) { stroke: #fff; } .com:global(.sera) .dis :global(text) { fill: #fff; } .com:global(.sera) .dis :global([data-pannello] path[fill-rule]) { filter: brightness(.42); }
+  form { display: grid; gap: 1.35rem; background: #fff; padding: clamp(1.2rem, 2.2vw, 2.25rem); --btn-bg: var(--scuro); --btn-fg: #fff; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: .5rem; }
+  .sc { display: flex; flex-wrap: wrap; gap: .5rem; } label { position: relative; } fieldset input { position: absolute; opacity: 0; inset: 0; } .sc span { display: grid; place-items: center; min-height: 2.9rem; padding: .4rem 1rem; box-shadow: inset 0 0 0 2px var(--rule); font-weight: 580; cursor: pointer; } .sc input:checked + span { background: var(--scuro); color: #fff; } input:focus-visible + span { outline: 3px solid #b8481a; outline-offset: 3px; }
+  .mo, .col { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; } .mo label, .col label { display: grid; gap: .35rem; font-size: .9375rem; cursor: pointer; align-content: start; } .mo span { background: #cdd3dc; line-height: 0; } .mo svg { width: 100%; fill: var(--scuro); } .mo input:checked + span { background: var(--acc); outline: 3px solid var(--scuro); outline-offset: 2px; } .col span { height: 3rem; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .25); } .col input:checked + span { outline: 3px solid var(--scuro); outline-offset: 2px; }
+  .mis { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .pm { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3rem; border: 2px solid var(--rule); } .pm input { border: 0 !important; min-height: 2.9rem !important; padding: 0 !important; text-align: center; font-weight: 680; appearance: textfield; -moz-appearance: textfield; } .pm input::-webkit-inner-spin-button { display: none; } .pm button { font-size: 1.4rem; background: var(--chiaro); }
+  .nota:empty { display: none; } .fr { font: 680 var(--t-m) / 1.25 var(--font); min-height: 2.5em; } .pic { font-size: .975rem; }
+  @media (max-width: 900px) { .com .wrap { grid-template-columns: minmax(0, 1fr); } .com h1 { font-size: clamp(1.8rem, 7.8vw, 3.5rem); } .dis { top: var(--nav); z-index: 2; margin-inline: calc(var(--pad) * -1); } .dis svg { height: 36svh; padding: 2.9rem .5rem .3rem; } .dis .btn { top: .5rem; right: var(--pad); min-height: 2.75rem; padding: .3rem 1rem; } }
+  @media (max-width: 380px) { .mis { grid-template-columns: minmax(0, 1fr); } .mo label, .col label { font-size: .8125rem; } }
+</style>

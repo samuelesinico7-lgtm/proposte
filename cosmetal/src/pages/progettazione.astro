@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Progettazione e posa di carpenteria metallica, Vicenza | Cos.Metal" descrizione="Rilievo, disegno tecnico, costruzione in officina, montaggio e assistenza: come lavora Cos.Metal ad Altavilla Vicentina, provincia di Vicenza.">
+  <Testata titolo="Dal rilievo alla posa, ad Altavilla Vicentina" testo="Un lavoro in metallo su misura non si corregge in cantiere. Per questo passiamo più tempo prima di tagliare." />
+  <section class="sez"><div class="wrap"><ol class="fasi">
+    {[['Rilievo', 'Veniamo sul posto con metro e livella. Controlliamo muri fuori squadra, pendenze e attacchi.', 'Vi chiediamo: accesso al luogo e un’idea di cosa vi piace.'], ['Disegno', "L'ufficio tecnico prepara il progetto con misure e particolari.", 'Vi chiediamo: di guardarlo con calma e approvarlo.'], ['Costruzione', 'Taglio, saldatura e assemblaggio si fanno in officina, con il pezzo sempre controllato sul disegno.', '[Tempi medi da confermare]'], ['Montaggio', 'Portiamo il lavoro, lo fissiamo e facciamo regolazioni, finiture e prova finale.', 'Vi chiediamo: di provarlo con noi prima che andiamo via.'], ['Dopo', 'Se qualcosa si allenta o si sposta, ci chiamate. L’assistenza continua anche a lavoro finito.', '[Condizioni di garanzia da confermare]']].map(([t, a, b]) => <li><h2 class="t-xl" data-titolo>{t}</h2><div class="testo"><p class="lead">{a}</p><p>{b}</p></div></li>)}
+  </ol></div></section>
+  <section class="sez tenue"><div class="wrap due"><DaScattare cosa="l'ufficio tecnico al lavoro" come="Lo schermo con un disegno vero di un cancello e, accanto, lo stesso pezzo in officina." /><DaScattare cosa="una saldatura" come="Saldatore con maschera, scintille ferme, sfondo scuro. Tempo di scatto breve." /></div></section>
+  <Invito />
+</Base>
+<style>.fasi li { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 6vw; padding: clamp(2rem, 4.5vw, 4.5rem) 0; border-top: 2px solid var(--scuro); } .fasi li:first-child { border: 0; padding-top: 0; } @media (max-width: 760px) { .fasi li { grid-template-columns: minmax(0, 1fr); } }</style>

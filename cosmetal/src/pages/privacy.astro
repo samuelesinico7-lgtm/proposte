@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { ditta as d } from '../data/dati';
+import { posta } from '../posta';
+---
+<Base titolo={`Privacy | ${d.nome}`} descrizione={`Come vengono trattati i dati di chi visita il sito di ${d.nome} e di chi scrive all'azienda.`}>
+  <section class="testa accento"><div class="wrap"><h1 class="t-xl">Privacy</h1></div></section>
+  <section class="sez"><div class="wrap testo">
+    <p><b>[Testo da far controllare a un consulente prima della pubblicazione]</b></p>
+    <h2 class="t-m">Chi tratta i dati</h2><p>{d.soc}, {d.via}, {d.cap} {d.citta} ({d.prov}). E-mail: <a href={posta}>{d.email}</a></p>
+    <h2 class="t-m">Quando ci scrivete</h2><p>Il modulo prepara un'e-mail nel vostro programma di posta: il sito non salva e non invia nulla da solo. Quello che ci scrivete serve a rispondervi e a preparare il preventivo.</p>
+    <h2 class="t-m">Cookie e mappe</h2><p>Questo sito non usa cookie di profilazione né statistiche. La mappa di Google si carica solo se la chiedete: da quel momento valgono le regole di Google.</p>
+    <h2 class="t-m">I vostri diritti</h2><p>Potete chiederci in ogni momento quali vostri dati abbiamo, di correggerli o di cancellarli.</p>
+  </div></section>
+</Base>

@@ -1,0 +1,25 @@
+@font-face { font-family: 'Archivo'; src: url('@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+/* Ferro verniciato e luce del tramonto che passa dai trafori. */
+:root:root {
+  --scuro: #15171c;
+  --su-scuro: #fff;
+  --muted-scuro: #b9bfcb;
+  --acc: #ffa27a;
+  --su-acc: #15171c;
+  --carta: #fff;
+  --chiaro: #e6e9ef;
+  --muted-base: #4d5462;
+  --font: 'Archivo', system-ui, sans-serif;
+  --w-titoli: 680;
+  --ls-titoli: -.035em;
+  --lh-titoli: 1;
+  --t-xxl: clamp(2.3rem, 5.4vw, 6.2rem);
+  --t-xl: clamp(2rem, 4.1vw, 4.6rem);
+  --btn-r: 0;
+  --r: 0;
+}
+h1, h2, h3, .grande, .btn, .casa { font-stretch: 116%; }
+.acciaio { background: repeating-linear-gradient(90deg, rgb(255 255 255 / .012) 0 1px, transparent 1px 3px), radial-gradient(120% 90% at 20% 0, #2b2f38, #15171c 70%); }
+/* Le pagine si aprono su fondo scuro: finché si è in cima la barra è chiara. */
+body:has(main > .scuro:first-child) .barra:not(.giu):not(:has(.apri[aria-expanded='true'])) { color: #fff; --btn-bg: var(--acc); --btn-fg: var(--su-acc); }

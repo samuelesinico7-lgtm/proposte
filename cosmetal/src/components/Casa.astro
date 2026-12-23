@@ -1,0 +1,27 @@
+---
+import Foto from './Foto.astro';
+import { u } from '../lib';
+import { punti } from '../data/dati';
+---
+<div class="casa3" data-scena="punti">
+  <div class="quadro">
+    <Foto n="casa" alt="Ricostruzione di una casa al tramonto con cancello, recinzione, ringhiera, serramenti e basculante in metallo" sizes="100vw" />
+    {punti.map((p, i) => <div class:list={['punto', p.x > 50 && 'sx']} style={`left:${p.x}%;top:${p.y}%`}>
+      <button type="button" aria-expanded="false" aria-label={p.n}><span>{i + 1}</span></button>
+      <div class="sch"><b>{p.n}</b><p>{p.t}</p><a class="vai" href={u(p.h)}>Guarda</a></div>
+    </div>)}
+  </div>
+  <ol class="wrap">{punti.map((p) => <li><a href={u(p.h)}><b>{p.n}</b><span>{p.t}</span></a></li>)}</ol>
+</div>
+<style>
+  .quadro { position: relative; aspect-ratio: 1.6; max-height: none; } .quadro > :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .punto { position: absolute; } button { position: absolute; width: 3.2rem; height: 3.2rem; translate: -50% -50%; display: grid; place-items: center; }
+  button span { width: 2.3rem; height: 2.3rem; display: grid; place-items: center; background: var(--acc); color: var(--su-acc); font-weight: 720; transition: transform .35s var(--ease); } .punto:global(.su) button span, button:hover span { transform: rotate(45deg) scale(1.1); }
+  .sch { position: absolute; left: 1.9rem; top: -1.2rem; width: 16.5rem; background: #fff; color: var(--scuro); padding: 1.1rem 1.2rem 1.2rem; display: grid; gap: .35rem; justify-items: start; visibility: hidden; clip-path: inset(0 100% 0 0); transition: clip-path .4s var(--ease), visibility 0s .4s; z-index: 2; } .sx .sch { left: auto; right: 1.9rem; clip-path: inset(0 0 0 100%); }
+  .punto:global(.su) { z-index: 3; } .punto:global(.su) .sch { visibility: visible; clip-path: inset(0); transition: clip-path .45s var(--ease); } .sch b { font-size: 1.2rem; }
+  ol { display: none; }
+  @media (max-width: 860px) {
+    .quadro { aspect-ratio: 1.15; overflow: clip; } .quadro > :global(img) { object-position: 50% 60%; } .punto { display: none; }
+    ol { display: grid; padding-block: .5rem 0; } li a { display: grid; gap: .2rem; padding: 1.05rem 0; border-bottom: 1.5px solid var(--rule); text-decoration: none; } li b { font-size: 1.25rem; font-stretch: 116%; }
+  }
+</style>

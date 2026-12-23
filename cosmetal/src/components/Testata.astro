@@ -1,0 +1,14 @@
+---
+import Foto from './Foto.astro';
+interface Props { titolo: string; testo: string; foto?: string; alt?: string }
+const { titolo, testo, foto, alt = '' } = Astro.props;
+---
+<section class:list={['testa scuro acciaio', foto && 'con-foto']}>
+  <div class="wrap"><div><h1 class="t-xxl" data-titolo>{titolo}</h1><p class="lead" data-sale=".15">{testo}</p><slot /></div>
+  {foto && <figure><div class="fot"><Foto n={foto} alt={alt} sizes="(max-width: 860px) 100vw, 50vw" subito /></div></figure>}</div>
+</section>
+<style>
+  .con-foto { padding-bottom: 0; } .con-foto .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 2rem 5vw; align-items: end; } .con-foto .wrap > div { padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+  figure { margin-right: calc((100vw - min(100vw, var(--max))) / -2 - var(--pad)); } .fot { height: min(38vw, 68svh); min-height: 20rem; } h1 { max-width: 12ch !important; }
+  @media (max-width: 860px) { .con-foto .wrap { grid-template-columns: minmax(0, 1fr); } .con-foto .wrap > div { padding-bottom: 0; } figure { margin-inline: calc(var(--pad) * -1); } .fot { height: 72vw; min-height: 0; } }
+</style>

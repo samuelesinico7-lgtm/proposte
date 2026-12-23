@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario } from '../posta';
+---
+<Base titolo="Contatti e preventivi, Altavilla Vicentina | Cos.Metal" descrizione="Cos.Metal, Via Lago di Levico 16, 36077 Altavilla Vicentina (Vicenza). Tel. 0444 574194, info@cos-metal.eu. Preventivi per cancelli, serramenti e carpenteria.">
+  <Testata titolo="Preventivo per lavori in metallo a Vicenza" testo="Due misure e una foto bastano per iniziare. La foto allegatela all'e-mail prima di spedirla." />
+  <section class="sez"><div class="wrap con">
+    <form data-scena="richiesta" data-email={destinatario} data-oggetto="Richiesta di preventivo" novalidate>
+      <div class="r2"><div class="campo"><label for="f-l">Cosa vi serve</label><select id="f-l" name="lavoro" data-n="Lavoro"><option>Cancello o recinzione</option><option>Serramenti</option><option>Ringhiera o inferriata</option><option>Basculante</option><option>Altro lavoro in metallo</option></select></div><div class="campo"><label for="f-c">Comune dei lavori</label><input id="f-c" name="comune" data-n="Comune" /></div></div>
+      <div class="campo"><label for="f-g">Misure e dettagli</label><textarea id="f-g" name="messaggio" required data-manca="Scrivete due righe su cosa vi serve."></textarea><p class="err"></p></div>
+      <Persona />
+    </form><Recapiti />
+  </div></section><Mappa />
+</Base>

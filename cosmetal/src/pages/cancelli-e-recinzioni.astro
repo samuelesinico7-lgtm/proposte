@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { motivi } from '../data/dati';
+import { forme, traccia } from '../scripts/tracciati';
+---
+<Base titolo="Cancelli e recinzioni in ferro su misura, Vicenza | Cos.Metal" descrizione="Cancelli scorrevoli, a due ante e pedonali, recinzioni con pannelli tagliati al laser. Progetto, costruzione e posa: Cos.Metal, Altavilla Vicentina (Vicenza).">
+  <Testata titolo="Cancelli e recinzioni a Vicenza" testo="Li costruiamo sulle misure del vostro ingresso, con lo stesso disegno per cancello, cancelletto e recinzione." foto="cancello" alt="Ricostruzione di un cancello scorrevole con foglie tagliate al laser e luce calda alle spalle" />
+  <section class="sez"><div class="wrap">
+    <h2 class="t-xl" data-titolo>Scorrevole o a due ante?</h2>
+    <div class="tipi" data-entra>
+      <article><svg viewBox="0 0 260 110" aria-hidden="true"><path d="M20 10v90M130 10v90" stroke-width="10" /><rect class="s" x="26" y="26" width="98" height="66" /></svg><h3 class="t-l">Scorrevole</h3><p>Corre di fianco al muretto e non occupa il vialetto. Serve uno spazio libero a lato, lungo almeno come il passaggio.</p></article>
+      <article><svg viewBox="0 0 260 110" aria-hidden="true"><path d="M60 10v90M200 10v90" stroke-width="10" /><rect class="a1" x="66" y="26" width="62" height="66" /><rect class="a2" x="132" y="26" width="62" height="66" /></svg><h3 class="t-l">A due ante</h3><p>Va bene quando ai lati non c'è posto. Dentro servono spazio per l'apertura e un terreno che non sale troppo.</p></article>
+      <article><svg viewBox="0 0 260 110" aria-hidden="true"><path d="M90 10v90M170 10v90" stroke-width="10" /><rect class="a1" x="96" y="26" width="68" height="66" /></svg><h3 class="t-l">Pedonale</h3><p>Il cancelletto che usate tutti i giorni. Lo facciamo uguale al cancello grande, con serratura o elettroserratura. [Automazioni da confermare]</p></article>
+    </div>
+  </div></section>
+  <section class="sez scuro acciaio"><div class="wrap">
+    <div class="due"><h2 class="t-xl" data-titolo>Pannelli tagliati al laser</h2><p class="lead" data-sale>Il laser segue qualunque linea, quindi il motivo può essere nostro o vostro. Più il disegno è fitto, meno si vede da fuori.</p></div>
+    <ul class="mot" data-entra>{motivi.map(([m, n]) => <li><svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d={'M0 0h100v100H0z' + forme(m as any).map((p) => traccia(p)).join('')} /></svg>{n}</li>)}</ul>
+    <div class="azioni"><a class="btn" href={u('/disegna/')}>Provateli sul vostro cancello</a></div>
+  </div></section>
+  <section class="sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Cosa guardiamo sul posto</h2><p class="lead">La pendenza della strada, lo stato dei pilastri e dove passano i cavi. Sono le tre cose che cambiano di più il prezzo.</p><p>Se il cancello è motorizzato va consegnato con la sua documentazione di sicurezza. [Documenti e collaudo da confermare]</p></div><DaScattare cosa="un cancello finito" come="Cancello chiuso, ripreso diritto dalla strada, con pilastri e recinzione ai lati. Meglio al tramonto, con le luci accese." /></div></section>
+  <Invito titolo="Quanto è largo il vostro passaggio?" testo="Mandateci la misura tra i due pilastri e una foto dalla strada." q="?lavoro=Cancello+o+recinzione" />
+</Base>
+<style>
+  .tipi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3.5rem); } article { display: grid; gap: .8rem; align-content: start; } .tipi svg { width: 100%; background: var(--chiaro); padding: 8%; overflow: hidden; stroke: var(--scuro); fill: var(--acc); }
+  .tipi rect { stroke-width: 3; transform-box: fill-box; } @media (prefers-reduced-motion: no-preference) { .s { animation: s 5s var(--ease-io) infinite alternate; } .a1 { transform-origin: 0 50%; animation: a 5s var(--ease-io) infinite alternate; } .a2 { transform-origin: 100% 50%; animation: a 5s var(--ease-io) infinite alternate; } }
+  @keyframes s { 0%, 25% { transform: none; } 75%, 100% { transform: translateX(104px); } } @keyframes a { 0%, 25% { transform: none; } 75%, 100% { transform: scaleX(.14); } }
+  .mot { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); } .mot li { display: grid; gap: .6rem; font-weight: 640; } .mot svg { width: 100%; fill: #3f4652; background: var(--acc); }
+  @media (max-width: 760px) { .tipi { grid-template-columns: minmax(0, 1fr); } .mot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mot li:last-child { display: none; } }
+</style>

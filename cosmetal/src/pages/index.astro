@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Casa from '../components/Casa.astro';
+import Invito from '../components/Invito.astro';
+import { u, foto } from '../lib';
+import { forme, traccia } from '../scripts/tracciati';
+import { motivi } from '../data/dati';
+---
+<Base titolo="Cos.Metal | Serramenti, cancelli e recinzioni, Altavilla Vicentina" descrizione="Serramenti in alluminio, cancelli, recinzioni, ringhiere e basculanti su misura. Cos.Metal progetta, costruisce e monta ad Altavilla Vicentina (Vicenza) dal 1977.">
+  <section class="ape scuro acciaio" data-scena="laser">
+    <div class="wrap">
+      <div class="tx">
+        <h1 class="t-xxl" data-titolo>Cos.Metal, serramenti e cancelli ad Altavilla Vicentina</h1>
+        <p class="lead" data-sale=".2">Alluminio e ferro lavorati su misura, per case e aziende in provincia di Vicenza. Rilievo, disegno, costruzione e montaggio li facciamo noi.</p>
+        <div class="azioni" data-sale=".3"><a class="btn" href={u('/contatti/')}>Richiedi preventivo</a><a class="btn linea" href={u('/disegna/')}>Disegna un pannello</a></div>
+      </div>
+      <div class="lam">
+        <svg viewBox="0 0 940 940" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animazione: un laser taglia un motivo in una lamiera e lascia passare la luce">
+          <defs>
+            <linearGradient id="ferro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="940" y2="940"><stop offset="0" stop-color="#59616e" /><stop offset=".45" stop-color="#3a404b" /><stop offset="1" stop-color="#282c35" /></linearGradient>
+            <pattern id="dietro" patternUnits="userSpaceOnUse" width="940" height="940"><image href={foto('casa').src} x="-170" y="-20" width="1570" height="981" /></pattern>
+            <radialGradient id="punta"><stop offset="0" stop-color="#fff" /><stop offset=".25" stop-color="#ffe2bd" /><stop offset="1" stop-color="#ff8a4a" stop-opacity="0" /></radialGradient>
+          </defs>
+          <path d="M0 0h940v940H0z" fill="url(#ferro)" /><path data-fori fill="url(#dietro)" stroke="#0d0f13" stroke-width="3" /><g data-pezzi fill="url(#ferro)" stroke="url(#ferro)" stroke-width="3.500" /><path data-taglio fill="none" stroke="#ffc08f" stroke-width="5" /><g data-testa style="opacity:0"><circle r="46" fill="url(#punta)" /><path d="M0 -8L-14 -70V-420H14V-70Z" fill="#c8cdd6" /></g>
+        </svg>
+        <button class="btn" type="button" data-altro={motivi.map((m) => m[0]).join(',')}>Taglia un altro motivo</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs"><div class="wrap int sez"><h2 class="t-xl" data-titolo>Tutto il metallo di una casa, da una sola officina</h2><p class="lead" data-sale>Cancello, ringhiera e finestre si vedono insieme. Se li fa la stessa ditta, colori e linee vanno d'accordo.</p></div><Casa /></section>
+
+  <section class="sez"><div class="wrap">
+    <h2 class="t-xl" data-titolo>Cosa facciamo</h2>
+    <ul class="lav">
+      {[['cancello', '/cancelli-e-recinzioni/', 'Cancelli e recinzioni', 'Scorrevoli, a due ante, pedonali. Con pannelli traforati o a disegno semplice.', 'Cancello scorrevole con foglie tagliate al laser'], ['serramenti', '/serramenti/', 'Serramenti in alluminio', 'Finestre, scorrevoli e alluminio-legno, con verniciature a effetto legno.', 'Grande scorrevole in alluminio scuro su un soggiorno illuminato'], ['grata', '/ringhiere-inferriate-basculanti/', 'Ringhiere, inferriate, basculanti', 'Sicurezza per finestre e garage, dal ferro battuto al taglio moderno.', 'Inferriata in ferro battuto con riccioli davanti a una finestra']].map(([f, h, t, x, a]) => <li><a href={u(h)}><div class="fot"><Foto n={f} alt={a} sizes="(max-width: 860px) 100vw, 45vw" /></div><h3 class="t-l">{t}</h3><p>{x}</p></a></li>)}
+    </ul>
+  </div></section>
+
+  <section class="sez accento"><div class="wrap dis">
+    <div class="testo"><h2 class="t-xl" data-titolo>Il disegno lo scegliete voi</h2><p class="lead" data-sale>Prendete un motivo, mettete le misure del vostro cancello e guardatelo di giorno e di sera. Possiamo tagliare anche un disegno vostro.</p><div class="azioni" data-sale><a class="btn" href={u('/disegna/')}>Disegna un pannello</a></div></div>
+    <div class="mot" data-entra>{motivi.slice(0, 4).map(([m, n]) => <svg viewBox="0 0 100 100" role="img" aria-label={`Motivo ${n.toLowerCase()}`}><path fill-rule="evenodd" d={'M0 0h100v100H0z' + forme(m as any).map((p) => traccia(p)).join('')} /></svg>)}</div>
+  </div></section>
+
+  <section class="sez"><div class="wrap due">
+    <div class="testo"><h2 class="t-xl" data-titolo>Dal 1977, in famiglia</h2><p class="lead" data-sale>Abbiamo iniziato con il ferro battuto e i primi serramenti in alluminio. Oggi siamo una decina di persone tra ufficio, disegnatori e officina.</p><p><a class="vai" href={u('/profilo-aziendale/')}>L'azienda</a></p></div>
+    <ol class="pas" data-entra><li><b>Veniamo a misurare</b>Un cancello parte dal terreno: pendenza, pilastri, spazio per aprire.</li><li><b>Facciamo il disegno</b>Lo prepara l'ufficio tecnico e lo vedete prima che si tagli qualcosa.</li><li><b>Costruiamo in officina</b>Taglio, saldatura e assemblaggio.</li><li><b>Montiamo e regoliamo</b>Finiture e prova finale si fanno sul posto. Poi restiamo disponibili.</li></ol>
+  </div></section>
+  <Invito />
+</Base>
+<style>
+  .ape { min-height: calc(100svh - var(--sotto)); display: grid; } .ape > .wrap { display: grid; grid-template-columns: 1.02fr 1fr; gap: 0 5vw; }
+  .tx { align-self: center; padding: calc(var(--nav) + 1rem) 0 2.5rem; } .t-xxl { font-size: clamp(2.4rem, min(4.7vw, 9svh), 5.7rem); } .tx .lead { max-width: 32rem; margin-top: 1.4rem; }
+  .lam { position: relative; margin-right: calc((100vw - min(100vw, var(--max))) / -2 - var(--pad)); }   .lam::after { content: ''; position: absolute; inset: 0 0 auto; height: 8rem; background: linear-gradient(rgb(21 23 28 / .85), transparent); pointer-events: none; }
+  .lam svg { position: absolute; inset: 0; width: 100%; height: 100%; } .lam .btn { position: absolute; left: 1.5rem; bottom: 1.5rem; }
+  .int { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem 6vw; align-items: end; padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .lav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 5rem) var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); } .lav li:first-child { grid-column: 1 / -1; } .lav li:nth-child(2) { grid-column: 1 / 8; } .lav li:nth-child(3) { grid-column: 8 / -1; }
+  .lav a { text-decoration: none; display: grid; gap: .7rem; } .lav .fot { height: clamp(18rem, 36vw, 38rem); } .lav li:first-child .fot { height: clamp(20rem, 44vw, 46rem); } .lav :global(img) { transition: transform 1s var(--ease); } @media (hover: hover) { .lav a:hover :global(img) { transform: scale(1.035); } }
+  .dis { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 6vw; align-items: center; } .mot { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); fill: var(--scuro); } .mot svg { width: 100%; }
+  .pas { counter-reset: p; } .pas li { counter-increment: p; display: grid; gap: .25rem; padding: 1.25rem 0 1.25rem 4rem; border-top: 1.5px solid var(--rule); position: relative; } .pas li::before { content: counter(p); position: absolute; left: 0; top: 1.05rem; font: 680 2rem / 1 var(--font); font-stretch: 116%; } .pas b { font-size: var(--t-m); font-stretch: 116%; line-height: 1.2; }
+  @media (max-width: 860px) {
+    .ape > .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .tx { padding: calc(var(--nav) + .9rem) 0 1.3rem; } .t-xxl { font-size: clamp(2rem, 9vw, 4.2rem); } .tx .lead { margin-top: .8rem; font-size: 1.05rem; } .tx .azioni { margin-top: 1.1rem; } .tx .linea { display: none; }
+    .lam { margin-inline: calc(var(--pad) * -1); min-height: 15rem; } .lam::after { display: none; } .lam .btn { left: var(--pad); bottom: 1rem; min-height: 2.9rem; }
+    .int, .dis { grid-template-columns: minmax(0, 1fr); } .lav li:nth-child(n) { grid-column: 1 / -1; } .lav .fot, .lav li:first-child .fot { height: 74vw; }
+  }
+</style>

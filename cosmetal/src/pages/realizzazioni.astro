@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Lavori in ferro e alluminio, Altavilla Vicentina | Cos.Metal" descrizione="Cancelli, recinzioni, ringhiere e serramenti realizzati da Cos.Metal ad Altavilla Vicentina e in provincia di Vicenza.">
+  <Testata titolo="Realizzazioni ad Altavilla Vicentina e dintorni" testo="Questa pagina aspetta le fotografie dei lavori veri. Ogni riquadro dice quale scattare." />
+  <section class="sez"><div class="wrap gal">
+    <DaScattare cosa="un ingresso completo" come="Cancello, cancelletto e recinzione insieme, dalla strada, all'imbrunire con le luci accese." />
+    <DaScattare forma="alto" cosa="un'inferriata in ferro battuto" come="Vista diritta della finestra, con il muro attorno." />
+    <DaScattare forma="alto" cosa="una ringhiera dal basso" come="Dal giardino verso il terrazzo, col cielo dietro ai tagli." />
+    <DaScattare cosa="uno scorrevole in alluminio" come="Da dentro, anta aperta, luce naturale." />
+    <DaScattare cosa="un lavoro per un'azienda" come="Portone o vetrata di un capannone, con una persona vicino per capire la misura." />
+    <DaScattare cosa="un prima e dopo" come="Stesso punto di vista, prima dei lavori e a lavoro finito." />
+  </div></section>
+  <Invito />
+</Base>
+<style>.gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } .gal > :first-child, .gal > :nth-child(4) { grid-column: span 2; } @media (max-width: 860px) { .gal { grid-template-columns: minmax(0, 1fr); } .gal > :nth-child(n) { grid-column: auto; } }</style>
