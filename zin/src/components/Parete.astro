@@ -1,0 +1,17 @@
+---
+// La parete da riempire: si trascinano soffitto e muro e il mobile si ridisegna. Lo fa scene/parete.ts.
+import { u } from '../lib';
+interface Props { tipo?: string }
+const { tipo = 'misto' } = Astro.props;
+---
+<div class="par" data-scena="parete" data-tipo={tipo} data-img={u('/img/')}>
+  <svg role="group" aria-label="Parete con mobile su misura">
+    <defs></defs><g data-d></g>
+    {[['l', 'Altezza a sinistra'], ['r', 'Altezza a destra'], ['w', 'Larghezza della parete']].map(([k, n]) => <g class="man" data-m={k} tabindex="0" role="slider" aria-label={n} aria-orientation={k === 'w' ? 'horizontal' : 'vertical'}><circle r="26" class="pr" /><circle r="19" /><path d={k === 'w' ? 'M-9 0H9M-5 -4.5L-9.5 0L-5 4.5M5 -4.5L9.5 0L5 4.5' : 'M0 -9V9M-4.5 -5L0 -9.5L4.5 -5M-4.5 5L0 9.5L4.5 5'} /></g>)}
+  </svg>
+</div>
+<style>
+  .par { position: relative; min-height: 0; } svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; font: 700 17px/1 var(--titoli); }
+  .man { cursor: grab; touch-action: none; outline: 0; } .man:active { cursor: grabbing; } .man circle { fill: #100e0e; } .man .pr { fill: transparent; } .man path { stroke: #fff; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; } .man:focus-visible .pr { stroke: #100e0e; stroke-width: 3; }
+  .par :global(text) { fill: #fff; font-variant-numeric: tabular-nums; }
+</style>

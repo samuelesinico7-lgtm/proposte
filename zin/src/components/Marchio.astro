@@ -1,0 +1,7 @@
+---
+import { foto } from '../lib';
+interface Props { solo?: boolean }
+const f = foto('marchio'), { solo } = Astro.props;
+---
+{solo ? <img src={f.src} srcset={f.srcset} sizes="24rem" width={f.w} height={f.h} alt="Marchio di Zin Fiorenzo" /> : <span class="mz"><img src={f.src} width={f.w} height={f.h} alt="" /><b>Zin<br />Fiorenzo</b></span>}
+<style>.mz { display: flex; align-items: center; gap: .7rem; } b { font: 700 1.12rem/1 var(--titoli); letter-spacing: -.02em; }</style>

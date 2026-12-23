@@ -1,0 +1,28 @@
+@font-face { font-family: 'Funnel Display'; src: url('@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+
+/* Rosso, nero e bianco del marchio storico. Il legno è l'unico altro colore. */
+:root:root {
+  --scuro: #100e0e;
+  --su-scuro: #fff;
+  --muted-scuro: #c2bbb8;
+  --acc: #cd1910;
+  --su-acc: #fff;
+  --rosso: #cd1910;
+  --carta: #fff;
+  --chiaro: #f3efec;
+  --muted-base: #5a5250;
+  --font: 'Funnel Display', system-ui, sans-serif;
+  --titoli: 'Funnel Display', system-ui, sans-serif;
+  --w-titoli: 700;
+  --ls-titoli: -.035em;
+  --lh-titoli: .96;
+  --t-xxl: clamp(2.8rem, 7vw, 8.4rem);
+  --t-xl: clamp(2.3rem, 5vw, 5.8rem);
+  --t-l: clamp(1.5rem, 2.2vw, 2.4rem);
+  --r: 0rem;
+  --h-marchio: 3.5rem;
+}
+body { font-size: 1.16rem; }
+.rosso { background: var(--rosso); color: #fff; --rule: rgb(255 255 255 / .45); --muted: #fff; }
+.rosso .btn { --btn-bg: #fff; --btn-fg: #100e0e; } .rosso .btn.linea { --btn-bg: transparent; --btn-fg: #fff; color: #fff; border-color: #fff; }
+body:has(main > :is(.rosso, .scuro):first-child) .barra::before { transform: none; }

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario } from '../posta';
+---
+<Base titolo="Contatti e preventivi, Altavilla Vicentina | Zin Fiorenzo" descrizione="Zin Fiorenzo S.n.c., Via Firenze 67/69, 36077 Altavilla Vicentina (Vicenza). Tel. 0444 572182, info@zinfiorenzo.it. Preventivi di falegnameria su misura.">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Preventivo di falegnameria</h1><p class="lead" data-sale=".15">Misure indicative e una foto bastano per iniziare. Le foto le aggiungete all'e-mail prima di inviarla.</p></div></section>
+  <section class="sez"><div class="wrap con">
+    <form data-scena="richiesta" data-email={destinatario} data-oggetto="Richiesta di preventivo, falegnameria" novalidate>
+      <div class="campo"><label for="f-l">Cosa vi serve</label><select id="f-l" name="lavoro" data-n="Lavoro"><option>Mobile su misura</option><option>Bar o locale</option><option>Allestimento fieristico</option><option>Serramenti o scale</option><option>Altro</option></select></div>
+      <div class="campo"><label for="f-g">Misure e descrizione</label><textarea id="f-g" name="messaggio" required data-manca="Scrivete cosa vi serve e le misure indicative."></textarea><p class="err"></p></div>
+      <Persona />
+    </form><Recapiti />
+  </div></section><Mappa />
+</Base>

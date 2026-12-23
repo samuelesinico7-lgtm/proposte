@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Parete from '../components/Parete.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Zin Fiorenzo | Falegnameria su misura, Altavilla Vicentina" descrizione="Falegnameria Zin Fiorenzo ad Altavilla Vicentina (Vicenza): mobili su misura, arredo per bar, allestimenti fieristici, serramenti e scale. Chiedete un preventivo.">
+  <section class="ape rosso"><div class="wrap">
+    <div class="tx"><h1 class="t-xxl" data-titolo>Zin Fiorenzo, falegnami a Vicenza</h1><div data-sale=".15"><p class="lead">Trascinate il soffitto: il mobile si adatta. È questo il su misura.</p><div class="azioni"><a class="btn" href={u('/contatti/')}>Richiedi preventivo</a><a class="btn linea" href={u('/arredi-su-misura/')}>Disegnate il vostro</a></div></div></div>
+    <Parete />
+  </div></section>
+
+  <section class="loc scuro"><Foto n="bar" alt="Banco bar in doghe di rovere con piano nero e bottigliera illuminata, immagine al computer" sizes="100vw" /><div class="wrap"><h2 class="t-xl" data-titolo>Il banco è la prima cosa che si vede</h2><div class="testo"><p class="lead" data-sale>Arrediamo bar, birrerie e locali: banco, bottigliera, sedute e pareti disegnati insieme.</p><p data-sale><a class="vai" href={u('/bar-e-locali/')}>Bar e locali</a></p></div></div></section>
+
+  <section class="sta"><figure><Foto n="stand" alt="Stand fieristico con un grande arco rosso, pareti in legno e banco, immagine al computer" sizes="(max-width: 860px) 100vw, 66vw" /></figure><div class="testo"><h2 class="t-xl" data-titolo>In fiera avete pochi secondi</h2><p class="lead" data-sale>Costruiamo stand che si riconoscono dal corridoio e hanno spazio per lavorare dentro.</p><p data-sale><a class="vai" href={u('/allestimenti-fieristici/')}>Allestimenti fieristici</a></p></div></section>
+
+  <section class="sez tenue"><div class="wrap due ce"><div class="testo"><h2 class="t-xl" data-titolo>Porte, finestre e scale</h2><p class="lead" data-sale>I serramenti in legno e le scale si misurano sul posto, perché nessun muro è davvero dritto.</p><p><a class="vai" href={u('/serramenti-e-scale/')}>Serramenti e scale</a></p></div><figure class="sc"><div class="fot"><Foto n="scala" alt="Scala con gradini di rovere a sbalzo e parapetto di listelli, immagine al computer" sizes="(max-width: 860px) 100vw, 42vw" /></div></figure></div></section>
+
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Dalla parete vuota al mobile montato</h2><ol data-entra><li><h3 class="t-l">Misuriamo</h3><p>Pareti, soffitti, prese e battiscopa.</p></li><li><h3 class="t-l">Disegniamo</h3><p>Vedete proporzioni, legno e aperture prima di decidere.</p></li><li><h3 class="t-l">Costruiamo</h3><p>In falegnameria, ad Altavilla Vicentina.</p></li><li><h3 class="t-l">Montiamo</h3><p>L'ultimo aggiustamento si fa a casa vostra.</p></li></ol><p class="muted">[Passaggi da confermare con l'azienda]</p></div></section>
+  <Invito />
+</Base>
+<style>
+  .ape { overflow: clip; } .ape > .wrap { display: grid; grid-template-columns: .82fr 1.18fr; gap: 0 3vw; height: calc(100svh - var(--sotto)); min-height: 34rem; padding-top: var(--nav); } .tx { align-self: center; display: grid; gap: 1.5rem; } .tx h1 { font-size: clamp(2.8rem, min(6.4vw, 13svh), 8.2rem); } .tx .lead { max-width: 27rem; } .tx .azioni { margin-top: 1.4rem; } .ape :global(.par) { margin: 1.4rem 0 .3rem; }
+  .loc { position: relative; } .loc > :global(img) { width: 100%; height: min(62.5vw, 100svh); object-fit: cover; } .loc .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem 4vw; align-items: end; padding-block: 2.5rem clamp(3rem, 6vw, 6rem); }
+  .sta { display: grid; grid-template-columns: 1.85fr 1fr; align-items: center; } .sta figure { height: 100%; } .sta :global(img) { width: 100%; height: 100%; object-fit: cover; max-height: 92svh; } .sta .testo { padding: 3rem clamp(1.25rem, 4vw, 4.5rem); } .sta h2 { font-size: clamp(2.2rem, 3.9vw, 4.6rem); }
+  .ce { align-items: center; } .sc :global(img) { max-height: 88svh; object-fit: cover; }
+  ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem var(--gap); margin: clamp(2rem, 4vw, 4rem) 0 1.6rem; } li { border-top: 6px solid var(--rosso); padding-top: 1.1rem; display: grid; gap: .4rem; align-content: start; } h3 { letter-spacing: -.03em; font-weight: 700; }
+  @media (max-width: 860px) { .ape > .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-height: 33rem; } .tx { gap: .7rem; padding-top: .9rem; align-self: start; } .tx h1 { font-size: clamp(2.2rem, min(11vw, 6.8svh), 5.6rem); } .tx .azioni { margin-top: .8rem; } .ape :global(.par) { margin: 1.1rem 0 0; } .loc > :global(img) { height: 84vw; object-position: 30% 50%; } .loc .wrap, .sta { grid-template-columns: minmax(0, 1fr); } ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .tx .linea { display: none; } .tx .lead { font-size: 1.06rem; line-height: 1.35; } ol { grid-template-columns: minmax(0, 1fr); } }
+</style>

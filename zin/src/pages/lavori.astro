@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+const G: [string, string][] = [['un bar o una birreria', 'Vista intera dall\'ingresso, luci accese, sedie in ordine.'], ['uno stand', 'Dal corridoio della fiera, prima dell\'apertura.'], ['un armadio a parete', 'Di fronte, un\'anta aperta, pavimento e soffitto in vista.'], ['una scala', 'Di lato, tutta intera, con una persona che sale.'], ['una finestra', 'Dall\'interno, con la luce del giorno.'], ['un pezzo in lavorazione', 'Le mani al banco, la venatura del legno da vicino.']];
+---
+<Base titolo="Lavori di falegnameria: bar, stand e mobili | Zin Fiorenzo, Vicenza" descrizione="I lavori di Zin Fiorenzo, falegnameria ad Altavilla Vicentina (Vicenza): bar, stand per fiere, mobili su misura, scale e serramenti.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>I lavori della falegnameria</h1><p class="lead" data-sale=".15">Bar, stand, mobili, scale e serramenti usciti dal laboratorio di Via Firenze. [Foto da aggiungere]</p></div></section>
+  <section class="wrap gr">{G.map(([c, k]) => <DaScattare cosa={c} come={k} forma="quadro" />)}</section>
+  <Invito />
+</Base>
+<style>.gr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); padding-bottom: var(--sez); } @media (max-width: 900px) { .gr { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 560px) { .gr { grid-template-columns: minmax(0, 1fr); } }</style>

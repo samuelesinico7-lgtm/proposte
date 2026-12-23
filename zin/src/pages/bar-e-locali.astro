@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Arredamento bar e birrerie su misura, Vicenza | Zin Fiorenzo" descrizione="Banchi bar, bottigliere, sedute e boiserie su misura per bar, birrerie e locali. Zin Fiorenzo, falegnameria ad Altavilla Vicentina (Vicenza).">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Arredi per bar e birrerie</h1><p class="lead" data-sale=".15">Banco, bottigliera e sedute fatti per il vostro locale e per chi ci lavora dietro.</p></div></section>
+  <section class="scuro im"><Foto n="bar" alt="Banco bar in doghe di rovere con lampade rosse, immagine al computer" sizes="100vw" subito /></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Un locale si progetta dal lavoro</h2><dl data-entra><div><dt class="t-l">Il banco</dt><dd>Altezza, profondità e passaggi decisi con chi serve. I vani per frigo e lavabicchieri si prevedono prima.</dd></div><div><dt class="t-l">La bottigliera</dt><dd>Ripiani e luce che mettono in vista quello che vendete.</dd></div><div><dt class="t-l">Sedute e pareti</dt><dd>Panche, tavoli e rivestimenti nello stesso legno.</dd></div><div><dt class="t-l">Il montaggio</dt><dd>Concordato con gli altri artigiani, per restare chiusi il meno possibile. [Tempi da confermare]</dd></div></dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><DaScattare cosa="un locale arredato da voi" come="Prima dell'apertura, luci accese, dal punto in cui entra il cliente." /><DaScattare cosa="il banco dal lato di chi serve" come="Con cassetti e vani aperti, per mostrare come si lavora." /></div></section>
+  <Invito titolo="State aprendo o rinnovando?" testo="Mandateci la pianta del locale, anche a mano, e la data in cui volete aprire." q="?lavoro=Bar%20o%20locale" />
+</Base>
+<style>.im :global(img) { width: 100%; max-height: 100svh; object-fit: cover; } dl { display: grid; gap: 1.7rem; } dt { font-family: var(--titoli); font-weight: 700; letter-spacing: -.03em; } dd { margin: .3rem 0 0; }</style>

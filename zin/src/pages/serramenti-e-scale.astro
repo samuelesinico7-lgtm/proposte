@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Serramenti e scale in legno, Altavilla Vicentina | Zin Fiorenzo" descrizione="Finestre, porte e scale in legno su misura per case e ristrutturazioni. Zin Fiorenzo, falegnameria ad Altavilla Vicentina (Vicenza).">
+  <section class="testa tenue"><div class="wrap due ce"><div><h1 class="t-xxl" data-titolo>Serramenti e scale in legno</h1><p class="lead" data-sale=".15">Fatti sulle misure della casa, nuova o da ristrutturare.</p></div><div class="sc"><Foto n="scala" alt="Scala di rovere con gradini a sbalzo e listelli verticali, immagine al computer" sizes="(max-width: 860px) 100vw, 44vw" subito /></div></div></section>
+  <section class="sez"><div class="wrap"><ul data-entra><li><h2 class="t-l">Finestre e portefinestre</h2><p>Si sceglie il legno, il vetro e il tipo di apertura. Nelle case vecchie si può riprendere il disegno di quelle che ci sono. [Prestazioni e certificati da confermare]</p></li><li><h2 class="t-l">Porte interne e portoncini</h2><p>Lisce, con vetro o a riquadri, coordinate con pavimenti e mobili.</p></li><li><h2 class="t-l">Scale</h2><p>Gradini, corrimano e parapetti. Si può anche rivestire in legno una scala in cemento. [Tipi di scala realizzati da confermare]</p></li></ul></div></section>
+  <section class="sez tenue"><div class="wrap due"><DaScattare cosa="una finestra montata" come="Dall'interno, di giorno, con la luce che entra e la maniglia ben visibile." /><DaScattare cosa="una scala finita" come="Dal basso, con i gradini in fila e il corrimano in primo piano." /></div></section>
+  <Invito titolo="Quanti serramenti dovete cambiare?" testo="Diteci numero, misure indicative e materiale di oggi." q="?lavoro=Serramenti%20o%20scale" />
+</Base>
+<style>.ce { align-items: center; } .sc :global(img) { width: 100%; max-height: 78svh; object-fit: cover; } li { display: grid; grid-template-columns: 1fr 1.6fr; gap: .6rem 3rem; border-top: 6px solid var(--rosso); padding: 1.3rem 0 2.6rem; } @media (max-width: 760px) { li { grid-template-columns: minmax(0, 1fr); } }</style>

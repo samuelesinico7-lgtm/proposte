@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Marchio from '../components/Marchio.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Chi siamo: falegnameria ad Altavilla Vicentina | Zin Fiorenzo" descrizione="Zin Fiorenzo S.n.c., falegnameria in Via Firenze ad Altavilla Vicentina (Vicenza): serramenti, arredamenti su misura e allestimenti fieristici.">
+  <section class="chi scuro"><div class="wrap"><div><h1 class="t-xxl" data-titolo>Una falegnameria, tre mestieri</h1><p class="lead" data-sale=".15">Serramenti, arredamenti su misura e allestimenti fieristici escono dallo stesso laboratorio di Altavilla Vicentina.</p></div><div class="mk" data-sale=".1"><Marchio solo /></div></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Perché scegliere un falegname</h2><dl data-entra><div><dt class="t-l">Parlate con chi costruisce</dt><dd>Le domande sul legno le fate a chi lo taglia.</dd></div><div><dt class="t-l">Un solo riferimento</dt><dd>Porte, mobili e scala possono avere lo stesso legno e la stessa finitura.</dd></div><div><dt class="t-l">Siamo qui vicino</dt><dd>La sede è in Via Firenze, nella zona industriale.</dd></div></dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>La storia</h2><p class="lead">[Anno di inizio, chi ha fondato la falegnameria, chi ci lavora oggi]</p><p>[Macchine e spazi del laboratorio da confermare]</p></div><DaScattare cosa="chi lavora in falegnameria" come="Al banco, con un pezzo in mano. Una foto spontanea vale più di una in posa." /></div></section>
+  <Invito />
+</Base>
+<style>.chi .wrap { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem 5vw; align-items: center; min-height: calc(92svh - var(--sotto)); padding-block: calc(var(--nav) + 2rem) 3rem; } .chi .wrap > div:first-child { display: grid; gap: 1.4rem; } .mk { justify-self: center; } .mk :global(img) { height: min(66svh, 34rem); width: auto; } dl { display: grid; gap: 1.7rem; } dt { font-family: var(--titoli); font-weight: 700; letter-spacing: -.03em; } dd { margin: .3rem 0 0; } @media (max-width: 860px) { .chi .wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; } .mk { justify-self: start; } .mk :global(img) { height: 38svh; } }</style>

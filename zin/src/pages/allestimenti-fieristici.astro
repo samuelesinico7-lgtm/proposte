@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Allestimenti fieristici e stand su misura, Vicenza | Zin Fiorenzo" descrizione="Stand e allestimenti fieristici su misura in legno, costruiti ad Altavilla Vicentina, vicino alla fiera di Vicenza. Zin Fiorenzo: chiedete un preventivo.">
+  <section class="fi rosso"><div class="wrap"><h1 class="t-xxl" data-titolo>Allestimenti fieristici su misura</h1><p class="lead" data-sale=".15">Costruiti ad Altavilla Vicentina, a pochi chilometri dalla fiera di Vicenza.</p></div><Foto n="stand" alt="Stand con arco rosso, parete in doghe e banco accoglienza, immagine al computer" sizes="100vw" subito /></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa deve fare uno stand</h2><dl data-entra><div><dt class="t-l">Farsi vedere</dt><dd>Una forma sola, forte, leggibile da lontano.</dd></div><div><dt class="t-l">Mostrare il prodotto</dt><dd>Espositori costruiti sulle misure di quello che portate.</dd></div><div><dt class="t-l">Far parlare</dt><dd>Un banco per accogliere e un angolo più tranquillo per trattare.</dd></div><div><dt class="t-l">Tornare utile</dt><dd>Pezzi pensati per essere smontati e riusati alla fiera dopo. [Da confermare]</dd></div></dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa ci serve per iniziare</h2><ul data-entra><li><b>Fiera e date</b> di montaggio, apertura e smontaggio.</li><li><b>La pianta dello spazio,</b> con i lati aperti.</li><li><b>Il regolamento</b> dell'ente fiera.</li><li><b>I prodotti</b> da esporre, con misure e pesi.</li></ul></div></section>
+  <section class="sez"><div class="wrap due"><DaScattare cosa="uno stand finito" come="Dal corridoio, prima che apra la fiera, senza persone davanti." /><DaScattare cosa="il montaggio" come="Lo stesso stand a metà lavoro, dalla stessa posizione." /></div></section>
+  <Invito titolo="Quando apre la vostra fiera?" testo="Diteci nome della fiera, date e metri quadrati." q="?lavoro=Allestimento%20fieristico" />
+</Base>
+<style>.fi .wrap { padding-block: calc(var(--nav) + clamp(2.5rem, 6vw, 6rem)) clamp(2rem, 4vw, 4rem); display: grid; gap: 1.2rem; } .fi > :global(img) { width: 100%; max-height: 96svh; object-fit: cover; } dl { display: grid; gap: 1.7rem; } dt { font-family: var(--titoli); font-weight: 700; letter-spacing: -.03em; } dd { margin: .3rem 0 0; } li { border-top: 1.5px solid var(--rule); padding: 1rem 0; } b { font-weight: 700; }</style>

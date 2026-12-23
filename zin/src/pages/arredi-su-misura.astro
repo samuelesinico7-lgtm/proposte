@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Parete from '../components/Parete.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+const G: [string, string, [string, string][]][] = [['tipo', 'Cosa ci mettete', [['misto', 'Ante e ripiani'], ['libreria', 'Libreria'], ['armadio', 'Armadio']]], ['legno', 'Finitura', [['rovere', 'Rovere'], ['noce', 'Noce'], ['laccato', 'Laccato chiaro']]]];
+---
+<Base titolo="Mobili su misura, armadi e librerie a Vicenza | Zin Fiorenzo" descrizione="Armadi, librerie e mobili su misura anche in mansarda. Disegnate la parete e chiedete il prezzo a Zin Fiorenzo, falegnameria ad Altavilla Vicentina (Vicenza).">
+  <section class="pro rosso" data-scena="progetto" data-contatti={u('/contatti/')}><div class="wrap"><form><h1 class="t-xl" data-titolo>Mobili su misura, partendo dalla parete</h1>{G.map(([k, n, V]) => <fieldset><legend>{n}</legend><div class="op">{V.map(([v, t], i) => <label><input type="radio" name={k} value={v} checked={!i} /><span>{t}</span></label>)}</div></fieldset>)}<div class="azioni"><a class="btn" data-v href={u('/contatti/')}>Chiedete il prezzo di questo</a></div></form><Parete /></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Quando il mobile pronto non basta</h2><dl data-entra><div><dt class="t-l">Mansarde e sottotetti</dt><dd>Il fianco segue il soffitto e si usa anche la parte bassa.</dd></div><div><dt class="t-l">Nicchie e angoli</dt><dd>Niente strisce vuote ai lati da chiudere con un tappo.</dd></div><div><dt class="t-l">Pareti storte</dt><dd>Si rileva il fuori squadra e il mobile lo nasconde.</dd></div><div><dt class="t-l">Pezzi da abbinare</dt><dd>Un legno, un colore o una maniglia che riprende quello che avete già.</dd></div></dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><DaScattare cosa="un armadio in mansarda" come="Di fronte, con il soffitto inclinato bene in vista e un'anta aperta." /><DaScattare cosa="un particolare di lavorazione" come="Lo spigolo di un mobile da vicino, con luce laterale che mostra la venatura." /></div></section>
+  <Invito />
+</Base>
+<style>
+  .pro { overflow: clip; } .pro > .wrap { display: grid; grid-template-columns: .78fr 1.22fr; gap: 0 3vw; height: calc(100svh - var(--sotto)); min-height: 36rem; padding-top: var(--nav); } form { align-self: center; display: grid; gap: 1.3rem; } h1 { font-size: clamp(2.3rem, min(4.7vw, 9svh), 5.6rem); margin-bottom: .4rem; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: .5rem; font-weight: 600; } .pro :global(.par) { margin: 1.4rem 0 .3rem; }
+  .op { display: flex; flex-wrap: wrap; gap: .5rem; } label { position: relative; } input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } span { display: grid; place-items: center; min-height: 2.9rem; padding: .4rem 1rem; box-shadow: inset 0 0 0 2px #fff; font-weight: 600; transition: background-color .2s, color .2s; } input:checked + span { background: #100e0e; box-shadow: none; } input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+  dl { display: grid; gap: 1.7rem; } dt { font-family: var(--titoli); font-weight: 700; letter-spacing: -.03em; } dd { margin: .3rem 0 0; }
+  @media (max-width: 860px) { .pro { overflow: visible; } .pro > .wrap { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; padding-bottom: 2.5rem; } .pro :global(.par) { order: -1; height: 46svh; margin: .8rem 0 1.4rem; } h1 { font-size: clamp(2.1rem, 9.4vw, 4.4rem); } }
+</style>

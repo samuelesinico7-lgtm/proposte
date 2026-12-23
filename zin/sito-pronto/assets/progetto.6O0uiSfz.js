@@ -1,0 +1,3 @@
+function e(e){let t=e.querySelector(`form`),n=e.querySelector(`.par`),r=e.querySelector(`[data-v]`),i={misto:`ante e ripiani`,libreria:`libreria a giorno`,armadio:`armadio con ante`},a={w:400,l:270,r:150},o=e=>t.elements.namedItem(e).value,s=()=>{r.href=`${e.dataset.contatti}?lavoro=Mobile%20su%20misura&messaggio=${encodeURIComponent(`Mobile a parete: ${i[o(`tipo`)]}, ${o(`legno`)}.
+Larghezza ${Math.round(a.w)} cm, altezza a sinistra ${Math.round(a.l)} cm, a destra ${Math.round(a.r)} cm.
+Altro: `)}`};t.addEventListener(`change`,()=>{n.dispatchEvent(new CustomEvent(`scelta`,{detail:{tipo:o(`tipo`),legno:o(`legno`)}})),s()}),e.addEventListener(`parete`,e=>{a=e.detail,s()}),t.addEventListener(`submit`,e=>e.preventDefault()),s()}export{e as default};
