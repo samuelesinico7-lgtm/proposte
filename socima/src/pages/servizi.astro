@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+const V = [['quadro', 'Quadri e pannelli', "Montiamo valvole, regolatori e raccordi in un quadro o su un pannello, già collegati. Arriva in officina pronto: restano da attaccare aria e segnali.", 'Quadro pneumatico aperto con elettrovalvole, regolatori e tubi colorati'], ['pannello', 'Assistenza e consulenza', 'Veniamo a vedere l’impianto e cerchiamo il punto debole: perdite, pressione che cala, valvole che si bloccano.', 'Pannello con valvole e filtri per una macchina'], ['pannello-prova', 'Corsi di pneumatica', "Si parte dai simboli e si arriva a leggere lo schema di una macchina vera. [Date e programma da confermare]", 'Pannello di prova con pulsanti e manometri sul banco'], ['pneumoidraulica', 'Centraline oleodinamiche', "Quando servono forze che l'aria non può dare. [Potenze e modelli da confermare]", 'Unità di controllo pneumoidraulica']];
+---
+<Base titolo="Quadri pneumatici, assistenza e corsi, Vicenza | SO.CI.MA." descrizione="Quadri e pannelli pneumatici montati, consulenza sugli impianti, centraline oleodinamiche e corsi di pneumatica. SO.CI.MA., Altavilla Vicentina (Vicenza).">
+  <Testata titolo="Servizi per impianti pneumatici a Vicenza" testo="Un componente giusto montato male non funziona. Per questo progettiamo, assembliamo e veniamo a vedere." foto="armadi" alt="Fila di armadi con quadri pneumatici pronti per la consegna" />
+  {V.map(([f, t, x, a], i) => <section class:list={['sez', i % 2 && 'tenue']}><div class:list={['wrap riga', i % 2 && 'inv']}><figure><div class="fot"><Foto n={f} alt={a} sizes="(max-width: 860px) 100vw, 50vw" /></div></figure><div class="testo"><h2 class="t-xl" data-titolo>{t}</h2><p class="lead">{x}</p></div></div></section>)}
+  <Invito titolo="Avete un impianto che perde aria?" testo="Una rete vecchia può sprecarne molta, e l'aria compressa costa. Raccontateci cosa succede." q="?lavoro=Quadri+e+assistenza" />
+</Base>
+<style>.riga { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem 6vw; align-items: center; } .fot { aspect-ratio: 1.33; } .inv figure { order: 2; } @media (max-width: 860px) { .riga { grid-template-columns: minmax(0, 1fr); } .inv figure { order: 0; } }</style>

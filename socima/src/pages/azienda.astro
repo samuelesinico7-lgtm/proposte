@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Azienda | SO.CI.MA., pneumatica dal 1981, Altavilla Vicentina" descrizione="SO.CI.MA. nasce a Vicenza nel 1981 e apre a Padova nel 1997. Oltre 5.500 clienti e 40.000 articoli di pneumatica, automazione e vuoto.">
+  <Testata titolo="Pneumatica dal 1981, tra Vicenza e Padova" testo="Una piccola ditta locale cresciuta con le officine della zona. Oggi serve oltre 5.500 clienti." foto="ingresso-magazzino" alt="Ingresso del magazzino con l'insegna di SO.CI.MA. e gli scaffali" />
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Perché chiamare noi</h2><dl data-entra>
+    <div><dt>Il pezzo spesso c'è già</dt><dd>Il magazzino è ampio e vario, così molti ordini partono subito.</dd></div><div><dt>Vi risponde un tecnico</dt><dd>L'assistenza è tecnica e commerciale insieme: chi vi fa il prezzo sa anche come si monta.</dd></div><div><dt>Standard o su misura</dt><dd>Oltre 40.000 articoli a listino. Se non basta, si parte da un disegno.</dd></div><div><dt>Dopo l'ordine ci siamo ancora</dt><dd>L'assistenza continua anche a componente montato.</dd></div></dl></div></section>
+  <section class="sez tenue"><div class="wrap"><h2 class="t-xl" data-titolo>Due sedi</h2><div class="sedi">
+    <article><div class="fot"><Foto n="sede" alt="La sede di SO.CI.MA. ad Altavilla Vicentina, con il fregio rosso" sizes="(max-width: 760px) 100vw, 48vw" /></div><h3 class="t-l">Altavilla Vicentina</h3><p>Via Lago Maggiore 8, 36077 (VI)<br /><a href="tel:+390444370744">0444 370744</a></p></article>
+    <article><div class="fot"><Foto n="padova" alt="L'edificio della filiale di Ponte San Nicolò" sizes="(max-width: 760px) 100vw, 48vw" /></div><h3 class="t-l">Ponte San Nicolò, Padova</h3><p>Viale Svezia 3, 35020 (PD)<br /><a href="tel:+390498960277">049 8960277</a></p></article></div></div></section>
+  <section class="sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Per chi lavoriamo</h2><p class="lead">Costruttori di macchine, manutentori, officine e aziende di produzione.</p><p>Tra i marchi trattati ci sono SMC, Wika, Airon e Waircom. [Elenco aggiornato da confermare]</p><p>[Certificazioni e numero di persone da confermare]</p></div><DaScattare cosa="la squadra al banco" come="Chi risponde al telefono e chi lavora in magazzino, insieme, davanti agli scaffali blu." /></div></section>
+  <Invito />
+</Base>
+<style>dl div { padding: 1.2rem 0; border-top: 1.5px solid var(--rule); display: grid; gap: .25rem; } dt { font: 640 var(--t-m) / 1.2 var(--titoli); letter-spacing: -.03em; } dd { margin: 0; } .sedi { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); } article { display: grid; gap: .7rem; align-content: start; } .fot { aspect-ratio: 1.85; } @media (max-width: 760px) { .sedi { grid-template-columns: minmax(0, 1fr); } }</style>

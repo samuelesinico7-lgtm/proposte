@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario } from '../posta';
+---
+<Base titolo="Contatti e preventivi pneumatica, Altavilla Vicentina | SO.CI.MA." descrizione="SO.CI.MA., Via Lago Maggiore 8, 36077 Altavilla Vicentina (Vicenza), tel. 0444 370744. Filiale di Padova: Viale Svezia 3, Ponte San Nicolò, tel. 049 8960277.">
+  <Testata titolo="Preventivo per pneumatica e automazione a Vicenza" testo="Se avete il codice del pezzo, scrivetelo. Altrimenti basta la foto della targhetta, allegata all'e-mail." />
+  <section class="sez"><div class="wrap con">
+    <form data-scena="richiesta" data-email={destinatario} data-oggetto="Richiesta di preventivo" novalidate>
+      <div class="r2"><div class="campo"><label for="f-l">Di cosa si tratta</label><select id="f-l" name="lavoro" data-n="Argomento"><option>Pneumatica</option><option>Automazione</option><option>Vuoto</option><option>Strumentazione</option><option>Profili e protezioni</option><option>Quadri e assistenza</option><option>Corsi di pneumatica</option></select></div><div class="campo"><label for="f-c">Codice o marca</label><input id="f-c" name="codice" data-n="Codice o marca" /></div></div>
+      <div class="campo"><label for="f-g">Cosa vi serve</label><textarea id="f-g" name="messaggio" required data-manca="Scrivete due righe su cosa vi serve."></textarea><p class="err"></p></div>
+      <Persona />
+    </form>
+    <Recapiti><div><dt>Filiale di Padova</dt><dd>Viale Svezia 3, 35020 Ponte San Nicolò (PD)<br /><a href="tel:+390498960277">049 8960277</a></dd></div></Recapiti>
+  </div></section><Mappa />
+</Base>

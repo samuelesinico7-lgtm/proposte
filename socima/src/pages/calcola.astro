@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Calcolo diametro cilindro pneumatico | SO.CI.MA., Vicenza" descrizione="Calcola il diametro del cilindro pneumatico da peso, corsa e pressione, con spinta e consumo d'aria. SO.CI.MA., pneumatica ad Altavilla Vicentina (Vicenza).">
+  <section class="com tenue" data-scena="calcola"><div class="wrap">
+    <h1 class="t-xl">Che cilindro vi serve?</h1>
+    <form>
+      <fieldset><legend>Come si muove il carico</legend><div class="sc"><label><input type="radio" name="verso" value="su" checked /><span>Si solleva</span></label><label><input type="radio" name="verso" value="piano" /><span>Scorre in piano</span></label></div></fieldset>
+      {[['peso', 'Peso del carico in kg', 50, 1, 3000], ['corsa', 'Corsa in mm', 200, 5, 2400], ['pressione', 'Pressione in bar', 6, 2, 10]].map(([n, t, v, a, b]) => <div class="campo"><label for={`k-${n}`}>{t}</label><input id={`k-${n}`} name={n} type="number" inputmode="decimal" step="any" min={a} max={b} value={v} /></div>)}
+      <a class="btn" href={u('/contatti/')} data-manda>Chiedete il preventivo</a>
+    </form>
+    <div class="ris">
+      <p>Diametro da cui partire</p><p class="grande" data-r="diametro" aria-live="polite">Ø 63 mm</p>
+      <svg viewBox="0 0 520 220" aria-hidden="true"><g data-cil></g></svg>
+      <dl><div><dt>Forza che serve</dt><dd data-r="serve"></dd></div><div><dt>Spinta del cilindro</dt><dd data-r="spinta"></dd></div><div><dt>Quanto lo usate</dt><dd data-r="uso"></dd></div><div><dt>Aria per ogni ciclo</dt><dd data-r="aria"></dd></div></dl>
+      <p class="av" data-r="nota" role="status"></p>
+    </div>
+  </div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Come lo calcoliamo</h2><div class="testo"><p class="lead">La spinta è la pressione per l'area del pistone. A 6 bar un cilindro da 63 mm spinge circa 1.870 newton, cioè poco più di 190 chili.</p><p>Non conviene usarla tutta. Teniamo un margine del 40% se il carico sale e del 30% se scorre in piano, per attriti e partenze. In piano contiamo un attrito del 20% del peso.</p><p>È un punto di partenza. Velocità, urti, carico di lato e lunghezza dello stelo possono cambiare la scelta: per questo la controlliamo sempre con voi.</p></div></div></section>
+  <Invito q="?lavoro=Pneumatica" />
+</Base>
+<style>
+  .com { padding: calc(var(--nav) + 2rem) 0 clamp(3rem, 5vw, 5rem); } .com .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: stretch; } h1 { grid-column: 1 / -1; }
+  form { display: grid; gap: 1.3rem; align-content: start; } fieldset { border: 0; padding: 0; } legend { padding: 0; margin-bottom: .5rem; } .sc { display: flex; flex-wrap: wrap; gap: .5rem; } .sc label { position: relative; } .sc input { position: absolute; opacity: 0; inset: 0; } .sc span { display: grid; place-items: center; min-height: 3rem; padding: .4rem 1.3rem; border-radius: 2rem; background: #fff; font-weight: 600; cursor: pointer; } .sc input:checked + span { background: var(--scuro); color: #fff; } .sc input:focus-visible + span { outline: 3px solid var(--acc); outline-offset: 2px; }
+  form input[type=number] { font: 640 1.35rem var(--titoli); }
+  .ris { background: #fff; border-radius: var(--r); padding: clamp(1.25rem, 3vw, 3rem); display: grid; align-content: start; } .ris > p:first-child { font-weight: 640; } .ris .grande { font-size: clamp(2.6rem, 6.4vw, 6.5rem); font-family: var(--titoli); font-weight: 680; letter-spacing: -.055em; line-height: 1.1; color: var(--acc); font-variant-numeric: tabular-nums; } svg { width: 100%; max-width: 44rem; } svg :global(text) { font: 640 19px var(--titoli); }
+  @media (prefers-reduced-motion: no-preference) { svg :global(.st) { animation: st 3.6s var(--ease-io) infinite alternate; } } @keyframes st { 0%, 15% { transform: translateX(-112px); } 85%, 100% { transform: none; } }
+  dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-top: 1.5px solid var(--rule); } dd { margin: 0; font: 640 1.15rem var(--titoli); font-variant-numeric: tabular-nums; } .av { font-weight: 560; padding-top: .8rem; } .av:empty { display: none; }
+  @media (max-width: 860px) { .com .wrap { grid-template-columns: minmax(0, 1fr); } .ris { order: 1; } form { display: grid; } }
+</style>

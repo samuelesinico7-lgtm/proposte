@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+import { famiglie, type Famiglia } from '../data/dati';
+export const getStaticPaths = () => famiglie.map((f) => ({ params: { famiglia: f.id }, props: { f } }));
+const { f } = Astro.props as { f: Famiglia };
+const lavoro = { pneumatica: 'Pneumatica', automazione: 'Automazione', vuoto: 'Vuoto', strumentazione: 'Strumentazione', strutture: 'Profili e protezioni' }[f.id]!;
+---
+<Base titolo={`${f.titolo} | SO.CI.MA., Altavilla Vicentina`} descrizione={f.meta}>
+  <Testata titolo={f.h1} testo={f.testo} foto={f.foto} alt={f.alt}>{f.gruppi.length > 1 && <nav class="azioni" aria-label="Sezioni">{f.gruppi.map((g) => <a class="btn linea" href={`#${g.id}`}>{g.n}</a>)}</nav>}</Testata>
+  {f.gruppi.map((g, i) => <section class:list={['sez', i % 2 && 'tenue']} id={g.id}><div class="wrap">
+    <div class="due"><h2 class="t-xl" data-titolo>{g.n}</h2><p class="lead" data-sale>{g.t}</p></div>
+    <ul class:list={['voci', g.voci.filter((v) => v.f).length * 2 < g.voci.length && 'righe']}>{g.voci.map((v) => <li class:list={[!v.f && 'solo']}>
+      {v.f && <div class="fot"><Foto n={v.f} alt={v.n} sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 31vw" /></div>}
+      <h3 class="t-m">{v.n}</h3><p>{v.t}</p>{v.d && <dl>{v.d.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>}
+    </li>)}</ul>
+  </div></section>)}
+  <Invito titolo={f.invito} q={`?lavoro=${encodeURIComponent(lavoro)}`} />
+</Base>
+<style>
+  nav .btn { min-height: 2.9rem; padding: .4rem 1.2rem; } section { scroll-margin-top: var(--nav); }
+  .voci { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.25rem, 4vw, 4rem) var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); } .voci li { display: grid; gap: .5rem; align-content: start; } .fot { aspect-ratio: 1.45; margin-bottom: .5rem; } .solo { border-top: 2px solid currentColor; padding-top: 1.1rem; }
+  .righe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 6vw, 6.5rem); } .righe .fot { display: none; } .righe li { border-top: 2px solid currentColor; padding-top: 1.1rem; }
+  h3 { font-weight: 640; } dl { margin-top: .3rem; } dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--rule); } dt { font-weight: 640; } dd { margin: 0; text-align: right; }
+  @media (max-width: 1000px) { .voci { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 640px) { .voci { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,29 @@
+@font-face { font-family: 'Sora'; src: url('@fontsource-variable/sora/files/sora-latin-wght-normal.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+
+/* Il rosso del marchio, l'alluminio dei cilindri e il grigio del fondale delle loro foto. */
+:root:root {
+  --scuro: #1d2126;
+  --su-scuro: #fff;
+  --muted-scuro: #c3c8ce;
+  --acc: #cf0d15;
+  --su-acc: #fff;
+  --carta: #fff;
+  --chiaro: #e9e8e5;
+  --muted-base: #53585f;
+  --font: 'Figtree', system-ui, sans-serif;
+  --titoli: 'Sora', system-ui, sans-serif;
+  --w-titoli: 640;
+  --ls-titoli: -.045em;
+  --lh-titoli: 1.04;
+  --t-xxl: clamp(2.2rem, 5vw, 5.6rem);
+  --t-xl: clamp(1.95rem, 3.9vw, 4.3rem);
+  --btn-bg: #cf0d15;
+  --btn-fg: #fff;
+  --btn-r: 2rem;
+  --r: 1rem;
+  --h-marchio: 2.9rem;
+}
+.accento { --btn-bg: #fff; --btn-fg: #1d2126; }
+.barra::before { transform: none !important; }
+.barra:has(.apri[aria-expanded='true'])::before { transform: translateY(-102%) !important; }

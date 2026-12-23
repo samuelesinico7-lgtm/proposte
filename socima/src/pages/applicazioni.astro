@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Testata from '../components/Testata.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+const G: [string, string, [string, string][]][] = [
+  ['Giostre e attrazioni', 'I bracci salgono e scendono con cilindri di grande diametro. Vicino ci sono i serbatoi, che danno aria a tutti nello stesso momento.', [['giostra-blu', 'Bracci sollevati da cilindri, con quattro serbatoi alla base'], ['giostra-hopper', 'Cilindri alla base della giostra'], ['giostra-otto', 'Cilindri sotto le navicelle'], ['giostra-bianca', 'Struttura in officina, prima delle navicelle'], ['treno', 'Pneumatica a bordo di un trenino'], ['torre', 'Torre alta 68 metri']]],
+  ['Quadri e armadi', 'Un quadro per macchina, oppure una serie uguale.', [['quadri-serbatoi', 'Quadri con serbatoi, pronti in magazzino'], ['quadro', 'Quadro con elettrovalvole e collegamento seriale'], ['quadri-verdi', 'Gruppi con serbatoio e quadro'], ['valvole-fila', 'Batteria di valvole sul banco']]],
+  ['Cilindri speciali e macchine', 'Quando il catalogo finisce, si parte da un disegno.', [['telescopico', 'Cilindro telescopico tutto aperto'], ['telescopico-chiuso', 'Lo stesso tipo di cilindro, steso a terra'], ['macchina', 'Elettrovalvole seriali su una macchina automatica'], ['pressa', 'Cilindro con valvole e manometro montati sopra']]],
+];
+---
+<Base titolo="Applicazioni pneumatiche: giostre, quadri, macchine | SO.CI.MA., Vicenza" descrizione="Cilindri per giostre, quadri pneumatici e cilindri a disegno realizzati e forniti da SO.CI.MA., Altavilla Vicentina (Vicenza).">
+  <Testata titolo="Applicazioni pneumatiche da Altavilla Vicentina" testo="Lavori veri, fotografati in officina e sul posto." />
+  {G.map(([t, x, f], i) => <section class:list={['sez', i % 2 && 'tenue']}><div class="wrap"><div class="due"><h2 class="t-xl" data-titolo>{t}</h2><p class="lead">{x}</p></div><ul class="gal">{f.map(([n, a]) => <li><div class="fot"><Foto n={n} alt={a} sizes="(max-width: 700px) 100vw, 48vw" /></div><p>{a}</p></li>)}</ul></div></section>)}
+  <section class="sez"><div class="wrap due"><DaScattare cosa="un impianto recente" come="Una macchina di un cliente in funzione, con i cilindri in primo piano. Le foto attuali hanno più di dieci anni." /><DaScattare cosa="il montaggio di un quadro" come="Le mani del tecnico mentre collega un tubo blu a una valvola, luce di lato." /></div></section>
+  <Invito titolo="Avete una macchina fuori dal comune?" testo="Mandateci uno schizzo o un video: ci dice più di un codice." />
+</Base>
+<style>.gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 3.5vw, 3.5rem) var(--gap); margin-top: clamp(2rem, 4vw, 3.5rem); } .gal li { display: grid; gap: .7rem; align-content: start; } .fot { aspect-ratio: 1.33; } .gal p { font-weight: 560; } @media (max-width: 700px) { .gal { grid-template-columns: minmax(0, 1fr); } }</style>
