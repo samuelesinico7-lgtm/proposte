@@ -1,0 +1,1 @@
+import{n as e}from"./Base.astro_astro_type_script_index_0_lang.D4kmOdp9.js";function t(t){matchMedia(`(prefers-reduced-motion: reduce)`).matches||t.querySelectorAll(`[data-u]`).forEach((t,n)=>e.from(t,{left:`0%`,duration:1.5,delay:n*.05,ease:`elastic.out(1,.55)`,scrollTrigger:{trigger:t,start:`top 85%`,once:!0}}))}export{t as default};

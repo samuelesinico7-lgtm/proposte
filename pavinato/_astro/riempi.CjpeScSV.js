@@ -1,0 +1,1 @@
+import{n as e}from"./Base.astro_astro_type_script_index_0_lang.D4kmOdp9.js";function t(t){matchMedia(`(prefers-reduced-motion: reduce)`).matches||e.fromTo(t.querySelector(`[data-cal]`),{yPercent:100},{yPercent:0,ease:`none`,scrollTrigger:{trigger:t,start:`top 92%`,end:`top 25%`,scrub:.5}})}export{t as default};

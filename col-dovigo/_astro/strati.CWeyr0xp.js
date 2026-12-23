@@ -1,0 +1,1 @@
+import{n as e}from"./Base.astro_astro_type_script_index_0_lang.aTtHk9tY.js";function t(t){matchMedia(`(prefers-reduced-motion: reduce)`).matches||e.fromTo(t.querySelector(`svg`),{clipPath:`inset(0% 0% 100% 0%)`},{clipPath:`inset(0% 0% 0% 0%)`,ease:`none`,scrollTrigger:{trigger:t,start:`top 70%`,end:`bottom 80%`,scrub:.5}})}export{t as default};

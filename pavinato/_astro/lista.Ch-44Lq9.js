@@ -1,1 +1,0 @@
-import{n as e}from"./Base.astro_astro_type_script_index_0_lang.Cow2l5q0.js";function t(t){matchMedia(`(prefers-reduced-motion: reduce)`).matches||[...t.children].forEach(t=>e.fromTo(t,{opacity:.16,x:-30},{opacity:1,x:0,ease:`none`,scrollTrigger:{trigger:t,start:`top 82%`,end:`top 52%`,scrub:.4}}))}export{t as default};

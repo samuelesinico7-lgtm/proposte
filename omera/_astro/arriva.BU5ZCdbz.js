@@ -1,0 +1,1 @@
+import{r as e}from"./Base.astro_astro_type_script_index_0_lang.BZQjacwD.js";function t(t){let n=t.querySelector(`img`);if(!n||matchMedia(`(prefers-reduced-motion: reduce)`).matches)return;let r=t.closest(`.d`)?1:-1;e.fromTo(n,{xPercent:7*r,scale:1.16},{xPercent:0,scale:1.02,duration:1.7,ease:`power3.out`,scrollTrigger:{trigger:t,start:`top 75%`,once:!0}})}export{t as default};
