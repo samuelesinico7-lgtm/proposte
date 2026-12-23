@@ -1,0 +1,11 @@
+---
+// Ultima parte di ogni modulo: chi scrive, e i pulsanti per spedire o copiare.
+---
+<div class="r2">
+  <div class="campo"><label for="f-n">Nome</label><input id="f-n" name="nome" data-n="Nome" autocomplete="name" required data-manca="Scrivete il vostro nome." /><p class="err"></p></div>
+  <div class="campo"><label for="f-a">Azienda</label><input id="f-a" name="azienda" data-n="Azienda" autocomplete="organization" /></div>
+  <div class="campo"><label for="f-t">Telefono</label><input id="f-t" type="tel" name="telefono" data-n="Telefono" autocomplete="tel" required data-manca="Ci serve per richiamarvi." /><p class="err"></p></div>
+  <div class="campo"><label for="f-e">E-mail</label><input id="f-e" type="email" name="email" data-n="E-mail" autocomplete="email" /><p class="err"></p></div>
+</div>
+<div class="azioni"><button class="btn" type="submit">Prepara l'e-mail</button><button class="btn linea" type="submit" value="copia">Copia il testo</button></div>
+<p class="muted" data-ok role="status">Si apre la vostra posta con il messaggio già scritto: lo rileggete e lo inviate voi.</p>

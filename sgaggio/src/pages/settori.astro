@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { marche } from '../data/dati';
+const S: [string, string, string, string, string[]][] = [
+  ['Tubi e profili', 'Reti idriche, serramenti in PVC, profili tecnici. La linea lavora senza fermarsi, quindi contano la costanza del materiale e il freddo.', 'bau-3', 'Tubi in polietilene nero', ['estrusori-bausano', 'refrigerazione-eurochiller', 'ausiliari-vismec']],
+  ['Medicale', 'Componenti e linee per applicazioni medicali, con soluzioni ausiliarie adatte anche alla camera bianca.', 'bau-6', 'Set per infusione', ['presse-a-iniezione-toyo', 'estrusori-bausano', 'ausiliari-vismec']],
+  ['Flaconi e contenitori', 'Dal flacone da 100 millilitri alla tanica da 50 litri, a uno o più strati.', 'magic-5', 'Flaconi in uscita dallo stampo', ['soffiatrici-magic', 'nastri-mass', 'refrigerazione-eurochiller']],
+  ['Packaging', 'Pareti sottili e cicli veloci. Il robot entra di lato e può mettere l’etichetta nello stampo.', 'granuli-2', 'Granuli di plastica blu, verdi e gialli', ['presse-a-iniezione-toyo', 'robot-star', 'nastri-mass']],
+  ['Legno-plastica (WPC)', 'Doghe e profili che uniscono fibra di legno e polimero.', 'bau-5', 'Doghe in WPC', ['estrusori-bausano', 'ausiliari-vismec']],
+  ['Serramenti', 'Profili in PVC con tolleranze strette e superfici pulite.', 'bau-4', 'Angolo di un serramento in PVC', ['estrusori-bausano', 'refrigerazione-eurochiller']],
+];
+const m = (id: string) => marche.find((x) => x.id === id)!;
+---
+<Base titolo="Settori: medicale, packaging, tubi e profili | Sgaggio, Vicenza" descrizione="Macchine per chi stampa, soffia ed estrude plastica: medicale, packaging, flaconi, tubi, serramenti e WPC. Sgaggio, Altavilla Vicentina (Vicenza).">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Macchine scelte in base a quello che producete</h1><p class="lead" data-sale=".15">Un flacone e un tubo nascono dallo stesso granulo, ma chiedono reparti molto diversi.</p></div></section>
+  <section class="sez"><div class="wrap gr">{S.map(([n, t, f, a, L]) => <article><figure><div class="fot"><Foto n={f} alt={a} sizes="(max-width: 700px) 100vw, 46vw" /></div></figure><h2 class="t-l">{n}</h2><p>{t}</p><ul>{L.map((id) => <li><a href={u(`/${id}/`)}>{m(id).cosa}</a></li>)}</ul></article>)}</div></section>
+  <Invito />
+</Base>
+<style>
+  .gr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 5.5rem) var(--gap); } article { display: grid; gap: .8rem; align-content: start; } .fot { aspect-ratio: 1.45; } article p { max-width: 34rem; } ul { display: flex; flex-wrap: wrap; gap: 0 1.2rem; } li a { display: inline-block; padding: .55rem 0; font-weight: 560; } @media (max-width: 700px) { .gr { grid-template-columns: minmax(0, 1fr); } }
+</style>

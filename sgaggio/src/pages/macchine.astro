@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { marche } from '../data/dati';
+const F: Record<string, string> = { 'mass-1': 'mass-1t' };
+---
+<Base titolo="Macchine per la plastica, Vicenza | Sgaggio, Altavilla Vicentina" descrizione="Presse, robot, chiller, deumidificatori, soffiatrici, nastri ed estrusori di sette costruttori. Sgaggio Rappresentanze, Altavilla Vicentina (Vicenza).">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Macchine per materie plastiche, dal granulo alla scatola</h1><p class="lead" data-sale=".15">Sette costruttori che lavorano bene insieme. Potete partire da una macchina sola o dal reparto completo.</p></div></section>
+  <section class="righe"><div class="wrap">{marche.map((m, i) => <a href={u(`/${m.id}/`)} class:list={['riga', { gira: i % 2 }]}><div class="im"><Foto n={F[m.foto] || m.foto} alt={m.alt} sizes="(max-width: 800px) 90vw, 46vw" /></div><div class="tx"><h2 class="t-xl">{m.cosa}</h2><p class="lead">{m.testo}</p><p class="vai">{m.n}</p></div></a>)}</div></section>
+  <Invito />
+</Base>
+<style>
+  .righe { padding-bottom: var(--sez); } .riga { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem 6vw; align-items: center; padding: clamp(2rem, 4.5vw, 4.5rem) 0; border-top: 2px solid var(--scuro); text-decoration: none; } .gira .im { order: 1; justify-content: flex-end; } .gira { grid-template-columns: 1fr 1.15fr; } .im { height: clamp(14rem, 27vw, 30rem); display: flex; align-items: center; } .im :global(img) { max-height: 100%; width: auto; min-width: 0; object-fit: contain; transition: transform .6s var(--ease); } .tx { display: grid; gap: 1rem; justify-items: start; } @media (hover: hover) { .riga:hover .im :global(img) { transform: scale(1.035); } }
+  @media (max-width: 800px) { .riga, .gira { grid-template-columns: minmax(0, 1fr); } .gira .im { order: 0; justify-content: flex-start; } .im { height: auto; } .im :global(img) { max-height: 17rem; } }
+</style>

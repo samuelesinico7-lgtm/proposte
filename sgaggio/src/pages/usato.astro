@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Macchine usate per la plastica, Vicenza | Sgaggio, Altavilla Vicentina" descrizione="Presse e ausiliari usati per lo stampaggio della plastica. Chiedete la disponibilità a Sgaggio Rappresentanze, Altavilla Vicentina (Vicenza).">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Macchine usate per materie plastiche</h1><p class="lead" data-sale=".15">Le occasioni cambiano spesso. Diteci cosa cercate e vi diciamo cosa c'è adesso.</p><div class="azioni"><a class="btn" href={u('/contatti/?lavoro=Usato')}>Chiedete la disponibilità</a></div></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Disponibili ora</h2><p class="lead n">[Elenco delle macchine usate da completare con l'azienda: marca, modello, anno, ore e prezzo]</p><div class="tre"><DaScattare cosa="la macchina intera" come="Di tre quarti, con il pavimento pulito e niente davanti." /><DaScattare cosa="la targhetta" come="Da vicino, con modello, anno e matricola leggibili." /><DaScattare cosa="il quadro acceso" come="Schermo con il contatore delle ore ben visibile." /></div></div></section>
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa controllare prima di comprare</h2><ul class="ch" data-entra><li><b>Ore di lavoro</b> e tipo di materiale lavorato.</li><li><b>Vite e cilindro</b>, perché sono le parti che si consumano.</li><li><b>Colonne e piani</b>, che devono essere paralleli.</li><li><b>Quadro e ricambi</b>, che si devono ancora trovare.</li><li><b>Documenti</b>: manuale, schemi e dichiarazione di conformità.</li></ul></div></section>
+  <Invito />
+</Base>
+<style>.n { margin: 1.2rem 0 2rem; } .tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } .ch li { border-top: 1.5px solid var(--rule); padding: 1rem 0; } b { font-weight: 620; } @media (max-width: 800px) { .tre { grid-template-columns: minmax(0, 1fr); } }</style>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario } from '../posta';
+import { marche } from '../data/dati';
+---
+<Base titolo="Contatti e preventivi, Altavilla Vicentina | Sgaggio Rappresentanze" descrizione="Sgaggio Rappresentanze, Via Lago Maggiore 10, 36077 Altavilla Vicentina (Vicenza). Tel. 0444 370034, info@sgaggio.it. Preventivi per macchine e assistenza.">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Preventivo per macchine per la plastica</h1><p class="lead" data-sale=".15">Raccontateci il pezzo o il problema. Vi richiamiamo per completare i dati che mancano.</p></div></section>
+  <section class="sez"><div class="wrap con">
+    <form data-scena="richiesta" data-email={destinatario} data-oggetto="Richiesta di preventivo" novalidate>
+      <div class="campo"><label for="f-l">Di cosa si tratta</label><select id="f-l" name="lavoro" data-n="Argomento"><option>Reparto completo</option>{marche.map((m) => <option>{m.cosa}</option>)}<option>Assistenza presse</option><option>Usato</option></select></div>
+      <div class="campo"><label for="f-g">Pezzo, materiale, quantità</label><textarea id="f-g" name="messaggio" required data-manca="Scrivete cosa dovete produrre o cosa non funziona."></textarea><p class="err"></p></div>
+      <Persona />
+    </form>
+    <Recapiti />
+  </div></section><Mappa />
+</Base>

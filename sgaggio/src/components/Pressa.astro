@@ -1,0 +1,23 @@
+---
+// La pressa che cambia con la forza di chiusura. Il cursore scorre fra i modelli TOYO fotografati.
+import { foto } from '../lib';
+import { presse } from '../data/dati';
+interface Props { parti?: number }
+const { parti = 4 } = Astro.props;
+---
+<div class="pr" data-scena="pressa" data-presse={JSON.stringify(presse.map((t) => { const f = foto(`si-${t}`); return { t, src: f.src, set: f.srcset, w: f.w, h: f.h }; }))}>
+  <p class="num grande" aria-hidden="true"><span data-t>{presse[parti]}</span><small>t</small></p>
+  <div class="vis">{[0, 1].map((k) => { const f = foto(`si-${presse[parti]}`); return <img src={f.src} srcset={f.srcset} sizes="(max-width: 900px) 100vw, 74vw" width={f.w} height={f.h} alt={k ? '' : `Pressa a iniezione elettrica TOYO Si-${presse[parti]}-6s`} aria-hidden={k ? 'true' : undefined} fetchpriority={k ? undefined : 'high'} style={k ? 'opacity:0' : ''} />; })}</div>
+  <div class="cur"><label for="ton">Forza di chiusura</label><input id="ton" type="range" min="0" max={presse.length - 1} step="1" value={parti} aria-valuetext={`${presse[parti]} tonnellate`} /><output for="ton" data-nome>TOYO Si-{presse[parti]}-6s</output></div>
+</div>
+<style>
+  .pr { position: relative; display: grid; }
+  .num { position: absolute; right: 0; top: 0; color: var(--su-acc); font-size: clamp(7rem, 25vw, 27rem); line-height: .72; letter-spacing: -.075em; font-weight: 700; white-space: nowrap; pointer-events: none; } .num:global(.lunga) span { letter-spacing: -.1em; font-size: .84em; } .num small { font-size: .32em; letter-spacing: 0; margin-left: .22em; }
+  .vis { position: relative; display: grid; align-items: end; aspect-ratio: 2.25; } .vis img { grid-area: 1 / 1; width: 100%; height: auto; object-fit: contain; object-position: 0 100%; }
+  .cur { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .4rem 1.4rem; align-items: center; padding-top: .9rem; font-weight: 520; } output { min-width: 9.6rem; text-align: right; font-variant-numeric: tabular-nums; }
+  input { appearance: none; width: 100%; height: 2.9rem; background: linear-gradient(var(--scuro), var(--scuro)) center / 100% 3px no-repeat; cursor: grab; touch-action: pan-y; margin: 0; } input:active { cursor: grabbing; }
+  input::-webkit-slider-thumb { appearance: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--acc); border: 4px solid #fff; box-shadow: 0 0 0 3px var(--scuro); } input::-moz-range-thumb { width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--acc); border: 4px solid #fff; box-shadow: 0 0 0 3px var(--scuro); }
+  input:focus-visible { outline: 0; } input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--scuro), 0 0 0 7px #fff; } input::-webkit-slider-thumb { background: #fff; border-color: #fff; } input::-moz-range-thumb { background: #fff; }
+  @media (max-width: 900px) { .num small { position: relative; top: -1.15em; margin-left: .12em; } }
+  @media (max-width: 700px) { .cur { grid-template-columns: 1fr auto; } .cur input { grid-row: 2; grid-column: 1 / -1; } output { min-width: 0; } }
+</style>

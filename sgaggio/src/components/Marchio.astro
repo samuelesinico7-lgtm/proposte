@@ -1,0 +1,9 @@
+---
+import { u } from '../lib';
+---
+<img class="mar" src={u('/img/marchio-480.webp')} width="480" height="91" alt="Sgaggio Rappresentanze" />
+<style is:global>
+  .menu.su ~ * .mar { opacity: 1; }
+  .casa .mar { max-width: none; }
+  @media (max-width: 380px) { .casa .mar { height: 2rem; } }
+</style>

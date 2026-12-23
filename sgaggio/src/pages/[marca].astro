@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Pressa from '../components/Pressa.astro';
+import Calcolo from '../components/Calcolo.astro';
+import Invito from '../components/Invito.astro';
+import { u, foto } from '../lib';
+import { marche, type Marca } from '../data/dati';
+export const getStaticPaths = () => marche.map((m, i) => ({ params: { marca: m.id }, props: { m, dopo: marche[(i + 1) % marche.length] } }));
+const { m, dopo } = Astro.props as { m: Marca; dopo: Marca }; const toyo = m.n === 'TOYO', amb = m.foto.startsWith('mass');
+---
+<Base titolo={m.titolo} descrizione={m.meta}>
+  <section class:list={["testa", { accento: toyo }]}><div class="wrap"><div class="cima"><h1 class="t-xxl" data-titolo>{m.h1}</h1><span class="lg"><Foto n={m.logo} alt={`Marchio ${m.n}`} sizes="260px" /></span></div><p class="lead" data-sale=".15">{m.testo}</p>
+    {toyo ? <div class="ps"><Pressa parti={5} /></div> : <div class:list={['eroe', { amb, alta: foto(m.foto).w < foto(m.foto).h }]} style={`--l:${Math.min(1.9, foto(m.foto).w / foto(m.foto).h)}`} data-sale=".25"><Foto n={m.foto} alt={m.alt} sizes="(max-width: 900px) 100vw, 70vw" subito /></div>}</div></section>
+
+  {toyo && <section class="sez scuro" id="calcolo"><div class="wrap"><div class="due tit"><h2 class="t-xl" data-titolo>Quante tonnellate servono al vostro pezzo?</h2><p class="lead" data-sale>Scrivete le misure. È una stima orientativa: spessore, flusso e stampo possono cambiarla, quindi confermiamo sempre noi.</p></div><Calcolo /></div></section>}
+
+  <section class="sez tenue"><div class="wrap"><h2 class="t-xl" data-titolo>Cosa c'è in gamma</h2><dl class="voci" data-entra>{m.voci.map(([a, b]) => <div><dt class="t-l grande">{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+
+  <section class="sez"><div class="wrap"><ul class="gal">{m.galleria.map(([f, t]) => <li><figure><div class:list={['q', { piena: /^(mass|bau|star-isola|magic-5)/.test(f) }]}><Foto n={f} alt={t} sizes="(max-width: 700px) 100vw, 46vw" /></div><figcaption>{t}</figcaption></figure></li>)}</ul><p class="muted nota">Fotografie di {m.n}. <a href={m.sito} target="_blank" rel="noopener">Sito del costruttore</a></p></div></section>
+
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa ci serve per un preventivo</h2><div class="testo"><ul class="ch" data-entra>{m.chiedere.map((c) => <li class="t-m">{c}</li>)}</ul><div class="azioni"><a class="btn" href={u('/contatti/') + `?lavoro=${encodeURIComponent(m.cosa)}`}>Richiedi preventivo</a><a class="btn linea" href={u(`/${dopo.id}/`)}>{dopo.cosa}</a></div></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .testa { padding-bottom: clamp(2rem, 4vw, 4rem); overflow: clip; } .testa h1 { max-width: 15ch; } .cima { display: flex; justify-content: space-between; gap: 2rem; align-items: flex-start; } .lg { flex: none; width: clamp(7.5rem, 17vw, 16rem); margin-top: .6rem; } .accento .lg { background: #fff; padding: 1rem 1.2rem; border-radius: var(--r); }
+  .ps { margin-top: clamp(2rem, 4vw, 3rem); } .ps :global(.vis) { width: 66%; } .ps :global(.num) { top: 0; font-size: clamp(7rem, 23vw, 27rem); }
+  .eroe { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0 auto; width: min(100%, calc(74svh * var(--l))); } .eroe :global(img) { width: 100%; } @media (min-width: 1000px) { .alta { margin-top: -11rem; width: calc(66svh * var(--l)); } } .amb { border-radius: var(--r); overflow: hidden; }
+  .tit { margin-bottom: clamp(2rem, 4vw, 4rem); }
+  .voci { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 6vw; margin-top: clamp(1.5rem, 3vw, 3rem); } .voci div { border-top: 2px solid var(--scuro); padding: 1.4rem 0 2.2rem; display: grid; gap: .5rem; align-content: start; } dd { margin: 0; max-width: 32rem; } dt { letter-spacing: -.03em; line-height: 1.12; }
+  .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem) var(--gap); } .q { height: clamp(15rem, 27vw, 30rem); display: grid; place-items: end start; } .q :global(img) { max-height: 100%; max-width: 100%; width: auto; min-height: 0; object-fit: contain; object-position: 0 100%; } .piena { border-radius: var(--r); overflow: hidden; } .piena :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; } .q:not(.piena) :global(img) { height: 100%; } .nota { margin-top: 2rem; }
+  .ch li { border-top: 1.5px solid var(--rule); padding: .85rem 0; } .testo .azioni { margin-top: .6rem; }
+  @media (max-width: 700px) { .voci, .gal { grid-template-columns: minmax(0, 1fr); } .cima { flex-direction: column-reverse; gap: 1rem; } .ps :global(.vis) { width: auto; margin-right: calc(var(--pad) * -1); } .ps :global(.num) { top: -1.5rem; } .ps { margin-top: 3.4rem; } }
+</style>

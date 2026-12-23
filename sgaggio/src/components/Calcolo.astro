@@ -1,0 +1,19 @@
+---
+// Stima della forza di chiusura: area proiettata × impronte × tonnellate per cm² del materiale.
+import { materiali } from '../data/dati';
+import { u } from '../lib';
+---
+<form class="cal" data-scena="calcolo" data-contatti={u('/contatti/')} novalidate>
+  <div class="campi">
+    <div class="campo"><label for="c-m">Materiale</label><select id="c-m" name="m">{materiali.map(([n, a, b]) => <option value={`${a}|${b}`}>{n}</option>)}</select></div>
+    <div class="campo"><label for="c-f">Forma vista dall'alto</label><select id="c-f" name="f"><option value="r">Rettangolare</option><option value="t">Rotonda</option></select></div>
+    <div class="campo"><label for="c-a"><span data-la>Lunghezza</span> (mm)</label><input id="c-a" name="a" type="number" inputmode="decimal" min="1" max="3000" value="180" /></div>
+    <div class="campo" data-lato><label for="c-b">Larghezza (mm)</label><input id="c-b" name="b" type="number" inputmode="decimal" min="1" max="3000" value="120" /></div>
+    <div class="campo"><label for="c-n">Pezzi per stampata</label><input id="c-n" name="n" type="number" inputmode="numeric" min="1" max="256" value="2" /></div>
+  </div>
+  <div class="es" aria-live="polite"><p class="grande" data-r></p><p data-s></p><a class="btn" data-v href={u('/contatti/')}>Chiedete conferma a Sgaggio</a></div>
+</form>
+<style>
+  .cal { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem 6vw; align-items: start; } .campi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; } .campi .campo { align-content: end; } .es { display: grid; gap: 1.1rem; justify-items: start; } .es .grande { font-size: clamp(2.7rem, 5.6vw, 6.2rem); color: var(--acc); font-variant-numeric: tabular-nums; } .es p + p { max-width: 34rem; }
+  @media (max-width: 860px) { .cal { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 480px) { .campi { gap: 1rem; } }
+</style>

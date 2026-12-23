@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Chi siamo: macchine per la plastica dal 1960 | Sgaggio, Vicenza" descrizione="Sgaggio Rappresentanze affianca i trasformatori di materie plastiche dal 1960. Sede in Via Lago Maggiore 10, Altavilla Vicentina (Vicenza).">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Dal 1960 accanto a chi lavora la plastica</h1><p class="lead" data-sale=".15">Rappresentiamo costruttori di macchine e seguiamo chi le usa, da Altavilla Vicentina.</p></div></section>
+  <div class="fil"><Foto n="epoche" alt="Tre presse a iniezione di epoche diverse accostate" sizes="100vw" subito /></div>
+  <section class="sez"><div class="wrap"><p class="gr grande" data-parole>Da oltre sessant'anni scegliamo prodotti e tecnologie per i nostri clienti. Prima guardiamo cosa producono, poi proponiamo la macchina.</p></div></section>
+  <section class="sez tenue"><div class="wrap"><h2 class="t-xl" data-titolo>Due società, un solo riferimento</h2><div class="due so" data-entra><article><h3 class="t-l">Sgaggio Rappresentanze</h3><p>Le macchine nuove dei sette costruttori e l'usato. Vi aiuta a scegliere e a mettere insieme il reparto.</p><p><a class="vai" href={u('/macchine/')}>Le macchine</a></p></article><article><h3 class="t-l">Sgaggio Srl</h3><p>Il servizio tecnico per le presse oleodinamiche: assistenza, ricambi, misura dei consumi, inverter e corsi.</p><p><a class="vai" href={u('/assistenza/')}>L'assistenza</a></p></article></div></div></section>
+  <section class="sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Perché passare da noi</h2><p class="lead">Pressa, robot, freddo e granulo devono parlarsi. Se li segue la stessa persona, i problemi si vedono prima.</p><p>Se la vostra pressa a olio può ancora andare avanti, ve lo diciamo. A metterla a posto ci pensa Sgaggio Srl.</p><p>[Nomi e ruoli delle persone da confermare]</p></div><DaScattare cosa="le persone di Sgaggio" come="Tutti insieme davanti alla sede di Via Lago Maggiore, di mattina, con l'insegna leggibile." forma="alto" /></div></section>
+  <Invito />
+</Base>
+<style>.fil :global(img) { width: 100%; } .gr { font-size: clamp(1.7rem, 3.9vw, 4.4rem); line-height: 1.12; max-width: 60rem; } .so { margin-top: clamp(2rem, 4vw, 3.5rem); } article { border-top: 2px solid var(--scuro); padding-top: 1.4rem; display: grid; gap: .8rem; align-content: start; } article p { max-width: 34rem; } @media (max-width: 800px) { .fil { overflow-x: auto; scrollbar-width: none; } .fil :global(img) { width: 190vw; max-width: none; } }</style>

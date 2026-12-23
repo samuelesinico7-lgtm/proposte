@@ -1,0 +1,26 @@
+---
+// Il reparto completo: scelto il processo, il granulo attraversa le macchine e diventa pezzo.
+import Foto from './Foto.astro';
+import { u } from '../lib';
+import { linee, marche } from '../data/dati';
+const marca = (id: string) => marche.find((m) => m.id === id)!;
+---
+<div data-scena="linea">
+  <div class="wrap scelta" role="tablist" aria-label="Processo">{linee.map((l, i) => <button role="tab" type="button" id={`t-${l.id}`} aria-controls={`l-${l.id}`} aria-selected={i === 0} tabindex={i ? -1 : 0}>{l.n}</button>)}</div>
+  {linee.map((l, i) => <div class="pan" role="tabpanel" id={`l-${l.id}`} aria-labelledby={`t-${l.id}`} hidden={i > 0} data-pezzo={l.pezzo} data-tipo={l.id}>
+    <div class="scorri" tabindex="0" aria-label={`Macchine per ${l.n.toLowerCase()}`} role="group"><ol style={`--n:${l.st.length}`}>
+      {l.st.map(([v, f, m, t], k) => <li class:list={{ cuore: k === l.pezzo }}><a href={u(`/${m}/`)}><span class="im"><Foto n={f} alt="" sizes={k === l.pezzo ? '420px' : '240px'} /></span><i></i><h3>{v}</h3><p>{t}</p><b>{marca(m).n}</b></a></li>)}
+      <li class="corsia" aria-hidden="true">{Array.from({ length: 16 }, () => <u></u>)}</li>
+    </ol></div>
+  </div>)}
+</div>
+<style>
+  .scelta { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: clamp(1.5rem, 3vw, 3rem); } .scelta button { min-height: 3.2rem; padding: .5rem clamp(.85rem, 3.4vw, 1.4rem); border-radius: var(--btn-r); font-weight: 560; box-shadow: inset 0 0 0 2px var(--rule); transition: background-color .25s, color .25s; } .scelta [aria-selected=true] { background: var(--scuro); color: #fff; box-shadow: none; }
+  .scorri { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; } .scorri::-webkit-scrollbar { display: none; } .scorri:focus-visible { outline-offset: -4px; }
+  ol { position: relative; display: grid; grid-template-columns: repeat(2, minmax(10.5rem, 1fr)) minmax(20rem, 2.3fr); grid-auto-flow: column; grid-auto-columns: minmax(11.5rem, 1.15fr); width: max(100%, calc(var(--n) * 11.5rem + 10rem)); padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); }
+  li:not(.corsia) { scroll-snap-align: center; padding-right: 1.4rem; } li a { display: block; text-decoration: none; } .im { height: 13rem; display: flex; align-items: flex-end; } .im :global(img) { max-height: 100%; max-width: 100%; width: auto; mix-blend-mode: multiply; transform-origin: 0 100%; transition: transform .5s var(--ease); }
+  @media (hover: hover) { li a:hover .im :global(img) { transform: scale(1.05); } li a:hover h3 { text-decoration: underline; text-underline-offset: .2em; } }
+  li i { display: block; height: 1.1rem; margin: 1.1rem -1.4rem 1.2rem 0; background: linear-gradient(var(--scuro), var(--scuro)) 0 100% / 100% 3px no-repeat; } li p { margin: .35rem 0 .6rem; font-size: 1rem; line-height: 1.45; } li b { font-weight: 560; font-size: 1rem; }
+  .corsia { position: absolute; left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); right: 0; top: 14.1rem; height: 1.1rem; pointer-events: none; overflow: clip; } .corsia u { position: absolute; bottom: 4px; left: 0; width: .62rem; height: .62rem; border-radius: 50%; background: var(--acc); opacity: 0; } .corsia u:global(.fatto) { width: 1.3rem; height: .9rem; border-radius: .3rem .3rem 0 0; }
+  [data-tipo=soffiaggio] .corsia u:global(.fatto) { width: .8rem; height: 1rem; border-radius: .4rem .4rem .15rem .15rem; } [data-tipo=estrusione] .corsia u:global(.fatto) { width: 2.6rem; height: .5rem; border-radius: .1rem; }
+</style>

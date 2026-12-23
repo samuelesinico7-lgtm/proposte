@@ -1,0 +1,26 @@
+@font-face { font-family: 'Geologica'; src: url('@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* L'arancio del marchio Sgaggio sul bianco delle macchine. */
+:root:root {
+  --scuro: #202126;
+  --su-scuro: #fff;
+  --muted-scuro: #c3c4cb;
+  --acc: #f05423;
+  --su-acc: #17181b;
+  --carta: #fff;
+  --chiaro: #f0f0ee;
+  --muted-base: #5a5c65;
+  --font: 'Geologica', system-ui, sans-serif;
+  --titoli: 'Geologica', system-ui, sans-serif;
+  --w-titoli: 620;
+  --ls-titoli: -.045em;
+  --lh-titoli: 1;
+  --t-xxl: clamp(2.45rem, 5.5vw, 6.4rem);
+  --t-xl: clamp(2.1rem, 4.3vw, 4.9rem);
+  --t-l: clamp(1.45rem, 2.1vw, 2.3rem);
+  --btn-r: .6rem;
+  --r: .8rem;
+  --h-marchio: 2.35rem;
+}
+body:has(main > :is(.accento, .scuro):first-child) .barra::before { transform: none; }
+body { font-weight: 360; font-size: 1.0625rem; }

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Pressa from '../components/Pressa.astro';
+import Linea from '../components/Linea.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+import { marche } from '../data/dati';
+---
+<Base titolo="Sgaggio | Macchine per materie plastiche, Altavilla Vicentina" descrizione="Presse a iniezione, robot, chiller, soffiatrici ed estrusori per chi lavora la plastica. Sgaggio Rappresentanze, Altavilla Vicentina (Vicenza), dal 1960.">
+  <section class="ape accento"><div class="wrap">
+    <div class="tx"><h1 class="t-xxl" data-titolo>Sgaggio, macchine per materie plastiche a Vicenza</h1><div class="gi" data-sale=".15"><p class="lead">Dal 1960 scegliamo le macchine per chi trasforma la plastica.</p><div class="azioni"><a class="btn" href={u('/contatti/')}>Richiedi preventivo</a><a class="btn linea" href={u('/presse-a-iniezione-toyo/#calcolo')}>Calcolate le tonnellate</a></div></div></div>
+    <Pressa />
+  </div></section>
+
+  <section class="sez tenue lin"><div class="wrap due"><h2 class="t-xl" data-titolo>Un reparto intero, un solo interlocutore</h2><p class="lead" data-sale>Il granulo si asciuga, si pesa, si stampa e si raccoglie. Per ogni passaggio c'è un costruttore che conosciamo bene. Scegliete come lavorate.</p></div><Linea /></section>
+
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Sette costruttori, scelti uno per uno</h2>
+    <ul class="mar">{marche.map((m) => <li><a href={u(`/${m.id}/`)}><Foto n={m.logo} alt={m.n} sizes="230px" /><span>{m.cosa}</span></a></li>)}</ul></div></section>
+
+  <section class="epo" data-scena="epoche"><div class="wrap due"><h2 class="t-xl" data-titolo>Tre generazioni di presse, lo stesso mestiere</h2><div class="testo"><p class="lead" data-sale>Le presse di sessant'anni fa funzionavano a olio. Quelle di oggi sono elettriche. In mezzo c'è tutto quello che abbiamo imparato in reparto.</p><p><a class="vai" href={u('/azienda/')}>Chi siamo</a></p></div></div><div class="fil"><Foto n="epoche" alt="Tre presse a iniezione di epoche diverse, dalla più vecchia a sinistra a una TOYO attuale a destra" sizes="100vw" /></div></section>
+
+  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>La vostra pressa a olio può ancora consumare meno</h2><div class="testo"><p class="lead" data-sale>Sgaggio Srl è il nostro servizio tecnico per le presse oleodinamiche. Misuriamo quanto consumano, montiamo l'inverter e formiamo chi le usa.</p><div class="azioni"><a class="btn" href={u('/assistenza/')}>Come funziona</a></div></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .ape { padding-top: calc(var(--nav) + 1.6rem); min-height: calc(100svh - var(--sotto)); display: grid; overflow: clip; } .ape > .wrap { display: grid; grid-template-rows: auto 1fr; padding-bottom: 1.2rem; } .tx { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem 5vw; align-items: end; position: relative; z-index: 1; } .tx .azioni { margin-top: 1.2rem; }
+  .ape .t-xxl { font-size: clamp(2.3rem, min(5.2vw, 9.4svh), 6rem); }
+  .ape :global(.pr) { align-self: end; } .ape :global(.vis) { width: 63%; aspect-ratio: auto; height: min(33vw, calc(100svh - var(--sotto) - 25.5rem)); min-height: 14rem; } .ape :global(.vis img) { height: 100%; } .ape :global(.num) { font-size: clamp(7rem, min(22.5vw, 43svh), 27rem); top: auto; bottom: 6.6rem; }
+  .lin { overflow: clip; } .lin > .due { margin-bottom: clamp(1.5rem, 3vw, 3rem); }
+  .mar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--gap); margin-top: clamp(2rem, 4vw, 4rem); } .mar li { border-top: 2px solid var(--scuro); } .mar a { display: grid; align-content: space-between; gap: 2.2rem; min-height: 12.5rem; padding: 1.6rem 0 1.4rem; text-decoration: none; font-weight: 520; } .mar :global(img) { width: auto; height: auto; max-width: min(100%, 12rem); max-height: 4.2rem; object-fit: contain; object-position: 0 50%; transition: transform .45s var(--ease); } @media (hover: hover) { .mar a:hover :global(img) { transform: translateX(.6rem); } .mar a:hover span { text-decoration: underline; text-underline-offset: .2em; } }
+  .epo { overflow: clip; padding-top: 1rem; } .fil { margin-top: clamp(2rem, 4vw, 4rem); overflow: clip; } .fil :global(img) { width: 100%; }
+  @media (max-width: 900px) { .tx { grid-template-columns: minmax(0, 1fr); } .ape > .wrap { grid-template-rows: auto auto; align-content: space-between; } .ape :global(.vis) { height: auto; aspect-ratio: 2.05; min-height: 0; width: auto; margin-right: calc(var(--pad) * -1); } .ape :global(.num) { font-size: clamp(5.5rem, min(31vw, 18svh), 20rem); bottom: calc(6.8rem + 22vw); right: 0; } .mar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fil { overflow-x: auto; scrollbar-width: none; } .fil :global(img) { width: 190vw; max-width: none; } }
+  @media (max-width: 560px) { .tx .linea { display: none; } .tx .lead { font-size: 1.06rem; line-height: 1.42; } .tx .azioni { margin-top: .9rem; } .mar a { min-height: 9.5rem; gap: 1.2rem; } .mar :global(img) { max-height: 2.9rem; } }
+</style>
