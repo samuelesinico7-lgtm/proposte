@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Cannula from '../components/Cannula.astro';
+import Colori from '../components/Colori.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+const G: [string, string, [string, string][]][] = [['lunghezza', 'Lunghezza', [['130', '130 mm'], ['140', '140 mm'], ['150', '150 mm']]], ['punta', 'Punta', [['Fissa', 'Fissa'], ['Amovibile', 'Amovibile']]], ['filo', 'Filo interno', [['Zincato', 'Zincato'], ['Ramato', 'Ramato']]], ['sacchetto', 'Sacchetto', [['100', '100 pezzi'], ['250', '250 pezzi']]]];
+const D: Record<string, string> = { lunghezza: '150', punta: 'Fissa', filo: 'Zincato', sacchetto: '100' };
+---
+<Base titolo="Aspirasaliva monouso per odontoiatria, Vicenza | World Work" descrizione="Cannule aspirasaliva monouso da 130 a 150 mm, trasparenti o colorate, punta fissa o amovibile. World Work, Montebello Vicentino (Vicenza). Chiedete un preventivo.">
+  <section class="cf" data-scena="componi" data-contatti={u('/contatti/')}><div class="wrap">
+    <form class="op"><h1 class="t-xl" data-titolo>Aspirasaliva monouso, come lo volete voi</h1>
+      <Colori />{G.map(([k, n, V]) => <fieldset><legend>{n}</legend><div class="sc">{V.map(([v, t]) => <label><input type="radio" name={k} value={v} checked={D[k] === v} /><span>{t}</span></label>)}</div></fieldset>)}
+      <div class="azioni"><a class="btn" data-v href={u('/contatti/')}>Chiedete questo prezzo</a></div>
+    </form><Cannula />
+  </div></section>
+
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Fatto per non dare fastidio</h2><dl data-entra><div><dt class="t-l grande">Plastica medicale</dt><dd>Atossica e certificata, secondo la Farmacopea Europea.</dd></div><div><dt class="t-l grande">Si piega senza strozzarsi</dt><dd>Il passaggio resta aperto, quindi continua ad aspirare bene.</dd></div><div><dt class="t-l grande">Resta in forma</dt><dd>Il filo interno mantiene la curva che gli date, in ogni bocca.</dd></div><div><dt class="t-l grande">Punta sicura</dt><dd>Arrotondata e senza spigoli. Lascia passare l'aria anche se si ostruisce.</dd></div></dl></div></section>
+  <section class="wrap fo"><figure><div class="fot"><Foto n="mani" alt="Due mani con guanti blu piegano un aspirasaliva verde" sizes="(max-width: 700px) 100vw, 46vw" /></div></figure><figure><div class="fot"><Foto n="mazzo" alt="Aspirasaliva di nove colori visti da vicino" sizes="(max-width: 700px) 100vw, 46vw" /></div></figure></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Scheda tecnica</h2><table><tbody><tr><th>Lunghezza</th><td>Da 130 a 150 mm</td></tr><tr><th>Colore</th><td>Trasparente o colorato</td></tr><tr><th>Inserto filtrante</th><td>Fisso o amovibile</td></tr><tr><th>Filo metallico</th><td>Zincato o ramato</td></tr><tr><th>Sacchetti</th><td>Da 100 o 250 pezzi</td></tr><tr><th>Cartoni</th><td>Da 1.000 o 5.000 pezzi</td></tr><tr><th>Marcatura</th><td>CE, regolamento (UE) 2017/745</td></tr><tr><th>Diametro e codici</th><td>[da confermare]</td></tr></tbody></table></div></section>
+  <Invito />
+</Base>
+<style>
+  .cf { background: color-mix(in srgb, var(--tubo) 27%, #fff); transition: background-color .6s; overflow: clip; } .cf > .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; min-height: calc(100svh - var(--sotto)); } .op { padding: calc(var(--nav) + 1rem) 0 1.4rem; display: grid; gap: clamp(.55rem, 1.7svh, 1.15rem); align-content: center; position: relative; z-index: 1; } h1 { font-size: clamp(2.1rem, min(4.1vw, 7.6svh), 4.8rem); margin-bottom: .4rem; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; margin-bottom: .45rem; } .op .azioni { margin-top: .4rem; } .cf :global(.can) { height: calc(100svh - var(--sotto)); position: sticky; top: 0; }
+  .sc { display: flex; flex-wrap: wrap; gap: .5rem; } .sc label { position: relative; } .sc input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; } .sc span { display: grid; place-items: center; min-height: 2.75rem; padding: .4rem 1.15rem; border-radius: 1.5rem; box-shadow: inset 0 0 0 2px rgb(23 48 31 / .35); font-weight: 560; transition: background-color .2s, color .2s; } .sc input:checked + span { background: var(--scuro); color: #fff; } .sc input:focus-visible + span { outline: 3px solid var(--scuro); outline-offset: 3px; }
+  dl { display: grid; gap: 1.8rem; } dd { margin: .3rem 0 0; } dt { letter-spacing: -.03em; } .fo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: .95rem 0; border-bottom: 1.5px solid var(--rule); vertical-align: top; } th { font-weight: 620; width: 44%; padding-right: 1rem; }
+  @media (max-width: 860px) { .op :global(input), .op .btn { scroll-margin: 50svh 0 5rem; } .cf > .wrap { grid-template-columns: minmax(0, 1fr); } .cf { overflow: visible; } .cf :global(.can) { order: -1; height: 36svh; top: var(--nav); margin-top: var(--nav); z-index: 2; background: color-mix(in srgb, var(--tubo) 27%, #fff); transition: background-color .6s; } .op { padding: 1.4rem 0 2.6rem; background: inherit; } .fo { grid-template-columns: minmax(0, 1fr); } }
+</style>

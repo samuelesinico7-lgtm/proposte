@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="Amalgama dentale in capsule: dati e norme | World Work, Vicenza" descrizione="Amalgama dentale World Work in capsule autoattivanti: composizione, dosi e regole europee aggiornate. Montebello Vicentino (Vicenza). Per operatori del settore.">
+  <section class="testa"><div class="wrap due"><div><h1 class="t-xxl" data-titolo>Amalgama dentale in capsule</h1><p class="lead" data-sale=".15">Lega ad alto tenore di rame e senza zinco, in linea con la norma ISO 24234:2015.</p><p class="azioni"><a class="btn" href={u('/contatti/?lavoro=Amalgama%20dentale')}>Chiedete informazioni</a></p></div><Foto n="capsule" alt="Capsule per amalgama con tappi rosso, verde e blu, e un mucchietto di polvere di lega" sizes="(max-width: 860px) 100vw, 46vw" subito /></div></section>
+  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa dice oggi la norma europea</h2><div class="testo"><p class="lead">Il regolamento (UE) 2024/1849 ha limitato molto l'amalgama dentale.</p><ul data-entra><li><b>Dal 1° gennaio 2025</b> non si usa più per le cure dentali nell'Unione, salvo quando il dentista la ritiene strettamente necessaria per esigenze mediche del paziente.</li><li><b>Dalla stessa data</b> non si può esportare fuori dall'Unione.</li><li><b>Dal 1° luglio 2026</b> sono vietate anche produzione e importazione, con eccezioni per le stesse esigenze mediche.</li></ul><p>[Disponibilità attuale e paesi serviti da confermare con World Work]</p><p><a class="vai" href="https://eur-lex.europa.eu/eli/reg/2024/1849/oj/eng" target="_blank" rel="noopener">Il testo del regolamento</a></p></div></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Dati del prodotto</h2><table><tbody><tr><th>Lega</th><td>Alto tenore di rame, priva di zinco, con eutettico argento-rame</td></tr><tr><th>Particelle</th><td>Miste: atomizzate irregolari e a scaglie</td></tr><tr><th>Capsule</th><td>Autoattivanti, da 1, 2 o 3 dosi</td></tr><tr><th>Dosaggio</th><td>Interamente computerizzato</td></tr><tr><th>Confezioni</th><td>Da 50, 100 o 500 capsule</td></tr></tbody></table></div></section>
+  <section class="wrap do"><figure><div class="fot"><Foto n="dosaggio" alt="Bilancia di precisione che pesa una capsula durante la produzione" sizes="100vw" /></div><figcaption>Il controllo del peso in produzione.</figcaption></figure></section>
+  <Invito titolo="Cercate il prodotto più usato?" testo="Gli aspirasaliva monouso si possono scegliere per colore, lunghezza e punta." />
+</Base>
+<style>
+  .testa .due { align-items: center; } li { border-top: 1.5px solid var(--rule); padding: 1rem 0; } b { font-weight: 640; } table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: .95rem 0; border-bottom: 1.5px solid var(--rule); vertical-align: top; } th { font-weight: 620; width: 36%; padding-right: 1rem; } .do { padding-bottom: var(--sez); } .do .fot { max-height: 86svh; } .do :global(img) { max-height: 86svh; }
+</style>

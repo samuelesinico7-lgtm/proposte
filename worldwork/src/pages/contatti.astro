@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Persona from '../components/Persona.astro';
+import Recapiti from '../components/Recapiti.astro';
+import Mappa from '../components/Mappa.astro';
+import { destinatario } from '../posta';
+---
+<Base titolo="Contatti e preventivi, Montebello Vicentino | World Work" descrizione="World Work S.r.l., Via del Progresso 47, 36054 Montebello Vicentino (Vicenza). Tel. 0444 574297, info@worldwork.it. Preventivi per aspirasaliva monouso.">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Preventivo per aspirasaliva monouso</h1><p class="lead" data-sale=".15">Per studi, cliniche e distributori. Bastano prodotto, quantità e luogo di consegna.</p></div></section>
+  <section class="sez"><div class="wrap con">
+    <form data-scena="richiesta" data-email={destinatario} data-oggetto="Richiesta di preventivo" novalidate>
+      <div class="campo"><label for="f-l">Di cosa si tratta</label><select id="f-l" name="lavoro" data-n="Argomento"><option>Aspirasaliva</option><option>Fornitura per distributori</option><option>Amalgama dentale</option><option>Certificati e documenti</option></select></div>
+      <div class="campo"><label for="f-g">Prodotto e quantità</label><textarea id="f-g" name="messaggio" required data-manca="Scrivete cosa vi serve e quanti pezzi."></textarea><p class="err"></p></div>
+      <Persona />
+    </form><Recapiti />
+  </div></section><Mappa />
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Aspirasaliva per distributori e importatori | World Work, Vicenza" descrizione="Forniture di aspirasaliva per distributori dentali: imballi personalizzati e aiuto con registrazioni e documenti. World Work, Montebello Vicentino (Vicenza).">
+  <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Per chi distribuisce prodotti dentali</h1><p class="lead" data-sale=".15">Produzione propria, imballi su misura e una persona che vi segue anche con i documenti.</p></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Dalla richiesta allo scaffale</h2><ol data-entra><li><h3 class="t-l">Il prodotto</h3><p>Scegliete colori, lunghezze, punta e filo.</p></li><li><h3 class="t-l">L'imballo</h3><p>Sacchetti da 100 o 250 pezzi, cartoni da 1.000 o 5.000. Se vi serve altro, lo studiamo.</p></li><li><h3 class="t-l">I documenti</h3><p>World Work segue autorizzazioni, documentazione e certificazione, secondo il paese.</p></li><li><h3 class="t-l">La vendita</h3><p>Assistenza nella promozione e nella gestione dei prodotti.</p></li></ol></div></section>
+  <section class="sez tenue"><div class="wrap due ce"><div class="testo"><h2 class="t-xl" data-titolo>Per chi lavoriamo</h2><p class="lead">Distributori e importatori di prodotti dentali, studi dentistici e cliniche.</p><p>[Paesi serviti, quantità minime e possibilità di marchio proprio da confermare]</p></div><figure><div class="fot"><Foto n="gancio" alt="Aspirasaliva viola piegato a gancio" sizes="(max-width: 860px) 100vw, 46vw" /></div></figure></div></section>
+  <Invito titolo="Mandateci il vostro paese e le quantità" testo="Vi diciamo quali documenti servono e quanto costa la fornitura." q="?lavoro=Fornitura%20per%20distributori" />
+</Base>
+<style>ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem var(--gap); margin-top: clamp(2rem, 4vw, 4rem); } li { border-top: 3px solid var(--scuro); padding-top: 1.2rem; display: grid; gap: .5rem; align-content: start; } h3 { letter-spacing: -.03em; font-weight: 600; } .ce { align-items: center; } @media (max-width: 1000px) { ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 560px) { ol { grid-template-columns: minmax(0, 1fr); } }</style>

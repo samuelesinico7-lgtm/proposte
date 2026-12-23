@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Cannula from '../components/Cannula.astro';
+import Colori from '../components/Colori.astro';
+import Invito from '../components/Invito.astro';
+import { u } from '../lib';
+---
+<Base titolo="World Work | Aspirasaliva monouso per dentisti, Vicenza" descrizione="Aspirasaliva monouso colorati, flessibili e certificati MDR, prodotti a Montebello Vicentino (Vicenza). World Work, materiali dentali per studi e distributori.">
+  <section class="ape"><div class="wrap">
+    <div class="tx"><h1 class="t-xxl" data-titolo>World Work, aspirasaliva monouso da Vicenza</h1><div data-sale=".15"><p class="lead">Prendono la piega e la tengono. Per studi dentistici e distributori.</p><div class="azioni"><a class="btn" href={u('/contatti/')}>Richiedi preventivo</a><a class="btn linea" href={u('/aspirasaliva/')}>Componete il vostro</a></div></div><div class="co" data-sale=".25"><Colori /></div></div>
+    <Cannula />
+  </div></section>
+
+  <section class="sez"><div class="wrap"><div class="due"><h2 class="t-xl" data-titolo>Piccolo, ma il paziente lo sente subito</h2><p class="lead" data-sale>Sta in bocca per tutta la seduta. Per questo ogni dettaglio è pensato per non dare fastidio.</p></div>
+    <div class="tre"><figure class="g"><div class="fot"><Foto n="punte" alt="Quattro punte di aspirasaliva viste da vicino: verde, viola, magenta e blu" sizes="(max-width: 860px) 100vw, 62vw" /></div></figure><dl data-entra><div><dt class="t-l grande">Punta senza spigoli</dt><dd>L'inserto filtrante è arrotondato. Si usa anche su mucose irritate.</dd></div><div><dt class="t-l grande">Non risucchia</dt><dd>L'aria passa sempre, anche se la punta si ostruisce.</dd></div><div><dt class="t-l grande">Il filo resta dentro</dt><dd>È inserito nella cannula e non esce dalle estremità.</dd></div></dl></div></div></section>
+
+  <section class="maz"><Foto n="ventaglio" alt="Nove aspirasaliva di colori diversi piegati insieme" sizes="100vw" /><div class="wrap"><h2 class="t-xl" data-titolo>Un colore per ogni studio</h2><p class="lead" data-sale>Trasparenti o colorati, da 130 a 150 millimetri, con punta fissa o amovibile.</p><p data-sale><a class="btn" href={u('/aspirasaliva/')}>Componete il vostro</a></p></div></section>
+
+  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>Chi li distribuisce non resta solo con le carte</h2><div class="testo"><p class="lead" data-sale>Ogni paese chiede documenti diversi per registrare e importare un dispositivo medico. World Work segue la pratica insieme a voi.</p><div class="azioni"><a class="btn" href={u('/distributori/')}>Per i distributori</a></div></div></div></section>
+
+  <section class="sez"><div class="wrap due pr"><figure><div class="fot"><Foto n="linea" alt="Macchina automatica che allinea gli aspirasaliva appena prodotti" sizes="(max-width: 860px) 100vw, 46vw" /></div></figure><div class="testo"><h2 class="t-xl" data-titolo>Tutta la produzione sotto lo stesso tetto</h2><p class="lead" data-sale>Ricerca, produzione e controllo si fanno in azienda. Il sistema di qualità è certificato ISO 9001 e ISO 13485.</p><p><a class="vai" href={u('/qualita/')}>Certificati e documenti</a></p></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .ape { background: color-mix(in srgb, var(--tubo) 27%, #fff); transition: background-color .6s; overflow: clip; } .ape > .wrap { display: grid; grid-template-columns: 1.02fr 1fr; min-height: calc(100svh - var(--sotto)); } .tx { padding: calc(var(--nav) + 1.5rem) 0 2rem; align-self: center; display: grid; gap: 1.6rem; position: relative; z-index: 1; pointer-events: none; } .tx > * { pointer-events: auto; } .tx h1 { font-size: clamp(2.75rem, min(6.4vw, 12svh), 8rem); } .tx .lead { max-width: 30rem; } .tx .azioni { margin-top: 1.4rem; } .ape :global(.can) { height: calc(100svh - var(--sotto)); }
+  .tre { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 5rem); align-items: center; } dl { display: grid; gap: 2rem; } dd { margin: .35rem 0 0; } dt { letter-spacing: -.03em; }
+  .maz { position: relative; background: #f4f4f3; } .maz > :global(img) { width: 100%; height: min(56vw, 96svh); object-fit: cover; object-position: 60% 40%; } .maz .wrap { position: absolute; inset: 0 0 auto; padding-block: calc(var(--nav) + 1.5rem) 0; display: grid; gap: 1.1rem; justify-items: start; } .maz h2 { max-width: 9ch; } .maz .lead { max-width: 19rem; }
+  .pr { align-items: center; }
+  @media (max-width: 860px) {
+    .ape > .wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(15rem, 1fr); } .tx { padding: calc(var(--nav) + .6rem) 0 0; gap: .9rem; align-self: start; } .tx h1 { font-size: clamp(1.95rem, min(8.9vw, 6.6svh), 6rem); } .tx .azioni { margin-top: .9rem; } .ape :global(.can) { height: auto; min-height: 15rem; } .ape :global(.can svg) { position: absolute; inset: 0; }
+    .tre { grid-template-columns: minmax(0, 1fr); } .maz .wrap { position: static; padding-block: 1.8rem 3rem; } .maz .lead { max-width: none; } .maz > :global(img) { height: 78vw; }
+  }
+  @media (max-width: 560px) { .tx .linea { display: none; } .tx .lead { font-size: 1.08rem; line-height: 1.4; } }
+</style>

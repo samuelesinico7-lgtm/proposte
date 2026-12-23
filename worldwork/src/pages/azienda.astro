@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import DaScattare from '../components/DaScattare.astro';
+import Invito from '../components/Invito.astro';
+---
+<Base titolo="Chi siamo: materiali dentali da Montebello Vicentino | World Work" descrizione="World Work produce aspirasaliva monouso per odontoiatria a Montebello Vicentino (Vicenza), con ricerca, produzione e controllo in azienda.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Medie dimensioni, grande flessibilità</h1><p class="lead" data-sale=".15">World Work produce materiali dentali a Montebello Vicentino e li vende in molti paesi.</p></div></section>
+  <div class="wrap se"><Foto n="sede" alt="La sede di World Work a Montebello Vicentino" sizes="100vw" subito /></div>
+  <section class="sez"><div class="wrap"><p class="gr grande" data-parole>Abbastanza grandi per produrre tutto da soli. Abbastanza vicini per rispondere a una richiesta particolare.</p></div></section>
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>Come lavoriamo</h2><dl data-entra><div><dt class="t-l grande">Ricerca interna</dt><dd>Materiali e soluzioni si provano in azienda.</dd></div><div><dt class="t-l grande">Produzione controllata</dt><dd>Il ciclo è seguito direttamente, dalla materia prima al sacchetto.</dd></div><div><dt class="t-l grande">Risposte rapide</dt><dd>Un filo diretto con chi compra, anche per richieste su misura.</dd></div></dl></div></section>
+  <section class="sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Le persone</h2><p class="lead">[Anno di fondazione, numero di persone e nomi dei referenti da confermare]</p></div><DaScattare cosa="chi controlla la produzione" come="Una persona in camice e guanti che guarda una cannula in controluce, accanto alla linea." /></div></section>
+  <Invito />
+</Base>
+<style>.se :global(img) { width: 100%; max-height: 82svh; object-fit: cover; object-position: 50% 60%; } .gr { font-size: clamp(1.9rem, 4.4vw, 5rem); line-height: 1.08; max-width: 66rem; } dl { display: grid; gap: 1.8rem; } dd { margin: .3rem 0 0; } dt { letter-spacing: -.03em; }</style>

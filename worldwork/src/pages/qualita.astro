@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Invito from '../components/Invito.astro';
+import { documenti } from '../data/dati';
+---
+<Base titolo="Certificazioni ISO 13485, ISO 9001 e MDR | World Work, Vicenza" descrizione="Certificati ISO 13485, ISO 9001, ISO 14001 e MDR 2017/745 da scaricare, con istruzioni per l'uso. World Work, Montebello Vicentino (Vicenza).">
+  <section class="testa tenue"><div class="wrap"><h1 class="t-xxl" data-titolo>Qualità certificata, documenti da scaricare</h1><p class="lead" data-sale=".15">Quello che serve per una gara, una verifica o una registrazione, senza doverlo chiedere.</p></div></section>
+  <section class="sez"><div class="wrap"><ul data-entra>{documenti.map(([n, t, l]) => <li><a href={l} target="_blank" rel="noopener"><h2 class="t-l">{n}</h2><p>{t}</p><span class="vai">Apri il PDF</span></a></li>)}</ul></div></section>
+  <section class="sez tenue"><div class="wrap due ce"><figure><div class="fot"><Foto n="linea" alt="Linea automatica di produzione degli aspirasaliva" sizes="(max-width: 860px) 100vw, 46vw" /></div></figure><div class="testo"><h2 class="t-xl" data-titolo>Controllo diretto, dall'inizio alla fine</h2><p class="lead" data-sale>La ricerca è interna e il ciclo produttivo è seguito in azienda.</p><p>L'attenzione alla sicurezza riguarda il prodotto, chi lo fabbrica e l'ambiente: materie prime scelte, norme igieniche e tutela di chi lavora.</p></div></div></section>
+  <Invito />
+</Base>
+<style>.ce { align-items: center; } li { border-top: 1.5px solid var(--rule); } li:last-child { border-bottom: 1.5px solid var(--rule); } li a { display: grid; grid-template-columns: 1.1fr 1.6fr auto; gap: .4rem 2rem; align-items: center; padding: 1.7rem 0; text-decoration: none; transition: padding .4s var(--ease); } h2 { letter-spacing: -.03em; } @media (hover: hover) { li a:hover { padding-left: 1rem; } } @media (max-width: 760px) { li a { grid-template-columns: minmax(0, 1fr); justify-items: start; } }</style>
