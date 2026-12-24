@@ -1,0 +1,24 @@
+---
+// Apertura: celle d'oro vuote, la polvere le riempie, il calore la fonde, la luce passa attraverso.
+import { u, foto } from '../../lib'; import { ditta as d } from '../../data/dati';
+const N = 90, p = foto('fiore'), pm = foto('fiore-m'); const passi = ['Il colore comincia in polvere', 'Poi il calore', 'E la luce passa'];
+---
+<section class="cu" data-scena="sequenza" data-base={u('/seq/')} data-n={N} data-ingresso="7" data-durata="2" data-tempi=".14,.56,.82">
+  <div class="palco">
+    <picture><source media="(orientation: portrait)" srcset={pm.src} /><img class="ferma" src={p.src} width={p.w} height={p.h} alt="Un fiore d'oro fatto di celle vuote, pronto per lo smalto, illustrazione al computer" fetchpriority="high" /></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="testo wrap" data-testo>
+      <h1 data-titolo>Smaltatura di gioielli a Vicenza</h1>
+      <p class="lead" data-sale=".35">Creazioni Sismi produce e smalta collezioni per i brand, da quarant'anni.</p>
+      <div class="azioni" data-sale=".5"><a class="btn" href={u('/contatti/')}>{d.cta}</a><a class="btn linea" href={u('/campionario/')}>Vedi i colori</a></div>
+    </div>
+    <ol class="passi wrap">{passi.map((x) => <li class="grande" data-passo>{x}</li>)}</ol>
+  </div>
+</section>
+<style>
+  .cu { position: relative; background: #d3cbbe; } .palco { position: relative; min-height: 100svh; overflow: hidden; } .ferma, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; } canvas { opacity: 0; } canvas:global(.su) { opacity: 1; }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 3svh); padding-bottom: 7svh; display: flex; flex-direction: column; } h1 { font-size: clamp(2.9rem, min(6vw, 12svh), 7.6rem); max-width: 6.6em; } .lead { max-width: 21rem; margin-top: auto; } .azioni { margin-top: 1.5rem; } .azioni .linea { background: rgb(233 226 216 / .92); }
+  .passi { position: absolute; inset: 0 0 var(--sotto); display: none; align-items: center; } .passi li { grid-area: 1 / 1; font-size: clamp(2.6rem, 5.4vw, 7rem); max-width: 6em; } .passi li:last-child { color: #fff; } :global(.mosso) .cu { height: 460svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .passi { display: grid; } :global(.mosso) .passi li { visibility: hidden; }
+  @media (orientation: portrait) { .ferma, canvas { object-position: 50% 60%; } h1 { font-size: clamp(2.5rem, min(12vw, 6.6svh), 6.4rem); max-width: 7em; } .lead { margin-top: .9rem; max-width: 23rem; } .azioni { margin-top: auto; gap: .55rem; } .passi { align-items: start; inset: calc(var(--nav) + 4svh) 0 auto; } .passi li { font-size: clamp(2.4rem, 11.4vw, 6rem); max-width: 7em; } } @media (max-width: 560px) { .azioni { display: grid; } .azioni .linea { background: rgb(233 226 216 / .92); } }
+  @media (max-height: 560px) and (orientation: landscape) { h1 { font-size: 13svh; } .azioni { margin-top: .8rem; } .azioni .btn { min-height: 2.75rem; padding: .35rem 1.1rem; } .testo { padding-top: var(--nav); padding-bottom: .8rem; } .passi li { font-size: 13svh; } }
+</style>

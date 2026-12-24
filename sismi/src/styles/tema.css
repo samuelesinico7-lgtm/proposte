@@ -1,0 +1,14 @@
+@font-face { font-family: 'Brygada'; src: url('@fontsource-variable/brygada-1918/files/brygada-1918-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Rethink'; src: url('@fontsource-variable/rethink-sans/files/rethink-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+
+/* Ogni parte ha il colore di uno smalto. Il fondo resta quasi bianco. */
+:root:root {
+  --scuro: #0b4a5e; --su-scuro: #f3fafb; --muted-scuro: #b0d6df; --acc: #0b4a5e; --su-acc: #ffffff;
+  --carta: #fbfaf8; --chiaro: #e9edec; --muted-base: #55656a;
+  --viola: #45207c; --corallo: #d8431f; --notte: #1d1e20;
+  --font: 'Rethink', 'Helvetica Neue', sans-serif; --titoli: 'Brygada', 'Iowan Old Style', Georgia, serif; --w-titoli: 500; --ls-titoli: -.022em; --lh-titoli: 1.02; --w-h3: 560;
+  --t-xxl: clamp(2.7rem, 6.4vw, 7.6rem); --t-xl: clamp(2.2rem, 4.7vw, 5.3rem); --t-l: clamp(1.55rem, 2.4vw, 2.7rem); --t-lead: clamp(1.14rem, 1.4vw, 1.4rem);
+  --r: .3rem; --btn-r: 2rem;
+}
+.scuro { --btn-bg: #fff !important; --btn-fg: var(--scuro) !important; }
+body { font-size: 1.0625rem; line-height: 1.55; }

@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import { font } from '../data/carattere';
+import Barra from '../components/Barra.astro';
+import Piede from '../components/Piede.astro';
+import { u } from '../lib';
+import { ANTEPRIMA } from '../ambiente';
+import { ditta as d } from '../data/dati';
+interface Props { titolo: string; descrizione: string; noindex?: boolean }
+const { titolo, descrizione, noindex } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL(u('/img/og.jpg'), Astro.site).href;
+const scheda = {
+  '@context': 'https://schema.org', '@type': d.tipo, name: d.nome, legalName: d.soc, url: new URL(u('/'), Astro.site).href, image: og,
+  telephone: d.telUrl, faxNumber: d.fax || undefined, email: d.email.includes('@') ? d.email : undefined, vatID: /^\d/.test(d.piva) ? 'IT' + d.piva : undefined, foundingDate: d.fondata || undefined, sameAs: d.social?.map((s) => s[1]),
+  address: { '@type': 'PostalAddress', streetAddress: d.via, postalCode: d.cap, addressLocality: d.citta, addressRegion: d.prov, addressCountry: 'IT' },
+  areaServed: d.zona, knowsAbout: d.temi,
+};
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{ANTEPRIMA ? `Proposta | ${titolo}` : titolo}</title>
+    <meta name="description" content={descrizione} />
+    {ANTEPRIMA || noindex ? <meta name="robots" content="noindex,nofollow" /> : (
+      <Fragment>
+        <link rel="canonical" href={url} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="it_IT" />
+        <meta property="og:title" content={titolo} />
+        <meta property="og:description" content={descrizione} />
+        <meta property="og:image" content={og} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(scheda)} />
+      </Fragment>
+    )}
+    <meta name="theme-color" content={d.colore} />
+    <link rel="icon" href={u('/icona.svg')} type="image/svg+xml" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mosso');setTimeout(function(){if(!window.__moto)document.documentElement.classList.remove('mosso')},4000)</script>
+  </head>
+  <body class:list={{ anteprima: ANTEPRIMA }}>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <Barra />
+    <main id="contenuto" tabindex="-1"><slot /></main>
+    <Piede />
+    {ANTEPRIMA && <p class="avviso">Proposta grafica, non è il sito ufficiale dell'azienda</p>}
+    <script>import '../scripts/moto';</script>
+  </body>
+</html>

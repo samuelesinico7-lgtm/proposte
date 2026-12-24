@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Fatto from '../components/Fatto.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+const T = [
+  ['pavone', 'Plique-à-jour', 'Smalti trasparenti nelle celle, senza un fondo dietro. La luce passa, come in una vetrata.', 'Pavone con le piume in smalto trasparente azzurro', '#0b4a5e'],
+  ['fiori', 'Cloisonné', 'Fili sottili di metallo dividono il disegno in piccole celle. Ognuna riceve il suo colore, come in un mosaico.', 'Fiore con petali in smalto blu bordati d\'oro e pietra viola al centro', '#45207c'],
+  ['frangipani', 'Smalto dipinto', 'Il metallo diventa una tela. Le sfumature si danno con il pennello, a mano libera.', 'Anello con fiore bianco sfumato dipinto a smalto', '#b33616'],
+];
+---
+<Base titolo="Smaltatura gioielli a Vicenza: cloisonné, plique-à-jour | Creazioni Sismi" descrizione="Smaltatura artigianale di gioielli e accessori moda a Vicenza: smalto dipinto, cloisonné e plique-à-jour, con sabbia e madreperla. Anche conto terzi.">
+  <section class="testa"><div class="wrap te"><div><h1 class="t-xxl" data-titolo>Smaltatura gioielli, Vicenza</h1><p class="lead" data-sale=".2">È il lavoro che ci fa riconoscere. Si fa a mano, una tinta alla volta.</p></div><div class="fot"><Foto n="polvere" alt="Barattolo di polvere di smalto blu vista dall'alto" sizes="(max-width: 860px) 100vw, 45vw" subito /></div></div></section>
+  {T.map(([f, n, t, alt, c]) => <section class="tec" style={`background:${c}`}><div class="im"><Foto n={f} alt={alt} sizes="(max-width: 760px) 100vw, 50vw" /></div><div class="tx"><h2 class="t-xxl" data-titolo>{n}</h2><p class="lead">{t}</p></div></section>)}
+  <section class="sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Sabbia e madreperla</h2><p class="lead">Allo smalto uniamo altri materiali, per avere superfici che si vedono e quasi si toccano.</p><p><a class="btn" href={u('/campionario/')}>Guarda le finiture</a></p></div><div class="cc" data-entra><img src={u('/smalti/zaffiro-sabbia.webp')} width="380" height="380" alt="Campione blu con sabbia" loading="lazy" /><img src={u('/smalti/petrolio-madreperla.webp')} width="380" height="380" alt="Campione petrolio con madreperla" loading="lazy" /></div></div></section>
+  <section class="tenue sez"><div class="wrap"><h2 class="t-xl" data-titolo>Domande che ci fanno</h2><Fatto voci={[['Si può avere un colore preciso?', 'Sì. Prepariamo miscele su misura partendo dal vostro riferimento.'], ['Lavorate su pezzi nostri?', 'Sì, facciamo smaltatura conto terzi per brand e aziende.'], ['Quale tecnica conviene?', 'Dipende dal disegno, dal metallo e dall\'effetto. La scegliamo insieme, prima di partire.'], ['Tipi di smalto, cottura e resistenza', '[da confermare]']]} /></div></section>
+  <section class="wrap fo"><DaScattare cosa="la smaltatura mentre si fa" come="Mani, pennello e pezzo, vicinissimo. Luce dalla finestra, sfondo sfocato." /><DaScattare cosa="un pezzo in controluce" come="Un plique-à-jour davanti alla finestra: il colore deve accendersi." /></section>
+  <Invito />
+</Base>
+<style>
+  .te { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4vw; align-items: center; } .te .lead { margin-top: 1.4rem; max-width: 24rem; } .te .fot { aspect-ratio: 900 / 793; overflow: hidden; border-radius: var(--r); } .fot :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .tec { color: #fff; --fg: #fff; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .tec:nth-of-type(odd) .im { order: 2; } .im { background: #fff; min-height: min(80svh, 52vw); position: relative; } .im :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .tx { align-self: center; padding: var(--sez) clamp(1.25rem, 5vw, 6rem); } .tx h2 { font-size: clamp(2.6rem, 5.2vw, 6.4rem); } .tx p { margin-top: 1.2rem; max-width: 27rem; }
+  .cc { display: flex; } .cc img { width: 52%; height: auto; filter: drop-shadow(0 .8rem 1rem rgb(60 45 25 / .28)); } .cc img + img { margin: 16% 0 0 -6%; } .fo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); padding-block: var(--sez); }
+  @media (max-width: 760px) { .te, .tec, .fo { grid-template-columns: minmax(0, 1fr); } .tec:nth-of-type(odd) .im { order: 0; } .im { min-height: 88vw; } .tx { padding-block: 2.4rem 3rem; } }
+</style>

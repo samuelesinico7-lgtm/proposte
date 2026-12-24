@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro';
+const campi = [{ id: 'azienda', n: 'Azienda o marchio', manca: 'Scrivete il nome dell\'azienda.', auto: 'organization' }, { id: 'nome', n: 'Nome e cognome', manca: 'Diteci con chi parliamo.', auto: 'name' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'lavorazione', n: 'Cosa vi serve', tipo: 'scelta', opz: ['Collezione completa', 'Smaltatura', 'Microfusione', 'Galvanica e finiture', 'Campionario smalti', 'Altro'] }, { id: 'quantita', n: 'Quantità indicativa', aiuto: 'Pezzi per modello, anche a occhio.' }, { id: 'disegno', n: 'Disegno', tipo: 'file', accetta: 'image/*,.pdf,.stl,.stp,.step,.3dm', aiuto: 'Bozza, foto o file 3D. Lo allegate voi all\'e-mail che si apre.', largo: true }, { id: 'messaggio', n: 'Messaggio', tipo: 'testo' }];
+---
+<Base titolo="Preventivo gioielli e smaltatura, Vicenza | Creazioni Sismi" descrizione="Chiedete un preventivo a Creazioni Sismi, Via dell'Edilizia 56, 36100 Vicenza. Telefono 0444 961334, info@creazionisismi.it. Smaltatura e conto terzi.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Un preventivo per la vostra collezione, Vicenza</h1><p class="lead" data-sale=".2">Creazioni Sismi risponde con un'idea di fattibilità, non solo con un prezzo.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta dal sito" righe={6} /><Recapiti><div><dt>Cellulare</dt><dd><a href="tel:+393271861385">327 1861385</a></dd></div><div><dt>Ragione sociale</dt><dd>Misis S.r.l., P.IVA 01870840244</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.testa h1 { max-width: 9.5em; } .su { padding-top: 0; }</style>

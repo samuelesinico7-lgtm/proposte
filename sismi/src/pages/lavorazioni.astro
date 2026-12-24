@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Fatto from '../components/Fatto.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+const F = [
+  ['cad', 'Il progetto', 'Studiamo la fattibilità e disegniamo il pezzo in 3D. Si vedono proporzioni e volumi prima di toccare il metallo.', 'Disegno 3D di un anello visto da quattro lati'],
+  ['forno', 'La microfusione', 'Un modello in cera lascia il suo vuoto nel gesso, e il metallo lo riempie. È la strada per le forme ricche di dettagli.', 'Il forno del laboratorio'],
+  ['laser', 'Laser e CNC', 'Il laser taglia la lastra, la macchina CNC lavora dove serve precisione. Scegliamo in base al disegno e alla quantità.', 'Una lavorazione laser su un piccolo pezzo di metallo'],
+  ['banco', 'Il banco', 'Lima, pinze, saldatura. Ogni pezzo passa dalle mani prima di ricevere il colore.', 'Mani di un orafo al banco con gli attrezzi'],
+  ['galvanica', 'La galvanica', 'Rodiatura, placcatura in oro 18, 14 o 9 carati, finiture metallizzate. Colori speciali su vostro capitolato.', 'Catenine dorate e rosate appena uscite dalla galvanica'],
+];
+---
+<Base titolo="Laboratorio orafo a Vicenza: microfusione e finiture | Creazioni Sismi" descrizione="Le lavorazioni di Creazioni Sismi a Vicenza: progetto CAD 3D, prototipi in resina, microfusione a cera persa, taglio laser, CNC, galvanica e smaltatura.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Laboratorio orafo a Vicenza, dal disegno al colore</h1><p class="lead" data-sale=".2">In Creazioni Sismi il pezzo passa da un reparto all'altro senza uscire di casa.</p></div></section>
+  <section class="fa">{F.map(([f, n, t, alt]) => <article><div class="fot"><Foto n={f} alt={alt} sizes="(max-width: 760px) 100vw, 58vw" /></div><div class="tx"><h2 class="t-xl" data-titolo>{n}</h2><p class="lead">{t}</p></div></article>)}</section>
+  <section class="scuro sez"><div class="wrap"><h2 class="t-xl" data-titolo>E poi lo smalto</h2><p class="lead" style="max-width:30rem;margin:1rem 0 1.4rem">È la nostra specialità, e merita una pagina tutta sua.</p><a class="btn" href={u('/smaltatura/')}>La smaltatura</a></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Metalli e materiali</h2><Fatto voci={[['Oro', '18, 14 e 9 carati.'], ['Argento', 'Titolo: [da confermare].'], ['Ottone', 'Per accessori moda e bijoux, con placcatura o galvanica.'], ['Pietre semipreziose', 'Incassate o infilate, su vostra scelta.'], ['Trattamenti protettivi', 'Aumentano resistenza e durata della superficie.']]} /></div></section>
+  <section class="tenue sez"><div class="wrap fo"><DaScattare cosa="la colata" come="Il momento in cui il metallo entra nel cilindro. Stanza in penombra, si vede solo la luce del metallo." /><DaScattare cosa="lo stesso pezzo in quattro momenti" come="Cera, fusione grezza, lucidato, smaltato. In fila, dall'alto, fondo chiaro." /></div></section>
+  <Invito />
+</Base>
+<style>.testa h1 { max-width: 9.5em; } article { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; } article:nth-child(even) .fot { order: 2; } article:nth-child(even) { grid-template-columns: 1fr 1.4fr; } .fot { height: clamp(20rem, 46vw, 46rem); overflow: hidden; } .fot :global(img) { width: 100%; height: 100%; object-fit: cover; } .tx { padding: 2rem clamp(1.25rem, 5vw, 6rem); display: grid; gap: 1.1rem; } .fo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); } @media (max-width: 760px) { article:nth-child(n), .fo { grid-template-columns: minmax(0, 1fr); } article:nth-child(even) .fot { order: 0; } .fot { height: 78vw; } .tx { padding-block: 1.6rem 3rem; } }</style>

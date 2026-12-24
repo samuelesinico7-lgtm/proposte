@@ -1,0 +1,6 @@
+---
+// Una riga domanda e risposta, senza parti nascoste.
+const { voci } = Astro.props as { voci: [string, string][] };
+---
+<dl>{voci.map(([a, b]) => <div data-sale><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+<style>dl > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem var(--gap); padding: 1.35rem 0; border-top: 1px solid var(--rule); align-items: baseline; } dt { font: 540 var(--t-l)/1.12 var(--titoli); } dd { margin: 0; } @media (max-width: 760px) { dl > div { grid-template-columns: minmax(0, 1fr); } }</style>
