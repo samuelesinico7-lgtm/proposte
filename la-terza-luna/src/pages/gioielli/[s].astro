@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro'; import Gioia from '../../components/Gioia.astro'; import Foto from '../../components/Foto.astro'; import DaScattare from '../../components/DaScattare.astro'; import { gioielli, nomeTipo, euro, type Gioiello } from '../../data/gioielli'; import { u } from '../../lib';
+export const getStaticPaths = () => gioielli.map((g) => ({ params: { s: g.c.toLowerCase() }, props: { g } }));
+const { g } = Astro.props as { g: Gioiello }; const T = nomeTipo(g.t);
+const set = gioielli.filter((x) => x.t !== g.t && x.o.some((o) => g.o.includes(o))).slice(0, 3);
+const dati = [['Codice', g.c], ['Materiale', g.mat], ['Finiture', g.fin], ['Misure', g.mis], ['Peso', '[da confermare]'], ['Cura', 'Panno morbido e asciutto. Lontano da profumi, creme e cloro.']];
+---
+<Base titolo={`${T} ${g.n} in argento, ${euro(g.p)} | La Terza Luna, Vicenza`} descrizione={`${T} ${g.n} (${g.c}) di La Terza Luna, Vicenza: ${g.d} ${euro(g.p)}, spedizione gratuita in Italia.`}>
+  <section class="pro wrap"><div class="im"><div class="fot"><Foto n={g.c.toLowerCase()} alt={`${T} ${g.n}, illustrazione`} sizes="(max-width: 860px) 100vw, 55vw" subito /></div><p>Illustrazione. [Foto del pezzo vero da inserire]</p></div>
+    <div class="tx"><p><a href={u(`/gioielli/?t=${g.t}`)}>{g.t[0].toUpperCase() + g.t.slice(1)}</a></p><h1 data-titolo>{g.t === 'collane' && g.n.startsWith('Collana') ? g.n : `${T} ${g.n}`}</h1><p class="pr">{euro(g.p)}</p><p class="lead">{g.d}</p>
+      <p><a class="btn" href={u(`/contatti/?codice=${g.c}&richiesta=${encodeURIComponent('Ordinare un gioiello')}`)}>Ordina questo gioiello</a></p>
+      <dl>{dati.map(([a, b]) => <div><dt>{a}</dt><dd>{b}{a === 'Misure' && <a class="mi" href={u('/misure/')}>Come misurarsi</a>}</dd></div>)}</dl></div></section>
+  {set.length > 0 && <section class="set"><div class="wrap"><h2 class="t-xl" data-titolo>Sta bene con</h2><ul>{set.map((x) => <Gioia g={x} />)}</ul></div></section>}
+  <section class="wrap sez"><DaScattare cosa={`${g.c} indossato`} come="Su una persona, luce naturale, sfondo semplice. Poi il pezzo da solo e un dettaglio vicinissimo." /></section>
+</Base>
+<style>
+  .pro { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.6rem, 5vw, 6rem); padding-top: calc(var(--nav) + 1.5rem); padding-bottom: var(--sez); align-items: start; } .im { position: sticky; top: calc(var(--nav) + 1rem); } .fot { aspect-ratio: 1; max-height: calc(100svh - 10rem); width: 100%; } .fot :global(img) { width: 100%; height: 100%; object-fit: cover; } .im p { margin-top: .6rem; color: var(--muted); font-size: .95rem; } h1 { font-size: var(--t-xl); margin: .4rem 0 1rem; } .pr { font: 330 var(--t-l)/1 var(--titoli); color: var(--acc); margin-bottom: 1.4rem; } .btn { margin: 1.6rem 0 2.2rem; } dl > div { display: grid; grid-template-columns: 1fr 1.8fr; gap: 1rem; padding: .95rem 0; border-top: 1px solid var(--rule); } dt { font-weight: 640; } dd { margin: 0; } .mi { display: flex; align-items: center; min-height: 2.75rem; width: fit-content; margin-bottom: -.7rem; }
+  .set { background: var(--chiaro); padding-block: var(--sez); } .set ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem var(--gap); margin-top: 2.2rem; } @media (max-width: 860px) { .pro { grid-template-columns: minmax(0, 1fr); } .im { position: static; } .fot { max-height: none; } } @media (max-width: 700px) { .set ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro'; import Gioia from '../../components/Gioia.astro'; import Scelti from '../../components/Scelti.astro'; import Invito from '../../components/Invito.astro'; import { gioielli, tipi, occasioni } from '../../data/gioielli'; import { u } from '../../lib';
+const G: [string, string, string[][]][] = [['t', 'Che cosa', tipi], ['o', 'Occasione', occasioni]];
+---
+<Base titolo="Bracciali, collane e orecchini in argento, Vicenza | La Terza Luna" descrizione="Il catalogo La Terza Luna, Vicenza: bracciali, collane e orecchini in argento 925 con prezzi da 20 a 90 euro. Cerca per tipo o per occasione.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Gioielli in argento, Vicenza</h1><p class="lead" data-sale=".2">Tutto il catalogo La Terza Luna, con i prezzi. Scegli quello che ti piace e mandaci la lista.</p></div></section>
+  <section class="cat"><div class="wrap" data-scena="filtro" data-chiave="terzaluna" data-contatti={u('/contatti/')} data-uno="1 gioiello" data-tanti="gioielli">
+    <div class="fi">{G.map(([g, n, v]) => <fieldset><legend>{n}</legend><div>{[['', 'Tutti'], ...v].map(([k, t]) => <button type="button" data-g={g} data-v={k} aria-pressed={k === '' ? 'true' : 'false'}>{t}</button>)}</div></fieldset>)}</div>
+    <p class="es" data-esito role="status"></p>
+    <ul class="gri">{gioielli.map((g, i) => <Gioia g={g} scegli subito={i < 4} />)}</ul>
+    <p class="lead" data-nulla hidden>Con questi filtri non c'è niente. Scrivici: magari lo facciamo apposta.</p>
+    <Scelti />
+    <p class="nota">Anelli, articoli in bronzo e Collezione Skull sono sul sito attuale o in laboratorio: [elenco e prezzi da confermare].</p>
+  </div></section>
+  <Invito />
+</Base>
+<style>
+  .cat { padding: 0 0 var(--sez); } .fi { display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; } fieldset { border: 0; padding: 0; min-width: 0; } legend { font-weight: 640; margin-bottom: .6rem; } fieldset div { display: flex; flex-wrap: wrap; gap: .45rem; } fieldset button { min-height: 2.75rem; padding: .4rem 1.1rem; border-radius: 2rem; background: #262935; } fieldset button[aria-pressed='true'] { background: #e6e8f0; color: #12131a; }
+  .es { margin: 2rem 0 1.2rem; color: var(--muted); } .gri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2rem, 3.5vw, 3.5rem) var(--gap); } .nota { margin-top: 2.5rem; max-width: 46rem; color: var(--muted); }
+  @media (max-width: 1000px) { .gri { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 700px) { .gri { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

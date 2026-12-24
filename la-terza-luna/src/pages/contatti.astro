@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro';
+const campi = [{ id: 'richiesta', n: 'Cosa vuoi fare', tipo: 'scelta', opz: ['Ordinare un gioiello', 'Chiedere informazioni', 'Personalizzare un gioiello', 'Sono un rivenditore'], largo: true }, { id: 'nome', n: 'Nome', manca: 'Dicci come ti chiami.', auto: 'name' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per risponderti.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'codice', n: 'Codice del gioiello', aiuto: 'Per esempio OR02. Lo trovi nella scheda.' }, { id: 'messaggio', n: 'Messaggio', tipo: 'testo', aiuto: 'Finitura, misura, per quando ti serve.' }];
+---
+<Base titolo="Contatti e ordini di gioielli in argento, Vicenza | La Terza Luna" descrizione="Ordina o chiedi informazioni a La Terza Luna, Via Vecchia Ferriera 50, 36100 Vicenza. Telefono 0444 964254, info@laterzaluna.com.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>La Terza Luna, Vicenza: ordini e domande</h1><p class="lead" data-sale=".2">Scrivi il codice del gioiello. Ti rispondiamo con disponibilità e come pagare.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta dal sito" righe={6} /><Recapiti /></div></section>
+  <Mappa />
+</Base>
+<style>.testa h1 { max-width: 10em; } .su { padding-top: 0; }</style>

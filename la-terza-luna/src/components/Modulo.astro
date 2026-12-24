@@ -1,0 +1,22 @@
+---
+// Modulo di richiesta: i campi si dichiarano come elenco. Prepara un'e-mail (o un messaggio) che parte da chi scrive.
+import { ditta as d } from '../data/dati'; import { destinatario, wa } from '../posta';
+export interface Campo { id: string; n: string; tipo?: string; opz?: string[]; manca?: string; largo?: boolean; aiuto?: string; auto?: string; accetta?: string }
+interface Props { campi: Campo[]; oggetto: string; righe?: number }
+const { campi, oggetto, righe = 5 } = Astro.props;
+---
+<form data-scena="richiesta" data-email={destinatario} data-wa={wa} data-oggetto={oggetto} novalidate>
+  <div class="gr">{campi.map((c) => { const id = 'f-' + c.id, tipo = c.tipo || 'text'; return <div class:list={['campo', { largo: c.largo || tipo === 'testo' || tipo === 'file' }]}>
+    <label for={id}>{c.n}{!c.manca && tipo !== 'scelta' && tipo !== 'file' && <span class="fac"> (facoltativo)</span>}</label>
+    {tipo === 'scelta' ? <select id={id} name={c.id} data-n={c.n}>{c.opz!.map((o) => <option>{o}</option>)}</select>
+      : tipo === 'testo' ? <textarea id={id} name={c.id} data-n={c.n} rows={righe} required={!!c.manca} data-manca={c.manca}></textarea>
+      : tipo === 'file' ? <input id={id} type="file" data-file multiple accept={c.accetta || 'image/*,.pdf'} />
+      : <input id={id} name={c.id} type={tipo} data-n={c.n} autocomplete={c.auto} required={!!c.manca} data-manca={c.manca} inputmode={tipo === 'number' ? 'numeric' : undefined} />}
+    {c.aiuto && <p class="muted">{c.aiuto}</p>}<p class="err"></p></div>; })}</div>
+  <div class="azioni"><button class="btn" type="submit">Prepara l'e-mail</button>{d.whatsapp && <button class="btn linea" type="submit" value="wa">Scrivi su WhatsApp</button>}<button class="btn linea" type="submit" value="copia">Copia il testo</button></div>
+  <p class="muted" data-ok role="status">Si apre la tua posta con il messaggio già scritto: lo rileggi e lo invii tu.</p>
+</form>
+<style>
+  .gr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem 1.25rem; align-items: start; } .largo { grid-column: 1 / -1; } .fac { font-weight: 430; color: var(--muted); } .campo .muted { font-size: .975rem; line-height: 1.4; }
+  @media (max-width: 560px) { .gr { grid-template-columns: minmax(0, 1fr); } }
+</style>

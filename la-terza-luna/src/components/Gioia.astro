@@ -1,0 +1,9 @@
+---
+import { u } from '../lib'; import Foto from './Foto.astro'; import { nomeTipo, euro, type Gioiello } from '../data/gioielli';
+const { g, scegli = false, subito = false } = Astro.props as { g: Gioiello; scegli?: boolean; subito?: boolean };
+---
+<li data-r data-t={g.t} data-o={g.o.join(' ')} data-nome={`${g.c} ${g.n} (${nomeTipo(g.t)}, ${euro(g.p)})`}>
+  <a href={u(`/gioielli/${g.c.toLowerCase()}/`)}><div class="fot"><Foto n={g.c.toLowerCase()} alt={`${nomeTipo(g.t)} ${g.n}, illustrazione`} sizes="(max-width: 700px) 50vw, 25vw" subito={subito} /></div><h3>{g.n}</h3><p>{nomeTipo(g.t)}<span>{euro(g.p)}</span></p></a>
+  {scegli && <button type="button" data-piu data-si="Scelto" data-no="Scegli" aria-pressed="false"><b>Scegli</b><span class="sr"> {g.n}</span></button>}
+</li>
+<style>a { display: block; text-decoration: none; } .fot { aspect-ratio: 1; background: #191b24; } .fot :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); } @media (hover: hover) { a:hover :global(img) { scale: 1.06; } } h3 { font: 330 1.12rem/1.25 var(--titoli); letter-spacing: -.03em; margin-top: 1rem; } p { display: flex; justify-content: space-between; gap: .6rem; margin-top: .25rem; color: var(--muted); } p span { color: var(--fg); font-weight: 640; } button { margin-top: .7rem; min-height: 2.75rem; padding: .3rem 1.2rem; border-radius: 2rem; box-shadow: inset 0 0 0 1.5px currentColor; } button[aria-pressed='true'] { background: var(--acc); color: var(--su-acc); box-shadow: none; } @media (max-width: 700px) { h3 { font-size: .98rem; } }</style>

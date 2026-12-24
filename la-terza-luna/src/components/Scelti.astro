@@ -1,0 +1,7 @@
+---
+// Barra con gli articoli scelti: porta alla richiesta con i codici già scritti.
+---
+<div class="lista" data-lista hidden data-uno="1 gioiello scelto" data-tanti="gioielli scelti" data-frase="Vorrei ordinare o avere informazioni su:">
+  <p data-quanti role="status"></p><div><button type="button" data-svuota>Svuota</button><a class="btn" data-invia href="#">Continua</a></div>
+</div>
+<style>.lista { background: #e6e8f0; color: #14151c; --btn-bg: #14151c; --btn-fg: #fff; position: sticky; bottom: calc(var(--sotto) + .75rem); z-index: 5; margin-top: 2.5rem; border-radius: 2.5rem; padding: .6rem .6rem .6rem 1.6rem; display: flex; justify-content: space-between; align-items: center; gap: .6rem 1.5rem; flex-wrap: wrap; font-weight: 640; } .lista div { display: flex; align-items: center; gap: 1.2rem; } button { min-height: 2.75rem; text-decoration: underline; text-underline-offset: .25em; } @media (max-width: 600px) { .lista { border-radius: 1.5rem; padding: .9rem 1.1rem; } .lista div { width: 100%; justify-content: space-between; } }</style>

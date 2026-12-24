@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Invito from '../components/Invito.astro';
+const D = [['Quanto costa la spedizione?', 'Niente: in Italia è gratuita.'], ['Quando arriva?', 'In 7 giorni lavorativi.'], ['Spedite all\'estero?', '[da confermare]'], ['Come si paga?', 'Con carta, PayPal o bonifico.'], ['È arrivato difettoso', 'Mandaci una foto per e-mail. Ti rimborsiamo quando il gioiello torna da noi.'], ['Ho cambiato idea', 'Puoi restituirlo. Le spese di reso sono a tuo carico. [Termini e indirizzo da confermare]'], ['C\'è la confezione regalo?', '[da confermare]']];
+---
+<Base titolo="Spedizioni e resi dei gioielli in argento | La Terza Luna, Vicenza" descrizione="Spedizione gratuita in Italia in 7 giorni lavorativi, pagamento con carta, PayPal o bonifico. Come funzionano ordini e resi di La Terza Luna, Vicenza.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Spedizioni e resi, da Vicenza</h1><p class="lead" data-sale=".2">Quello che serve sapere prima di ordinare un gioiello La Terza Luna.</p></div></section>
+  <section class="wrap"><dl>{D.map(([a, b]) => <div data-sale><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
+  <Invito titolo="Un'altra domanda?" testo="Scrivici o chiamaci. Risponde una persona." />
+</Base>
+<style>dl { padding-bottom: var(--sez); } dl > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem var(--gap); padding: 1.5rem 0; border-top: 1px solid var(--rule); align-items: baseline; } dt { font: 330 var(--t-l)/1.25 var(--titoli); letter-spacing: -.03em; } dd { margin: 0; font-size: var(--t-lead); } @media (max-width: 760px) { dl > div { grid-template-columns: minmax(0, 1fr); } }</style>

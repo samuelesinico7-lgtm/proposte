@@ -1,0 +1,16 @@
+---
+import { ditta as d, mappaIncorporata } from '../data/dati';
+---
+<section class="mappa tenue" data-mappa data-src={mappaIncorporata} data-nome={`${d.nome}, ${d.via}, ${d.citta}`}>
+  <div class="wrap"><p class="grande t-l">{d.via}, {d.citta}</p><p>La mappa è di Google e si carica solo se lo chiedi.</p><button class="btn" type="button">Mostra la mappa</button></div>
+</section>
+<style>
+  .mappa { min-height: 24rem; display: grid; align-items: center; } .mappa .wrap { display: grid; gap: .9rem; justify-items: start; } .mappa :global(iframe) { display: block; width: 100%; height: 30rem; border: 0; }
+</style>
+<script>
+  const m = document.querySelector<HTMLElement>('[data-mappa]')!;
+  m.querySelector('button')!.addEventListener('click', () => {
+    m.replaceChildren(Object.assign(document.createElement('iframe'), { src: m.dataset.src!, title: 'Mappa: ' + m.dataset.nome, loading: 'lazy' }));
+    m.style.display = 'block';
+  });
+</script>

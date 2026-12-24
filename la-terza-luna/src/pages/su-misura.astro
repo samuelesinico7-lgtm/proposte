@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+const P = [['Parti da un gioiello', 'Scegli un pezzo del catalogo, oppure raccontaci un\'idea.'], ['Dicci cosa cambiare', 'Finitura, misura, un\'incisione. [Lavorazioni possibili e costi da confermare]'], ['Ti mandiamo una proposta', 'Con prezzo e tempi. [Tempi da confermare]'], ['Lo facciamo', 'A mano, e poi arriva a casa tua.']];
+---
+<Base titolo="Gioielli personalizzati in argento, Vicenza | La Terza Luna" descrizione="Gioielli in argento e bronzo personalizzati a Vicenza: scegli finitura, misura e dettagli con La Terza Luna. Idee per matrimonio, battesimo e laurea.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Gioielli personalizzati, Vicenza</h1><p class="lead" data-sale=".2">Con La Terza Luna un gioiello può avere la tua misura, la tua finitura, la tua data.</p><p data-sale=".3" class="bt"><a class="btn" href={u('/contatti/?richiesta=Personalizzare+un+gioiello')}>Racconta la tua idea</a></p></div></section>
+  <section class="wrap"><ol>{P.map(([a, b]) => <li data-sale><h2 class="t-l">{a}</h2><p class="lead">{b}</p></li>)}</ol></section>
+  <section class="tenue sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Per tanti insieme</h2><p class="lead">Testimoni, damigelle, bomboniere, regali di classe. Dicci quanti pezzi servono e per quando.</p><p>[Quantità minime e sconti da confermare]</p></div><DaScattare cosa="un gioiello con un'incisione" come="Vicinissimo, luce radente, si deve leggere la scritta." /></div></section>
+  <Invito />
+</Base>
+<style>.bt { margin-top: 1.8rem; } ol { padding-bottom: var(--sez); } li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem var(--gap); padding: 1.7rem 0; border-top: 1px solid var(--rule); align-items: baseline; } @media (max-width: 760px) { li { grid-template-columns: minmax(0, 1fr); } }</style>
