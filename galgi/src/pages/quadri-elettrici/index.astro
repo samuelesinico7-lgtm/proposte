@@ -2,10 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import Dentro from '../../components/Dentro.astro';
 import Elenco from '../../components/Elenco.astro';
+import Espandi from '../../components/Espandi.astro';
 import Invito from '../../components/Invito.astro';
 ---
 <Base titolo="Quadri elettrici Vicenza: distribuzione e automazione | Galgi" descrizione="Quadri elettrici a Vicenza: distribuzione, automazione e controllo, bordo macchina. Progettati e cablati da Galgi a Torri di Quartesolo.">
   <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Quadri elettrici a Vicenza</h1><p class="lead" data-sale=".15">Bassa tensione, automazione e controllo. Ogni quadro nasce per un impianto preciso, quindi non ce ne sono due uguali.</p></div></section>
-  <Elenco g="quadri-elettrici" /><section class="sez tenue"><div class="wrap"><h2 class="t-xl" data-titolo>Guardateci dentro</h2><Dentro /></div></section><Invito />
+  <div class="scuro"><Espandi n="barre" alt="Quadro aperto con interruttore generale e barre di rame, costruito da Galgi" /></div><Elenco g="quadri-elettrici" /><section class="sez tenue"><div class="wrap"><h2 class="t-xl" data-titolo>Cosa c'è dentro un quadro</h2><Dentro /></div></section><Invito />
 </Base>
 <style>h2 { margin-bottom: clamp(2rem, 3vw, 3rem); }</style>

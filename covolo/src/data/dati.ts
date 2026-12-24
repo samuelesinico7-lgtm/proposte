@@ -8,7 +8,7 @@ export const ditta = {
   cosa: 'V Recinzioni: reti metalliche, pannelli, cancelli e posa in opera a Torri di Quartesolo, Vicenza.',
   cta: 'Richiedi preventivo',
   invito: ['Quanti metri dovete chiudere?', 'Metri, altezza e una foto del posto: con questi tre dati iniziamo il preventivo.'],
-  illustrazioni: 'I disegni delle reti e il gabbione sono illustrazioni, non lavori realizzati da Covolo.',
+  illustrazioni: 'La casa della prima pagina, il gabbione e i disegni delle reti sono immagini al computer, non lavori realizzati da Covolo.',
 };
 const luogo = encodeURIComponent(`Covolo Battista, ${ditta.via}, ${ditta.cap} ${ditta.citta} VI`);
 export const mappa = `https://www.google.com/maps/search/?api=1&query=${luogo}`;

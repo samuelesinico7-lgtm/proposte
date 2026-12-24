@@ -1,13 +1,16 @@
-@font-face { font-family: 'Sora'; src: url('@fontsource-variable/sora/files/sora-latin-wght-normal.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('@fontsource/poppins/files/poppins-latin-400-normal.woff2') format('woff2'); font-weight: 300 450; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('@fontsource/poppins/files/poppins-latin-500-normal.woff2') format('woff2'); font-weight: 451 560; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('@fontsource/poppins/files/poppins-latin-600-normal.woff2') format('woff2'); font-weight: 561 800; font-display: swap; }
 
-/* Il grigio chiaro degli armadi elettrici, la notte del capannone spento, il giallo caldo delle lampade accese. */
+/* Il rosso e il nero del marchio Galgi, il grigio chiaro della lamiera degli armadi. Poppins è il carattere che l'azienda usa già. */
 :root:root {
-  --scuro: #111826; --su-scuro: #f3f5f8; --muted-scuro: #a7b1c2;
-  --acc: #ffd15c; --su-acc: #111826;
-  --carta: #fff; --chiaro: #e3e7e8; --muted-base: #55606f;
-  --font: 'Sora', system-ui, sans-serif; --titoli: 'Sora', system-ui, sans-serif;
-  --w-titoli: 620; --ls-titoli: -.045em; --lh-titoli: 1.04;
-  --t-xxl: clamp(2.3rem, 5.6vw, 6.4rem); --t-xl: clamp(2rem, 4.1vw, 4.6rem); --t-l: clamp(1.3rem, 1.75vw, 1.85rem);
-  --r: .6rem; --btn-r: .6rem; --h-marchio: 2.2rem;
+  --scuro: #0c0d0f; --su-scuro: #fff; --muted-scuro: #b3b6ba;
+  --acc: #d90a14; --su-acc: #fff;
+  --carta: #fff; --chiaro: #e9ebec; --lamiera: #c8cbcd; --muted-base: #565b61;
+  --font: 'Poppins', system-ui, sans-serif; --titoli: 'Poppins', system-ui, sans-serif;
+  --w-titoli: 600; --ls-titoli: -.05em; --lh-titoli: 1;
+  --t-xxl: clamp(2.6rem, 7vw, 8.2rem); --t-xl: clamp(2.2rem, 5.2vw, 5.9rem); --t-l: clamp(1.35rem, 2vw, 2.1rem);
+  --r: .5rem; --btn-r: 2rem; --h-marchio: 2.6rem;
 }
 body { font-size: 1.04rem; line-height: 1.62; }
+h3 { font-weight: 600; letter-spacing: -.03em; }

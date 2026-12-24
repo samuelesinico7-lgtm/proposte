@@ -8,7 +8,7 @@ export const ditta = {
   cosa: 'Zanzariere su misura prodotte, montate e riparate a Torri di Quartesolo, Vicenza.',
   cta: 'Preventivo gratuito',
   invito: ['Fotografate la finestra', 'Con una foto e due misure vi diciamo quale zanzariera serve e quanto costa.'],
-  illustrazioni: 'Finestre e zanzariere sono disegni illustrativi, non lavori realizzati dall\'azienda.',
+  illustrazioni: 'La finestra della prima pagina e i disegni delle zanzariere sono immagini al computer, non lavori realizzati dall\'azienda.',
 };
 const luogo = encodeURIComponent(`Vicenza Zanzariere, ${ditta.via}, ${ditta.cap} ${ditta.citta} VI`);
 export const mappa = `https://www.google.com/maps/search/?api=1&query=${luogo}`;

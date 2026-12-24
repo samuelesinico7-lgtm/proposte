@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import DaScattare from './DaScattare.astro';
+import Foto from './Foto.astro';
+import Espandi from './Espandi.astro';
 import Invito from './Invito.astro';
 import { lavori, type Lavoro } from '../data/lavori';
 import { u } from '../lib';
@@ -8,9 +9,11 @@ interface Props { l: Lavoro } const { l } = Astro.props;
 ---
 <Base titolo={l.seo} descrizione={l.desc}>
   <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>{l.titolo}</h1><p class="lead" data-sale=".15">{l.intro}</p></div></section>
+  <div class="cop scuro"><Espandi n={l.foto[0][0]} alt={l.foto[0][1]} /></div>
   <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa comprende</h2><dl data-entra>{l.dentro.map(([a, b]) => <div><dt class="t-l">{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
-  <section class="sez tenue"><div class="wrap tre"><div><h2 class="t-l">Per il preventivo ci serve</h2><ul>{l.serve.map((s) => <li>{s}</li>)}</ul></div><div><h2 class="t-l">Norme di riferimento</h2><p>{l.norme}.</p><p class="muted">[Dichiarazioni e certificati rilasciati: da confermare]</p></div><div><h2 class="t-l">Tempi di consegna</h2><p>[Tempi tipici da confermare]</p><p class="muted">Dipendono dai componenti da ordinare: vi diamo una data prima di iniziare.</p></div></div></section>
-  <section class="sez"><div class="wrap due"><DaScattare cosa={l.foto[0]} come={l.foto[1]} /><div class="testo"><h2 class="t-l">Vedi anche</h2><p class="al">{lavori.filter((x) => x.id !== l.id).map((x) => <a href={u(`/${x.g}/${x.id}/`)}>{x.nome}</a>)}</p></div></div></section>
+  {l.foto.length > 1 && <section class="wrap gal">{l.foto.slice(1).map(([n, a]) => <figure><div class="fot"><Foto n={n} alt={a} sizes="(max-width: 860px) 100vw, 50vw" /></div><figcaption>{a}</figcaption></figure>)}</section>}
+  <section class="sez tenue"><div class="wrap tre"><div><h2 class="t-l">Per il preventivo ci serve</h2><ul>{l.serve.map((s) => <li>{s}</li>)}</ul></div><div><h2 class="t-l">Norme di riferimento</h2><p>{l.norme}.</p></div><div><h2 class="t-l">Tempi di consegna</h2><p>[Tempi tipici da confermare]</p><p class="muted">Dipendono dai componenti da ordinare: vi diamo una data prima di iniziare.</p></div></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-l">Vedi anche</h2><p class="al">{lavori.filter((x) => x.id !== l.id).map((x) => <a href={u(`/${x.g}/${x.id}/`)}>{x.nome}</a>)}</p></div></section>
   <Invito q={`?impianto=${encodeURIComponent(l.nome)}`} />
 </Base>
-<style>.testa h1 { max-width: 16ch; } dl { display: grid; gap: 1.7rem; } dt { font-weight: 620; letter-spacing: -.03em; } dd { margin: .3rem 0 0; } .tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gap); } .tre h2 { margin-bottom: 1rem; } .tre ul { list-style: disc; padding-left: 1.2rem; display: grid; gap: .4rem; } .tre p + p { margin-top: .6rem; } .al { display: grid; justify-items: start; gap: .4rem; } @media (max-width: 860px) { .tre { grid-template-columns: minmax(0, 1fr); } }</style>
+<style>.testa h1 { max-width: 13ch; } dl { display: grid; } dl div { padding: 1.5rem 0; border-top: 1px solid var(--rule); } dt { font-weight: 600; letter-spacing: -.035em; } dd { margin: .3rem 0 0; } .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); padding-bottom: var(--sez); } .gal .fot { aspect-ratio: 4/3; } .tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gap); } .tre h2 { margin-bottom: 1rem; } .tre ul { list-style: disc; padding-left: 1.2rem; display: grid; gap: .4rem; } .tre p + p { margin-top: .6rem; } .al { display: grid; justify-items: start; margin-top: 1.2rem; } .al a { font-size: clamp(1.6rem, 3.4vw, 3.6rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.15; text-decoration: none; background: linear-gradient(var(--acc), var(--acc)) 0 100% / 0 3px no-repeat; transition: background-size .4s var(--ease); } @media (hover: hover) { .al a:hover { background-size: 100% 3px; } } @media (max-width: 860px) { .tre, .gal { grid-template-columns: minmax(0, 1fr); } }</style>

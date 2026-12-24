@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Maglia from '../../components/Maglia.astro';
+import Recinto from '../../components/Recinto.astro';
 import Invito from '../../components/Invito.astro';
 import { famiglie } from '../../data/catalogo';
 import { u } from '../../lib';
@@ -10,11 +11,13 @@ const usi: [string, string, string, string][] = [
 <Base titolo="Reti, pannelli e cancelli a Vicenza: tutti i prodotti | Covolo Battista" descrizione="Reti metalliche, pannelli, cancelli, recinzioni provvisorie e gabbioni a Torri di Quartesolo, Vicenza. Quale rete scegliere per ogni uso, con maglie e altezze.">
   <section class="testa accento"><div class="wrap"><h1 class="t-xxl" data-titolo>Reti e recinzioni a Vicenza</h1><p class="lead" data-sale=".15">Partite da cosa dovete chiudere. La rete giusta viene da sola.</p></div></section>
   <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Quale rete per quale uso</h2><div class="tab"><table><thead><tr><th>Dovete chiudere</th><th>Vi serve</th><th>Altezze</th></tr></thead><tbody>{usi.map(([a, b, c, d]) => <tr><th scope="row">{a}</th><td><a href={u(`/prodotti/${d}/`)}>{b}</a></td><td>{c}</td></tr>)}</tbody></table></div><p class="muted">Indicazioni generali, da rivedere con Covolo caso per caso.</p></div></section>
+  <section class="alza"><div class="wrap"><h2 class="t-xl" data-titolo>Quanto deve essere alta?</h2><p class="lead">Scegliete la rete e alzatela. La persona è alta 175 cm.</p></div><Recinto /></section>
   <section class="sez tenue"><div class="wrap"><ul>{famiglie.map((f, i) => <li><a href={u(`/prodotti/${f.id}/`)}><span class="d"><Maglia m={f.m} id={`p${i}`} w={900} h={300} /></span><span><b class="t-l">{f.nome}</b><br />{f.intro}</span></a></li>)}</ul></div></section>
   <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>E per montarle</h2><div class="testo"><p class="lead">Pali zincati e plastificati, fili, tenditori e accessori per il montaggio.</p><p>In catalogo ci sono anche le reti paramassi e i recinti mobili per cani. Se non trovate quello che cercate, chiedete: facciamo anche prodotti su misura.</p></div></div></section>
   <Invito />
 </Base>
 <style>
+  .alza { background: linear-gradient(var(--cielo), #eaf3f6); display: grid; grid-template-rows: auto minmax(0, 1fr); height: min(56rem, 100svh); min-height: 38rem; padding-top: clamp(2.5rem, 5vw, 4.5rem); } .alza .lead { margin-top: .8rem; }
   .tab { margin: clamp(2rem, 3vw, 3rem) 0 1rem; } table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 1.1rem 1rem 1.1rem 0; border-bottom: 1.5px solid var(--rule); vertical-align: top; } thead th { font-weight: 560; color: var(--muted); padding-block: .5rem; } tbody th { font-size: var(--t-l); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; width: 42%; } td a { font-weight: 640; display: inline-block; padding-block: .2rem; }
   ul { display: grid; gap: clamp(2rem, 3vw, 3rem); } li a { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.2rem 4vw; align-items: center; text-decoration: none; } .d { height: clamp(9rem, 17vw, 17rem); overflow: hidden; background: var(--scuro); color: #dfeae3; border-radius: var(--r); } b { font-weight: 720; }
   @media (max-width: 700px) { li a { grid-template-columns: minmax(0, 1fr); } thead { display: none; } tr { display: grid; padding: 1rem 0; border-bottom: 1.5px solid var(--rule); } th, td { border: 0; padding: .1rem 0; width: auto !important; } }

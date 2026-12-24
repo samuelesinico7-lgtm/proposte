@@ -1,0 +1,28 @@
+---
+import Foto from './Foto.astro';
+import { u } from '../lib';
+import porte from '../data/porte.json';
+---
+<section class="ape" data-scena="apertura" data-porte={JSON.stringify(porte)}>
+  <div class="palco">
+    <div class="quadro" data-quadro><div class="str ap" data-aperto><Foto n="aperto" alt="" sizes="(max-width: 860px) 190vw, 112vw" /></div><div class="str" data-chiuso><Foto n="chiuso" alt="Fronte di un quadro elettrico a cinque colonne, immagine al computer" sizes="(max-width: 860px) 190vw, 112vw" subito /></div><div class="notte" data-notte></div></div>
+    <div class="buio" data-buio></div><div class="nebbia" data-nebbia></div>
+    <div class="testo wrap" data-testo><h1 data-titolo>Quadri elettrici a Vicenza. Galgi</h1><p class="lead" data-sale=".25">Li progettiamo, li cabliamo e li collaudiamo a Torri di Quartesolo. Nel settore elettrico dal 1978.</p><div class="azioni" data-sale=".4"><a class="btn" href={u('/quadri-elettrici/')}>Scopri i quadri</a><a class="btn linea" href={u('/azienda/')}>Conosci Galgi</a></div></div>
+    <div class="macro" data-macro><Foto n="rame" alt="Barre di rame con le etichette N, L1, L2 e L3 dentro un quadro costruito da Galgi" /><p class="wrap t-xl frase" data-frase>Neutro, L1, L2, L3. Quello che non si vede è quello che curiamo di più.</p></div>
+  </div>
+</section>
+<style>
+  .ape { position: relative; --su: #c3c6c9; --giu: #d5d6d7; background: linear-gradient(var(--su), var(--giu)); } .palco { position: relative; overflow: hidden; }
+  .quadro { position: absolute; aspect-ratio: 2398 / 1635; --l: min(112vw, 176svh); width: var(--l); right: calc(var(--l) * -.045); bottom: calc((100svh - var(--l) * .682) * .35 - var(--l) * .03); transform-origin: 27% 34%; will-change: transform; } .str { position: absolute; inset: 0; } .str :global(img) { width: 100%; height: 100%; } .ap { visibility: hidden; }
+  .quadro { -webkit-mask: linear-gradient(90deg, transparent, #000 9%); mask: linear-gradient(90deg, transparent, #000 9%); }
+  .notte { position: absolute; inset: 0; background: #000; opacity: 0; visibility: hidden; clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 5.15% 12.1%, 98.8% 6.3%, 99.8% 8.3%, 98.1% 94.8%, 96.7% 94.9%, 6.2% 79.4%, 5.15% 12.1%, 0 0); }
+  .buio { position: absolute; inset: 0; z-index: -1; background: #000; opacity: 0; }
+  .nebbia { position: absolute; inset: 0; background: linear-gradient(90deg, #cbcdcf 26%, rgb(203 205 207 / .93) 38%, rgb(203 205 207 / 0) 62%); }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 1rem); padding-bottom: clamp(2.5rem, 10svh, 6.5rem); display: flex; flex-direction: column; justify-content: flex-end; } h1 { font-size: clamp(3rem, min(7.4vw, 12.6svh), 9rem); max-width: 6.2em; line-height: .96; margin-left: -.04em; } .lead { max-width: 27rem; margin-top: 1.4rem; } .azioni { margin-top: 1.7rem; }
+  .macro { position: relative; color: #fff; overflow: hidden; background: #0c0d0f; } .macro :global(img) { width: 100%; height: 100svh; object-fit: cover; object-position: 20% 50%; } .macro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(15deg, rgb(0 0 0 / .86) 10%, rgb(0 0 0 / .38) 48%, rgb(0 0 0 / .05) 80%); } .frase { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(3.5rem, 12svh, 8rem); font-weight: 600; line-height: 1.04; letter-spacing: -.045em; padding-right: 26%; }
+  :global(.mosso) .ape { height: 420svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .macro { position: absolute; inset: 0; visibility: hidden; } :global(.mosso) .quadro { animation: arriva 1.7s var(--ease) both; } @keyframes arriva { from { translate: 8% 0; } }
+  @media (max-aspect-ratio: 1/1) {
+    .quadro { --l: max(178vw, 82svh); right: calc(var(--l) * -.035); bottom: calc(var(--sotto) + var(--l) * -.035); } .nebbia { background: linear-gradient(#c6c9cc 45%, rgb(198 201 204 / 0) 58%); } .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 2.5svh); } h1 { font-size: clamp(2.4rem, min(11.3vw, 8.4svh), 6.4rem); max-width: 8em; } .lead { font-size: 1.02rem; line-height: 1.42; margin-top: .8rem; max-width: 30rem; } .azioni { margin-top: 1rem; gap: .5rem; flex-wrap: nowrap; } .azioni .btn { min-height: 2.9rem; padding: .5rem 1.05rem; font-size: .98rem; } .azioni .linea { background: rgb(255 255 255 / .55); } .frase { padding-right: var(--pad); }
+  }
+  @media (max-height: 560px) and (min-aspect-ratio: 1/1) { h1 { font-size: 11.5svh; max-width: 8.4em; } .lead { font-size: .98rem; line-height: 1.35; margin-top: .5rem; max-width: 25rem; } .azioni { margin-top: .7rem; } .azioni .btn { min-height: 2.75rem; padding-block: .4rem; } .testo { padding-top: calc(var(--nav) - .4rem); padding-bottom: 1.1rem; } }
+</style>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Espandi from '../components/Espandi.astro';
+import Invito from '../components/Invito.astro';
+const T: [string, string][] = [['1922', 'Antonio Erminio Gasparoni fonda l\'azienda. Il mestiere passerà a figli e nipoti.'], ['Anni \'70', 'Una parte dell\'officina si specializza nei gruppi di riduzione e nei filtri per il gas metano.'], ['2022', 'Cento anni di attività, festeggiati in officina.']];
+---
+<Base titolo="La storia: ferro battuto a Vicenza dal 1922 | Gasparoni" descrizione="Gasparoni Creazioni in Ferro, Torri di Quartesolo (Vicenza): fondata nel 1922 da Antonio Erminio Gasparoni, oggi certificata UNI EN 1090.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Ferro battuto a Vicenza dal 1922</h1><p class="lead" data-sale=".15">Un'officina di famiglia a Torri di Quartesolo. Lavoriamo nelle province di Vicenza e Padova.</p></div></section>
+  <div class="scuro sq"><Espandi n="squadra" alt="La squadra di Gasparoni davanti al cartello dei 100 anni di attività" /></div>
+  <section class="sez"><div class="wrap"><ol data-entra>{T.map(([a, b]) => <li><span class="an">{a}</span><p class="lead">{b}</p></li>)}</ol></div></section>
+  <section class="wrap fe"><figure><div class="fot"><Foto n="festa" alt="Le persone riunite in officina per la festa dei cento anni" sizes="(max-width: 860px) 100vw, 60vw" /></div></figure><figure><div class="fot"><Foto n="cento" alt="Foto di gruppo con il palloncino a forma di 100" sizes="(max-width: 860px) 100vw, 36vw" /></div></figure></section>
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>Cosa trovate da noi</h2><dl data-entra><div><dt class="t-l">UNI EN 1090</dt><dd>La certificazione europea per chi costruisce strutture in acciaio.</dd></div><div><dt class="t-l">Un solo interlocutore</dt><dd>Costruiamo il pezzo e veniamo a montarlo noi.</dd></div><div><dt class="t-l">Anche il lavoro degli altri</dt><dd>Ripariamo e manteniamo le strutture in ferro che avete già in casa.</dd></div></dl></div></section><Invito />
+</Base>
+<style>.testa h1 { max-width: 10ch; } .sq :global(img) { object-position: 50% 88%; } li { display: grid; grid-template-columns: 1fr 1.1fr; gap: .4rem 4vw; align-items: baseline; padding: 1.4rem 0; border-top: 1px solid var(--rule); } .an { font-size: clamp(4rem, 13vw, 15rem); font-weight: 520; letter-spacing: -.08em; line-height: .9; } .lead { max-width: 32rem; } .fe { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--gap); padding-bottom: var(--sez); } .fe .fot { height: clamp(16rem, 38vw, 44rem); } dl { display: grid; gap: 1.8rem; } dd { margin: .35rem 0 0; } @media (max-width: 760px) { li, .fe { grid-template-columns: minmax(0, 1fr); } }</style>

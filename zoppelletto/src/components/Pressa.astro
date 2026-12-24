@@ -2,12 +2,5 @@
 import { lingua } from '../lib';
 const en = lingua(Astro.url.pathname) === 'en', T = (i: string, e: string) => (en ? e : i);
 ---
-<div class="pre" data-scena="pressa"><div class="cam"><canvas role="img" aria-label={T('Pressa con quattro stazioni: uno spezzone di acciaio diventa un tappo esagonale', 'Press with four stations: a steel blank becomes a hexagonal plug')}></canvas></div>
-  <div class="com"><p class="n"><b data-conta-pezzi>0</b><span>{T('pezzi da quando siete qui, a 200.000 al giorno', 'parts since you arrived, at 200,000 a day')}</span></p>
-    <fieldset><legend class="sr">{T('Velocità', 'Speed')}</legend>{[['.22', T('Rallentatore', 'Slow motion')], ['1', T('Ritmo reale', 'Real pace')]].map(([v, n], i) => <label><input type="radio" name="vel" value={v} checked={!i} /><span>{n}</span></label>)}</fieldset></div></div>
-<style>
-  .pre { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; } .cam { position: relative; min-height: 0; } canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .com { background: var(--scuro); color: #fff; padding: .9rem var(--pad); display: flex; justify-content: space-between; align-items: center; gap: 1rem 3rem; }
-  .n { display: flex; align-items: center; gap: 1.2rem; } .n b { font-family: var(--titoli); font-weight: 800; font-size: clamp(2.8rem, 5vw, 5rem); line-height: .85; font-variant-numeric: tabular-nums; color: #fff; min-width: 1.6ch; } .n span { font-weight: 560; }
-  fieldset { border: 0; padding: 0; display: flex; background: #343a40; } fieldset label { position: relative; cursor: pointer; } input { position: absolute; inset: 0; opacity: 0; } fieldset span { display: grid; place-items: center; min-height: 3rem; padding: 0 1.2rem; font-weight: 640; color: #fff; white-space: nowrap; } :checked + span { background: var(--acc); } :focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
-  @media (max-width: 700px) { .com { flex-direction: column; align-items: stretch; gap: .6rem; padding-block: .6rem .8rem; } .n { gap: .8rem; } .n span { font-size: .98rem; line-height: 1.25; } fieldset label { flex: 1; } }
-</style>
+<div class="pre" data-scena="pressa"><div class="cam"><canvas role="img" aria-label={T('Pressa con quattro stazioni: uno spezzone di acciaio diventa un tappo esagonale', 'Press with four stations: a steel blank becomes a hexagonal plug')}></canvas></div></div>
+<style>.pre { display: grid; min-height: 0; } .cam { position: relative; min-height: 0; } canvas { position: absolute; inset: 0; width: 100%; height: 100%; }</style>

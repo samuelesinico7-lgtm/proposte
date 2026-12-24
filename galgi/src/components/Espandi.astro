@@ -1,0 +1,6 @@
+---
+import Foto from './Foto.astro';
+interface Props { n: string; alt: string } const { n, alt } = Astro.props;
+---
+<figure class="esp" data-scena="espandi"><div data-foto><Foto n={n} alt={alt} /></div>{Astro.slots.has('default') && <figcaption class="wrap"><slot /></figcaption>}</figure>
+<style>.esp > div { overflow: hidden; } .esp :global(img) { width: 100%; height: min(74vw, 100svh); object-fit: cover; } figcaption { margin-top: 1rem; } @media (max-width: 860px) { .esp :global(img) { height: 96vw; } }</style>

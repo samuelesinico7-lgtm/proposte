@@ -1,1 +1,1 @@
-export { default as font } from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
+export { default as font } from '@fontsource/poppins/files/poppins-latin-600-normal.woff2?url';

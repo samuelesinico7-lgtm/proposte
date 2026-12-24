@@ -1,16 +1,20 @@
-@font-face { font-family: 'Hanken Grotesk'; src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Bodoni Moda'; src: url('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
-/* L'intonaco rosato delle case venete, il ferro scuro, il mattone del forno. Il Bodoni ha aste grosse e fili sottili come il ferro battuto. */
+/* Gli stessi colori del sito attuale di Gasparoni: avorio, bruno quasi nero, rosso scuro del marchio. Il marchio scritto a mano fa da voce, i testi restano semplici. */
 :root:root {
-  --scuro: #23201f; --su-scuro: #fbf3f0; --muted-scuro: #c0b2ac;
-  --acc: #a63a22; --su-acc: #fff; --rosa: #efc9bd;
-  --carta: #fff; --chiaro: #f7e6e0; --muted-base: #665a55;
-  --font: 'Hanken Grotesk', system-ui, sans-serif; --titoli: 'Bodoni Moda', 'Bodoni 72', Didot, serif;
-  --w-titoli: 400; --ls-titoli: -.03em; --lh-titoli: .98;
-  --t-xxl: clamp(2.9rem, 7.2vw, 8.2rem); --t-xl: clamp(2.5rem, 5.4vw, 6.2rem); --t-l: clamp(1.6rem, 2.3vw, 2.5rem);
-  --r: 0rem; --btn-r: 0rem; --h-marchio: 2.6rem;
+  --scuro: #140c07; --su-scuro: #faf9ef; --muted-scuro: #bfb6ab;
+  --acc: #8b1a0c; --su-acc: #fff; --rosa: #ecebe4; --rosso-chiaro: #e8674f;
+  --carta: #faf9ef; --chiaro: #ecebe4; --muted-base: #655c53;
+  --btn-bg: var(--acc); --btn-fg: #fff;
+  --font: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; --titoli: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --w-titoli: 520; --ls-titoli: -.045em; --lh-titoli: 1.01;
+  --t-xxl: clamp(2.6rem, 7vw, 8.2rem); --t-xl: clamp(2.15rem, 5vw, 5.8rem); --t-l: clamp(1.35rem, 1.9vw, 2.05rem);
+  --r: 0rem; --btn-r: 2rem; --h-marchio: 3.1rem; --h-marchio-tel: 2.7rem;
 }
-body { font-size: 1.14rem; }
-/* Taglio ottico intermedio: i fili sottili restano leggibili anche sugli schermi comuni. */
-h1, h2, h3, dt.t-l, .grande { font-variation-settings: 'opsz' 20; } h3.t-l, dt.t-l, h2.t-l { font-family: var(--titoli); line-height: 1.08; letter-spacing: -.02em; font-weight: 400; }
+body { font-size: 1.04rem; line-height: 1.6; }
+h2.t-l, h3, dt.t-l { font-weight: 560; letter-spacing: -.03em; line-height: 1.18; }
+.btn { font-weight: 560; }
+.scuro { --btn-bg: var(--acc); --btn-fg: #fff; }
+.logo { display: block; aspect-ratio: 900 / 339; background: currentColor; -webkit-mask: var(--segno) center / contain no-repeat; mask: var(--segno) center / contain no-repeat; }
+.barra .casa { color: var(--acc); }
+body:has(main > .scuro:first-child) .barra:not(.giu) .casa, html body .barra:has(.apri[aria-expanded='true']) .casa { color: #fff; }

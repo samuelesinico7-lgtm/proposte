@@ -1,0 +1,27 @@
+---
+import Foto from './Foto.astro';
+import { u } from '../lib';
+const sz = '(max-width: 860px) 145vw, 92vw';
+---
+<section class="ape scuro" data-scena="apertura">
+  <div class="palco">
+    <div class="cielo" data-cielo></div>
+    <div class="quadro" data-quadro><Foto n="fondo" alt="Villa al tramonto dietro un cancello in ferro battuto, immagine al computer" sizes={sz} subito /><div class="anta s" data-anta><Foto n="antas" alt="" sizes={sz} subito /></div><div class="anta d" data-anta><Foto n="antad" alt="" sizes={sz} subito /></div></div>
+    <div class="nebbia" data-nebbia></div>
+    <div class="testo wrap" data-testo><h1 data-titolo>Cancelli in ferro a Vicenza. Gasparoni</h1><p class="lead" data-sale=".25">E poi scale, inferriate, verande. Su misura, battuti o zincati, dal 1922.</p><div class="azioni" data-sale=".4"><a class="btn" href={u('/realizzazioni/')}>Guarda i lavori</a><a class="btn linea" href={u('/azienda/')}>La nostra storia</a></div></div>
+    <div class="macro" data-macro><Foto n="battuto" alt="Volute in ferro battuto di un portone, da vicino" /><p class="wrap t-xl frase" data-frase>Nel ferro dal 1922, di padre in figlio.</p></div>
+  </div>
+</section>
+<style>
+  .ape { position: relative; background: #1a1012; } .palco { position: relative; overflow: hidden; } .cielo { position: absolute; inset: 0; background: linear-gradient(90deg, #140c07 14%, #2b1c1c); }
+  .quadro { position: absolute; --l: max(90vw, 145svh); width: var(--l); aspect-ratio: 2398 / 1526; right: calc(var(--l) * -.07); bottom: calc(var(--sotto) + (100svh - var(--sotto) - var(--l) * .636) * .35); perspective: calc(var(--l) * 1.111); perspective-origin: 50% 50%; transform-origin: 50% 57%; will-change: transform; -webkit-mask: linear-gradient(90deg, transparent, #000 26%); mask: linear-gradient(90deg, transparent, #000 26%); } .quadro :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .anta { position: absolute; inset: 0; will-change: transform; } .s { transform-origin: 16.33% 50%; } .d { transform-origin: 83.67% 50%; }
+  .nebbia { position: absolute; inset: 0; background: linear-gradient(90deg, #140c07 16%, rgb(20 12 7 / .82) 32%, rgb(20 12 7 / 0) 54%); }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 1rem); padding-bottom: clamp(2.5rem, 10svh, 6.5rem); display: flex; flex-direction: column; justify-content: flex-end; } h1 { font-size: clamp(3rem, min(7.4vw, 13svh), 9rem); max-width: 5.6em; line-height: .96; margin-left: -.045em; } .lead { max-width: 24rem; margin-top: 1.5rem; } .azioni { margin-top: 1.7rem; }
+  .macro { position: relative; overflow: hidden; background: #140c07; } .macro :global(img) { width: 100%; height: 100svh; object-fit: cover; object-position: 40% 50%; } .macro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(15deg, rgb(10 6 4 / .9) 10%, rgb(10 6 4 / .45) 46%, rgb(10 6 4 / .05) 80%); } .frase { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(3.5rem, 12svh, 8rem); font-weight: 520; line-height: 1.02; letter-spacing: -.045em; padding-right: 34%; }
+  :global(.mosso) .ape { height: 420svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .macro { position: absolute; inset: 0; visibility: hidden; }
+  @media (max-aspect-ratio: 1/1) {
+    .cielo { background: linear-gradient(#140c07 8%, #3a2829 38%, #86707b calc(100% - var(--sotto) - 88vw), #86707b); } .quadro { --l: max(142vw, 66svh); right: auto; left: 50%; translate: -50% 0; bottom: var(--sotto); -webkit-mask: linear-gradient(transparent, #000 24%); mask: linear-gradient(transparent, #000 24%); } .nebbia { background: linear-gradient(rgb(20 12 7 / .75) 30%, rgb(20 12 7 / 0) 58%); } .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 2.5svh); } h1 { font-size: clamp(2.5rem, min(13.4vw, 8.4svh), 7rem); max-width: 7em; } .lead { font-size: 1.02rem; line-height: 1.42; margin-top: .8rem; max-width: 30rem; } .azioni { margin-top: 1rem; gap: .5rem; flex-wrap: nowrap; } .azioni .linea { background: rgb(20 12 7 / .5); } .azioni .btn { min-height: 2.9rem; padding: .5rem 1.05rem; font-size: .98rem; } .frase { padding-right: var(--pad); }
+  }
+  @media (max-height: 560px) and (min-aspect-ratio: 1/1) { h1 { font-size: 11.5svh; max-width: 6.4em; } .lead { font-size: .98rem; line-height: 1.35; margin-top: .5rem; max-width: 25rem; } .azioni { margin-top: .7rem; } .azioni .btn { min-height: 2.75rem; padding-block: .4rem; } .testo { padding-top: calc(var(--nav) - .4rem); padding-bottom: 1.1rem; } }
+</style>

@@ -1,0 +1,20 @@
+---
+import Foto from './Foto.astro';
+import { u } from '../lib';
+---
+<section class="ape" data-scena="apertura">
+  <div class="palco">
+    <div class="quadro" data-quadro><Foto n="stampante" alt="Multifunzione da ufficio, immagine al computer" sizes="(max-width: 860px) 120vw, 74vw" subito /></div>
+    <div class="testo wrap" data-testo><h1 data-titolo>Noleggio stampanti a Vicenza, tutto compreso</h1><p class="lead" data-sale=".25">Macchine Canon in ufficio da voi. Toner, ricambi e assistenza sono già nel canone.</p><div class="azioni" data-sale=".4"><a class="btn" href={u('/canone/')}>Calcola il canone</a><a class="btn linea" href={u('/noleggio/')}>Come funziona</a></div></div>
+    <div class="macro scuro" data-foglio><Foto n="carta" alt="Fogli nei quattro colori della stampa disposti a ventaglio, immagine al computer" /><p class="wrap t-xl frase" data-frase>Voi stampate. Al resto pensiamo noi.</p></div>
+  </div>
+</section>
+<style>
+  .ape { position: relative; background: #dadbdb; } .palco { position: relative; overflow: hidden; background: linear-gradient(#d3d4d4, #dcdddd); }
+  .quadro { position: absolute; --l: max(66vw, 105svh); width: var(--l); aspect-ratio: 2000 / 1700; left: calc(70vw - var(--l) * .51); bottom: calc(var(--sotto) + (100svh - var(--sotto) - var(--l) * .85) * .5 - 1svh); transform-origin: 48% 41%; will-change: transform; -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); } .quadro :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 1rem); padding-bottom: clamp(2.5rem, 9svh, 6rem); display: flex; flex-direction: column; justify-content: flex-end; } .lead { max-width: 23rem; margin-top: 1.4rem; } .azioni { margin-top: 1.6rem; } h1 { font-size: clamp(2.9rem, min(6.3vw, 11.6svh), 7.8rem); max-width: 6.6em; line-height: .97; margin-left: -.045em; }
+  .macro { position: relative; overflow: hidden; background: #fff; } .macro :global(img) { width: 100%; height: 100svh; object-fit: cover; } .macro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(15deg, rgb(20 20 24 / .92) 12%, rgb(20 20 24 / .6) 40%, rgb(20 20 24 / 0) 72%); opacity: var(--velo, 1); } .macro::before { content: ''; position: absolute; inset: 0; z-index: 1; border: 1.8vw solid #fff; opacity: calc(1 - var(--velo, 1)); } .frase { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(3.5rem, 12svh, 8rem); font-weight: var(--w-titoli); letter-spacing: var(--ls-titoli); line-height: 1; padding-right: 36%; }
+  :global(.mosso) .ape { height: 420svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .macro { position: absolute; inset: 0; visibility: hidden; will-change: transform; }
+  @media (max-aspect-ratio: 1/1) { .quadro { --l: max(112vw, 62svh); left: calc(50% - var(--l) * .49); bottom: calc(var(--sotto) - var(--l) * .1); } .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 2svh); } .lead { font-size: 1.02rem; line-height: 1.42; margin-top: .8rem; max-width: 30rem; } .azioni { margin-top: 1rem; gap: .5rem; flex-wrap: nowrap; } .azioni .btn { min-height: 2.9rem; padding: .5rem 1rem; font-size: .98rem; white-space: nowrap; } .azioni .linea { background: rgb(255 255 255 / .86); } .frase { padding-right: var(--pad); } h1 { font-size: clamp(2.2rem, min(11vw, 7svh), 6rem); max-width: 8em; } }
+  @media (max-height: 560px) and (min-aspect-ratio: 1/1) { h1 { font-size: 11.5svh; max-width: 9em; } .lead { font-size: .98rem; line-height: 1.35; margin-top: .5rem; max-width: 25rem; } .azioni { margin-top: .7rem; } .azioni .btn { min-height: 2.75rem; padding-block: .4rem; } .testo { padding-top: calc(var(--nav) - .4rem); padding-bottom: 1.1rem; } }
+</style>

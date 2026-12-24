@@ -1,8 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Elenco from '../../components/Elenco.astro';
+import Espandi from '../../components/Espandi.astro';
+import Capannone from '../../components/Capannone.astro';
 import Invito from '../../components/Invito.astro';
 ---
-<Base titolo="Impianti elettrici civili e industriali, Vicenza | Galgi" descrizione="Impianti elettrici civili e industriali, impianti speciali, manutenzione e cabine MT/BT a Vicenza. Galgi, Torri di Quartesolo, dal 1999.">
-  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Impianti elettrici a Vicenza</h1><p class="lead" data-sale=".15">Dalla casa allo stabilimento, fino alla cabina di trasformazione. Compresa la manutenzione.</p></div></section><Elenco g="impianti" /><Invito />
+<Base titolo="Impianti elettrici civili e industriali, Vicenza | Galgi" descrizione="Impianti elettrici civili e industriali, impianti speciali, manutenzione e cabine MT/BT a Vicenza. Galgi, Torri di Quartesolo: da 3 kW a 2 MW.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Impianti elettrici a Vicenza</h1><p class="lead" data-sale=".15">Civili, commerciali e industriali, da 3 kW a 2 MW. In Italia e all'estero, chiavi in mano.</p></div></section><div class="scuro"><Espandi n="impianto" alt="Centrale tecnologica con tubazioni in acciaio e valvole" /></div><Elenco g="impianti" /><section class="sez scuro cap"><div class="wrap"><h2 class="t-xl" data-titolo>Provate a spegnere una linea</h2><p class="lead">Un impianto ben diviso lascia accesi gli altri reparti.</p></div><div class="ca"><Capannone /></div></section><Invito />
 </Base>
+<style>.testa h1 { max-width: 10ch; } .cap { padding-bottom: 0; } .cap .lead { margin-top: 1rem; } .ca { height: min(80svh, 44rem); min-height: 27rem; display: grid; margin-top: 1.5rem; }</style>

@@ -1,19 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import Disegno from './Disegno.astro';
-import DaScattare from './DaScattare.astro';
+import Foto from './Foto.astro';
+import Espandi from './Espandi.astro';
+import Galleria from './Galleria.astro';
 import Invito from './Invito.astro';
 import { manufatti, type Manufatto } from '../data/manufatti';
 import { u } from '../lib';
 interface Props { m: Manufatto } const { m } = Astro.props;
 ---
 <Base titolo={m.seo} descrizione={m.desc}>
-  <section class="testa rosa"><div class="wrap"><h1 class="t-xxl" data-titolo>{m.titolo}</h1><p class="lead" data-sale=".15">{m.intro}</p></div></section>
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>{m.titolo}</h1><p class="lead" data-sale=".15">{m.intro}</p></div></section>
+  <div class="scuro">{m.id === 'gas' ? <figure class="wrap pic"><div class="fot"><Foto n={m.cop[0]} alt={m.cop[1]} sizes="(max-width: 860px) 100vw, 56rem" /></div></figure> : <Espandi n={m.cop[0]} alt={m.cop[1]} />}</div>
+  <section class="sez"><div class="wrap tip">{m.tipi.map(([n, a, t, b]) => <article><figure><div class="fot"><Foto n={n} alt={a} sizes="(max-width: 860px) 100vw, 48vw" /></div></figure><h2 class="t-xl" data-titolo>{t}</h2><p class="lead">{b}</p></article>)}</div></section>
   <slot />
-  <section class="sez"><div class="wrap tip">{m.tipi.map(([t, a, b]) => <article><div class="dis"><Disegno t={t} /></div><h2 class="t-xl">{a}</h2><p class="lead">{b}</p></article>)}</div></section>
-  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>Materiali e misure</h2><dl class="da">{m.dati.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
-  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Da sapere prima</h2><dl class="sa" data-entra>{m.sapere.map(([a, b]) => <div><dt class="t-l">{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
-  <section class="sez rosa"><div class="wrap due">{m.foto.map(([a, b]) => <DaScattare cosa={a} come={b} />)}</div></section>
-  <section class="sez"><div class="wrap al"><h2 class="t-l">Vedi anche</h2><p>{manufatti.filter((x) => x.id !== m.id).map((x) => <a href={u(`/${x.id}/`)}>{x.nome}</a>)}</p></div></section><Invito q={`?manufatto=${encodeURIComponent({ cancelli: 'Cancello', inferriate: 'Inferriata', scale: 'Scala', gazebo: 'Gazebo' }[m.id]!)}`} />
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>Materiali e misure</h2><dl class="da">{m.dati.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl gt" data-titolo>Altri lavori</h2><Galleria L={m.foto.map(([n, a]) => [n, a])} /></div></section>
+  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>Da sapere prima</h2><dl class="sa" data-entra>{m.sapere.map(([a, b]) => <div><dt class="t-l">{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-l">Vedi anche</h2><p class="al">{manufatti.filter((x) => x.id !== m.id).map((x) => <a href={u(`/${x.id}/`)}>{x.nome}</a>)}</p></div></section><Invito q={`?manufatto=${encodeURIComponent(m.chiedi)}`} />
 </Base>
-<style>.rosa { background: var(--rosa); } .testa h1 { max-width: 13ch; } .tip { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem var(--gap); } .dis { background: var(--chiaro); margin-bottom: 1.5rem; padding-top: 1.5rem; } article p { margin-top: .7rem; max-width: 28rem; } .da > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: 1.05rem 0; border-top: 1px solid var(--rule); } .da dt { font-weight: 650; } dd { margin: 0; } .sa { display: grid; gap: 1.8rem; } .sa dd { margin-top: .4rem; } .al p { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; margin-top: 1rem; } @media (max-width: 860px) { .tip { grid-template-columns: minmax(0, 1fr); } .da > div { grid-template-columns: 7.5rem minmax(0, 1fr); } }</style>
+<style>.pic { padding-bottom: var(--sez); } .pic .fot { max-width: 56rem; margin-left: auto; } .testa h1 { max-width: 12ch; } .tip { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3.5rem clamp(1.5rem, 4vw, 5rem); align-items: start; } article:nth-child(2) { margin-top: clamp(0rem, 9vw, 10rem); } .tip .fot { aspect-ratio: 4/3; margin-bottom: 1.5rem; } article:nth-child(2) .fot { aspect-ratio: 1; } article p { margin-top: .7rem; max-width: 28rem; } .da > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: 1.05rem 0; border-top: 1px solid var(--rule); } .da dt { font-weight: 600; } dd { margin: 0; } .sa { display: grid; gap: 1.8rem; } .sa dd { margin-top: .4rem; } .gt { margin-bottom: clamp(2rem, 4vw, 4rem); } .al { display: grid; justify-items: start; margin-top: 1.2rem; } .al a { font-size: clamp(1.5rem, 3.4vw, 3.6rem); font-weight: 520; letter-spacing: -.045em; line-height: 1.18; text-decoration: none; transition: color .3s; } @media (hover: hover) { .al a:hover { color: var(--acc); } } @media (max-width: 860px) { .tip { grid-template-columns: minmax(0, 1fr); } article:nth-child(2) { margin-top: 0; } .da > div { grid-template-columns: 7rem minmax(0, 1fr); } }</style>

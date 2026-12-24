@@ -1,0 +1,23 @@
+---
+import Foto from './Foto.astro';
+import { u } from '../lib';
+const sz = '(max-width: 860px) 180vw, 100vw';
+---
+<section class="ape" data-scena="apertura">
+  <div class="palco">
+    <div class="quadro" data-quadro><Foto n="fondo" alt="Finestra aperta sulla campagna al tramonto con una zanzariera a rullo, immagine al computer" sizes={sz} subito /><div class="strato" data-rete><Foto n="rete" alt="" sizes={sz} subito /></div><div class="strato" data-barra><i></i></div><div class="strato"><Foto n="vaso" alt="" sizes={sz} subito /></div></div>
+    <div class="nebbia" data-nebbia></div>
+    <div class="testo wrap" data-testo><h1 data-titolo>Zanzariere su misura a Vicenza</h1><p class="lead" data-sale=".25">Finestre, portefinestre e inferriate. Le facciamo noi e veniamo a montarle.</p><div class="azioni" data-sale=".4"><a class="btn" href={u('/contatti/')}>Preventivo gratuito</a><a class="btn linea" href={u('/modelli/')}>Vedi i modelli</a></div></div>
+    <div class="macro scuro" data-macro><Foto n="macro" alt="Rete di una zanzariera con gocce d'acqua, immagine al computer" /><p class="wrap t-xl frase" data-frase>L'aria passa. Le zanzare no.</p></div>
+  </div>
+</section>
+<style>
+  .ape { position: relative; background: #eaded5; } .palco { position: relative; overflow: hidden; background: #eaded5; }
+  .quadro { position: absolute; --l: max(100vw, 157svh); width: var(--l); aspect-ratio: 2398 / 1526; left: calc(50% - var(--l) / 2); top: 0; translate: 17vw 0; transform-origin: 50% 42%; will-change: transform; -webkit-mask: linear-gradient(90deg, transparent, #000 20%); mask: linear-gradient(90deg, transparent, #000 20%); } .quadro :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; } .strato { position: absolute; inset: 0; } i { position: absolute; left: 27.9%; width: 44.2%; top: 2.4%; height: 1.7%; background: linear-gradient(#f1ece5, #b9b1a9); border-radius: 2px; }
+  .nebbia { position: absolute; inset: 0; background: linear-gradient(90deg, #eaded5 22%, rgb(234 222 213 / 0) 52%), linear-gradient(rgb(234 222 213 / .96) 7%, rgb(234 222 213 / 0) 17%); }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 1rem); padding-bottom: clamp(2.5rem, 9svh, 6rem); display: flex; flex-direction: column; justify-content: flex-end; } .lead { max-width: 23rem; margin-top: 1.4rem; } .azioni { margin-top: 1.6rem; } h1 { font-size: clamp(3rem, min(7vw, 12.6svh), 8.6rem); max-width: 5.6em; line-height: .96; margin-left: -.045em; }
+  .macro { position: relative; overflow: hidden; } .macro :global(img) { width: 100%; height: 100svh; object-fit: cover; } .macro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(15deg, rgb(12 30 40 / .95) 14%, rgb(12 30 40 / .66) 42%, rgb(12 30 40 / .05) 78%); } .frase { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(3.5rem, 12svh, 8rem); font-weight: var(--w-titoli); letter-spacing: var(--ls-titoli); line-height: 1; padding-right: 36%; }
+  :global(.mosso) .ape { height: 420svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .macro { position: absolute; inset: 0; visibility: hidden; }
+  @media (max-aspect-ratio: 1/1) { .ape, .palco { background: linear-gradient(#eee4dc 30%, #bfb2ab 56%); } .quadro { --l: max(100vw, min(150vw, 78svh)); top: auto; bottom: var(--sotto); translate: 0 0; -webkit-mask: linear-gradient(transparent, #000 7%); mask: linear-gradient(transparent, #000 7%); } .nebbia { background: none; } .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 2svh); } .lead { font-size: 1.02rem; line-height: 1.42; margin-top: .8rem; max-width: 30rem; } .azioni { margin-top: 1rem; gap: .5rem; flex-wrap: nowrap; } .azioni .btn { min-height: 2.9rem; padding: .5rem 1rem; font-size: .98rem; white-space: nowrap; } .frase { padding-right: var(--pad); } .azioni .linea { background: rgb(255 255 255 / .86); } h1 { font-size: clamp(2.4rem, min(12.6vw, 7.8svh), 6.6rem); max-width: 7.4em; } }
+  @media (max-height: 560px) and (min-aspect-ratio: 1/1) { h1 { font-size: 11.5svh; max-width: 6.4em; } .lead { font-size: .98rem; line-height: 1.35; margin-top: .5rem; max-width: 25rem; } .azioni { margin-top: .7rem; } .azioni .btn { min-height: 2.75rem; padding-block: .4rem; } .testo { padding-top: calc(var(--nav) - .4rem); padding-bottom: 1.1rem; } }
+</style>

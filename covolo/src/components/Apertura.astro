@@ -1,0 +1,28 @@
+---
+import Foto from './Foto.astro';
+import pali from '../data/pali.json';
+import { u } from '../lib';
+const sz = '(max-width: 860px) 150vw, 112vw';
+// Una campata per ogni coppia di pali: si ritaglia sulla linea del terreno, così la rete sembra uscire da terra.
+const pc = (v: number) => `${(v * 100).toFixed(2)}%`, campate = pali.slice(0, -1).map((a, i) => { const b = pali[i + 1], o = i ? .008 : 0, x0 = a[0] - o, x1 = b[0] - .008; return { taglio: `polygon(${pc(x0)} 0, ${pc(x1)} 0, ${pc(x1)} ${pc(b[1] + .012)}, ${pc(x0)} ${pc(a[1] + .012)})`, giu: ((b[1] - b[2] + .03) * 100).toFixed(1) }; }).filter((_, i) => pali[i + 1][0] > 0 && pali[i][0] < 1);
+---
+<section class="ape scuro" data-scena="apertura">
+  <div class="palco">
+    <div class="quadro" data-quadro><Foto n="fondo" alt="Casa in un prato al tramonto dietro una recinzione verde, immagine al computer" sizes={sz} subito />{campate.map((c) => <div class="campata" style={`clip-path: ${c.taglio}`}><div data-campata data-giu={c.giu}><Foto n="rete" alt="" sizes={sz} subito /></div></div>)}</div>
+    <div class="nebbia" data-nebbia></div>
+    <div class="testo wrap" data-testo><h1 data-titolo>Covolo, reti e recinzioni a Vicenza</h1><p class="lead" data-sale=".25">Reti, pannelli e cancelli pronti in magazzino. Li portiamo e li montiamo noi.</p><div class="azioni" data-sale=".4"><a class="btn" href={u('/contatti/')}>Richiedi preventivo</a><a class="btn linea" href={u('/prodotti/')}>Vedi i prodotti</a></div></div>
+    <div class="macro" data-macro><Foto n="macro" alt="Maglia di rete verde con gocce di rugiada, immagine al computer" /><p class="wrap t-xl frase" data-frase>Un filo dopo l'altro, da oltre cinquant'anni.</p></div>
+  </div>
+</section>
+<style>
+  .ape { position: relative; background: #0d2b20; } .palco { position: relative; overflow: hidden; background: #0d2b20; }
+  .quadro { position: absolute; --l: max(112vw, 170svh); width: var(--l); aspect-ratio: 2398 / 1526; right: calc(var(--l) * -.085); bottom: calc(var(--sotto) + (100svh - var(--sotto) - var(--l) * .636) * .5); transform-origin: 60% 62%; will-change: transform; } .quadro :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; } .campata, .campata > div { position: absolute; inset: 0; } .campata > div { will-change: transform; }
+  .nebbia { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(9 32 23 / .96), rgb(9 32 23 / .8) 34%, rgb(9 32 23 / 0) 66%), linear-gradient(rgb(9 32 23 / .55), rgb(9 32 23 / 0) 24%); }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 1rem); padding-bottom: clamp(2.5rem, 9svh, 6rem); display: flex; flex-direction: column; justify-content: flex-end; } h1 { font-size: clamp(3rem, min(6.9vw, 12.6svh), 8.6rem); max-width: 5.4em; line-height: .94; margin-left: -.045em; } .lead { max-width: 24rem; margin-top: 1.5rem; } .azioni { margin-top: 1.7rem; }
+  .macro { position: relative; overflow: hidden; background: #0d2b20; } .macro :global(img) { width: 100%; height: 100svh; object-fit: cover; object-position: 60% 50%; } .macro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(15deg, rgb(9 32 23 / .94) 12%, rgb(9 32 23 / .6) 42%, rgb(9 32 23 / 0) 74%); } .frase { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(3.5rem, 12svh, 8rem); font-weight: 720; line-height: .98; padding-right: 40%; }
+  :global(.mosso) .ape { height: 420svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .macro { position: absolute; inset: 0; visibility: hidden; }
+  @media (max-aspect-ratio: 1/1) {
+    .quadro { --l: max(150vw, 92svh); right: calc(var(--l) * -.1); bottom: var(--sotto); } .palco { background: #a5abba; } .nebbia { background: linear-gradient(rgb(13 43 32) 34%, rgb(13 43 32 / 0) 66%); } .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 2.5svh); } h1 { font-size: clamp(2.5rem, min(13vw, 8.4svh), 7rem); max-width: 7em; } .lead { font-size: 1.02rem; line-height: 1.42; margin-top: .8rem; max-width: 30rem; } .azioni { margin-top: 1rem; gap: .5rem; flex-wrap: nowrap; } .azioni .linea { background: rgb(13 43 32 / .55); } .azioni .btn { min-height: 2.9rem; padding: .5rem 1rem; font-size: .98rem; white-space: nowrap; } .frase { padding-right: var(--pad); }
+  }
+  @media (max-height: 560px) and (min-aspect-ratio: 1/1) { h1 { font-size: 11.5svh; max-width: 6.4em; } .lead { font-size: .98rem; line-height: 1.35; margin-top: .5rem; max-width: 25rem; } .azioni { margin-top: .7rem; } .azioni .btn { min-height: 2.75rem; padding-block: .4rem; } .testo { padding-top: calc(var(--nav) - .4rem); padding-bottom: 1.1rem; } }
+</style>

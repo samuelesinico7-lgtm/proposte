@@ -8,7 +8,7 @@ export const ditta = {
   cosa: 'Noleggio, vendita e assistenza di stampanti e plotter Canon a Torri di Quartesolo, Vicenza.',
   cta: 'Calcola il canone', ctaUrl: '/canone/',
   invito: ['Quanto vi costa stampare?', 'Mandateci una bolletta della stampa o anche solo il numero di pagine: vi diciamo dove si risparmia.'],
-  illustrazioni: 'La pila di carta e i fogli colorati sono immagini illustrative.',
+  illustrazioni: 'La stampante della prima pagina, la pila di carta e i fogli colorati sono immagini al computer, non modelli in catalogo.',
 };
 export const assistenza = { tel: '0444 267515', telUrl: '+390444267515' };
 const luogo = encodeURIComponent(`Studio Gamma, ${ditta.via}, ${ditta.cap} ${ditta.citta} VI`);

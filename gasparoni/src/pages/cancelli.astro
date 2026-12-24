@@ -3,5 +3,5 @@ import Scheda from '../components/Scheda.astro';
 import Cancello from '../components/Cancello.astro';
 import { manufatti } from '../data/manufatti';
 ---
-<Scheda m={manufatti.find((x) => x.id === 'cancelli')!}><section class="dis"><Cancello /></section></Scheda>
-<style>.dis { height: calc(100svh - var(--nav) - var(--sotto)); min-height: 34rem; display: grid; background: var(--rosa); }</style>
+<Scheda m={manufatti.find((x) => x.id === 'cancelli')!}><section class="dis"><div class="wrap"><h2 class="t-xl" data-titolo>Provate a disegnarlo</h2></div><Cancello /></section></Scheda>
+<style>.dis { height: calc(100svh - var(--nav) - var(--sotto)); min-height: 38rem; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #dcd8cb; padding-top: 2.5rem; }</style>

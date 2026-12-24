@@ -1,0 +1,19 @@
+---
+import Foto from './Foto.astro'; import Pressa from './Pressa.astro'; import { u } from '../lib';
+const { en } = Astro.props as { en?: boolean }, T = (a: string, b: string) => (en ? b : a);
+---
+<section class="ape" data-scena="apertura">
+  <div class="palco">
+    <div class="tela" data-quadro><Pressa /></div><div class="nebbia" data-nebbia></div>
+    <div class="testo wrap" data-testo><h1 data-titolo>{T('Stampaggio a freddo a Vicenza. Zoppelletto', 'Cold forged steel parts, made in Italy')}</h1><p class="lead" data-sale=".25">{T('Tappi, raccordi, boccole e pezzi a disegno in acciaio. Dal 1961.', 'Plugs, fittings, bushings and custom parts in steel. Since 1961.')}</p><div class="azioni" data-sale=".4"><a class="btn" href={u(T('/contatti/', '/en/contact/'))}>{T('Richiedi quotazione', 'Request a quote')}</a><a class="btn linea" href={u(T('/prodotti/', '/en/products/'))}>{T('Apri il catalogo', 'Open the catalogue')}</a></div></div>
+    <div class="macro scuro" data-macro><Foto n="pezzi" alt={T('Tappi, boccole e dadi in acciaio, immagine al computer', 'Steel plugs, bushings and nuts, computer image')} sizes="100vw" /><p class="wrap t-xxl frase" data-frase>{T('Fino a 200.000 pezzi al giorno.', 'Up to 200,000 parts a day.')}</p></div>
+  </div>
+</section>
+<style>
+  .ape { position: relative; background: #cfd5d8; } .palco { position: relative; overflow: hidden; background: linear-gradient(#eef1f2, #bfc7cb); } .tela { position: absolute; inset: 0 0 var(--sotto); display: grid; } .nebbia { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(226 231 233 / .95) 20%, rgb(226 231 233 / 0) 46%), linear-gradient(rgb(238 241 242 / .97) 8%, rgb(238 241 242 / 0) 19%); }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 1rem); padding-bottom: clamp(2.5rem, 9svh, 6rem); display: flex; flex-direction: column; justify-content: flex-end; } h1 { font-size: clamp(3.4rem, min(7.7vw, 14svh), 9.6rem); max-width: 5.2em; line-height: .88; } .lead { max-width: 23rem; margin-top: 1.4rem; } .azioni { margin-top: 1.6rem; }
+  .macro { position: relative; overflow: hidden; } .macro :global(img) { width: 100%; height: 100svh; object-fit: cover; } .macro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(15deg, rgb(16 19 22 / .95) 12%, rgb(16 19 22 / .6) 42%, rgb(16 19 22 / 0) 78%); } .frase { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(3.5rem, 12svh, 8rem); font-family: var(--titoli); font-weight: 800; line-height: .9; padding-right: 30%; }
+  :global(.mosso) .ape { height: 400svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .macro { position: absolute; inset: 0; visibility: hidden; }
+  @media (max-aspect-ratio: 1/1) { .nebbia { background: linear-gradient(#e9edee 50%, rgb(233 237 238 / 0) 60%); } .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 1.5svh); } h1 { font-size: clamp(2.8rem, min(15vw, 9svh), 8rem); max-width: 7em; } .lead { font-size: 1.02rem; line-height: 1.42; margin-top: .7rem; max-width: 30rem; } .azioni { margin-top: 1rem; gap: .5rem; flex-wrap: nowrap; } .azioni .btn { min-height: 2.9rem; padding: .5rem .9rem; font-size: .98rem; white-space: nowrap; } .azioni .linea { background: rgb(255 255 255 / .9); } .frase { padding-right: var(--pad); } }
+  @media (max-height: 560px) and (min-aspect-ratio: 1/1) { h1 { font-size: 12.5svh; max-width: 6.4em; } .lead { font-size: .98rem; line-height: 1.35; margin-top: .5rem; max-width: 25rem; } .azioni { margin-top: .7rem; } .azioni .btn { min-height: 2.75rem; padding-block: .4rem; } .testo { padding-top: calc(var(--nav) - .4rem); padding-bottom: 1.1rem; } }
+</style>
