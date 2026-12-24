@@ -1,0 +1,14 @@
+---
+import { ditta as d, mappa } from '../../data/dati';
+const { en } = Astro.props as { en?: boolean }, T = (a: string, b: string) => (en ? b : a);
+---
+<section class="sez" data-scena="strada"><div class="wrap st">
+  <div class="testo"><h2 class="t-xl" data-titolo>{T('Di fronte alla Fiera di Vicenza', 'Opposite the Vicenza trade fair')}</h2><p class="lead">{T('A 500 metri dal casello di Vicenza Ovest. Durante Vicenzaoro si attraversa la strada.', '500 metres from the Vicenza Ovest motorway exit. During Vicenzaoro you just cross the road.')}</p><p><a class="vai" href={mappa} target="_blank" rel="noopener">{T('Indicazioni su Google Maps', 'Directions on Google Maps')}</a></p></div>
+  <svg viewBox="0 0 640 400" role="img" aria-label={T('Schema: dal casello Vicenza Ovest a Stefani Argento, 500 metri, di fronte alla Fiera', 'Diagram: from the Vicenza Ovest exit to Stefani Argento, 500 metres, opposite the trade fair')}>
+    <path d="M-20 338H660" stroke="var(--chiaro)" stroke-width="30" fill="none" /><path data-via d="M96 338C96 250 130 214 226 214H430C500 214 520 190 520 128" fill="none" stroke="var(--acc)" stroke-width="7" stroke-linecap="round" />
+    <g data-luogo><circle cx="96" cy="338" r="12" fill="var(--acc)" /><text x="122" y="309">{T('Casello Vicenza Ovest', 'Vicenza Ovest exit')}</text></g>
+    <g data-luogo><text x="236" y="194">500 m</text></g>
+    <g data-luogo><rect x="478" y="58" width="84" height="66" fill="var(--acc)" /><text x="462" y="98" text-anchor="end">Stefani Argento</text><rect x="560" y="150" width="110" height="104" fill="none" stroke="var(--scuro)" stroke-width="3" /><text x="548" y="248" text-anchor="end">{T('Fiera', 'Trade fair')}</text></g>
+  </svg>
+</div><p class="wrap muted nt">{T('Schema indicativo, non in scala.', 'Diagram, not to scale.')} {d.via}, {d.citta}.</p></section>
+<style>.st { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem 6vw; align-items: center; } svg { width: 100%; height: auto; overflow: hidden; } text { font: 600 23px var(--font); fill: var(--scuro); } .nt { margin-top: 1rem; font-size: .975rem; } @media (max-width: 860px) { .st { grid-template-columns: minmax(0, 1fr); } text { font-size: 27px; } }</style>

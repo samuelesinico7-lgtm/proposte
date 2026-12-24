@@ -1,0 +1,18 @@
+@font-face { font-family: 'Belleza'; src: url('@fontsource/belleza/files/belleza-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Commissioner'; src: url('@fontsource-variable/commissioner/files/commissioner-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Argento su carta da zucchero, il blu in cui si avvolge l'argenteria. L'ebano è il terzo colore: viene da una loro linea. */
+:root:root {
+  --scuro: #14253a; --su-scuro: #eef2f5; --muted-scuro: #a9b9c9;
+  --acc: #26507f; --su-acc: #fff;
+  --carta: #fbfcfc; --chiaro: #dfe3e7; --muted-base: #51606f; --ebano: #1c1310;
+  --font: 'Commissioner', system-ui, sans-serif; --titoli: 'Belleza', 'Optima', 'Candara', sans-serif;
+  --w-titoli: 400; --ls-titoli: -.012em; --lh-titoli: .98; --w-h3: 600;
+  --t-xxl: clamp(3rem, 8vw, 9.4rem); --t-xl: clamp(2.6rem, 5.8vw, 6.6rem); --t-l: clamp(1.7rem, 2.5vw, 2.7rem);
+  --r: 0rem; --btn-r: 2rem; --h-marchio: 2.35rem; --h-marchio-tel: 1.5rem;
+}
+body { font-size: 1.09rem; }
+h2.t-l, h3.t-l, .t-l.grande { font-family: var(--titoli); font-weight: 400; line-height: 1.08; letter-spacing: 0; }
+.ebano { --bg: var(--ebano); --fg: #f3ede8; --muted: #bfb0a6; --rule: rgb(243 237 232 / .28); --btn-bg: #f3ede8; --btn-fg: var(--ebano); color: var(--fg); background: var(--bg); }
+:root .scuro { --btn-bg: #fff; --btn-fg: var(--scuro); }
+[data-dato] { white-space: nowrap; font-variant-numeric: tabular-nums; }

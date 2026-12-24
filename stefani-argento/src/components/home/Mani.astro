@@ -1,0 +1,14 @@
+---
+import Foto from '../Foto.astro'; import { u } from '../../lib';
+const { en } = Astro.props as { en?: boolean }, T = (a: string, b: string) => (en ? b : a);
+const P = [['macchina', T('Catene di sei maglie diverse, illustrazione', 'Chains in six different links, illustration'), T('La macchina', 'The machine'), T('Dieci maglie, sempre identiche. Mezzo chilo per tipo, pronte in poche settimane.', 'Ten links, always identical. Half a kilo per type, ready in a few weeks.'), T('/collezioni/catene-a-macchina/', '/en/collections/machine-made-chains/'), T('Catene a macchina', 'Machine-made chains')], ['mano', T('Catena in filo ritorto, illustrazione', 'Twisted wire chain, illustration'), T('La mano', 'The hand'), T('Il filo ritorto, piegato e chiuso una maglia alla volta. Nessuna è uguale alla vicina.', 'Twisted wire, bent and closed one link at a time. No two are quite the same.'), T('/collezioni/catene-fatte-a-mano/', '/en/collections/handmade-chains/'), T('Catene fatte a mano', 'Handmade chains')]];
+---
+<section class="mani" data-scena="mani"><h2 class="sr">{T('Catene a macchina e a mano', 'Machine-made and handmade chains')}</h2><div class="palco">
+  {P.map(([n, alt, t, p, h, l], i) => <div class="lato" data-uno={i ? undefined : ''} data-due={i ? '' : undefined}><Foto n={n} alt={alt} sizes="100vw" /><div class="wrap" data-t1={i ? undefined : ''} data-t2={i ? '' : undefined}><h3 class="grande t-xl">{t}</h3><p class="lead">{p}</p><p><a class="vai" href={u(h)}>{l}</a></p></div></div>)}
+</div></section>
+<style>
+  .lato { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: flex-end; background: #dfe2e5; } .lato > :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .wrap { position: relative; padding-bottom: calc(var(--sotto) + clamp(1.6rem, 5svh, 3.5rem)); } .lato::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 74% 92% at 0% 104%, rgb(251 252 252 / .98) 38%, rgb(251 252 252 / 0) 100%); } .lato .wrap { z-index: 1; } h3 { letter-spacing: var(--ls-titoli); font-weight: 400; line-height: 1; } .lead { max-width: 25rem; margin: .9rem 0 .7rem; }
+  :global(.mosso) .mani { height: 270svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; overflow: hidden; } :global(.mosso) .lato { position: absolute; inset: 0; } :global(.mosso) [data-due] { clip-path: inset(0 0 0 100%); }
+  @media (max-width: 700px) { .lato::after { background: linear-gradient(0deg, rgb(251 252 252 / .98) 30%, rgb(251 252 252 / 0) 56%); } }
+</style>

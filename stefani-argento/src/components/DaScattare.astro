@@ -1,0 +1,18 @@
+---
+// Spazio per una fotografia che l'azienda deve ancora fare: dice esattamente quale.
+interface Props { cosa: string; come: string; forma?: 'largo' | 'alto' | 'quadro' }
+import { lingua } from '../lib';
+const en = lingua(Astro.url.pathname) === 'en';
+const { cosa, come, forma = 'largo' } = Astro.props;
+---
+<div class:list={['scatto', forma]}>
+  <svg viewBox="0 0 48 40" width="44" aria-hidden="true"><path d="M3 10h10l4-6h14l4 6h10v27H3z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" /><circle cx="24" cy="23" r="8" fill="none" stroke="currentColor" stroke-width="2.6" /></svg>
+  <p><b>[{en ? 'Photo to take' : 'Foto da scattare'}: {cosa}]</b><br />{come}</p>
+</div>
+<style>
+  .scatto { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: clamp(1.1rem, 1.8vw, 1.75rem); border: 2px dashed var(--rule); border-radius: var(--r); line-height: 1.45; }
+  .scatto svg { flex: none; }
+  .largo { min-height: 15rem; }
+  .alto { min-height: 22rem; }
+  .quadro { min-height: 18rem; }
+</style>

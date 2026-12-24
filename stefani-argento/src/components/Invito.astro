@@ -1,0 +1,14 @@
+---
+import { u, lingua } from '../lib';
+const en = lingua(Astro.url.pathname) === 'en';
+import { ditta as d } from '../data/dati';
+interface Props { titolo?: string; testo?: string; q?: string }
+const { titolo = (en ? d.en : d).invito[0], testo = (en ? d.en : d).invito[1], q = '' } = Astro.props;
+---
+<section class="sez scuro">
+  <div class="wrap inv">
+    <h2 class="t-xl" data-titolo>{titolo}</h2>
+    <div data-sale><p class="lead">{testo}</p><div class="azioni"><a class="btn" href={u(en ? '/en/contact/' : '/contatti/') + q}>{(en ? d.en : d).cta}</a><a class="btn linea" href={`tel:${d.telUrl}`}>{en ? 'Call' : 'Chiama'} {d.tel}</a></div></div>
+  </div>
+</section>
+<style>.inv { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 6vw; align-items: end; } @media (max-width: 860px) { .inv { grid-template-columns: minmax(0, 1fr); } }</style>

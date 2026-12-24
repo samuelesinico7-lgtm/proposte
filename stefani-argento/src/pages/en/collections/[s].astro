@@ -1,0 +1,5 @@
+---
+import Vista from '../../../viste/Famiglia.astro'; import { famiglie } from '../../../data/famiglie';
+export const getStaticPaths = () => famiglie.map((f) => ({ params: { s: f.en.s }, props: { f } }));
+---
+<Vista f={Astro.props.f} en />

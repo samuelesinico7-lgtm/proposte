@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro'; import Testa from '../components/Testa.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro'; import { destinatario, wa } from '../posta';
+const { en } = Astro.props as { en?: boolean }, T = (a: string, b: string) => (en ? b : a);
+const tipi = en ? ['Retailer', 'Wholesaler', 'Chain or department store', 'Manufacturer', 'Agent or buying office'] : ['Rivenditore', 'Grossista', 'Catena o grande magazzino', 'Fabbricante', 'Agente o ufficio acquisti'];
+---
+<Base titolo={T('Richiedi il catalogo B2B, argento 925 Vicenza | Stefani Argento', 'Request the B2B catalogue, 925 silver Italy | Stefani Argento')} descrizione={T('Chiedi il catalogo B2B e una quotazione a Stefani Argento, Via dell\'Oreficeria 40, Vicenza, di fronte alla Fiera. Gioielli in argento 925 per rivenditori.', 'Request the B2B catalogue and a quotation from Stefani Argento, Via dell\'Oreficeria 40, Vicenza, Italy, opposite the trade fair. 925 silver for the trade.')}>
+  <Testa titolo={T('Richiedi il catalogo B2B, Vicenza', 'Request the B2B catalogue')} testo={T('Rispondiamo entro 24 ore. Vendiamo solo ad aziende.', 'We reply within 24 hours. We sell to companies only.')} />
+  <section class="sez"><div class="wrap con"><form data-scena="richiesta" data-email={destinatario} data-wa={wa} data-oggetto={T('Richiesta del catalogo B2B', 'B2B catalogue request')} novalidate>
+    <div class="r2"><div class="campo"><label for="f-a">{T('Nome azienda', 'Company name')}</label><input id="f-a" name="azienda" data-n={T('Azienda', 'Company')} autocomplete="organization" required data-manca={T('Scrivete il nome dell\'azienda.', 'Please enter the company name.')} /><p class="err"></p></div>
+    <div class="campo"><label for="f-i">{T('Partita IVA', 'VAT number')}</label><input id="f-i" name="piva" data-n={T('Partita IVA', 'VAT number')} autocomplete="off" required data-manca={T('Ci serve la partita IVA: vendiamo solo ad aziende.', 'We need your VAT or tax number: we sell to companies only.')} /><p class="err"></p></div>
+    <div class="campo"><label for="f-p">{T('Paese', 'Country')}</label><input id="f-p" name="paese" data-n={T('Paese', 'Country')} autocomplete="country-name" required data-manca={T('Scrivete il paese.', 'Please enter your country.')} /><p class="err"></p></div>
+    <div class="campo"><label for="f-e">E-mail</label><input id="f-e" type="email" name="email" data-n="E-mail" autocomplete="email" required data-manca={T('Ci serve per mandarvi il catalogo.', 'We need it to send you the catalogue.')} /><p class="err"></p></div></div>
+    <div class="campo"><label for="f-t">{T('Tipo di attività', 'Type of business')}</label><select id="f-t" name="attivita" data-n={T('Attività', 'Business')}>{tipi.map((t) => <option>{t}</option>)}</select></div>
+    <div class="campo"><label for="f-x">{T('Messaggio', 'Message')}</label><textarea id="f-x" name="messaggio" rows="6"></textarea></div>
+    <div class="azioni"><button class="btn" type="submit">{T('Prepara l\'e-mail', 'Prepare the e-mail')}</button><button class="btn linea" type="submit" value="copia">{T('Copia il testo', 'Copy the text')}</button></div>
+    <p class="muted" data-ok role="status">{T('Si apre la vostra posta con il messaggio già scritto: lo rileggete e lo inviate voi.', 'Your mail app opens with the message ready: read it again and send it yourself.')}</p>
+  </form><Recapiti><div><dt>{T('Come arrivare', 'Getting here')}</dt><dd>{T('Di fronte alla Fiera, a 500 m dal casello di Vicenza Ovest.', 'Opposite the trade fair, 500 m from the Vicenza Ovest motorway exit.')}</dd></div></Recapiti></div></section><Mappa />
+</Base>

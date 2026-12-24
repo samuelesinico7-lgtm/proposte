@@ -1,0 +1,32 @@
+---
+import { u, foto } from '../../lib'; import { ditta as d } from '../../data/dati';
+const { en } = Astro.props as { en?: boolean }, T = (a: string, b: string) => (en ? b : a), N = 219, p = foto('filo'), pm = foto('filo-m');
+const passi = en ? ['The wire winds round a rod.', 'It is cut, and becomes rings.', 'The rings join hands.', 'The blade makes them shine.'] : ['Il filo si avvolge.', 'Si taglia, e diventa anelli.', 'Gli anelli si legano.', 'La lama li fa brillare.'];
+---
+<section class="filo scuro" data-scena="filo" data-base={u('/seq/')} data-n={N} data-ingresso="52">
+  <div class="palco">
+    <picture><source media="(orientation: portrait)" srcset={pm.src} /><img class="ferma" src={p.src} width={p.w} height={p.h} alt={T('Filo d\'argento che si avvolge a spirale, illustrazione al computer', 'Silver wire winding into a coil, computer illustration')} fetchpriority="high" /></picture>
+    <canvas aria-hidden="true"></canvas><div class="nebbia" data-nebbia></div>
+    <div class="testo wrap" data-testo>
+      <h1 data-titolo>{T('Gioielli in argento 925, da Vicenza', '925 silver jewellery, from Vicenza')}</h1>
+      <p class="lead" data-sale=".35">{T('Stefani Argento produce catene, collane, anelli e orecchini per chi li rivende. Dal 1982.', 'Stefani Argento makes chains, necklaces, rings and earrings for the trade. Since 1982.')}</p>
+      <div class="azioni" data-sale=".5"><a class="btn" href={u(T('/contatti/', '/en/contact/'))}>{en ? d.en.cta : d.cta}</a><a class="btn linea" href={u(T('/collezioni/', '/en/collections/'))}>{T('Vedi le collezioni', 'See the collections')}</a></div>
+    </div>
+    <ol class="passi wrap">{passi.map((x) => <li class="grande t-xl" data-passo>{x}</li>)}</ol>
+  </div>
+</section>
+<style>
+  .filo { position: relative; --bg: #28517f; background: #28517f; color: #fff; } .palco { position: relative; min-height: 100svh; overflow: hidden; }
+  .ferma, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } canvas { opacity: 0; } canvas:global(.su) { opacity: 1; }
+  .nebbia { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(26 54 88 / .72), rgb(26 54 88 / 0) 52%); }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 1rem); padding-bottom: clamp(2.5rem, 8svh, 5.5rem); display: flex; flex-direction: column; justify-content: flex-end; }
+  h1 { font-size: clamp(3.2rem, min(7.6vw, 14.5svh), 9.4rem); max-width: 6.2em; line-height: .94; } .lead { max-width: 27rem; margin-top: 1.5rem; } .azioni { margin-top: 1.7rem; }
+  .passi { position: absolute; inset: auto 0 calc(var(--sotto) + clamp(1.2rem, 4svh, 3rem)); display: none; } .passi li { grid-area: 1 / 1; align-self: end; text-shadow: 0 0 1.4rem rgb(16 36 62 / .55); }
+  .passi li:last-child { justify-self: end; text-align: right; max-width: 5.2em; } :global(.mosso) .filo { height: 480svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .passi { display: grid; } :global(.mosso) .passi li { visibility: hidden; }
+  @media (orientation: portrait) {
+    .nebbia { background: linear-gradient(rgb(26 54 88 / .78) 8%, rgb(26 54 88 / .5) 38%, rgb(26 54 88 / 0) 54%); } .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 1.5svh); }
+    h1 { font-size: clamp(2.7rem, min(14vw, 7.6svh), 7rem); max-width: 7em; } .lead { font-size: 1.06rem; line-height: 1.42; margin-top: .8rem; max-width: min(30rem, 78vw); } .testo { padding-bottom: 1.4rem; } .azioni { margin-top: auto; gap: .55rem; } .azioni .btn { min-height: 3.1rem; padding: .5rem 1.3rem; } @media (max-width: 560px) { .azioni { display: grid; } }
+    .passi { inset: calc(var(--nav) + 3svh) 0 auto; } .passi li, .passi li:last-child { align-self: start; justify-self: start; text-align: left; max-width: 6.1em; font-size: clamp(2.7rem, 12.5vw, 6rem); }
+  }
+  @media (max-height: 560px) and (orientation: landscape) { h1 { font-size: 14svh; max-width: 7em; } .lead { font-size: .98rem; line-height: 1.35; margin-top: .5rem; max-width: 24rem; } .azioni { margin-top: .7rem; gap: .5rem; } .azioni .btn { min-height: 2.75rem; padding: .4rem .95rem; font-size: .95rem; } .testo { padding-bottom: 1rem; padding-top: calc(var(--nav) - .6rem); } .passi li { font-size: 14svh; } }
+</style>

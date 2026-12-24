@@ -1,0 +1,17 @@
+---
+// Ultima parte di ogni modulo: foto o file, chi scrive, e i pulsanti per spedire.
+interface Props { file?: string; accetta?: string; nota?: string }
+const { file, accetta = 'image/*,.pdf', nota } = Astro.props;
+import { ditta as d } from '../data/dati';
+import { lingua } from '../lib';
+const en = lingua(Astro.url.pathname) === 'en', T = (i: string, e: string) => (en ? e : i);
+---
+{file && <div class="campo"><label for="f-file">{file}</label><input id="f-file" type="file" data-file multiple accept={accetta} /><p class="muted">{nota || T('Dal telefono partono insieme al messaggio. Dal computer li allegate voi all\'e-mail.', 'On a phone they are sent with the message. On a computer, attach them to the e-mail yourself.')}</p></div>}
+<div class="r2">
+  <div class="campo"><label for="f-n">{T('Nome', 'Name')}</label><input id="f-n" name="nome" data-n={T('Nome', 'Name')} autocomplete="name" required data-manca={T('Scrivete il vostro nome.', 'Please enter your name.')} /><p class="err"></p></div>
+  <div class="campo"><label for="f-a">{T('Azienda', 'Company')}</label><input id="f-a" name="azienda" data-n={T('Azienda', 'Company')} autocomplete="organization" /></div>
+  <div class="campo"><label for="f-t">{T('Telefono', 'Phone')}</label><input id="f-t" type="tel" name="telefono" data-n={T('Telefono', 'Phone')} autocomplete="tel" required data-manca={T('Ci serve per richiamarvi.', 'We need it to call you back.')} /><p class="err"></p></div>
+  <div class="campo"><label for="f-e">E-mail</label><input id="f-e" type="email" name="email" data-n="E-mail" autocomplete="email" /><p class="err"></p></div>
+</div>
+<div class="azioni"><button class="btn" type="submit">{T('Prepara l\'e-mail', 'Prepare the e-mail')}</button>{d.whatsapp && <button class="btn linea" type="submit" value="wa">Scrivi su WhatsApp</button>}<button class="btn linea" type="submit" value="copia">{T('Copia il testo', 'Copy the text')}</button></div>
+<p class="muted" data-ok role="status">{T('Si apre la vostra posta con il messaggio già scritto: lo rileggete e lo inviate voi.', 'Your mail app opens with the message ready: read it again and send it yourself.')}</p>
