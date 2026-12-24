@@ -1,0 +1,1 @@
+import{r as e}from"./Base.astro_astro_type_script_index_0_lang.DBnlHipK.js";function t(t){matchMedia(`(prefers-reduced-motion: reduce)`).matches||e.fromTo(t.querySelector(`.fr`),{opacity:0},{opacity:1,ease:`none`,scrollTrigger:{trigger:t,start:`center 45%`,end:`bottom 5%`,scrub:.3}})}export{t as default};

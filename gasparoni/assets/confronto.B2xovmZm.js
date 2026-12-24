@@ -1,0 +1,1 @@
+import{r as e}from"./Base.astro_astro_type_script_index_0_lang.DBnlHipK.js";function t(t){document.documentElement.classList.contains(`mosso`)&&e.fromTo(t,{"--p":`4%`},{"--p":`96%`,ease:`none`,scrollTrigger:{trigger:t,start:`top 62%`,end:`bottom 70%`,scrub:.4}})}export{t as default};
