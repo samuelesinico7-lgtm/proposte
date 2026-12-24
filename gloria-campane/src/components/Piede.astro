@@ -6,6 +6,6 @@ import { u } from '../lib'; import { ANTEPRIMA } from '../ambiente'; import { di
   <p>{m.soc}<br />{m.via}<br />{m.cap} {m.citta}<br /><a href={mappa} target="_blank" rel="noopener">Apri la mappa</a></p>
   <p><a href={`tel:${m.telUrl}`}>{m.tel}</a><br /><a href={ANTEPRIMA ? 'mailto:' : `mailto:${m.email}`}>{m.email}</a><br /><a href={m.youtube} target="_blank" rel="noopener">Canale YouTube</a></p>
   <p><a href={u('/servizi/')}>Servizi</a><br /><a href={u('/referenze/')}>Referenze</a><br /><a href={u('/storia/')}>Storia</a><br /><a href={u('/contatti/')}>Contatti</a></p>
-  <p class="nota">P. IVA {m.piva}. Fotografie di Gloria Campane. Il campanile e le campane in 3D sono illustrazioni, i suoni sono simulati dal browser.</p>
+  <p class="nota">P. IVA {m.piva}. Fotografie di Gloria Campane. Il campanile e le campane in 3D sono illustrazioni.</p>
 </div></footer>
 <style>footer { padding: clamp(4rem, 7vw, 7rem) 0 calc(2.5rem + var(--sotto)); } .wrap { display: grid; grid-template-columns: 1.6fr 1fr 1fr .7fr; gap: clamp(2rem, 4vw, 4.5rem); line-height: 1.9; } .l :global(svg) { width: 3.4rem; height: 3.75rem; } .l :global(b) { font-size: 2.25rem; } a { text-decoration: none; } a:hover { text-decoration: underline; } .nota { grid-column: 1 / -1; color: var(--muted); font-size: .9375rem; line-height: 1.55; } @media (max-width: 900px) { .wrap { grid-template-columns: 1fr 1fr; } .l { grid-column: 1 / -1; } } @media (max-width: 480px) { .wrap { grid-template-columns: 1fr; } p:not(.nota) a { display: inline-block; padding: .15rem 0; } }</style>
