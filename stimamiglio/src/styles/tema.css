@@ -1,0 +1,14 @@
+@font-face { font-family: 'Mona'; src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-standard-normal.woff2') format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+
+/* Il grigio della sala prove, il blu notte e il rosso del marchio, il rame degli avvolgimenti. */
+:root:root {
+  --scuro: #0c1330; --su-scuro: #eef1f4; --muted-scuro: #aab4c4; --acc: #d0021b; --su-acc: #fff; --rosso: #d0021b; --rame: #c8703f;
+  --carta: #fff; --chiaro: #dfe3e6; --muted-base: #4c566b;
+  --font: 'Mona', system-ui, sans-serif; --titoli: 'Mona', system-ui, sans-serif; --w-titoli: 700; --ls-titoli: -.032em; --lh-titoli: 1; --w-h3: 680;
+  --t-xxl: clamp(2.5rem, 5.9vw, 7rem); --t-xl: clamp(2.1rem, 4.5vw, 5.2rem);
+  --r: 0rem; --btn-r: .2rem; --h-marchio: 3.3rem; --h-marchio-tel: 2.9rem;
+}
+body { font-size: 1.0625rem; }
+h1, h2, .grande { font-stretch: 116%; }
+/* I cavi arrivano fino in cima: la barra resta piena anche all'inizio. */
+body .barra:not(:has(.apri[aria-expanded='true']))::before { transform: none; }

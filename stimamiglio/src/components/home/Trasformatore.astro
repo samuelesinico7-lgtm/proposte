@@ -1,0 +1,30 @@
+---
+// Apertura: il trasformatore si apre e si entra tra gli avvolgimenti. Segue lo scorrimento.
+import { u, foto } from '../../lib'; import { ditta as d } from '../../data/dati';
+const p = foto('chiuso'), pm = foto('chiuso-m');
+const passi = [['Da fuori è una cassa.', 'Acciaio, olio e isolatori.'], ['Dentro c\'è il lavoro.', 'Nucleo, bobine, collegamenti. Tutto calcolato, tutto avvolto.'], ['Lo facciamo dal 1938.', 'Abbiamo cominciato così, con gli avvolgimenti.']];
+---
+<section class="tr" data-scena="sequenza" data-base={u('/seq/')} data-n="76" data-ingresso="14" data-durata="1.7" data-tempi=".09,.38,.68">
+  <div class="palco">
+    <picture><source media="(orientation: portrait)" srcset={pm.src} /><img class="ferma" src={p.src} width={p.w} height={p.h} alt="Trasformatore trifase in olio con isolatori e conservatore, illustrazione al computer" fetchpriority="high" /></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="testo wrap" data-testo>
+      <h1 data-titolo>Impianti elettrici, trasformatori e quadri</h1>
+      <p class="lead" data-sale=".35">Stimamiglio, Vicenza. Dal progetto al collaudo, per alta, media e bassa tensione.</p>
+      <div class="azioni" data-sale=".5"><a class="btn acc" href={u('/contatti/')}>{d.cta}</a><a class="btn linea" href={u('/progetti/')}>I lavori</a></div>
+    </div>
+    <ol class="passi wrap">{passi.map(([a, b]) => <li data-passo><p class="grande">{a}</p><p class="lead">{b}</p></li>)}</ol>
+  </div>
+</section>
+<style>
+  .tr { position: relative; background: #c9ccd1; } .palco { position: relative; min-height: 100svh; overflow: hidden; } .ferma, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } canvas { opacity: 0; } canvas:global(.su) { opacity: 1; }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 1rem); padding-bottom: clamp(2rem, 8svh, 5.5rem); display: flex; flex-direction: column; justify-content: flex-end; }
+  h1 { font-size: clamp(2.4rem, min(4.1vw, 8.8svh), 5.6rem); max-width: 7.6em; } .lead { max-width: 25rem; margin-top: 1.3rem; font-weight: 500; } .azioni { margin-top: 1.7rem; } .acc { --btn-bg: var(--rosso); }
+  .passi { position: absolute; inset: auto 0 clamp(2.5rem, 12svh, 8rem); display: none; } .passi li { grid-area: 1 / 1; align-self: end; justify-self: start; background: #fff; padding: 1.6rem 1.8rem 1.8rem; } .passi .grande { font-size: clamp(2.3rem, 4vw, 5.4rem); max-width: 6.4em; } .passi .lead { max-width: 19rem; margin-top: .8rem; }
+  :global(.mosso) .tr { height: 480svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .passi { display: grid; } :global(.mosso) .passi li { visibility: hidden; }
+  @media (orientation: portrait) {
+    .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 2svh); padding-bottom: 1.4rem; } h1 { font-size: clamp(1.75rem, min(8.4vw, 5.4svh), 5rem); max-width: 11em; } .lead { font-size: 1.06rem; line-height: 1.4; margin-top: .7rem; max-width: min(30rem, 88vw); } .azioni { margin-top: auto; gap: .55rem; } .azioni .btn { min-height: 3.1rem; } .azioni .linea { background: #fff; }
+    @media (max-width: 560px) { .azioni { display: grid; } } .passi { inset: var(--nav) 0 auto; padding: 0; } .passi li { align-self: start; justify-self: stretch; padding: 1rem 1.25rem 1.3rem; } .passi .grande { font-size: clamp(1.9rem, 8.2vw, 4.4rem); max-width: none; } .passi .lead { max-width: 24rem; margin-top: .4rem; }
+  }
+  @media (max-height: 560px) and (orientation: landscape) { h1 { font-size: 11svh; } .lead { font-size: 1rem; line-height: 1.35; margin-top: .5rem; max-width: 21rem; } .azioni { margin-top: .7rem; gap: .5rem; } .azioni .btn { min-height: 2.75rem; padding: .4rem .95rem; font-size: .95rem; } .testo { padding-bottom: 1rem; padding-top: calc(var(--nav) - .6rem); } .passi li { padding: .7rem 1rem .8rem; } .passi .grande { font-size: 10svh; } .passi { bottom: 1.2rem; } }
+</style>

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import DaScattare from '../components/DaScattare.astro';
+const campi = [{ id: 'nome', n: 'Nome e cognome', manca: 'Scrivi il tuo nome.', auto: 'name' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', manca: 'Ci serve per richiamarti.', auto: 'tel' }, { id: 'email', n: 'E-mail', tipo: 'email', auto: 'email' }, { id: 'ruolo', n: 'Che lavoro cerchi', tipo: 'scelta', opz: ['Elettricista di cantiere', 'Avvolgitore', 'Montatore di trasformatori', 'Quadrista', 'Progettista', 'Ufficio', 'Altro'] }, { id: 'esperienza', n: 'Cosa sai fare', tipo: 'testo' }, { id: 'cv', n: 'Curriculum', tipo: 'file', accetta: '.pdf,.doc,.docx,image/*' }];
+---
+<Base titolo="Lavora con noi, elettricisti e avvolgitori a Vicenza | Stimamiglio" descrizione="Candidati in Stimamiglio, Vicenza: elettricisti, avvolgitori, quadristi, montatori di trasformatori e progettisti. Invia la tua candidatura.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Lavora con Stimamiglio, a Vicenza</h1><p class="lead" data-sale=".2">Impianti, trasformatori e quadri si fanno con le mani e con la testa. Posizioni aperte: [da confermare].</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Candidatura" righe={5} /><DaScattare cosa="un avvolgitore al lavoro" come="Mani sulla bobina, rame ben illuminato, volto riconoscibile solo se la persona è d'accordo." /></div></section>
+</Base>
+<style>.su { padding-top: 0; } .testa h1 { max-width: 9em; }</style>

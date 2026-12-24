@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import Invito from '../components/Invito.astro'; import { settori } from '../data/settori';
+---
+<Base titolo="Settori: impianti elettrici per industria ed enti, Vicenza | Stimamiglio" descrizione="Siderurgia, cartiere, alimentare, petrolchimico, ospedali, ferrovie, aeroporti: i settori in cui Stimamiglio, Vicenza, porta impianti, trasformatori e quadri.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Impianti elettrici per industria ed enti pubblici</h1><p class="lead" data-sale=".2">Stimamiglio lavora da Vicenza in tutta Italia e all'estero.</p></div></section>
+  <section class="wrap"><ul>{settori.map(([n, d]) => <li><h2 class="t-l">{n}</h2><p>{d}</p></li>)}</ul></section>
+  <Invito />
+</Base>
+<style>ul { padding-bottom: var(--sez); } li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem 4vw; align-items: baseline; padding: clamp(1.2rem, 2vw, 2rem) 0; border-top: 1px solid var(--rule); } li p { max-width: 30rem; } .testa h1 { max-width: 10em; } @media (max-width: 700px) { li { grid-template-columns: minmax(0, 1fr); } }</style>

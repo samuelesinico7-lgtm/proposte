@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import Testa from '../components/Testa.astro'; import Invito from '../components/Invito.astro'; import { ditta as d } from '../data/dati'; import { u } from '../lib';
+const c = [['Pronto intervento', 'Un guasto di notte o di domenica si affronta di notte o di domenica.'], ['Manutenzione delle cabine', 'Controlli su cabine, trasformatori e quadri, prima che si fermino.'], ['Macchine sostitutive', 'Abbiamo trasformatori che prendono il posto del vostro mentre lo ripariamo, anche da forno.'], ['Ricambi elettrici', 'Un magazzino ampio, per non aspettare un pezzo con l\'impianto spento.']];
+---
+<Base titolo="Manutenzione cabine elettriche e pronto intervento, Vicenza | Stimamiglio" descrizione="Manutenzione di cabine elettriche, trasformatori e quadri in Veneto. Stimamiglio, Vicenza: pronto intervento 24 ore su 24, macchine sostitutive e ricambi.">
+  <Testa t="Manutenzione e pronto intervento elettrico" l="Stimamiglio risponde 24 ore su 24, 365 giorni l'anno, da Vicenza." f="squadra" alt="Cinque tecnici con casco davanti a un trasformatore installato in cabina" pos="50% 82%" />
+  <section class="sez"><div class="wrap due"><div><h2 class="t-xl" data-titolo>Una fermata costa più della riparazione</h2><p class="lead sp">Chi lavora a ciclo continuo lo sa bene. Il servizio è nato proprio in questi impianti, dove ogni minuto spento si paga.</p><p><a class="btn" href={`tel:${d.telUrl}`}>Chiama {d.tel}</a></p><p class="muted sp">Numero per notti e festivi: [da confermare]</p></div><ul class="c">{c.map(([n, t]) => <li><h3 class="t-m">{n}</h3><p>{t}</p></li>)}</ul></div></section>
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>La cabina, controllata per tempo</h2><div class="testo"><p class="lead">Un controllo programmato aiuta a prevenire i guasti e le fermate. Scriveteci quante cabine avete e quando sono state controllate l'ultima volta.</p><p><a class="vai" href={u('/contatti/?intervento=Manutenzione&potenza=Cabina')}>Programma la manutenzione</a></p></div></div></section>
+  <Invito q="?intervento=Manutenzione" />
+</Base>
+<style>.sp { margin: 1.3rem 0; max-width: 28rem; } .c li { padding: 1.4rem 0; border-top: 1px solid var(--rule); display: grid; gap: .35rem; }</style>
