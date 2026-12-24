@@ -1,0 +1,1 @@
+import{n as e}from"./Base.astro_astro_type_script_index_0_lang.cJBxl-aW.js";function t(t){document.documentElement.classList.contains(`mosso`)&&e.fromTo(t.querySelectorAll(`i`),{scaleX:0},{scaleX:1,ease:`none`,stagger:.55,scrollTrigger:{trigger:t,start:`top 86%`,end:`top 34%`,scrub:.5}})}export{t as default};
