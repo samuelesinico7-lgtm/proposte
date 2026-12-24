@@ -1,0 +1,6 @@
+import { appuntamento } from '../calendario';
+export default function (el: HTMLElement) {
+  const q = <T extends Element>(s: string) => el.querySelector<T>(s)!, m = q<HTMLSelectElement>('[name=mese]'), a = q<HTMLSelectElement>('[name=anno]'), t = q<HTMLSelectElement>('[name=tipo]'), ris = q('[data-ris]'), nota = q('[data-nota]'), b = q<HTMLButtonElement>('[data-cal]'); let g = new Date();
+  const conta = () => { const y = +a.value + (t.value === 'prima' ? 4 : 2); g = new Date(y, +m.value, 0); const passata = g < new Date(new Date().toDateString()); ris.textContent = `Entro il ${g.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })}`; nota.textContent = passata ? 'È già scaduta: con la revisione scaduta non si può circolare. Chiamateci.' : 'Vale per auto, moto e furgoni fino a 35 quintali.'; b.hidden = passata; };
+  [m, a, t].forEach((x) => x.addEventListener('change', conta)); b.addEventListener('click', () => { const p = new Date(g); p.setDate(1); appuntamento('Revisione auto in scadenza', p, `Scade a fine mese. Pneus Palladio, tel. 0444 348565`); q('[data-ok]').textContent = 'Aprite il file scaricato: il promemoria è al primo giorno del mese.'; }); conta();
+}

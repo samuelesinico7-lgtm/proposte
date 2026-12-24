@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro'; import { u } from '../lib';
+const campi = [{ id: 'nome', n: 'Nome', manca: 'Diteci con chi parliamo.', auto: 'name' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email', largo: true }, { id: 'messaggio', n: 'Messaggio', tipo: 'testo', manca: 'Scrivete cosa vi serve.' }];
+---
+<Base titolo="Contatti e orari, gommista in Viale dell'Industria Vicenza | Pneus Palladio" descrizione="Pneus Palladio, gommista e autofficina: Viale dell'Industria 31, 36100 Vicenza. Telefono 0444 348565, info@pneuspalladio.it. Mappa e indicazioni.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Pneus Palladio, Viale dell'Industria 31</h1><p class="lead" data-sale=".2">Gommista e autofficina a Vicenza. Per un appuntamento fate prima da <a class="vai" href={u('/prenota/')}>Prenota</a>.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Messaggio dal sito" righe={6} /><Recapiti><div><dt>Partita IVA</dt><dd>03312200243</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.testa h1 { max-width: 10.5em; } .su { padding-top: 0; }</style>

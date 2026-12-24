@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro';
+const o = ['Odori di fumo, cibo e animali', 'Batteri, muffe e allergeni', 'Condotti del climatizzatore', 'Tessuti e tappetini']; const v = [['Meno calore', 'L\'abitacolo resta più fresco e il climatizzatore lavora meno.'], ['Meno raggi UV', 'Le pellicole Suncontrol filtrano oltre il 98% dei raggi ultravioletti.'], ['Vetro più sicuro', 'Se si rompe, i frammenti restano attaccati.'], ['Di notte', 'Attenuano i fari di chi sta dietro.']];
+---
+<Base titolo="Sanificazione auto e pellicole vetri a Vicenza | Pneus Palladio" descrizione="Lavaggio e sanificazione dell'abitacolo con ozono e pellicole per vetri auto a Vicenza, da Pneus Palladio in Viale dell'Industria 31.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Sanificazione auto e vetri, a Vicenza</h1><p class="lead" data-sale=".2">Da Pneus Palladio ci prendiamo cura anche di chi sta dentro.</p></div></section>
+  <section class="scuro sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>L'ozono arriva dove il panno non arriva</h2><p class="lead">Tratta l'aria, i tessuti e il climatizzatore. Va bene per auto, camper, furgoni, pullman e ambulanze.</p></div><ul data-entra>{o.map((x) => <li class="t-m">{x}</li>)}</ul></div></section>
+  <section class="sez" id="vetri"><div class="wrap"><h2 class="t-xl" data-titolo>Pellicole per i vetri</h2><ul class="vv">{v.map(([a, b]) => <li data-sale><h3 class="t-l">{a}</h3><p class="lead">{b}</p></li>)}</ul><p class="muted">Sui vetri davanti ci sono limiti di legge: vi diciamo noi cosa si può montare. [Colori, omologazioni e prezzi da confermare]</p></div></section>
+  <section class="wrap ul"><DaScattare cosa="un vetro prima e dopo la pellicola" come="Stessa auto, stessa luce, stesso punto. Due scatti affiancati." /></section>
+  <Invito />
+</Base>
+<style>.testa h1 { max-width: 9.5em; font-size: clamp(2.2rem, 6vw, 7.2rem); } .testa { padding-bottom: clamp(2rem, 5vw, 5rem); } ul li { padding: 1.1rem 0; border-top: 2px solid var(--rule); } .vv { margin: 2rem 0 1.4rem; } .vv li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .4rem 4vw; align-items: baseline; padding: 1.5rem 0; } .ul { padding-bottom: var(--sez); } @media (max-width: 760px) { .vv li { grid-template-columns: minmax(0, 1fr); } }</style>

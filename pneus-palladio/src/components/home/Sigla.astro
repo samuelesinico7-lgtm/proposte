@@ -1,0 +1,19 @@
+---
+// La sigla sul fianco: scorrendo la ruota gira e ogni numero si spiega.
+import { u } from '../../lib';
+const p = [['205', 'La larghezza', '205 millimetri, da fianco a fianco.'], ['55', 'L\'altezza del fianco', 'È il 55% della larghezza: poco più di 11 centimetri.'], ['R16', 'Il cerchio', '16 pollici, circa 40 centimetri. R vuol dire radiale.'], ['91', 'Quanto pesa', 'Codice 91: ogni gomma porta fino a 615 chili.'], ['V', 'Quanto corre', 'Lettera V: fino a 240 chilometri all\'ora.']];
+---
+<section class="si scuro" data-scena="sigla">
+  <div class="palco"><div class="wrap te"><h2 class="t-l" data-titolo>Cosa c'è scritto sulla vostra gomma</h2></div>
+    <svg viewBox="0 240 1600 470" aria-hidden="true" preserveAspectRatio="xMidYMin slice"><defs><path id="arco" d="M-700 2040 A1500 1500 0 0 1 2300 2040" /></defs><circle cx="800" cy="2040" r="1760" fill="#0d0e0f" /><circle cx="800" cy="2040" r="1700" fill="none" stroke="#2c2e31" stroke-width="5" /><circle cx="800" cy="2040" r="1470" fill="none" stroke="#2c2e31" stroke-width="5" />
+      <g data-ruota><text font-family="Anybody" font-weight="860" font-size="170" style="font-stretch:120%"><textPath href="#arco" startOffset="50%" text-anchor="middle"><tspan data-pz>205</tspan><tspan class="ba">/</tspan><tspan data-pz>55</tspan><tspan data-pz dx="46">R16</tspan><tspan data-pz dx="46">91</tspan><tspan data-pz>V</tspan></textPath></text></g></svg>
+    <ol class="wrap">{p.map(([a, b, c]) => <li data-passo><p class="grande t-xl"><span class="sr">{a}: </span>{b}</p><p class="lead">{c}</p></li>)}</ol>
+  </div>
+  <p class="wrap li"><a class="vai" href={u('/pneumatici/#misura')}>Leggi la tua misura</a></p>
+</section>
+<style>
+  .si { position: relative; } .palco { position: relative; overflow: hidden; } .te { padding-top: clamp(4rem, 12svh, 8rem); } .te h2 { color: var(--muted-scuro); } svg { width: 100%; height: 34vw; display: block; margin-top: 2rem; } text { fill: #63666a; transition: fill .3s; } text .ba { fill: #4a4c50; } text :global(.ora) { fill: #ff3b40; } ol { padding-block: 1rem 2rem; display: grid; gap: 1.6rem; } .lead { margin-top: .6rem; } .li { padding-bottom: 5rem; }
+  :global(.mosso) .si { height: 420svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .te { padding-top: calc(var(--nav) + 5svh); } :global(.mosso) svg { position: absolute; inset: 46svh 0 0; height: 54svh; margin: 0; } :global(.mosso) ol { position: absolute; inset: 27svh 0 auto; padding-block: 0; } :global(.mosso) li { grid-area: 1 / 1; visibility: hidden; } :global(.mosso) .li { display: none; }
+  @media (orientation: portrait) { :global(.mosso) svg { inset: 50svh 0 0; height: 50svh; } :global(.mosso) ol { inset: 26svh 0 auto; } }
+  @media (max-height: 560px) and (orientation: landscape) { :global(.mosso) .te { padding-top: calc(var(--nav) + 1svh); } :global(.mosso) ol { inset: 32svh 0 auto; } .te h2 { font-size: 1.2rem; } li .grande { font-size: 1.7rem; } }
+</style>

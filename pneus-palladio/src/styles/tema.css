@@ -1,0 +1,16 @@
+@font-face { font-family: 'Anybody'; src: url('@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: 'Gantari'; src: url('@fontsource-variable/gantari/files/gantari-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Cemento, gomma e il rosso della loro insegna. */
+:root:root {
+  --scuro: #17181a; --su-scuro: #f2f2ef; --muted-scuro: #b6b8ba; --acc: #d8121a; --su-acc: #fff;
+  --carta: #ecece8; --chiaro: #dcdcd6; --muted-base: #55585c;
+  --font: 'Gantari', 'Helvetica Neue', sans-serif; --titoli: 'Anybody', 'Arial Black', sans-serif; --w-titoli: 820; --ls-titoli: -.02em; --lh-titoli: .96; --w-h3: 760;
+  --t-xxl: clamp(2.45rem, 6.3vw, 7.6rem); --t-xl: clamp(2rem, 4.4vw, 5.2rem); --t-l: clamp(1.5rem, 2.5vw, 2.8rem); --t-lead: clamp(1.15rem, 1.4vw, 1.45rem);
+  --r: 0rem; --btn-r: 0rem; --h-marchio: 2.5rem; --h-marchio-tel: 2.35rem;
+}
+body { font-size: 1.0938rem; line-height: 1.5; }
+:is(h1, h2, h3, .grande) { font-stretch: 112%; }
+.btn { font-weight: 720; }
+/* La riga tratteggiata della strada. */
+.riga { height: 6px; background: repeating-linear-gradient(90deg, currentColor 0 3.2rem, transparent 3.2rem 5.4rem); }

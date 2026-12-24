@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro';
+const campi = [{ id: 'servizio', n: 'Cosa serve', tipo: 'scelta', largo: true, opz: ['Cambio gomme stagionale', 'Gomme nuove', 'Revisione', 'Freni o meccanica', 'Sanificazione', 'Pellicole vetri', 'Altro'] }, { id: 'targa', n: 'Targa', manca: 'Scrivete la targa.' }, { id: 'auto', n: 'Marca e modello', manca: 'Per esempio: Fiat Panda.' }, { id: 'giorno', n: 'Giorno che preferite', tipo: 'date', manca: 'Scegliete un giorno.' }, { id: 'ora', n: 'Momento', tipo: 'scelta', opz: ['Mattina presto', 'Tarda mattina', 'Primo pomeriggio', 'Tardo pomeriggio'] }, { id: 'nome', n: 'Nome', manca: 'Diteci chi richiamare.', auto: 'name' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', manca: 'Ci serve per confermare l\'ora.', auto: 'tel' }, { id: 'messaggio', n: 'Altro da dirci', tipo: 'testo' }];
+---
+<Base titolo="Prenota cambio gomme o revisione a Vicenza | Pneus Palladio" descrizione="Prenotate cambio gomme o revisione a Vicenza da Pneus Palladio: targa, giorno e lavoro. Vi richiamiamo per confermare. Telefono 0444 348565.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Prenota cambio gomme o revisione</h1><p class="lead" data-sale=".2">Pneus Palladio, Vicenza. Chiedete il giorno, vi richiamiamo noi per l'ora.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Prenotazione officina" righe={4} /><Recapiti /></div></section>
+</Base>
+<style>.testa h1 { max-width: 8em; } .su { padding-top: 0; }</style>

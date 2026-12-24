@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import Rotola from '../components/home/Rotola.astro'; import Sigla from '../components/home/Sigla.astro'; import Invito from '../components/Invito.astro'; import { servizi } from '../data/servizi'; import { u } from '../lib';
+---
+<Base titolo="Pneus Palladio, gommista e autofficina a Vicenza dal 1943" descrizione="Gommista a Vicenza dal 1943. Cambio gomme, meccanica, revisioni auto, sanificazione e pellicole vetri in Viale dell'Industria 31. Prenota: 0444 348565.">
+  <Rotola />
+  <section class="scuro se"><div class="wrap"><h2 class="t-l" data-titolo>Cosa facciamo</h2><ul>{servizi.map((s) => <li><i class="riga"></i><a href={u(s.u)}><strong class="grande">{s.n}</strong><span class="lead">{s.d}</span></a></li>)}</ul></div></section>
+  <section class="sez st"><div class="wrap due"><h2 class="t-xl" data-titolo>Il 15 novembre arriva ogni anno</h2><div class="testo"><p class="lead">Dal 15 novembre al 15 aprile, su molte strade servono gomme invernali o catene a bordo. Il cambio si può fare già da metà ottobre, quando c'è meno coda.</p><p><a class="vai" href={u('/pneumatici/#promemoria')}>Metti un promemoria sul telefono</a></p></div></div></section>
+  <Sigla />
+  <Invito />
+</Base>
+<style>.se { padding-block: 2rem var(--sez); } ul { margin-top: 2rem; } .riga { display: block; color: #54575b; } a { text-decoration: none; } li a { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .4rem 4vw; align-items: center; padding: clamp(1.2rem, 2.3vw, 2.4rem) 0; } li strong { font-family: var(--titoli); font-size: var(--t-xl); font-weight: 820; letter-spacing: -.02em; line-height: 1; transition: translate .5s var(--ease), color .3s; } @media (hover: hover) { li a:hover strong { translate: 1.4rem 0; color: #ff4247; } } @media (max-width: 760px) { li a { grid-template-columns: minmax(0, 1fr); } }</style>

@@ -1,0 +1,22 @@
+---
+// Apertura: lo pneumatico rotola giù per la pagina e lascia l'impronta; poi si entra nel battistrada.
+import { u, foto } from '../../lib'; import { ditta as d } from '../../data/dati'; const g = foto('gomma');
+---
+<section class="ro" data-scena="rotola" style={`--imp:url(${foto('impronta').src})`}>
+  <div class="palco">
+    <div class="pista" data-pista><i data-segno></i></div>
+    <div class="gomma" data-gomma><img src={g.src} srcset={g.srcset} sizes="(orientation: portrait) 66vw, 31vw" width={g.w} height={g.h} alt="Uno pneumatico visto di fronte, illustrazione" fetchpriority="high" /><canvas aria-hidden="true"></canvas></div>
+    <div class="testo wrap" data-testo><h1 data-titolo>Gommista a Vicenza dal 1943</h1><p class="lead" data-sale=".45">Cambio gomme, meccanica e revisioni. In Viale dell'Industria.</p><div class="azioni" data-sale=".6"><a class="btn rosso-b" href={u('/prenota/')}>Prenota cambio gomme o revisione</a><a class="btn linea" href={`tel:${d.telUrl}`}>{d.tel}</a></div></div>
+    <div class="nero" data-nero></div>
+    <div class="fine wrap" data-fine><p class="grande">Allora si chiamava La Vulcanizzatrice</p><p class="lead">Un compressore, qualche leva e una vasca da bagno per trovare i buchi. Demetrio Rossetto ha cominciato così.</p><p><a class="vai" href={u('/azienda/')}>La storia</a></p></div>
+  </div>
+</section>
+<style>
+  .ro { position: relative; background: var(--carta); } .palco { position: relative; min-height: 100svh; overflow: hidden; --l: min(31vw, 62svh); --x: 63%; } .gomma { position: absolute; left: var(--x); top: 13svh; width: var(--l); aspect-ratio: 1 / 1.24; filter: drop-shadow(0 1.4rem 1.6rem rgb(0 0 0 / .38)); } .gomma img, .gomma canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .gomma canvas { opacity: 0; } .gomma:global(.viva) canvas { opacity: 1; } .gomma:global(.viva) img { visibility: hidden; }
+  .pista { position: absolute; left: var(--x); top: 0; width: var(--l); height: 100%; clip-path: inset(0 0 100% 0); } .pista i { position: absolute; inset: 0; background: var(--imp) 0 0 / 100% auto repeat-y; } .nero { position: absolute; inset: 0; background: var(--scuro); opacity: 0; pointer-events: none; }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--nav) + 1rem) 2rem; } h1 { font-size: clamp(2.7rem, min(6.4vw, 14svh), 8.4rem); max-width: 6.6em; font-weight: 880; } .testo .lead { max-width: 24rem; margin-top: 1.3rem; } .azioni { margin-top: 1.8rem; } .rosso-b { --btn-bg: var(--acc); --btn-fg: #fff; }
+  .fine { position: relative; padding-block: 5rem; background: var(--scuro); color: var(--su-scuro); } .fine .grande { font-size: clamp(2.2rem, 6vw, 7.4rem); max-width: 8.6em; } .fine .lead { max-width: 30rem; margin: 1.4rem 0 1rem; }
+  :global(.mosso) .ro { height: 400svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .fine { position: absolute; inset: auto 0; top: 52%; translate: 0 -50%; padding-block: 0; background: none; visibility: hidden; }
+  @media (orientation: portrait) { .palco { --l: min(70vw, 38svh); --x: calc(50% - var(--l) / 2); } .gomma { top: 57svh; } .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 1.5svh); } h1 { font-size: clamp(2.5rem, min(11.8vw, 6.6svh), 6.4rem); } .testo .lead { margin-top: .8rem; font-size: 1.12rem; } .azioni { margin-top: 1rem; gap: .5rem; } .azioni .btn { min-height: 3.05rem; } .azioni .linea { background: var(--carta); } @media (max-width: 560px) { .azioni { display: grid; } } }
+  @media (max-height: 560px) and (orientation: landscape) { h1 { font-size: 13svh; } .azioni { margin-top: .8rem; } .azioni .btn { min-height: 2.75rem; padding: .35rem .9rem; } .testo .lead { margin-top: .5rem; } }
+</style>
