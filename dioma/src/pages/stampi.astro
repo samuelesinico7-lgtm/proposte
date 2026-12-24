@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro'; import Colata from '../components/Colata.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+const tipi = [
+  { n: 'Mono-materiale', t: 'Un solo polimero, una sola iniezione. È lo stampo più comune: a una o più cavità, secondo le quantità che servono ogni anno.', d: 'mono' },
+  { n: 'Bi-materiale', t: 'Due plastiche diverse nello stesso pezzo: una rigida e una morbida, oppure due colori. Escono già unite dalla pressa, senza incollaggi.', d: 'bi' },
+  { n: 'Co-stampaggio', t: 'La plastica viene iniettata attorno a un inserto, spesso metallico: una bussola filettata, un contatto elettrico. Un robot può posare gli inserti nello stampo.', d: 'co' },
+  { n: 'Gas-assisted', t: 'Un gas spinge la plastica contro le pareti e lascia il pezzo cavo: meno peso e meno risucchi negli spessori grossi. Disponibilità: [DA CONFERMARE].', d: 'gas' },
+];
+const servizi = [['Stampi nuovi', 'Progettazione e costruzione interne, con documentazione completa. Così le modifiche future costano meno e si fanno prima.'], ['Modifiche', 'Interveniamo su stampi esistenti, anche costruiti da altri.'], ['Manutenzione', 'Ordinaria e straordinaria, anche su stampi in uso presso di voi.'], ['Assistenza dopo la consegna', 'Se stampate voi, vi seguiamo nell\'avviamento sui vostri impianti.']];
+---
+<Base titolo="Costruzione stampi per materie plastiche a Vicenza | Dioma" descrizione="Progettazione e costruzione stampi a iniezione per materie plastiche: mono-materiale, bi-materiale, co-stampaggio con inserti. Modifiche e manutenzione, a Vicenza.">
+  <section class="testa cielo"><div class="wrap"><h1 class="t-xxl" data-titolo>Costruzione stampi per la plastica</h1><p class="lead" data-sale=".2">Dioma progetta e costruisce a Vicenza stampi a iniezione per articoli tecnici ed estetici. L'ufficio tecnico e l'attrezzeria sono interni.</p></div></section>
+  <section class="piena" data-scena="apre"><Foto n="stampo" alt="Le due cavità speculari di uno stampo in acciaio, viste dall'alto" sizes="100vw" subito /></section>
+  <section class="sez"><div class="wrap">
+    <h2 class="t-xl ti" data-titolo>Quattro modi di riempire uno stampo</h2>
+    <ul class="tp">{tipi.map((t) => <li data-sale>
+      <svg viewBox="0 0 320 180" aria-hidden="true"><path class="ac" d="M20 14h280v66H214l-10 22h-88l-10-22H20zM20 166h280v-66h-74l-12 34H106l-12-34H20z" />
+        {t.d !== 'gas' && <path class="pl" d="M96 84h11l10 22h86l10-22h11l-14 46H110z" />}
+        {t.d === 'bi' && <path class="p2" d="M160 106h43l10-22h11l-14 46h-50z" />}
+        {t.d === 'co' && <path class="ins" d="M146 110h28v16h-28z" />}
+        {t.d === 'gas' && <><path class="pl" d="M96 84h11l10 22h86l10-22h11l-14 46H110z" /><path class="vuoto" d="M120 112h80l-4 12h-72z" /></>}
+        <path class="ug" d="M154 14h12v90h-12z" /></svg>
+      <h3 class="grande t-l">{t.n}</h3><p>{t.t}</p></li>)}</ul>
+    <p class="muted le">Schemi semplificati: in grigio lo stampo, in azzurro la plastica.</p>
+  </div></section>
+  <section class="sez scuro"><div class="wrap"><h2 class="t-xl ti" data-titolo>Come nasce uno stampo</h2><Colata /></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl st" data-titolo>Lo stampo resta vostro, e resta seguito</h2><dl>{servizi.map(([a, b]) => <div data-sale><dt class="grande">{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-l grande">I limiti, detti prima</h2><p>Dimensione massima dello stampo, peso massimo del pezzo e tolleranze dipendono dalle macchine e dal materiale. Per sapere subito se il vostro pezzo rientra, mandateci il file.</p><p><a class="vai" href={u('/contatti/')}>Invia disegno o file 3D</a></p></div><table><caption class="sr">Dati tecnici da confermare</caption><tbody><tr><th scope="row">Dimensione massima dello stampo</th><td>[DA CONFERMARE]</td></tr><tr><th scope="row">Tolleranze di lavorazione</th><td>[DA CONFERMARE]</td></tr><tr><th scope="row">Progettazione</th><td>CAD-CAM 3D</td></tr><tr><th scope="row">Simulazione</th><td>Analisi moldflow</td></tr><tr><th scope="row">Prototipi</th><td>Stampa 3D interna</td></tr></tbody></table></div></section>
+  <Invito />
+</Base>
+<style>
+  .testa h1 { max-width: 9em; } .piena { overflow: hidden; background: linear-gradient(#b9d1e1 50%, var(--carta) 50%); } .piena :global(img) { width: 100%; height: min(96svh, 60vw); min-height: 52svh; object-fit: cover; } .ti { max-width: 11em; margin-bottom: clamp(2.5rem, 6vw, 6rem); }
+  .tp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 5vw, 5rem); } .tp li { display: grid; gap: .8rem; align-content: start; } .tp svg { width: 100%; border-radius: var(--r); background: var(--chiaro); padding: 6% 8%; } .tp p { max-width: 34rem; } .le { margin-top: 2rem; }
+  .ac { fill: #7d8890; } .pl { fill: var(--acc); stroke: #fff; stroke-width: 2; } .p2 { fill: #22272b; stroke: #fff; stroke-width: 2; } .ins { fill: #c98a3a; stroke: #fff; stroke-width: 2; } .vuoto { fill: #fff; } .ug { fill: var(--acc); stroke: #fff; stroke-width: 2; }
+  dl div { border-top: 2px solid var(--fg); padding: 1.1rem 0 1.8rem; } dt { font-size: var(--t-m); font-weight: 620; } dd { margin: .35rem 0 0; } .st { position: sticky; top: calc(var(--nav) + 1rem); }
+  table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 1rem 0; border-top: 1.5px solid var(--rule); vertical-align: top; } th { font-weight: 520; padding-right: 1.2rem; } td { font-weight: 640; }
+  @media (max-width: 860px) { .st { position: static; } } @media (max-width: 640px) { .tp { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,31 @@
+---
+// Apertura: il pezzo, lo stampo che lo fa, la serie. Segue lo scorrimento.
+import { u, foto } from '../../lib'; import { ditta as d } from '../../data/dati';
+const p = foto('pezzo'), pm = foto('pezzo-m');
+const passi = [['Il vostro pezzo.', 'Lo studiamo insieme, prima di toccare l\'acciaio.'], ['Il suo stampo.', 'Lo progettiamo e lo costruiamo qui.'], ['La serie.', 'Un pezzo uguale all\'altro, dal primo all\'ultimo.']];
+---
+<section class="st" data-scena="sequenza" data-base={u('/seq/')} data-n="72" data-ingresso="14" data-durata="1.6" data-tempi=".10,.24,.64">
+  <div class="palco">
+    <picture><source media="(orientation: portrait)" srcset={pm.src} /><img class="ferma" src={p.src} width={p.w} height={p.h} alt="Cornice in plastica per tachimetri con guida luce accesa, illustrazione al computer" fetchpriority="high" /></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="testo wrap" data-testo>
+      <h1 data-titolo>Stampi e stampaggio plastica, Vicenza</h1>
+      <p class="lead" data-sale=".35">Dal 1967 Dioma progetta lo stampo, lo costruisce e stampa il pezzo. Nella stessa azienda.</p>
+      <div class="azioni" data-sale=".5"><a class="btn" href={u('/contatti/')}>{d.cta}</a><a class="btn linea" href={u('/stampi/')}>Come nasce uno stampo</a></div>
+    </div>
+    <ol class="passi wrap">{passi.map(([a, b]) => <li data-passo><p class="grande">{a}</p><p class="lead">{b}</p></li>)}</ol>
+  </div>
+</section>
+<style>
+  .st { position: relative; --bg: var(--cielo); background: var(--cielo); } .palco { position: relative; min-height: 100svh; overflow: hidden; }
+  .ferma, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } canvas { opacity: 0; } canvas:global(.su) { opacity: 1; }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 1rem); padding-bottom: clamp(2.5rem, 10svh, 7rem); display: flex; flex-direction: column; justify-content: flex-end; }
+  h1 { font-size: clamp(2.5rem, min(4.5vw, 10svh), 6rem); max-width: 8.2em; line-height: .98; } .lead { max-width: 27rem; margin-top: 1.4rem; font-weight: 500; } .azioni { margin-top: 1.8rem; }
+  .passi { position: absolute; inset: auto 0 clamp(2.6rem, 7svh, 5rem); display: none; } .passi li { grid-area: 1 / 1; align-self: end; } .passi .grande { font-size: clamp(2rem, 3.4vw, 4.4rem); } .passi .lead { max-width: 19rem; margin-top: .5rem; } .passi li { background: var(--carta); padding: 1.3rem 1.7rem 1.5rem; border-radius: var(--r, 1rem); justify-self: start; }
+  :global(.mosso) .st { height: 460svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .passi { display: grid; } :global(.mosso) .passi li { visibility: hidden; }
+  @media (orientation: portrait) {
+    .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 2.5svh); padding-bottom: 1.4rem; } h1 { font-size: clamp(2.35rem, min(11.4vw, 6.6svh), 6.4rem); max-width: 7.6em; } .lead { font-size: 1.08rem; line-height: 1.42; margin-top: 1rem; max-width: min(30rem, 86vw); } .azioni { margin-top: auto; gap: .55rem; } .azioni .btn { min-height: 3.1rem; padding: .5rem 1.3rem; }
+    @media (max-width: 560px) { .azioni { display: grid; } } .passi { inset: calc(var(--nav) + 4svh) 0 auto; } .passi li { align-self: start; } .passi .grande { font-size: clamp(1.9rem, 8.6vw, 4.6rem); } .passi li { padding: .9rem 1.15rem 1.05rem; }
+  }
+  @media (max-height: 560px) and (orientation: landscape) { h1 { font-size: 12.5svh; } .lead { font-size: 1rem; line-height: 1.35; margin-top: .5rem; max-width: 22rem; } .azioni { margin-top: .7rem; gap: .5rem; } .azioni .btn { min-height: 2.75rem; padding: .4rem .95rem; font-size: .95rem; } .testo { padding-bottom: 1rem; padding-top: calc(var(--nav) - .6rem); } }
+</style>

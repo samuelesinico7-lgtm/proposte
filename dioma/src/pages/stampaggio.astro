@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+---
+<Base titolo="Stampaggio materie plastiche e tecnopolimeri a Vicenza | Dioma" descrizione="Stampaggio a iniezione di materie plastiche e tecnopolimeri a Vicenza: articoli tecnici ed estetici, bi-materiale, inserti metallici, montaggio e imballo.">
+  <section class="testa cielo"><div class="wrap"><h1 class="t-xxl" data-titolo>Stampaggio plastica e tecnopolimeri</h1><p class="lead" data-sale=".2">Dioma stampa a iniezione nel proprio reparto di Vicenza, con stampi costruiti in casa o con i vostri.</p></div></section>
+  <section class="sez"><div class="wrap gr">
+    <figure class="a"><div class="fot"><Foto n="guida" alt="Anello trasparente in plastica con denti di montaggio" sizes="(max-width: 860px) 100vw, 58vw" subito /></div><figcaption>Una guida luce trasparente. Foto Dioma.</figcaption></figure>
+    <div class="testo b"><h2 class="t-l grande">Quando il pezzo si vede</h2><p>Cornici, mostrine, trasparenti, profili lucidi. Un segno d'iniezione o un'ombra qui sono uno scarto, quindi il punto d'ingresso della plastica si decide già nel progetto.</p></div>
+    <div class="testo c"><h2 class="t-l grande">Quando il pezzo lavora</h2><p>Supporti, corpi pompa, contatti, contenitori. Qui contano resistenza, misure e montaggio. Usiamo tecnopolimeri, cioè plastiche che reggono sforzo e calore.</p></div>
+    <figure class="d"><div class="fot"><Foto n="batterie" alt="Componenti in plastica per gruppi batterie" sizes="(max-width: 860px) 100vw, 58vw" /></div><figcaption>Componenti per gruppi batterie. Foto Dioma.</figcaption></figure>
+  </div></section>
+  <section class="sez scuro"><div class="wrap">
+    <h2 class="t-xl ti" data-titolo>Che cosa può uscire dalla pressa</h2>
+    <div class="tre" data-entra><article><h3>Due materiali insieme</h3><p>Presse a due iniezioni per pezzi rigidi e morbidi, o di due colori.</p></article><article><h3>Plastica e metallo</h3><p>Co-stampaggio di inserti metallici. Un robot a sei assi li posa nello stampo e poi preleva il pezzo finito.</p></article><article><h3>Pezzi già montati</h3><p>Dopo lo stampaggio facciamo assemblaggi e imballi, secondo quello che vi serve in linea.</p></article></div>
+  </div></section>
+  <section class="sez"><div class="wrap due"><figure><div class="fot pr"><Foto n="pressa" alt="Arrivo di una pressa Wittmann Battenfeld nel reparto Dioma" sizes="(max-width: 860px) 100vw, 50vw" /></div><figcaption>Marzo 2021: arriva la pressa Wittmann Battenfeld da 90 tonnellate. Foto Dioma.</figcaption></figure><div class="testo ac"><h2 class="t-xl" data-titolo>Un reparto che si rinnova</h2><p class="lead">Presse, robot e controlli dialogano tra loro. Curiamo le condizioni di processo perché restino stabili per tutta la serie.</p><p>Numero di presse e forza di chiusura massima: [DA CONFERMARE].</p><p>Scarti e materozze si separano e si recuperano. Dove il cliente lo accetta, usiamo polimeri rigenerati e imballi a rendere.</p></div></div></section>
+  <section class="sez stretta"><div class="wrap"><div class="sc" data-entra><DaScattare cosa="pressa in funzione" come="La pressa aperta nel momento in cui il robot preleva il pezzo. Tempo veloce, vetro pulito, luce naturale del reparto." forma="alto" /><DaScattare cosa="pezzi in fila al controllo" come="Dieci pezzi uguali allineati sul banco di controllo, visti di taglio. Sullo sfondo, sfocata, la persona che li verifica." forma="alto" /></div></div></section>
+  <Invito titolo="Avete già lo stampo?" testo="Possiamo stampare anche con stampi non costruiti da noi. Mandateci dimensioni, materiale e quantità annua." />
+</Base>
+<style>
+  .testa h1 { max-width: 9em; } .gr { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(3rem, 7vw, 8rem) var(--gap); align-items: center; } .a { grid-column: 1 / 8; } .b { grid-column: 9 / 13; } .c { grid-column: 1 / 5; } .d { grid-column: 6 / 13; } .ti { max-width: 10em; } .tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 5rem); } .tre p { margin-top: .6rem; } .tre h3 { color: var(--acc); }
+  .ac { align-self: center; } .pr { aspect-ratio: 1.09; } .sc { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--gap); }
+  @media (max-width: 860px) { .gr > :global(*) { grid-column: 1 / -1 !important; } .gr { gap: 1.8rem; } .c { order: 3; margin-top: 1.5rem; } .d { order: 2; margin-top: 2rem; } .tre { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .sc { grid-template-columns: minmax(0, 1fr); } }
+</style>

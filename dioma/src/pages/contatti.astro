@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro';
+const campi = [
+  { id: 'azienda', n: 'Azienda', manca: 'Scrivete il nome dell\'azienda.', auto: 'organization' }, { id: 'referente', n: 'Referente', manca: 'Scrivete il vostro nome.', auto: 'name' },
+  { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' },
+  { id: 'tipo', n: 'Che cosa vi serve', tipo: 'scelta', opz: ['Stampo e stampaggio', 'Solo lo stampo', 'Solo lo stampaggio', 'Modifica o manutenzione di uno stampo'] }, { id: 'quantita', n: 'Pezzi all\'anno, circa', tipo: 'number' },
+  { id: 'file', n: 'Disegno o file 3D', tipo: 'file', accetta: '.pdf,.dxf,.dwg,.step,.stp,.igs,.iges,.stl,.x_t,image/*', aiuto: 'STEP, IGES, STL, DXF, DWG, PDF o una foto. Dal telefono partono con il messaggio. Dal computer li allegate voi all\'e-mail.' },
+  { id: 'messaggio', n: 'Il pezzo in due righe: a che cosa serve, materiale, tempi', tipo: 'testo', manca: 'Descrivete il pezzo, anche in breve.' },
+];
+---
+<Base titolo="Preventivo stampi e stampaggio plastica a Vicenza | Dioma" descrizione="Inviate a Dioma il disegno o il file 3D del vostro pezzo in plastica per un preventivo. Via dell'Economia 24/26, Vicenza. Telefono 0444 965475.">
+  <section class="testa cielo"><div class="wrap"><h1 class="t-xxl" data-titolo>Invia il tuo progetto</h1><p class="lead" data-sale=".2">Preventivo per stampi e stampaggio plastica, da Dioma a Vicenza. Più dati ci date, più la risposta è precisa.</p></div></section>
+  <section class="sez"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta di preventivo" righe={5} /><Recapiti /></div></section>
+  <Mappa />
+</Base>

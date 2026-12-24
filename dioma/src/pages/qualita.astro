@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+const c = [['DFMEA e PFMEA', 'Prima di cominciare elenchiamo che cosa potrebbe andare storto, nel pezzo e nel processo, e come evitarlo.'], ['Moldflow', 'La simulazione mostra come la plastica riempie e si raffredda. I difetti si correggono sul computer, non nell\'acciaio.'], ['Controllo dimensionale', 'Una macchina tridimensionale misura stampi e pezzi partendo dal modello 3D.'], ['Controllo estetico e funzionale', 'Guardiamo la superficie e proviamo il pezzo come lo userete voi.']];
+---
+<Base titolo="Qualità e certificazioni IATF 16949, ISO 9001, Vicenza | Dioma" descrizione="Dioma, stampaggio plastica a Vicenza, è certificata IATF 16949:2016 e ISO 9001:2015. DFMEA, PFMEA, moldflow e misura tridimensionale di stampi e pezzi.">
+  <section class="testa cielo"><div class="wrap"><h1 class="t-xxl" data-titolo>Qualità certificata, pezzo per pezzo</h1><p class="lead" data-sale=".2">Dioma, stampi e stampaggio plastica a Vicenza, lavora con il sistema di qualità richiesto dall'industria dell'auto.</p></div></section>
+  <section class="sez"><div class="wrap cer" data-entra>
+    <article><p class="grande nu">IATF 16949</p><h2 class="t-m">Edizione 2016</h2><p>La norma internazionale per chi fornisce il settore automobilistico.</p><p><a class="vai" href="https://www.dioma.it/wp-content/uploads/2025/07/iatf16949-2016.pdf" target="_blank" rel="noopener">Apri il certificato (PDF)</a></p></article>
+    <article><p class="grande nu">ISO 9001</p><h2 class="t-m">Edizione 2015</h2><p>Il sistema di gestione per la qualità di tutta l'azienda.</p><p><a class="vai" href="https://www.dioma.it/wp-content/uploads/2025/07/iso9001_2015.pdf" target="_blank" rel="noopener">Apri il certificato (PDF)</a></p></article>
+  </div></section>
+  <section class="sez scuro"><div class="wrap due"><figure><div class="fot"><Foto n="dea" alt="Tastatore di una macchina di misura tridimensionale sopra una parte di stampo" sizes="(max-width: 860px) 100vw, 46vw" /></div><figcaption>La macchina di misura tridimensionale. Foto Dioma.</figcaption></figure><div class="testo"><h2 class="t-xl" data-titolo>Quattro controlli, sempre</h2><dl>{c.map(([a, b]) => <div data-sale><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Anche fuori dall'azienda</h2><div class="testo" data-sale><p class="lead">Per le prove che non facciamo in casa collaboriamo con laboratori chimici, centri universitari e aziende specializzate.</p><p>Dal 1983 siamo associati a UCISAP, l'unione dei costruttori italiani di stampi e attrezzature di precisione.</p><p><a class="vai" href={u('/azienda/')}>Chi siamo</a></p></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .testa h1 { max-width: 9em; } .cer { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 5rem); } .cer article { display: grid; gap: .8rem; border-top: 2px solid var(--fg); padding-top: 1.6rem; align-content: start; } .nu { font-size: clamp(2.5rem, 5.6vw, 6.8rem); white-space: nowrap; } .cer h2 { font-family: var(--font); letter-spacing: 0; font-stretch: 100%; }
+  .fot { aspect-ratio: .86; } dl { margin-top: 1rem; } dl div { border-top: 1.5px solid var(--rule); padding: 1.1rem 0; } dt { font-weight: 640; font-size: var(--t-m); color: var(--acc); } dd { margin: .3rem 0 0; }
+  @media (max-width: 860px) { .cer { grid-template-columns: minmax(0, 1fr); } .nu { font-size: 12.5vw; } }
+</style>

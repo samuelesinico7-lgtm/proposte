@@ -1,0 +1,27 @@
+---
+// Il processo in quattro fasi, collegate da un canale di colata che si riempie scorrendo.
+import Foto from './Foto.astro'; import DaScattare from './DaScattare.astro';
+const fasi = [
+  { n: 'Progetto dello stampo', t: 'Partiamo dal pezzo e ne verifichiamo la fattibilità. Simuliamo al computer come la plastica riempie la cavità, con l\'analisi moldflow, e proponiamo le modifiche che evitano problemi dopo.', da: 'Serve: disegno 2D o file 3D, materiale, quantità.', f: 'cruscotto', alt: 'Cornice di un quadro strumenti in plastica nera', c: 'Un quadro strumenti: il punto di partenza è il pezzo.' },
+  { n: 'Costruzione', t: 'L\'attrezzeria è interna. Lavoriamo l\'acciaio partendo dal modello 3D, con sistemi CAD-CAM e librerie di componenti già provati.', da: 'Ricevete aggiornamenti periodici sull\'avanzamento.', f: 'fresa', alt: 'Fresa al lavoro su una parte di stampo in acciaio', c: 'La fresatura di una cavità.' },
+  { n: 'Campionatura', t: 'Stampiamo i primi pezzi e li misuriamo con una macchina tridimensionale. Controlliamo misure, funzione e aspetto, poi mettiamo a punto lo stampo.', da: 'Ricevete i campioni da approvare.', f: 'dea', alt: 'Macchina di misura tridimensionale che tasta uno stampo', c: 'La macchina di misura tridimensionale.' },
+  { n: 'Produzione di serie', t: 'Lo stampo entra in reparto. Curiamo il processo perché resti stabile, e su richiesta montiamo e imballiamo il pezzo finito.', da: 'Ricevete i pezzi pronti da montare.', f: 'mani', alt: 'Montaggio di un componente in plastica nera vicino allo stampo', c: 'Un componente appena stampato, con i suoi inserti.' },
+];
+---
+<ol class="col" data-scena="colata">
+  <i class="canale" aria-hidden="true"><b></b></i>
+  {fasi.map((f, i) => <li>
+    <div class="tx"><h3 class="grande t-l">{f.n}</h3><p>{f.t}</p><p class="da">{f.da}</p></div>
+    <i class="ramo" aria-hidden="true"><b></b></i>
+    <figure><div class="im"><Foto n={f.f} alt={f.alt} sizes="(max-width: 860px) 90vw, 46vw" /></div><figcaption>{f.c}</figcaption></figure>
+  </li>)}
+</ol>
+<style>
+  .col { position: relative; display: grid; gap: clamp(3.5rem, 8vw, 9rem); --g: clamp(.8rem, 1.1vw, 1.25rem); --x: 42%; }
+  .canale { position: absolute; left: calc(var(--x) - var(--g) / 2); top: 0; bottom: 10.5%; width: var(--g); border-radius: var(--g); background: var(--canale); overflow: hidden; } .canale b { position: absolute; inset: 0; background: var(--acc); transform-origin: 50% 0; border-radius: inherit; }
+  li { position: relative; display: grid; grid-template-columns: calc(var(--x) - 5vw) minmax(0, 1fr); gap: 10vw; align-items: center; } .ramo { position: absolute; left: var(--x); width: 6vw; top: 50%; height: var(--g); margin-top: calc(var(--g) / -2); background: var(--canale); overflow: hidden; } .ramo b { position: absolute; inset: 0; background: var(--acc); transform-origin: 0 50%; }
+  .col { --canale: color-mix(in srgb, var(--acc) 22%, var(--scuro)); }
+  .tx { display: grid; gap: 1rem; } .tx p { max-width: 30rem; } .da { font-weight: 620; color: var(--acc); } .im { border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 3; background: var(--acc); position: relative; } .im :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  li > figure { margin-left: calc(var(--x) * 0); }
+  @media (max-width: 860px) { .col { --x: calc(var(--g) / 2); --g: .7rem; } .canale { left: 0; bottom: 6%; } li { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding-left: 2.4rem; } .ramo { left: var(--g); width: calc(2.4rem - var(--g)); top: auto; bottom: 30%; } figure { order: 2; } }
+</style>

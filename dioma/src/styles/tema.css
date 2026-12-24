@@ -1,0 +1,19 @@
+@font-face { font-family: 'Saira'; src: url('@fontsource-variable/saira/files/saira-latin-wdth-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 125%; font-display: swap; }
+
+/* L'azzurro del marchio Dioma a tutto campo, la grafite della scritta, e un carattere da quadro strumenti tirato in larghezza. */
+:root:root {
+  --scuro: #22272b; --su-scuro: #eef5fa; --muted-scuro: #a9bac6;
+  --acc: #a5cbe4; --su-acc: #1b2024;
+  --carta: #fcfdfe; --chiaro: #e3edf4; --muted-base: #51606b; --cielo: #a2bdd0;
+  --font: 'Saira', system-ui, sans-serif; --titoli: 'Saira', system-ui, sans-serif;
+  --w-titoli: 590; --ls-titoli: -.022em; --lh-titoli: 1; --w-h3: 640;
+  --t-xxl: clamp(2.7rem, 6.2vw, 7.4rem); --t-xl: clamp(2.2rem, 4.5vw, 5.2rem); --t-l: clamp(1.6rem, 2.3vw, 2.6rem);
+  --r: 1.6rem; --btn-r: 1.05rem; --h-marchio: 3.1rem; --h-marchio-tel: 2.5rem;
+}
+body { font-size: 1.09rem; font-weight: 440; }
+h1, h2, .grande { font-stretch: 116%; }
+.btn, .voci a { font-stretch: 106%; }
+.cielo { --bg: var(--cielo); --muted: #2b3a45; background: var(--bg); }
+.testa.cielo { background: linear-gradient(#a2bdd0, #b9d1e1); }
+.sez.stretta { padding-top: 0; }
+@media (max-width: 700px) { :root:root { --r: 1.15rem; } }
