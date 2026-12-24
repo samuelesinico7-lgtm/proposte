@@ -1,0 +1,14 @@
+@font-face { font-family: 'Tenor'; src: url('@fontsource/tenor-sans/files/tenor-sans-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Onest'; src: url('@fontsource-variable/onest/files/onest-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Verde da astuccio, oro lucidato, carta color latte. */
+:root:root {
+  --scuro: #0f2c23; --su-scuro: #f3efe4; --muted-scuro: #b3c4ba; --acc: #e3b15a; --su-acc: #0f2c23;
+  --carta: #f6f3ec; --chiaro: #e6e6da; --muted-base: #53645b;
+  --font: 'Onest', system-ui, sans-serif; --titoli: 'Tenor', 'Optima', sans-serif; --w-titoli: 400; --ls-titoli: -.022em; --lh-titoli: 1.06; --w-h3: 620;
+  --t-xxl: clamp(2.7rem, 6.3vw, 7.4rem); --t-xl: clamp(2.2rem, 4.7vw, 5.4rem);
+  --r: 0rem; --btn-r: 0rem; --h-marchio: 3.1rem; --h-marchio-tel: 2.7rem;
+}
+body { font-size: 1.0625rem; font-weight: 400; }
+.lead { font-weight: 400; }
+.btn { font-weight: 560; }

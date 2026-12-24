@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro';
+const campi = [{ id: 'negozio', n: 'Nome del negozio', manca: 'Scrivete il nome del negozio.', auto: 'organization' }, { id: 'piva', n: 'Partita IVA', manca: 'Ci serve per mandarvi il catalogo riservato.' }, { id: 'citta', n: 'Città', auto: 'address-level2' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per mandarvi il catalogo.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'collezioni', n: 'Collezioni che vi interessano', aiuto: 'Anelli, bracciali, collane, orecchini.' }, { id: 'messaggio', n: 'Messaggio', tipo: 'testo' }];
+---
+<Base titolo="Richiedi il catalogo, gioielli in oro Vicenza | Bonator" descrizione="Richiedete il catalogo Bonator: gioielli in oro prodotti a Vicenza. Centro Orafo, Via Vecchia Ferriera 50. Telefono 0444 912088, info@bonator.it.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Richiedi il catalogo</h1><p class="lead" data-sale=".2">Bonator, gioielli in oro a Vicenza. Siamo al Centro Orafo, in Via Vecchia Ferriera.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta del catalogo collezioni" righe={5} /><Recapiti><div><dt>Partita IVA</dt><dd>00897540241</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.su { padding-top: 0; }</style>

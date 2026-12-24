@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro';
+---
+<Base titolo="Bonator a Vicenzaoro, gioielli in oro a Vicenza" descrizione="Dove incontrare Bonator durante Vicenzaoro, la fiera del gioiello di Vicenza, e come fissare un appuntamento al Centro Orafo.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>La fiera è a Vicenza, come noi</h1><p class="lead" data-sale=".2">Vicenzaoro porta in città chi compra e vende gioielli in tutto il mondo. Bonator lavora qui tutto l'anno.</p></div></section>
+  <section class="wrap due fi"><dl><div><dt>Vicenzaoro di gennaio</dt><dd>Presenza e stand: [da confermare]</dd></div><div><dt>Vicenzaoro di settembre</dt><dd>Presenza e stand: [da confermare]</dd></div><div><dt>Altre fiere</dt><dd>[da confermare]</dd></div><div><dt>In laboratorio</dt><dd>Dal lunedì al venerdì, in Via Vecchia Ferriera 50. Meglio avvisarci prima di passare.</dd></div></dl><DaScattare cosa="lo stand in fiera" come="Frontale, prima dell'apertura, vetrine accese e nessuno davanti. Poi una stretta di mano al banco." /></section>
+  <Invito titolo="Fissate un appuntamento" testo="Diteci il giorno e quali collezioni volete vedere. Ve le facciamo trovare pronte." />
+</Base>
+<style>.testa h1 { max-width: 9em; } .fi { padding-bottom: var(--sez); } dl > div { padding: 1.2rem 0; border-top: 1px solid var(--rule); } dt { font-family: var(--titoli); font-size: var(--t-m); } dd { margin: .3rem 0 0; }</style>

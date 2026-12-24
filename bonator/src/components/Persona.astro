@@ -1,0 +1,15 @@
+---
+// Ultima parte di ogni modulo: foto o file, chi scrive, e i pulsanti per spedire.
+interface Props { file?: string; accetta?: string; nota?: string }
+const { file, accetta = 'image/*,.pdf', nota = 'Dal telefono partono insieme al messaggio. Dal computer li allegate voi all\'e-mail.' } = Astro.props;
+import { ditta as d } from '../data/dati';
+---
+{file && <div class="campo"><label for="f-file">{file}</label><input id="f-file" type="file" data-file multiple accept={accetta} /><p class="muted">{nota}</p></div>}
+<div class="r2">
+  <div class="campo"><label for="f-n">Nome</label><input id="f-n" name="nome" data-n="Nome" autocomplete="name" required data-manca="Scrivete il vostro nome." /><p class="err"></p></div>
+  <div class="campo"><label for="f-a">Azienda (se serve)</label><input id="f-a" name="azienda" data-n="Azienda" autocomplete="organization" /></div>
+  <div class="campo"><label for="f-t">Telefono</label><input id="f-t" type="tel" name="telefono" data-n="Telefono" autocomplete="tel" required data-manca="Ci serve per richiamarvi." /><p class="err"></p></div>
+  <div class="campo"><label for="f-e">E-mail</label><input id="f-e" type="email" name="email" data-n="E-mail" autocomplete="email" /><p class="err"></p></div>
+</div>
+<div class="azioni"><button class="btn" type="submit">Prepara l'e-mail</button>{d.whatsapp && <button class="btn linea" type="submit" value="wa">Scrivi su WhatsApp</button>}<button class="btn linea" type="submit" value="copia">Copia il testo</button></div>
+<p class="muted" data-ok role="status">Si apre la vostra posta con il messaggio già scritto: lo rileggete e lo inviate voi.</p>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro';
+const g = [['La prima', 'Chi ha cominciato, quando e in quale laboratorio: [da confermare con la famiglia Bonato]'], ['La seconda', 'Gli anni della crescita e l\'arrivo delle nuove macchine: [da confermare]'], ['La terza', 'Quella di oggi, con un gruppo preparato ed esperto. La società porta il nome di Luca Bonato.']];
+---
+<Base titolo="La bottega, orafi a Vicenza da tre generazioni | Bonator" descrizione="La famiglia Bonato lavora l'oro a Vicenza da oltre trent'anni ed è alla terza generazione: tradizione orafa, tecnologia e cura dei particolari.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Orafi a Vicenza da tre generazioni</h1><p class="lead" data-sale=".2">Bonator lavora l'oro da più di trent'anni. La tradizione è quella vicentina, gli strumenti sono di oggi.</p></div></section>
+  <section class="wrap due mz"><figure><div class="fot"><Foto n="mani" alt="Le mani di un orafo lucidano un gioiello alla ruota" sizes="(max-width: 860px) 100vw, 46vw" /></div><figcaption>Una fase della lucidatura alla ruota.</figcaption></figure><div class="testo"><p class="grande t-l">Gli insegnamenti del passato restano. Gli strumenti cambiano.</p><p>Le nostre collezioni nascono dall'incontro tra la tradizione orafa vicentina e l'innovazione tecnologica. Le forme sono sinuose, semplici e pulite.</p><p>La differenza la fanno i particolari, e ci torniamo sopra finché non vanno bene. È una ricerca quasi maniacale: la parola è nostra, non di chi ci guarda.</p></div></section>
+  <section class="sez scuro"><div class="wrap"><h2 class="t-xl" data-titolo>Tre generazioni</h2><ol data-entra>{g.map(([n, t]) => <li><p class="grande t-l">{n}</p><p>{t}</p></li>)}</ol></div></section>
+  <section class="sez"><div class="wrap sc"><h2 class="t-l" data-titolo>Le foto che mancano</h2><DaScattare cosa="archivio di famiglia" come="Due o tre foto d'epoca della famiglia o del primo laboratorio. Scansione a 600 punti, senza ritocchi." /><DaScattare cosa="il banco dell'orafo" come="Mani al lavoro, lampada accesa, sfondo scuro. Un pezzo solo, a metà della lavorazione." /><DaScattare cosa="ingresso del Centro Orafo" come="Dalla strada, con l'insegna leggibile: serve a chi viene per la prima volta." /></div></section>
+  <Invito />
+</Base>
+<style>
+  .testa h1 { max-width: 9em; } .mz .fot { aspect-ratio: .82; } .mz .testo { align-self: end; padding-bottom: 2vw; } .mz .grande { margin-bottom: 1rem; } ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 4vw; margin-top: clamp(2rem, 5vw, 5rem); } li { display: grid; gap: .8rem; align-content: start; padding-top: 1.2rem; border-top: 1px solid var(--acc); } .sc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } .sc h2 { grid-column: 1 / -1; }
+  @media (max-width: 800px) { ol, .sc { grid-template-columns: minmax(0, 1fr); } }
+</style>

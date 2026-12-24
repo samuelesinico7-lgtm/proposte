@@ -1,0 +1,27 @@
+---
+// Apertura: la firma si scrive in filo d'oro, poi la si percorre da vicino.
+import { u, foto } from '../../lib'; import { ditta as d } from '../../data/dati';
+const p = foto('firma'), pm = foto('firma-m');
+const passi = [['Una firma è un filo.', 'Parte da un punto e non si interrompe.'], ['Anche un gioiello.', 'Forme sinuose, semplici e pulite.'], ['Poi si guarda da vicino.', 'La cura sta nei particolari.']];
+---
+<section class="fi scuro" data-scena="sequenza" data-base={u('/seq/')} data-n="69" data-ingresso="22" data-durata="2.6" data-tempi=".12,.42,.72">
+  <div class="palco">
+    <picture><source media="(orientation: portrait)" srcset={pm.src} /><img class="ferma" src={p.src} width={p.w} height={p.h} alt="La firma Bonator modellata in filo d'oro, illustrazione al computer" fetchpriority="high" /></picture>
+    <canvas aria-hidden="true"></canvas><i class="neb" data-nebbia></i>
+    <div class="testo wrap" data-testo>
+      <h1 data-titolo>Gioielli in oro, fatti a Vicenza</h1>
+      <div class="giu"><p class="lead" data-sale=".5">Bonator è un laboratorio orafo alla terza generazione. Lavora per gioiellerie e rivenditori.</p><div class="azioni" data-sale=".65"><a class="btn" href={u('/contatti/')}>{d.cta}</a><a class="btn linea" href={u('/collezioni/')}>Le collezioni</a></div></div>
+    </div>
+    <ol class="passi wrap">{passi.map(([a, b]) => <li data-passo><p class="grande">{a}</p><p class="lead">{b}</p></li>)}</ol>
+  </div>
+</section>
+<style>
+  .fi { position: relative; } .palco { position: relative; min-height: 100svh; overflow: hidden; } .ferma, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } canvas { opacity: 0; } canvas:global(.su) { opacity: 1; }
+  .neb { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(8 28 21 / .8)); }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-block: calc(var(--nav) + 1rem) clamp(1.8rem, 5.5svh, 4rem); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem 6vw; align-items: end; align-content: end; }
+  h1 { font-size: clamp(2.6rem, min(5.2vw, 10.5svh), 6.6rem); max-width: 9em; } .giu .azioni { margin-top: 1.4rem; } .giu .lead { max-width: 27rem; }
+  .passi { position: absolute; inset: auto 0 var(--sotto); padding: 0; display: none; } .passi li { grid-area: 1 / 1; align-self: end; justify-self: start; background: var(--scuro); padding: clamp(1.4rem, 2.6vw, 2.6rem) clamp(2rem, 4vw, 4rem) clamp(1.5rem, 2.8vw, 2.8rem) max(1.25rem, 4.2vw); } .passi .grande { font-size: clamp(2.1rem, 3.6vw, 4.6rem); } .passi .lead { margin-top: .5rem; max-width: 24rem; }
+  :global(.mosso) .fi { height: 480svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .passi { display: grid; } :global(.mosso) .passi li { visibility: hidden; }
+  @media (orientation: portrait) { .testo { grid-template-columns: minmax(0, 1fr); align-content: stretch; grid-template-rows: auto auto 1fr; gap: .9rem; padding-block: calc(var(--nav) + 2.5svh) 1.4rem; } .giu { display: contents; } .giu .azioni { align-self: end; margin: 0; } h1 { font-size: clamp(2.45rem, min(12vw, 7svh), 6rem); } .neb { inset: 60% 0 0; } .passi { inset: var(--nav) 0 auto; } .passi li { align-self: start; justify-self: stretch; padding: 1.1rem 1.25rem 1.3rem; } .passi .grande { font-size: clamp(1.9rem, 8.4vw, 4.6rem); } @media (max-width: 560px) { .giu .azioni { display: grid; gap: .55rem; } .giu .btn { min-height: 3.1rem; } } }
+  @media (max-height: 560px) and (orientation: landscape) { h1 { font-size: 11.5svh; } .giu .lead { font-size: 1rem; line-height: 1.35; } .giu .azioni { margin-top: .7rem; gap: .5rem; } .giu .btn { min-height: 2.75rem; padding: .4rem .95rem; font-size: .95rem; } .testo { padding-bottom: 1rem; } }
+</style>

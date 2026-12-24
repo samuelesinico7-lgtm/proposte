@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+const pa = [['Ci scrivete', 'Nome del negozio, partita IVA, città e collezioni che vi interessano.'], ['Ricevete il catalogo', 'Con le fotografie, i codici e i pesi dei pezzi.'], ['Scegliete il campionario', 'Segnate i modelli da vedere dal vivo, oppure venite da noi al Centro Orafo.'], ['Partiamo con l\'ordine', 'Concordiamo insieme quantità, consegna e pagamento.']];
+const co = [['Ordine minimo', '[da confermare]'], ['Esclusiva di zona', '[da confermare]'], ['Tempi di consegna', '[da confermare]'], ['Titoli dell\'oro', '[da confermare]'], ['Spedizione e assicurazione', '[da confermare]'], ['Riparazioni e riassortimento', '[da confermare]']];
+---
+<Base titolo="Gioielli in oro all'ingrosso per rivenditori, Vicenza | Bonator" descrizione="Bonator produce gioielli in oro a Vicenza per gioiellerie e distributori. Come chiedere il catalogo, il campionario e le condizioni per i rivenditori.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Gioielli in oro per rivenditori</h1><p class="lead" data-sale=".2">Da Vicenza al vostro banco. Bonator produce per gioiellerie e distributori.</p></div></section>
+  <section class="wrap"><ol class="pa">{pa.map(([t, d], i) => <li data-sale={i * .06}><span class="grande">{i + 1}</span><h2 class="t-l">{t}</h2><p>{d}</p></li>)}</ol></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Le condizioni, scritte</h2><div><dl>{co.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p class="az"><a class="btn" href={u('/contatti/')}>Richiedi il catalogo</a></p></div></div></section>
+  <Invito titolo="Ci vediamo in fiera?" testo="Se passate da Vicenza per Vicenzaoro, fissate un appuntamento in laboratorio." />
+</Base>
+<style>
+  .pa li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 3vw; align-items: baseline; padding: clamp(1.4rem, 2.6vw, 2.6rem) 0; border-top: 1px solid var(--rule); } .pa span { font-size: var(--t-xl); color: #a87520; line-height: 1; } dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); } dt { font-weight: 620; } dd { margin: 0; } .az { margin-top: 1.6rem; }
+  @media (max-width: 760px) { .pa li { grid-template-columns: 3.2rem minmax(0, 1fr); } .pa p { grid-column: 2; } }
+</style>
