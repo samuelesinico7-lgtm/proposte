@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'; import Colpo from '../components/home/Colpo.astro'; import Disegno from '../components/Disegno.astro'; import Invito from '../components/Invito.astro'; import { prodotti, passi } from '../data/prodotti'; import { u } from '../lib';
+---
+<Base titolo="Stampi e trance per oreficeria a Vicenza dal 1973 | S.C.S. Carbone" descrizione="S.C.S. di Carbone Andrea, Vicenza: stampi e trance per oreficeria e minuteria metallica dal 1973. Mandate il disegno in DXF o PDF e chiedete un preventivo.">
+  <Colpo />
+  <section class="sez"><div class="wrap"><p class="grande t-xl" data-parole>Un gioiello in serie comincia da un pezzo d'acciaio fatto bene. Quello lo facciamo noi.</p></div></section>
+  {prodotti.map((p, i) => <section class:list={['pr', { tenue: i === 1, inv: i % 2 }]}><a class="wrap" href={u(`/${p.s}/`)}><div class="di"><Disegno quale={p.quale} /></div><div class="testo"><h2 class="t-xxl" data-titolo>{p.n}</h2><p class="lead">{p.d}</p><span class="vai">Vedi {p.n.toLowerCase()}</span></div></a></section>)}
+  <section class="scuro sez"><div class="wrap"><h2 class="t-xl" data-titolo>Come richiedere uno stampo</h2><ol data-entra>{passi.map(([a, b], i) => <li><span class="grande n">{i + 1}</span><h3>{a}</h3><p>{b}</p></li>)}</ol><a class="btn oro" href={u('/preventivo/')}>Comincia dal disegno</a></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Alberto Carbone ha aperto nel 1973</h2><div class="testo" data-sale><p class="lead">Oggi l'officina è di Andrea Carbone. Il lavoro è rimasto quello: stampi precisi, che durano e che non si fermano.</p><p><a class="vai" href={u('/azienda/')}>La nostra storia</a></p></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .pr { padding-block: clamp(3rem, 6vw, 6.5rem); } .pr a { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem 6vw; align-items: center; text-decoration: none; } .inv .di { order: 2; } .inv a { grid-template-columns: 1fr 1.15fr; } .pr .lead { max-width: 24rem; margin: 1.1rem 0 1.4rem; }
+  ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.2rem var(--gap); margin: 3rem 0 2.6rem; } .n { display: block; font-size: clamp(4rem, 7vw, 8rem); line-height: .9; color: var(--acc); margin-bottom: 1.1rem; } li p { margin-top: .45rem; color: var(--muted); } .oro { --btn-bg: var(--acc); --btn-fg: var(--su-acc); }
+  @media (max-width: 860px) { .pr a, .inv a { grid-template-columns: minmax(0, 1fr); } .inv .di { order: 0; } ol { grid-template-columns: minmax(0, 1fr); gap: 0; } ol li { display: grid; grid-template-columns: 3.6rem 1fr; column-gap: .6rem; padding: 1.3rem 0; border-top: 1px solid var(--rule); } .n { grid-row: span 2; font-size: 3.6rem; margin: 0; } }
+</style>

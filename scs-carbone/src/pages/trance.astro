@@ -1,0 +1,11 @@
+---
+import Scheda from '../components/Scheda.astro'; import Disegno from '../components/Disegno.astro';
+---
+<Scheda titolo="Trance per oreficeria e minuteria metallica, Vicenza | S.C.S. Carbone" descrizione="Trance per oreficeria e minuteria metallica a Vicenza: a un colpo o a più passi, costruite da S.C.S. Carbone su disegno. Mandate il file e la quantità."
+  h1="Trance per minuteria metallica, Vicenza" testo="Il nastro avanza, i punzoni scendono, il pezzo cade. S.C.S. costruisce la trancia che ripete quel gesto senza sbagliare." quale="trancia" nota="Sezione di una trancia a colonne. In oro il nastro da tagliare." tipo="Trancia" tp="Un colpo o più passi"
+  parti={[['Trancia semplice', 'Un colpo, un taglio. Per profili senza fori e quantità piccole.'], ['Trancia a passo', 'Il nastro si sposta e ogni stazione fa un pezzo del lavoro. Per quantità grandi.'], ['Manutenzione', 'I punzoni si consumano. Affilatura e ricambi: [da confermare]']]}
+  dati={[['Metalli lavorabili', '[da confermare]'], ['Spessore del nastro', '[da confermare]'], ['Gioco tra punzone e matrice', '[da confermare]'], ['Numero massimo di stazioni', '[da confermare]'], ['Presse compatibili', '[da confermare]'], ['Tempi di consegna', '[da confermare]']]}
+  foto={[['una trancia montata', 'Di tre quarti, colonne lucide, nastro inserito. Una mano che la appoggia sul banco dà la misura.'], ['il nastro già tranciato', 'Lo scheletro del nastro con i fori, e accanto i pezzi usciti. Dall\'alto, fondo blu o nero.']]}>
+  <section class="scuro sez"><div class="wrap"><h2 class="t-xl" data-titolo>Tre passi, un pezzo</h2><div class="na"><Disegno quale="passo" /></div><ol><li><strong>Foro.</strong> Serve anche a tenere il nastro in posizione.</li><li><strong>Interno.</strong> Si toglie quello che sta dentro.</li><li><strong>Contorno.</strong> Il pezzo si stacca, finito.</li></ol></div></section>
+</Scheda>
+<style>.na { margin: 2.4rem 0 1.4rem; } ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem var(--gap); } li { font-size: var(--t-lead); max-width: 20rem; } @media (max-width: 700px) { ol { grid-template-columns: minmax(0, 1fr); } }</style>

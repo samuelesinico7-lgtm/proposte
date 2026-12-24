@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro'; import Modulo from '../components/Modulo.astro'; import { u } from '../lib';
+const campi = [{ id: 'nome', n: 'Nome e azienda', manca: 'Diteci con chi parliamo.', auto: 'name' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'messaggio', n: 'Messaggio', tipo: 'testo', manca: 'Scrivete cosa vi serve.' }];
+---
+<Base titolo="Contatti, stampi per oreficeria in Via Vecchia Ferriera, Vicenza | S.C.S. Carbone" descrizione="S.C.S. di Carbone Andrea, Via Vecchia Ferriera 155, 36100 Vicenza. Telefono 0444 562600, info@scscarbone.com. Stampi e trance per oreficeria.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>S.C.S. Carbone, Vicenza</h1><p class="lead" data-sale=".2">Stampi e trance per oreficeria. Per un prezzo conviene passare dal <a class="vai" href={u('/preventivo/')}>preventivo</a>.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Messaggio dal sito" righe={6} /><Recapiti><div><dt>Partita IVA</dt><dd>[da confermare]</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.su { padding-top: 0; }</style>

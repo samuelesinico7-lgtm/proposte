@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+const s = [['Oreficeria', 'Ciondoli, maglie, montature, lastrine da incidere. Il metallo costa, quindi si studia il nastro per sprecarne poco.', '/stampi/'], ['Argenteria', 'Pezzi più grandi e spessori diversi. Conta la superficie, che si deve poter lucidare.', '/stampi/'], ['Minuteria metallica', 'Anellini, ganci, rondelle, piastrine. Contano velocità e ripetizione.', '/trance/'], ['Bigiotteria e accessori moda', 'Ottone e leghe, forme che cambiano a ogni stagione. [Settore da confermare]', '/minuteria/']];
+---
+<Base titolo="Stampi per orafi, argentieri e minuteria, Vicenza | S.C.S. Carbone" descrizione="S.C.S. Carbone costruisce stampi e trance per aziende orafe, argentieri e produttori di minuteria metallica nel distretto orafo di Vicenza.">
+  <section class="testa scuro"><div class="wrap"><h1 class="t-xxl" data-titolo>Nel distretto orafo di Vicenza</h1><p class="lead" data-sale=".2">S.C.S. è in Via Vecchia Ferriera, nella zona di Vicenza dove lavorano molti orafi.</p></div></section>
+  <section class="sez"><div class="wrap"><ul>{s.map(([a, b, c]) => <li data-sale><a href={u(c)}><h2 class="t-xl">{a}</h2><p class="lead">{b}</p></a></li>)}</ul></div></section>
+  <Invito />
+</Base>
+<style>.testa { padding-bottom: clamp(3rem, 6vw, 6rem); } .testa h1 { max-width: 8em; } li { border-top: 1px solid var(--rule); } a { text-decoration: none; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: .6rem 4vw; align-items: baseline; padding: clamp(1.6rem, 3vw, 3.2rem) 0; } h2 { transition: translate .5s var(--ease); } @media (hover: hover) { a:hover h2 { translate: 1rem 0; } } @media (max-width: 760px) { a { grid-template-columns: minmax(0, 1fr); } }</style>

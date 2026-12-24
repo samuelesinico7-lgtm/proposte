@@ -1,0 +1,12 @@
+@font-face { font-family: 'Red Hat Display'; src: url('@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Red Hat Text'; src: url('@fontsource-variable/red-hat-text/files/red-hat-text-latin-wght-normal.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+
+/* Il blu è quello con cui si tinge l'acciaio prima di tracciarlo. L'oro è il nastro. */
+:root:root {
+  --scuro: #15299a; --su-scuro: #ffffff; --muted-scuro: #cbd4ff; --acc: #e3b23c; --su-acc: #0f1a4d;
+  --carta: #f3f5fa; --chiaro: #e2e7f3; --muted-base: #4a5478;
+  --font: 'Red Hat Text', 'Helvetica Neue', sans-serif; --titoli: 'Red Hat Display', 'Helvetica Neue', sans-serif; --w-titoli: 860; --ls-titoli: -.032em; --lh-titoli: .98; --w-h3: 780;
+  --t-xxl: clamp(2.7rem, 7vw, 8.2rem); --t-xl: clamp(2.2rem, 4.8vw, 5.4rem); --t-l: clamp(1.5rem, 2.4vw, 2.6rem); --t-lead: clamp(1.15rem, 1.4vw, 1.4rem);
+  --r: 0rem; --btn-r: 0rem; --h-marchio: 2.9rem; --h-marchio-tel: 2.55rem;
+}
+body { font-size: 1.0625rem; line-height: 1.55; }

@@ -1,0 +1,19 @@
+---
+// Pagina di un prodotto: titolo, disegno, dati tecnici, come si chiede.
+import Base from '../layouts/Base.astro'; import Disegno from './Disegno.astro'; import DaScattare from './DaScattare.astro'; import Invito from './Invito.astro'; import { u } from '../lib';
+interface Props { titolo: string; descrizione: string; h1: string; testo: string; quale: 'stampo' | 'trancia' | 'minuteria' | 'passo'; nota: string; dati: [string, string][]; parti: [string, string][]; tp: string; tipo: string; foto: [string, string][] }
+const { titolo, descrizione, h1, testo, quale, nota, dati, parti, tp, tipo, foto } = Astro.props;
+---
+<Base titolo={titolo} descrizione={descrizione}>
+  <section class="testa scuro"><div class="wrap te"><div><h1 class="t-xxl" data-titolo>{h1}</h1><p class="lead" data-sale=".25">{testo}</p></div><figure><Disegno quale={quale} /><figcaption>{nota}</figcaption></figure></div></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>{tp}</h2><ul>{parti.map(([a, b]) => <li data-sale><h3 class="t-l">{a}</h3><p class="lead">{b}</p></li>)}</ul></div></section>
+  <slot />
+  <section class="tenue sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Dati tecnici</h2><p>Quelli tra parentesi li completa l'officina.</p><p><a class="btn" href={u(`/preventivo/?prodotto=${encodeURIComponent(tipo)}`)}>Chiedi un preventivo</a></p></div><dl>{dati.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  <section class="sez"><div class="wrap fo">{foto.map(([a, b]) => <DaScattare cosa={a} come={b} />)}</div></section>
+  <Invito />
+</Base>
+<style>
+  .testa { padding-bottom: clamp(3rem, 6vw, 6rem); } .te { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem 5vw; align-items: center; } h1 { font-size: clamp(2.5rem, 5.6vw, 6.8rem); } .te .lead { max-width: 28rem; margin-top: 1.4rem; } figcaption { margin-top: 1rem; font-size: .975rem; color: var(--muted); max-width: 32rem; }
+  ul { margin-top: 2.2rem; } li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: .4rem 4vw; align-items: baseline; padding: 1.5rem 0; border-top: 1px solid var(--rule); } h3 { font-family: var(--titoli); } dl > div { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem; padding: 1.05rem 0; border-top: 1px solid var(--rule); } dt { font-weight: 620; } dd { margin: 0; } .fo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  @media (max-width: 860px) { .te, li, .fo { grid-template-columns: minmax(0, 1fr); } }
+</style>
