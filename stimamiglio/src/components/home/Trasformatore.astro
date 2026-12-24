@@ -19,9 +19,13 @@ const passi = [['Da fuori è una cassa.', 'Acciaio, olio e isolatori.'], ['Dentr
 <style>
   .tr { position: relative; background: #c9ccd1; } .palco { position: relative; min-height: 100svh; overflow: hidden; } .ferma, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } canvas { opacity: 0; } canvas:global(.su) { opacity: 1; }
   .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 1rem); padding-bottom: clamp(2rem, 8svh, 5.5rem); display: flex; flex-direction: column; justify-content: flex-end; }
-  h1 { font-size: clamp(2.4rem, min(4.1vw, 8.8svh), 5.6rem); max-width: 7.6em; } .lead { max-width: 25rem; margin-top: 1.3rem; font-weight: 500; } .azioni { margin-top: 1.7rem; } .acc { --btn-bg: var(--rosso); }
+  h1 { font-size: clamp(2.4rem, min(4.1vw, 8.8svh), 5.6rem); max-width: 7.6em; } .lead { max-width: min(20rem, 27vw); margin-top: 1.3rem; font-weight: 500; } .azioni { margin-top: 1.7rem; } .acc { --btn-bg: var(--rosso); }
   .passi { position: absolute; inset: auto 0 clamp(2.5rem, 12svh, 8rem); display: none; } .passi li { grid-area: 1 / 1; align-self: end; justify-self: start; background: #fff; padding: 1.6rem 1.8rem 1.8rem; } .passi .grande { font-size: clamp(2.3rem, 4vw, 5.4rem); max-width: 6.4em; } .passi .lead { max-width: 19rem; margin-top: .8rem; }
   :global(.mosso) .tr { height: 480svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .passi { display: grid; } :global(.mosso) .passi li { visibility: hidden; }
+  .azioni .linea { background: rgb(255 255 255 / .92); }
+  @media (orientation: landscape) and (max-aspect-ratio: 16/10) { .ferma, canvas { object-position: 0 50%; } h1 { font-size: clamp(2.1rem, 3.9vw, 4rem); } }
+  @media (orientation: landscape) and (min-width: 1600px) { h1 { font-size: min(3.55vw, 8.2svh, 5.6rem); } }
+  @media (orientation: landscape) and (min-width: 2000px) { .testo, .passi { width: 100%; max-width: none; padding-inline: 7vw; } }
   @media (orientation: portrait) {
     .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 2svh); padding-bottom: 1.4rem; } h1 { font-size: clamp(1.75rem, min(8.4vw, 5.4svh), 5rem); max-width: 11em; } .lead { font-size: 1.06rem; line-height: 1.4; margin-top: .7rem; max-width: min(30rem, 88vw); } .azioni { margin-top: auto; gap: .55rem; } .azioni .btn { min-height: 3.1rem; } .azioni .linea { background: #fff; }
     @media (max-width: 560px) { .azioni { display: grid; } } .passi { inset: var(--nav) 0 auto; padding: 0; } .passi li { align-self: start; justify-self: stretch; padding: 1rem 1.25rem 1.3rem; } .passi .grande { font-size: clamp(1.9rem, 8.2vw, 4.4rem); max-width: none; } .passi .lead { max-width: 24rem; margin-top: .4rem; }
