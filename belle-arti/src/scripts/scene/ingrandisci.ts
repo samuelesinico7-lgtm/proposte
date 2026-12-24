@@ -1,0 +1,9 @@
+// Apre un gioiello a tutto schermo; toccando o passando sopra si vede la lavorazione ingrandita.
+export default function (el: HTMLElement) {
+  const d = el.querySelector<HTMLDialogElement>('dialog')!, im = d.querySelector('img')!, z = d.querySelector<HTMLElement>('[data-zona]')!, t = d.querySelector('[data-nome]')!, k = d.querySelector('[data-colore]')!, a = d.querySelector<HTMLAnchorElement>('[data-chiedi]')!, p = d.querySelector<HTMLButtonElement>('[data-lente]')!; let su = false;
+  const lente = (s: boolean, x = 50, y = 50) => { su = s; z.classList.toggle('vicino', s); im.style.transformOrigin = `${x}% ${y}%`; p.setAttribute('aria-pressed', String(s)); p.textContent = s ? 'Torna intero' : 'Guarda da vicino'; };
+  const punto = (e: PointerEvent) => { const r = z.getBoundingClientRect(); return [Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100)), Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100))]; };
+  el.querySelectorAll<HTMLButtonElement>('[data-apri-g]').forEach((b) => b.addEventListener('click', () => { const i = b.querySelector('img')!; im.src = b.dataset.grande!; im.alt = i.alt; im.width = i.width; im.height = i.height; t.textContent = b.dataset.nome!; k.textContent = b.dataset.colore!; a.href = `${a.dataset.h}?messaggio=${encodeURIComponent(`Vorrei informazioni su ${b.dataset.nome}.`)}`; lente(false); d.showModal(); document.documentElement.style.overflow = 'hidden'; }));
+  d.addEventListener('close', () => { document.documentElement.style.overflow = ''; }); d.querySelector('[data-chiudi]')!.addEventListener('click', () => d.close()); d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  p.addEventListener('click', () => lente(!su)); z.addEventListener('click', (e) => { const [x, y] = punto(e as PointerEvent); lente(!su, x, y); }); z.addEventListener('pointermove', (e) => { if (su) { const [x, y] = punto(e); im.style.transformOrigin = `${x}% ${y}%`; } });
+}

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro';
+const campi = [{ id: 'negozio', n: 'Negozio o azienda', manca: 'Scrivete il nome del negozio.', auto: 'organization' }, { id: 'piva', n: 'Partita IVA', manca: 'Ci serve per mandarvi il catalogo.' }, { id: 'citta', n: 'Città', auto: 'address-level2' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'interesse', n: 'Cosa vi interessa', tipo: 'scelta', largo: true, opz: ['Tutto il catalogo', 'Anelli', 'Collane', 'Orecchini', 'Bracciali', 'Spille', 'Un gioiello su disegno'] }, { id: 'messaggio', n: 'Messaggio', tipo: 'testo' }, { id: 'disegno', n: 'Un disegno o una foto', tipo: 'file' }];
+---
+<Base titolo="Richiedi il catalogo Belle Arti, gioielli in argento Vicenza" descrizione="Richiedete il catalogo Belle Arti: gioielli in argento con zirconi. Via del Progresso 36-38, Vicenza. Telefono 0444 564414, bellearti@belle-arti.it.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Richiedi il catalogo Belle Arti</h1><p class="lead" data-sale=".2">Gioielli in argento e zirconi, a Vicenza. Bastano due minuti.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta del catalogo Belle Arti" righe={6} /><Recapiti><div><dt>Partita IVA</dt><dd>02681600249</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.su { padding-top: 0; }</style>

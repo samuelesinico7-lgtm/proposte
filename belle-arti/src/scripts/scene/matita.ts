@@ -1,0 +1,21 @@
+// Il disegno si traccia da solo; scorrendo, il colore parte dalla pietra e arriva ai bordi. Alla fine gli zirconi luccicano.
+import gsap from 'gsap'; import { ScrollTrigger } from 'gsap/ScrollTrigger';
+export default function (el: HTMLElement) {
+  if (!document.documentElement.classList.contains('mosso')) return;
+  const alto = innerHeight > innerWidth, vero = el.querySelector<HTMLElement>('[data-vero]')!, foglio = el.querySelector<HTMLElement>('[data-foglio]')!, img = vero.querySelector('img')!, testo = el.querySelector('[data-testo]')!, passi = gsap.utils.toArray<HTMLElement>('[data-passo]', el);
+  const R = alto ? { x: .505, y: .49, r: .19, w: 1200, h: 2200, px: .5, py: 0 } : { x: .686, y: .262, r: .062, w: 2560, h: 1440, px: 1, py: .34 };
+  // Dal punto dell'immagine al punto dello schermo, con lo stesso ritaglio di object-fit: cover.
+  const posto = (x: number, y: number) => { const W = vero.clientWidth, H = vero.clientHeight, k = Math.max(W / R.w, H / R.h); return [x * R.w * k + (W - R.w * k) * R.px, y * R.h * k + (H - R.h * k) * R.py, k] as const; };
+  const st = { r: 0, luce: 0, a: 0 };
+  const taglia = () => { const [x, y, k] = posto(R.x, R.y), max = Math.hypot(Math.max(x, vero.clientWidth - x), Math.max(y, vero.clientHeight - y)) + 40, rr = st.r <= 1 ? st.r * R.r * R.w * k : gsap.utils.interpolate(R.r * R.w * k, max, st.r - 1); vero.style.clipPath = `circle(${rr.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`; vero.style.visibility = st.r > .002 ? 'visible' : 'hidden'; };
+  gsap.fromTo(foglio, { '--g': '0%' }, { '--g': '135%', duration: 2.6, ease: 'power1.inOut', onStart: () => { const [x, y] = posto(R.x, R.y); foglio.style.maskImage = `radial-gradient(circle farthest-corner at ${x}px ${y}px, #000 calc(var(--g) - 26%), transparent var(--g))`; }, onComplete: () => { foglio.style.maskImage = 'none'; } });
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: .5 } });
+  tl.to(testo, { yPercent: -10, autoAlpha: 0, duration: .08 }, .02).to(st, { r: 1, duration: .2, ease: 'power1.inOut', onUpdate: taglia }, .08).to(st, { r: 2, duration: .26, ease: 'power2.in', onUpdate: taglia }, .32).fromTo([foglio.querySelector('img'), img], { scale: 1 }, { scale: 1.09, transformOrigin: alto ? '50% 49%' : '68% 30%', duration: .5, ease: 'sine.inOut' }, .5).to(st, { luce: 1, duration: .16 }, .6);
+  const T = [.12, .57, .76]; passi.forEach((p, i) => { tl.fromTo(p, { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: .05 }, T[i]); if (i < 2) tl.to(p, { autoAlpha: 0, y: -24, duration: .04 }, i ? .71 : .36); });
+  // Luccichii: stelle sottili nei punti più chiari della foto.
+  const c = vero.querySelector('canvas')!, g = c.getContext('2d')!, P = JSON.parse(alto ? el.dataset.luciM! : el.dataset.luciD!) as [number, number][]; let W = 0, H = 0, D = 1;
+  const misura = () => { D = Math.min(devicePixelRatio, 2); W = vero.clientWidth; H = vero.clientHeight; c.width = W * D; c.height = H * D; taglia(); }; misura(); ScrollTrigger.addEventListener('refresh', misura);
+  const batti = (t: number) => { g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); if (st.luce <= 0) return; const s = 1 + .09 * Math.max(0, Math.min(1, (tl.progress() - .5) / .5)), [cx, cy] = [W * (alto ? .5 : .68), H * (alto ? .49 : .3)]; g.globalCompositeOperation = 'lighter';
+    P.forEach(([x, y], i) => { const v = Math.max(0, Math.sin(t * (.9 + (i % 7) * .16) + i * 2.4)) ** 9 * st.luce; if (v < .02) return; const [a, b] = posto(x, y), X = cx + (a - cx) * s, Y = cy + (b - cy) * s, L = (16 + (i % 5) * 9) * v * (alto ? .8 : 1.1); for (const [dx, dy, q] of [[1, 0, 1], [0, 1, 1], [.7, .7, .42], [.7, -.7, .42]]) { const gr = g.createLinearGradient(X - dx * L * q, Y - dy * L * q, X + dx * L * q, Y + dy * L * q); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, `rgba(255,255,255,${v})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.strokeStyle = gr; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X - dx * L * q, Y - dy * L * q); g.lineTo(X + dx * L * q, Y + dy * L * q); g.stroke(); } }); };
+  ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? gsap.ticker.add(batti) : gsap.ticker.remove(batti)) });
+}

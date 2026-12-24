@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro'; import Matita from '../components/home/Matita.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { uno, catalogo } from '../data/catalogo'; import { u } from '../lib';
+const g = ['c10110', 'c10113', 'c14152', 'c673', 'c16175', 'c22231', 'c14150', 'c18190'].map((f) => { const x = catalogo.find((y) => y.f === f); return x; }).filter(Boolean) as ReturnType<typeof uno>[];
+---
+<Base titolo="Belle Arti, gioielli in argento con zirconi a Vicenza" descrizione="Belle Arti crea a Vicenza dal 1998 gioielli in argento con zirconi cubici e pietre di sintesi incassati a mano. Anelli, collane, bracciali e orecchini per negozi e distributori.">
+  <Matita />
+  <section class="scuro cat"><div class="wrap"><div class="due"><h2 class="t-xl" data-titolo>Il rosso, il blu, il verde</h2><div class="testo"><p class="lead">Zirconi bianchi e pietre colorate, su argento. Nel catalogo BellaGioia ci sono collane da sera, anelli importanti e orecchini che si muovono.</p><p><a class="vai" href={u('/catalogo/')}>Tutti i gioielli</a></p></div></div></div>
+    <div class="mos wrap">{g.map((x, i) => <a href={u(`/catalogo/?t=${x.t}`)} class={'p' + i} data-sale><Foto n={x.f} alt={`${x.uno} ${x.cod}, argento e pietre`} sizes="(max-width: 760px) 50vw, 40vw" /></a>)}</div></section>
+  <section class="sez dis"><div class="wrap due"><figure><Foto n="rosa" alt="Disegno a matita e pennarello di un anello con pietra rosa ovale, con le viste quotate" sizes="(max-width: 860px) 100vw, 48vw" /><figcaption>Il disegno del modello 12197, con le misure delle pietre.</figcaption></figure><div class="testo"><h2 class="t-xl" data-titolo>«Se il disegno trasmette emozioni, diventerà gioiello»</h2><p class="lead">È la regola della casa. La mano muove la matita, poi si decidono misure, pietre e montatura.</p><p><a class="vai" href={u('/incassatura/')}>Come nasce un gioiello</a></p></div></div></section>
+  <section class="tenue sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Lavoriamo per chi vende gioielli</h2><div class="testo"><p class="lead">Distributori e negozi che cercano un partner per i loro progetti. Anche con modelli esclusivi, disegnati per un solo cliente.</p><p><a class="vai" href={u('/rivenditori/')}>Per i rivenditori</a></p></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .cat { padding-block: var(--sez); } .mos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 19.5vw; gap: clamp(.4rem, .8vw, .9rem); margin-top: clamp(2.5rem, 5vw, 5rem); } .mos a { overflow: hidden; display: block; } .mos .p0, .mos .p5 { grid-column: span 2; grid-row: span 2; } .mos .p6, .mos .p7 { grid-column: span 2; } .mos :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); } .mos .p6 :global(img), .mos .p7 :global(img) { object-position: 50% 62%; } @media (hover: hover) { .mos a:hover :global(img) { scale: 1.05; } }
+  .dis .due { align-items: center; } .dis figure :global(img) { width: 100%; height: auto; mix-blend-mode: multiply; } .dis h2 { font-size: clamp(2.2rem, 4.2vw, 4.8rem); }
+  @media (max-width: 760px) { .mos { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 38vw; } .mos .p0, .mos .p5 { grid-row: span 1; grid-column: span 2; } .mos .p0, .mos .p5, .mos .p6, .mos .p7 { grid-row: span 1; } .mos .p5 { grid-row: span 2; } .mos .p0, .mos .p6, .mos .p7 { aspect-ratio: auto; } }
+</style>

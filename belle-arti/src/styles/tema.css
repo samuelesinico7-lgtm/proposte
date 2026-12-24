@@ -1,0 +1,14 @@
+@font-face { font-family: 'Ysabeau'; src: url('@fontsource-variable/ysabeau/files/ysabeau-latin-wght-normal.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; }
+
+/* Foglio da disegno, matita, il buio delle foto di catalogo e il verde della pietra. */
+:root:root {
+  --scuro: #24232a; --su-scuro: #f3f1ed; --muted-scuro: #bdb6b0; --acc: #0b6b46; --su-acc: #fff;
+  --carta: #f3f1ed; --chiaro: #e4e0da; --muted-base: #5d5a61; --notte: #171514;
+  --font: 'Ysabeau', 'Gill Sans', sans-serif; --titoli: 'Ysabeau', 'Gill Sans', sans-serif; --w-titoli: 420; --ls-titoli: -.025em; --lh-titoli: 1; --w-h3: 640;
+  --t-xxl: clamp(3rem, 7vw, 8.4rem); --t-xl: clamp(2.5rem, 5.4vw, 6.2rem); --t-l: clamp(1.85rem, 3.2vw, 3.5rem); --t-lead: clamp(1.25rem, 1.55vw, 1.6rem);
+  --r: 0rem; --btn-r: 2rem; --h-marchio: 2.5rem; --h-marchio-tel: 2.3rem;
+}
+body { font-size: 1.1875rem; font-weight: 500; line-height: 1.45; }
+html body, html body :is(button, input, select, textarea) { font-feature-settings: "lnum"; }
+:root .scuro { background-color: var(--notte); }
+.btn { font-weight: 640; }

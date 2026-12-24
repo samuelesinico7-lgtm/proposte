@@ -1,0 +1,26 @@
+---
+// Apertura: il disegno a matita diventa il gioiello, a partire dalla pietra.
+import { u, foto } from '../../lib'; import { ditta as d } from '../../data/dati'; import ld from '../../data/luci-d.json'; import lm from '../../data/luci-m.json';
+const a = foto('foto-d'), am = foto('foto-m'), b = foto('matita-d'), bm = foto('matita-m');
+const passi = [['Poi arriva la pietra.', 'Si sceglie il taglio, si sceglie il colore.'], ['Poi l\'argento.', 'Prende forma e la stringe, griffa per griffa.'], ['Alla fine, la luce.', 'Anello AN 5430, dal nostro catalogo.']];
+---
+<section class="ma" data-scena="matita" data-luci-d={JSON.stringify(ld)} data-luci-m={JSON.stringify(lm)}>
+  <div class="palco">
+    <div class="foglio" data-foglio><picture><source media="(orientation: portrait)" srcset={bm.srcset} sizes="100vw" /><img src={b.src} srcset={b.srcset} sizes="100vw" width={b.w} height={b.h} alt="Disegno a matita di un anello con pietra centrale e corona di zirconi" fetchpriority="high" /></picture></div>
+    <div class="vero" data-vero><picture><source media="(orientation: portrait)" srcset={am.srcset} sizes="100vw" /><img src={a.src} srcset={a.srcset} sizes="100vw" width={a.w} height={a.h} alt="Lo stesso anello finito: argento, pietra verde e zirconi bianchi" /></picture><canvas aria-hidden="true"></canvas></div>
+    <div class="testo wrap" data-testo>
+      <h1 data-titolo>Gioielli in argento e zirconi, Vicenza</h1>
+      <p class="lead" data-sale=".5">Ogni gioiello comincia da una matita.</p>
+      <div class="azioni" data-sale=".65"><a class="btn acc" href={u('/contatti/')}>{d.cta}</a><a class="btn linea" href={u('/catalogo/')}>Guarda i gioielli</a></div>
+    </div>
+    <ol class="passi wrap">{passi.map(([x, y]) => <li data-passo><p class="grande">{x}</p><p class="lead">{y}</p></li>)}</ol>
+  </div>
+</section>
+<style>
+  .ma { position: relative; background: var(--carta); } .palco { position: relative; min-height: 100svh; overflow: hidden; } .foglio, .vero { position: absolute; inset: 0; } .palco picture, .palco img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .palco img { object-fit: cover; object-position: 100% 34%; } .vero { visibility: hidden; clip-path: circle(0 at 74% 28%); } canvas { pointer-events: none; }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-block: calc(var(--nav) + 1rem) clamp(2rem, 8svh, 5.5rem); display: flex; flex-direction: column; justify-content: flex-end; } h1 { font-size: clamp(3rem, min(6.1vw, 13svh), 8rem); max-width: 6.6em; } .lead { max-width: 25rem; margin-top: 1.4rem; } .azioni { margin-top: 1.7rem; } .acc { --btn-bg: var(--acc); }
+  .passi { position: absolute; inset: auto 0 clamp(2.5rem, 13svh, 8rem); display: none; color: var(--su-scuro); } .passi li { grid-area: 1 / 1; align-self: end; } .passi .grande { font-size: clamp(3rem, 6vw, 7.6rem); max-width: 6em; } .passi .lead { margin-top: .9rem; max-width: 22rem; } .passi li:first-child { color: var(--scuro); }
+  :global(.mosso) .ma { height: 500svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .passi { display: grid; } :global(.mosso) .passi li { visibility: hidden; }
+  @media (orientation: portrait) { .palco img { object-position: 50% 0; } .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 1svh); padding-bottom: 1.4rem; } h1 { font-size: clamp(2.7rem, min(12.6vw, 6.5svh), 7rem); } .lead { font-size: 1.18rem; line-height: 1.32; margin-top: .8rem; max-width: 80vw; } .azioni { margin-top: auto; gap: .55rem; } .azioni .btn { min-height: 3.1rem; } .azioni .linea { background: var(--carta); } @media (max-width: 560px) { .azioni { display: grid; } } .passi { inset: calc(var(--nav) + 2svh) 0 auto; } .passi li { align-self: start; } .passi .grande { font-size: clamp(2.9rem, 13vw, 7rem); } }
+  @media (max-height: 560px) and (orientation: landscape) { h1 { font-size: 14svh; } .lead { font-size: 1.05rem; line-height: 1.25; margin-top: .5rem; max-width: 20rem; } .azioni { margin-top: .7rem; gap: .5rem; } .azioni .btn { min-height: 2.75rem; padding: .4rem .95rem; font-size: 1rem; } .testo { padding-bottom: 1rem; padding-top: calc(var(--nav) - .6rem); } .passi .grande { font-size: 15svh; } .passi { bottom: 1.2rem; } }
+</style>

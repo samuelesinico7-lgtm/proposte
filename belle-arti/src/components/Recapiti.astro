@@ -1,0 +1,21 @@
+---
+import { ditta as d, mappa } from '../data/dati';
+import { posta, wa } from '../posta';
+---
+<aside>
+  <h2 class="t-l">Dove siamo</h2>
+  <address>{d.soc}<br />{d.via}<br />{d.cap} {d.citta} ({d.prov})</address>
+  <dl>
+    <div><dt>Telefono</dt><dd><a href={`tel:${d.telUrl}`}>{d.tel}</a></dd></div>
+    <div><dt>E-mail</dt><dd>{d.email.includes('@') ? <a href={posta}>{d.email}</a> : <span>{d.email}</span>}</dd></div>
+    {d.fax && <div><dt>Fax</dt><dd>{d.fax}</dd></div>}
+    <div><dt>Orari</dt><dd>{d.orari}</dd></div>
+    <div><dt>WhatsApp</dt><dd>{/\d/.test(d.whatsapp) ? <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener">{d.whatsapp}</a> : '[Numero da confermare]'}</dd></div>
+    <slot />
+  </dl>
+  <p><a class="vai" href={mappa} target="_blank" rel="noopener">Indicazioni su Google Maps</a></p>
+</aside>
+<style>
+  aside { display: grid; gap: 1.3rem; } address { font-style: normal; font-size: var(--t-lead); line-height: 1.5; }
+  dl :global(div) { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .5rem; padding: .9rem 0; border-top: 1.5px solid var(--rule); } dl :global(dt) { font-weight: 700; } dl :global(dd) { margin: 0; overflow-wrap: anywhere; } dl :global(a) { text-decoration: none; display: inline-block; padding-block: .3rem; margin-block: -.3rem; }
+</style>
