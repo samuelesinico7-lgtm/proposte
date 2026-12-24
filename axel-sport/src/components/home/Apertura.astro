@@ -1,0 +1,29 @@
+---
+// Apertura: sette cinture attraversano lo schermo. Scorrendo si allargano finché resta solo la nera, che diventa la pagina.
+import { u } from '../../lib';
+const st: [string, string[]][] = [['bianca', ['Karate', 'Shotokan', 'Shin Dojo']], ['gialla', ['Kung fu', 'Shaolin', 'Tang Lang']], ['arancio', ['Tai chi chuan', 'Chi kung']], ['nera', ['Axel Sport', 'Dal 1987']], ['verde', ['Thai boxe', 'Sanda', 'Muay thai']], ['blu', ['Kick boxing', 'K-1 rules']], ['marrone', ['MMA', 'Difesa personale']]];
+---
+<section class="ap" data-scena="cinture">
+  <div class="palco">
+    <div class="wrap tx" data-testo>
+      <p class="grande tit" data-titolo>Dalla bianca alla nera</p>
+      <div class="sotto" data-sale=".5"><h1 class="lead">Axel Sport: palestra, arti marziali e danza a Vicenza Ovest. Dal 1987.</h1><div class="azioni"><a class="btn" href={u('/prova/')}>Prenota una prova</a><a class="btn linea" href={u('/orari/')}>Guarda gli orari</a></div></div>
+    </div>
+    <div class="fascio" aria-hidden="true">{st.map(([c, n]) => <div class:list={['str', { mia: c === 'nera' }]} data-str><div class={`cint ${c}`}><p data-riga>{[0, 1, 2, 3, 4].map(() => n.map((x) => <span class="ricamo">{x}</span>))}</p></div></div>)}</div>
+    <div class="buio" data-buio aria-hidden="true"></div>
+    <p class="wrap grande frase" data-frase>Alla prima lezione la cintura è bianca per tutti. Il resto viene una sera alla volta.</p>
+  </div>
+</section>
+<style>
+  .ap { height: 330svh; background: var(--carta); } .palco { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .tx { grid-area: 1 / 1; align-self: start; padding-top: calc(var(--nav) + clamp(1rem, 4.5svh, 3.5rem)); display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 1.5rem 3vw; align-items: end; z-index: 3; }
+  h1 { font-family: var(--font); font-weight: 480; text-transform: none; letter-spacing: 0; line-height: 1.45; text-wrap: pretty; } .tit { font-size: min(12.2vw, 24svh); } .sotto .azioni { margin-top: 1.4rem; }
+  .fascio { min-width: 0; grid-area: 1 / 1; align-self: end; margin: 0 -8vw -5svh; rotate: -3.2deg; --a: 7.3svh; }
+  .str { position: relative; margin-top: -.5svh; } .str:nth-child(odd) { z-index: 1; } .mia { z-index: 2 !important; }
+  .cint { height: var(--a); overflow: hidden; box-shadow: 0 1.1svh 1.8svh -.7svh rgb(0 0 0 / .5); display: flex; align-items: center; } .cint p { display: flex; white-space: nowrap; margin-left: -12vw; } .ricamo { font-size: calc(var(--a) * .58); padding-right: 8vw; }
+  .str:nth-child(2) p { margin-left: -31vw; } .str:nth-child(3) p { margin-left: -5vw; } .str:nth-child(4) p { margin-left: -20vw; } .str:nth-child(5) p { margin-left: -38vw; } .str:nth-child(6) p { margin-left: -14vw; }
+  .buio { grid-area: 1 / 1; background: var(--scuro); z-index: 4; opacity: 0; visibility: hidden; } .frase { grid-area: 1 / 1; align-self: center; z-index: 5; color: #fff; font-size: clamp(2.5rem, 7.4vw, 9rem); line-height: .92; visibility: hidden; }
+  @media (max-width: 860px) { .tx { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--nav) + .75rem); gap: 1rem; } .tit { font-size: min(19.2vw, 14.5svh); } .fascio { --a: 7.4svh; margin: 0 -14vw -4svh; rotate: -5deg; } .ricamo { padding-right: 14vw; } .sotto .azioni { margin-top: 1rem; } .frase { font-size: clamp(2.6rem, 13vw, 5rem); } }
+  @media (max-height: 520px) { .sotto .lead { display: none; } .fascio { --a: 6svh; } }
+  @media (prefers-reduced-motion: reduce) { .ap { height: auto; } .palco { position: relative; display: block; height: auto; } .tx { min-height: 55svh; } .fascio { rotate: none; margin: 2rem 0 0; } .frase { visibility: visible; background: var(--scuro); padding-block: 5rem; max-width: none; } }
+</style>

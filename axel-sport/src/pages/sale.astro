@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'; import DaScattare from '../components/DaScattare.astro'; import Pianta from '../components/Pianta.astro'; import Invito from '../components/Invito.astro';
+const sa: [string, string, string[], string, string][] = [
+  ['Sala pesi e cardio', '450 mq', ['25 stazioni cardio Technogym', '45 macchine isotoniche Technogym', '25 panche libere', 'Manubri fino a 45 kg e bilancieri olimpionici'], 'sala pesi in uso', 'Dall\'angolo più lontano, con tre o quattro persone che si allenano. Mattina, luce naturale.'],
+  ['Sala arti marziali', '220 mq', ['Pavimento in legno elastico', 'Ring smontabile di 5,5 × 5,5 metri', 'Tatami smontabile di 80 mq, spesso 40 mm', '5 sacchi da boxe da 50 kg e 3 spalliere'], 'sala con tatami e ring', 'Vuota e in ordine, frontale, luci tutte accese. Poi la stessa inquadratura durante una lezione.'],
+  ['Sala aerobica', '160 mq', ['Pavimento in legno elastico', '25 step, fitball e Body Pump', '14 TRX e 8 sacchi da fitboxe', 'Manubri, kettlebell, elastici e corde'], 'lezione di gruppo', 'Dal fondo della sala, con l\'insegnante davanti e il gruppo in movimento.'],
+  ['Sala danza e spinning', '100 mq', ['Pavimento sintetico elastico', '15 bici da spinning Schwinn', 'Sbarra da danza in acciaio inox, 10 metri'], 'sala danza', 'Coppia che balla vicino alla sbarra, luce calda.'],
+];
+---
+<Base titolo="Palestra di 1400 mq a Vicenza Ovest, sale e attrezzi | Axel Sport" descrizione="Le sale di Axel Sport in Viale dell'Industria a Vicenza: 450 mq di pesi e cardio, sala arti marziali con ring e tatami, sala aerobica, sala danza.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Una palestra di 1400 metri quadrati</h1><p class="lead" data-sale=".2">In Viale dell'Industria, a Vicenza Ovest. Quattro sale e locali climatizzati.</p></div></section>
+  <div class="wrap"><Pianta /></div>
+  {sa.map(([n, m, l, c, h]) => <section class="sa"><div class="wrap gr"><div><h2 class="t-xl" data-titolo>{n}</h2><p class="lead">{m}</p><ul>{l.map((x) => <li>{x}</li>)}</ul></div><DaScattare cosa={c} come={h} /></div></section>)}
+  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>Nata tra i pesi</h2><div class="testo"><p class="lead">Nel 1987 Axel apre come palestra di body building natural. Ci resta dieci anni.</p><p>Nel 1997 cambia sede e arriva in Viale dell'Industria. Accanto ai pesi trovano posto le arti marziali, l'aerobica e i balli latini. È la palestra di oggi.</p></div></div></section>
+  <section class="wrap sp sez"><DaScattare cosa="ingresso e spogliatoi" come="Due foto: l'ingresso visto dalla strada, con l'insegna leggibile, e uno spogliatoio vuoto e pulito. I genitori le cercano." /></section>
+  <Invito />
+</Base>
+<style>
+  .testa h1 { max-width: 11em; } .sa { padding-top: clamp(3.5rem, 7vw, 7.5rem); } .sa:last-of-type { padding-bottom: var(--sez); } .sa + .scuro { margin-top: var(--sez); } .gr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.8rem 6vw; align-items: start; } .gr .lead { margin: .5rem 0 1.2rem; font-weight: 680; } li { padding: .7rem 0; border-top: 2px solid var(--rule); }
+  @media (max-width: 760px) { .gr { grid-template-columns: minmax(0, 1fr); } }
+</style>

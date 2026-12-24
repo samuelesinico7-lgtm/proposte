@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import { corsi, giorni, ore, punto } from '../data/corsi';
+const quando = Object.fromEntries(corsi.map((c) => [c.n, c.s === 'sala-pesi' ? giorni.map((g, i) => `${g}, ${i < 5 ? '7.00 – 22.30' : '10.00 – 18.00'}`) : ore.filter((o) => o[3] === c.s).map(([g, a, b, , l]) => `${giorni[g]}, ${punto(a)} – ${punto(b)}${l ? ` (${l.toLowerCase()})` : ''}`)]));
+const campi = [
+  { id: 'corso', n: 'Corso', tipo: 'scelta', opz: corsi.map((c) => c.n) }, { id: 'giorno', n: 'Giorno preferito', tipo: 'scelta', opz: quando[corsi[0].n] },
+  { id: 'nome', n: 'Nome di chi scrive', manca: 'Scrivete il vostro nome.', auto: 'name' }, { id: 'eta', n: 'Età di chi viene a provare', tipo: 'number', manca: 'Ci serve per scegliere il gruppo giusto.' },
+  { id: 'telefono', n: 'Telefono', tipo: 'tel', manca: 'Ci serve per confermare la prova.', auto: 'tel' }, { id: 'email', n: 'E-mail', tipo: 'email', auto: 'email' },
+  { id: 'messaggio', n: 'Qualcosa da dirci? Esperienza, dubbi, piccoli acciacchi', tipo: 'testo' },
+];
+---
+<Base titolo="Lezione di prova, arti marziali e danza a Vicenza | Axel Sport" descrizione="Prenotate una lezione di prova da Axel Sport a Vicenza: scegliete il corso e il giorno. Karate, kung fu, thai boxe, MMA, danza e sala pesi.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Prenota una prova</h1><p class="lead" data-sale=".2">Scegliete il corso e vedete solo i giorni in cui si tiene, qui da Axel Sport a Vicenza. Vi richiamiamo per confermare. Prova gratuita: [da confermare].</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Prenotazione di una lezione di prova" righe={4} /><Recapiti /></div></section>
+  <script is:inline type="application/json" id="quando" set:html={JSON.stringify(quando)} />
+</Base>
+<style>.su { padding-top: 0; }</style>
+<script>
+  // Il giorno dipende dal corso: si vedono solo le lezioni che esistono davvero.
+  const Q = JSON.parse(document.getElementById('quando')!.textContent!) as Record<string, string[]>, c = document.getElementById('f-corso') as HTMLSelectElement, g = document.getElementById('f-giorno') as HTMLSelectElement;
+  const agg = () => { const L = Q[c.value]?.length ? Q[c.value] : ['Da concordare']; g.replaceChildren(...L.map((x) => new Option(x))); };
+  const p = new URLSearchParams(location.search).get('corso'); if (p && Q[p]) c.value = p; agg(); c.addEventListener('change', agg);
+</script>

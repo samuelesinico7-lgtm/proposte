@@ -1,0 +1,23 @@
+@font-face { font-family: 'Sofia X'; src: url('@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: 'Sofia'; src: url('@fontsource-variable/sofia-sans/files/sofia-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 1 1000; font-display: swap; }
+
+/* Il grigio chiaro di una palestra vuota, il nero, e i sette colori delle cinture come unico colore. */
+:root:root {
+  --scuro: #14161a; --su-scuro: #f4f5f7; --muted-scuro: #aab0ba;
+  --acc: #f2c21a; --su-acc: #14161a;
+  --carta: #eef0f3; --chiaro: #dfe3e8; --muted-base: #525965;
+  --font: 'Sofia', system-ui, sans-serif; --titoli: 'Sofia X', 'Arial Narrow', sans-serif;
+  --w-titoli: 860; --ls-titoli: -.012em; --lh-titoli: .86; --w-h3: 760;
+  --t-xxl: clamp(4.4rem, 11.4vw, 13.5rem); --t-xl: clamp(3.4rem, 7.6vw, 9rem); --t-l: clamp(2.2rem, 3.6vw, 4.2rem);
+  --r: .35rem; --btn-r: .35rem; --h-marchio: 2.4rem; --h-marchio-tel: 2.1rem;
+  --bianca: #f6f5f1; --gialla: #f2c21a; --arancio: #ee7a1c; --verde: #1f8a4c; --blu: #1c4fbf; --marrone: #6d3f22; --nera: #17181b;
+}
+body { font-size: 1.125rem; font-weight: 440; }
+h1, h2, .grande { text-transform: uppercase; }
+.lead { font-weight: 480; }
+.btn { font-weight: 700; }
+
+/* Una striscia di cintura: colore, trama cucita, nome ricamato. */
+.cint { --c: var(--nera); --filo: #f3c93a; background: var(--c) var(--trama) 0 0 / auto 100%; background-blend-mode: hard-light; color: var(--filo); }
+.cint.bianca { --c: var(--bianca); --filo: #14161a; } .cint.gialla { --c: var(--gialla); --filo: #14161a; } .cint.arancio { --c: var(--arancio); --filo: #14161a; } .cint.verde { --c: var(--verde); --filo: #fff; } .cint.blu { --c: var(--blu); --filo: #fff; } .cint.marrone { --c: var(--marrone); --filo: #ffd98a; } .cint.nera { --c: var(--nera); --filo: #f3c93a; }
+.ricamo { font-family: var(--titoli); font-weight: 900; text-transform: uppercase; line-height: 1; letter-spacing: .01em; color: transparent; background: repeating-linear-gradient(104deg, var(--filo) 0 2.4px, color-mix(in srgb, var(--filo) 74%, #000) 2.4px 3.2px); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 1.5px 0 rgb(0 0 0 / .28)); }

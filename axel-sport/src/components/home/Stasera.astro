@@ -1,0 +1,21 @@
+---
+// I corsi di oggi: il giorno lo sceglie il calendario di chi guarda. Senza JavaScript si vede il lunedì.
+import { ore, corso, punto, giorni } from '../../data/corsi'; import { u } from '../../lib';
+---
+<section class="sez stas" data-stas>
+  <div class="wrap">
+    <div class="cap"><h2 class="t-xl" data-titolo><span data-g>Lunedì</span> in palestra</h2><p><a class="vai" href={u('/orari/')}>Tutta la settimana</a></p></div>
+    {giorni.map((_, g) => <ul data-giorno={g} hidden={g !== 0}>{ore.filter((o) => o[0] === g).map(([, a, b, s, l]) => <li><a href={u(`/corsi/${s}/`)}><time class="grande">{punto(a)}</time><i class={`cint ${corso(s).c}`} aria-hidden="true"></i><span class="grande n">{corso(s).n}</span><span class="d">{l && `${l}, `}fino alle {punto(b)}</span></a></li>)}</ul>)}
+    <p class="muted nota">Orario della stagione 2026/27. Per le lezioni appena iniziate o spostate, una telefonata toglie il dubbio.</p>
+  </div>
+</section>
+<style>
+  .cap { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: clamp(1.5rem, 3vw, 3rem); } li { border-top: 2px solid var(--rule); } ul { border-bottom: 2px solid var(--rule); }
+  li a { display: grid; grid-template-columns: 6.2rem 5.5rem minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; padding: .8rem 0; text-decoration: none; } time, .n { font-size: clamp(1.9rem, 3.4vw, 3.9rem); line-height: 1; } time { font-variant-numeric: tabular-nums; } i { height: 1.5rem; border-radius: 2px; transition: width .5s var(--ease); width: 60%; } .d { color: var(--muted); } .nota { margin-top: 1.25rem; }
+  @media (hover: hover) { li a:hover i { width: 100%; } }
+  @media (max-width: 700px) { li a { grid-template-columns: 4.6rem minmax(0, 1fr); gap: .2rem .9rem; } i { grid-column: 1; grid-row: 2; height: .8rem; width: 3rem; } .n { grid-row: 1; grid-column: 2; } .d { grid-column: 2; } }
+</style>
+<script>
+  const s = document.querySelector<HTMLElement>('[data-stas]')!, g = (new Date().getDay() + 6) % 7, L = s.querySelectorAll<HTMLElement>('[data-giorno]');
+  if (g < 6) { L.forEach((u) => { u.hidden = Number(u.dataset.giorno) !== g; }); s.querySelector('[data-g]')!.textContent = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'][g]; }
+</script>

@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro'; import DaScattare from '../../components/DaScattare.astro'; import Invito from '../../components/Invito.astro'; import { corsi, ore, giorni, punto, gruppi } from '../../data/corsi'; import { ditta as d } from '../../data/dati'; import { u } from '../../lib';
+export const getStaticPaths = () => corsi.map((c) => ({ params: { s: c.s }, props: { c } }));
+const { c } = Astro.props; const mie = ore.filter((o) => o[3] === c.s), simili = corsi.filter((x) => x.g === c.g && x.s !== c.s), arte = c.g === 'arti' || c.g === 'combattimento';
+---
+<Base titolo={`${c.titolo} | Axel Sport`} descrizione={`${c.titolo}, Viale dell'Industria 10. ${c.breve} ${c.chi}. Orari, insegnante e lezione di prova da Axel Sport.`}>
+  <section class={`testa liscia cint ${c.c}`}><div class="wrap"><p class="su"><a href={u('/corsi/')}>Corsi</a>, {gruppi.find(([g]) => g === c.g)![1].toLowerCase()}</p><h1 data-titolo>{c.n}</h1><p class="lead">{c.titolo}. {c.breve}</p></div></section>
+  <div class={`cint fascia ${c.c}`} aria-hidden="true"><p>{Array.from({ length: 12 }, () => <span class="ricamo">{c.n}</span>)}</p></div>
+  <section class="sez"><div class="wrap due"><div class="testo">{c.testo.map((t, i) => <p class={i ? '' : 'lead'}>{t}</p>)}<div class="azioni"><a class="btn" href={u(`/prova/?corso=${encodeURIComponent(c.n)}`)}>Prenota una prova</a><a class="btn linea" href={`tel:${d.telUrl}`}>Chiama</a></div></div>
+    <dl><div><dt>Per chi</dt><dd>{c.chi}</dd></div><div><dt>Con chi</dt><dd>{c.m}</dd></div><div><dt>Quando</dt><dd>{c.s === 'sala-pesi' ? <>Lunedì – venerdì 7.00 – 22.30<br />Sabato 10.00 – 18.00</> : mie.length ? mie.map(([g, a, b, , l]) => <span class="q">{giorni[g]} {punto(a)} – {punto(b)}{l && <small>{l}</small>}</span>) : '[Orari da confermare]'}</dd></div><div><dt>Che cosa portare</dt><dd>{c.porta}</dd></div></dl></div></section>
+  <section class="wrap fo"><DaScattare cosa={`lezione di ${c.n.toLowerCase()}`} come={arte ? 'Gruppo intero durante un esercizio, macchina all\'altezza della cintura, luci della sala accese. Mai solo le schiene. Per i minori serve l\'autorizzazione scritta dei genitori.' : 'Persone in movimento, non in posa, con la sala riconoscibile sullo sfondo. Scattare durante una lezione vera e chiedere il consenso a chi si vede.'} /></section>
+  {simili.length > 0 && <section class="sez"><div class="wrap"><h2 class="t-l">Vicino a questo corso</h2><ul class="si">{simili.map((x) => <li><a href={u(`/corsi/${x.s}/`)}><i class={`cint ${x.c}`} aria-hidden="true"></i><span class="grande">{x.n}</span></a></li>)}</ul></div></section>}
+  <Invito q={`?corso=${encodeURIComponent(c.n)}`} />
+</Base>
+<style>
+    .liscia { background-image: none; padding-bottom: clamp(3rem, 5vw, 5rem); } .fascia { height: clamp(4.2rem, 6.4vw, 7rem); display: flex; align-items: center; overflow: hidden; } .fascia p { display: flex; white-space: nowrap; margin-left: -4vw; } .fascia .ricamo { font-size: clamp(2.2rem, 3.6vw, 4rem); padding-right: 7vw; }
+  .testa { color: var(--filo); } .testa h1 { font-size: clamp(4rem, 15vw, 18rem); line-height: .82; max-width: none; margin-top: .6rem; } .testa .lead { max-width: 34rem; } .su { font-weight: 640; } .su a { display: inline-block; }
+  dl > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-top: 2px solid var(--rule); } dt { font-weight: 680; } dd { margin: 0; } .q { display: block; font-variant-numeric: tabular-nums; } .q small { font-size: 1rem; color: var(--muted); margin-left: .6rem; }
+  .si { display: flex; flex-wrap: wrap; gap: .6rem 3rem; margin-top: 1.2rem; } .si a { display: grid; gap: .5rem; text-decoration: none; padding: .5rem 0; } .si i { height: .8rem; border-radius: 2px; } .si .grande { font-size: clamp(2rem, 4vw, 4.4rem); }
+  @media (max-width: 520px) { dl > div { grid-template-columns: minmax(0, 1fr); gap: .2rem; } }
+</style>
+<style is:global>body:has(main > .cint:first-child) .barra:not(.giu) { color: var(--filo-t); --btn-bg: var(--filo-t); --btn-fg: var(--scuro); } body:has(main > .cint:is(.bianca, .gialla, .arancio):first-child) { --filo-t: #14161a; } body:has(main > .cint:is(.bianca, .gialla, .arancio):first-child) .barra:not(.giu) { --btn-fg: #fff !important; } body:has(main > .cint:is(.verde, .blu, .marrone, .nera):first-child) { --filo-t: #fff; }</style>

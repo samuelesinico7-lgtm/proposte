@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'; import Apertura from '../components/home/Apertura.astro'; import Stasera from '../components/home/Stasera.astro'; import Pianta from '../components/Pianta.astro'; import Invito from '../components/Invito.astro'; import { corsi, gruppi } from '../data/corsi'; import { u } from '../lib';
+---
+<Base titolo="Axel Sport, palestra, arti marziali e danza a Vicenza Ovest" descrizione="Karate, kung fu, tai chi, thai boxe, MMA, danza e sala pesi a Vicenza, Viale dell'Industria 10. Corsi per bambini, ragazzi e adulti. Prenotate una lezione di prova.">
+  <Apertura />
+  <section class="scuro cor"><div class="wrap">
+    {gruppi.map(([g, n]) => <div class="gru"><h2 class="t-m">{n}</h2><ul data-entra>{corsi.filter((c) => c.g === g).map((c) => <li><a href={u(`/corsi/${c.s}/`)}><i class={`cint ${c.c}`} aria-hidden="true"></i><span class="grande">{c.n}</span><span class="b">{c.breve}</span></a></li>)}</ul></div>)}
+  </div></section>
+  <Stasera />
+  <section class="sez tenue"><div class="wrap"><div class="due pt"><h2 class="t-xl" data-titolo>1400 metri quadrati</h2><div class="testo" data-sale><p class="lead">Nel 1997 la palestra si è trasferita in Viale dell'Industria. Da allora arti marziali, danza e pesi hanno ognuno il proprio spazio.</p><p><a class="vai" href={u('/sale/')}>Le sale e le attrezzature</a></p></div></div><Pianta /></div></section>
+  <section class="sez"><div class="wrap due ge"><h2 class="t-xl" data-titolo>Per i più piccoli</h2><div class="testo"><p class="lead">Karate il lunedì e il mercoledì, kung fu il lunedì e il giovedì. Le lezioni dei bambini finiscono tutte entro le 19.30.</p><p>La prima volta basta una tuta. Si comincia e si finisce con il saluto, e in mezzo si impara a stare in equilibrio e ad ascoltare.</p><p><a class="vai" href={u('/orari/?eta=bambini')}>Gli orari dei bambini</a></p><p><a class="vai" href={u('/prezzi/#domande')}>Le domande dei genitori</a></p></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .cor { padding: 1rem 0 var(--sez); } .gru { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4.2fr); gap: 1rem 2rem; padding-top: clamp(2.5rem, 5vw, 5rem); } .gru h2 { font-family: var(--font); text-transform: none; font-weight: 640; letter-spacing: -.01em; line-height: 1.3; color: var(--muted); padding-top: 1.1rem; }
+  .gru li { border-top: 2px solid var(--rule); } .gru a { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .3rem 2rem; align-items: center; text-decoration: none; padding: .7rem 0; position: relative; isolation: isolate; } .gru .grande { font-size: clamp(2.6rem, 6vw, 7rem); line-height: .95; transition: translate .5s var(--ease), color .2s; } .b { color: var(--muted); transition: color .2s; }
+  .gru i { position: absolute; inset: 0 -100vw 0 -1.5rem; z-index: -1; background-size: auto 100%; clip-path: inset(0 100% 0 0); transition: clip-path .55s var(--ease); }
+  @media (hover: hover) { .gru a:hover i { clip-path: inset(0); } .gru a:hover .grande { translate: .6rem 0; } .gru a:hover:has(.bianca, .gialla, .arancio) { color: var(--scuro); } .gru a:hover .b { color: inherit; } }
+  .pt { margin-bottom: clamp(2rem, 4vw, 4rem); }
+  @media (max-width: 760px) { .gru { grid-template-columns: minmax(0, 1fr); } .gru h2 { padding-top: 0; } .gru a { grid-template-columns: minmax(0, 1fr); padding: .9rem 0 1rem 1.5rem; } .gru i { inset: 1.1rem auto 1.2rem 0; width: .55rem; clip-path: none; border-radius: 2px; } .gru i.nera { box-shadow: 0 0 0 1.5px #6b717c; } }
+</style>

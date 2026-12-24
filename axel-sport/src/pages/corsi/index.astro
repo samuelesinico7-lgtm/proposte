@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro'; import Invito from '../../components/Invito.astro'; import { corsi, gruppi } from '../../data/corsi'; import { u } from '../../lib';
+const eta: [string, string, string[]][] = [['Bambini', 'Karate e kung fu, dalle 17.00 alle 19.30.', ['karate', 'kung-fu']], ['Ragazzi', 'Dal kung fu alla thai boxe, fino ai balli latini.', ['kung-fu', 'thai-boxe-sanda', 'kick-boxing', 'latino-americano']], ['Adulti', 'Tutti i corsi. Per chi preferisce muoversi piano c\'è il tai chi.', ['tai-chi', 'karate', 'mma', 'sala-pesi']]];
+---
+<Base titolo="Corsi di arti marziali, danza e fitness a Vicenza | Axel Sport" descrizione="Tutti i corsi di Axel Sport a Vicenza: karate, kung fu, tai chi, thai boxe, kick boxing, MMA, difesa personale, latino americano, pole dance e sala pesi.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Corsi a Vicenza</h1><p class="lead" data-sale=".2">Dodici attività sotto lo stesso tetto. Se non sapete da dove cominciare, partite dall'età.</p></div></section>
+  <section class="wrap eta" data-entra>{eta.map(([n, t, s]) => <div><h2 class="t-l">{n}</h2><p>{t}</p><ul>{s.map((x) => <li><a href={u(`/corsi/${x}/`)}>{corsi.find((c) => c.s === x)!.n}</a></li>)}</ul></div>)}</section>
+  {gruppi.map(([g, n]) => <section class="gr"><div class="wrap"><h2 class="t-l">{n}</h2><div class="ca" data-entra>{corsi.filter((c) => c.g === g).map((c) => <a href={u(`/corsi/${c.s}/`)}><span class={`cint ${c.c}`}><span class="ricamo">{c.n}</span></span><b>{c.breve}</b><span class="muted">{c.chi}</span></a>)}</div></div></section>)}
+  <Invito />
+</Base>
+<style>
+  .eta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 4vw; padding-bottom: clamp(2rem, 4vw, 4rem); } .eta > div { border-top: 3px solid var(--fg); padding-top: 1rem; display: grid; gap: .6rem; align-content: start; } .eta ul { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; } .eta li a { display: inline-block; padding: .4rem 0; font-weight: 640; }
+  .gr { padding-block: clamp(2rem, 4vw, 4rem); } .gr:last-of-type { padding-bottom: var(--sez); } .ca { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.8rem, 3vw, 3rem) var(--gap); } .ca a { display: grid; gap: .25rem; text-decoration: none; } .cint { display: flex; align-items: center; height: clamp(6rem, 11vw, 11rem); padding: 0 clamp(1rem, 2.4vw, 2.6rem); border-radius: 3px; margin-bottom: .6rem; overflow: hidden; } .ricamo { font-size: clamp(2.2rem, 5vw, 6rem); transition: translate .6s var(--ease); } b { font-weight: 660; font-size: var(--t-m); line-height: 1.3; }
+  @media (hover: hover) { .ca a:hover .ricamo { translate: 1rem 0; } }
+  @media (max-width: 760px) { .eta, .ca { grid-template-columns: minmax(0, 1fr); } .ricamo { font-size: clamp(2.2rem, 11vw, 4rem); } }
+</style>

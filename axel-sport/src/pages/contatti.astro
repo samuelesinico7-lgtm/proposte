@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro'; import { u } from '../lib';
+const campi = [{ id: 'nome', n: 'Nome', manca: 'Scrivete il vostro nome.', auto: 'name' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email', largo: true }, { id: 'messaggio', n: 'Messaggio', tipo: 'testo', manca: 'Scrivete la vostra domanda.' }];
+---
+<Base titolo="Contatti e orari, palestra a Vicenza Ovest | Axel Sport" descrizione="Axel Sport, Viale dell'Industria 10, Vicenza. Telefono 0444 960296. Aperti dal lunedì al venerdì 7.00 – 22.30 e il sabato 10.00 – 18.00.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>La palestra a Vicenza Ovest</h1><p class="lead" data-sale=".2">Axel Sport è in Viale dell'Industria 10, nella zona industriale di Vicenza. Per provare un corso c'è <a href={u('/prova/')}>il modulo della prova</a>.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Domanda dal sito" righe={6} /><Recapiti /></div></section>
+  <Mappa />
+</Base>
+<style>.su { padding-top: 0; }</style>

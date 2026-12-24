@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+const pr: { n: string; r: string; c: string; t: string[]; l: [string, string][]; f: string }[] = [
+  { n: 'Mario Nicoli', r: 'Karate', c: 'bianca', t: ['Comincia il karate Shotokan nel febbraio 1980, a Malo. Oggi è cintura nera 5° Dan e istruttore dal 2003.', 'È vicepresidente della società Karate Shin Dojo e lavora con Axel dal 1987, l\'anno in cui la palestra ha aperto.'], l: [['karate', 'Karate']], f: 'In kimono, a mezzo busto, sul tatami.' },
+  { n: 'Giuseppe Bon', r: 'Kung fu, tai chi, thai boxe e sanda', c: 'gialla', t: ['Pratica arti marziali cinesi dal 1976 ed è cintura nera 6° grado. Dirige la scuola Italia Poon Ze\' Team.', 'Nel 1990 ha studiato al monastero di Shaolin e nel 1992 all\'Istituto di educazione fisica di Pechino. Nel 1997 ha vinto la categoria maestri alla prima World Kung Fu Cup di Perugia.'], l: [['kung-fu', 'Kung fu'], ['tai-chi', 'Tai chi'], ['thai-boxe-sanda', 'Thai boxe e sanda']], f: 'In una posizione di kung fu, figura intera, con un\'arma tradizionale se vuole.' },
+  { n: 'Fernando Arozarena', r: 'Latino americano e danza afro cubana', c: 'arancio', t: ['Si è laureato in discipline di ballo all\'università dell\'Avana. Insegna salsa cubana, bailes populares cubanos e danza afro cubana.', 'Ha fondato e dirige la scuola Sentimiento y Corazon.'], l: [['latino-americano', 'Latino americano'], ['afro-cubana', 'Afro cubana']], f: 'Mentre balla con un\'allieva o un allievo, sala danza sullo sfondo.' },
+];
+const altri = [['Duca Ciprian', 'Kick boxing K-1, thai boxe e sanda'], ['Bruno Zulian', 'MMA'], ['Tatiana Nicolin', 'Tone-up e aerobica'], ['Cristina Toniolo', 'Aerobica e tonificazione'], ['Lisa Fedele', 'Progressive training'], ['Mirko Concato', 'Cardio'], ['Adriano Brun', 'Fitness'], ['Raffaele Nardon', 'Fitness'], ['Mauro Molon', 'Fitness']];
+---
+<Base titolo="Insegnanti di arti marziali e danza a Vicenza | Axel Sport" descrizione="I maestri di Axel Sport a Vicenza: Mario Nicoli per il karate, Giuseppe Bon per kung fu e tai chi, Fernando Arozarena per le danze cubane.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>I maestri</h1><p class="lead" data-sale=".2">Arti marziali e danza a Vicenza si imparano da qualcuno. Ecco da chi, da Axel Sport.</p></div></section>
+  {pr.map((p) => <section class="per"><div class={`cint ${p.c}`}><p class="wrap ricamo" aria-hidden="true">{p.r}</p></div><div class="wrap gr"><div><h2 class="t-xl" data-titolo>{p.n}</h2><p class="lead ru">{p.r}</p><div class="testo">{p.t.map((t) => <p>{t}</p>)}<p class="li">{p.l.map(([s, n]) => <a class="vai" href={u(`/corsi/${s}/`)}>{n}</a>)}</p></div></div><DaScattare cosa={`ritratto di ${p.n}`} come={p.f} forma="alto" /></div></section>)}
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-xl" data-titolo>Il resto della squadra</h2><dl>{altri.map(([n, r]) => <div><dt>{n}</dt><dd>{r}</dd></div>)}<div><dt>ASD Vertical Academy</dt><dd>Pole dance</dd></div></dl></div></section>
+  <Invito />
+</Base>
+<style>
+  .per .cint { height: clamp(4.5rem, 7.5vw, 8rem); display: flex; align-items: center; overflow: hidden; } .ricamo { font-size: clamp(1.8rem, 4.6vw, 5rem); white-space: nowrap; } .gr { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem 6vw; padding-block: clamp(3rem, 6vw, 6.5rem); } .ru { margin: .8rem 0 1.4rem; font-weight: 640; } .li { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; }
+  dl > div { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem; padding: .85rem 0; border-top: 2px solid var(--rule); } dt { font-weight: 680; } dd { margin: 0; }
+  @media (max-width: 760px) { .gr { grid-template-columns: minmax(0, 1fr); } }
+</style>
