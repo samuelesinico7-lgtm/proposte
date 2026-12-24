@@ -18,6 +18,6 @@ export default function (el: HTMLElement) {
   const giro = (ms: number) => { if (!vista) { vivo = false; return; } dis(ms); requestAnimationFrame(giro); };
   new ResizeObserver(misura).observe(el); document.fonts.ready.then(misura); if (fermo) return;
   new IntersectionObserver((e) => { vista = e[0].isIntersecting; if (vista && !vivo) { vivo = true; requestAnimationFrame(giro); } }).observe(el);
-  gsap.set(L, { opacity: .45 }); const tl = gsap.timeline({ defaults: { ease: 'power2.inOut', duration: 1 }, scrollTrigger: { trigger: el.querySelector('ul'), start: 'top 78%', end: 'bottom 62%', scrub: .6 } });
+  gsap.set(L, { opacity: .45 }); const tl = gsap.timeline({ defaults: { ease: 'power2.inOut', duration: 1 }, scrollTrigger: { trigger: el.querySelector('ul'), start: 'top 80%', end: 'bottom 88%', scrub: .6 } });
   o.forEach((p, i) => tl.to(p, { k: 0 }, i * .55).to(L[i], { opacity: 1 }, i * .55));
 }
