@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro'; import Drappo from '../components/home/Drappo.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { collezioni } from '../data/testi'; import { u } from '../lib';
+---
+<Base titolo="Belvenchi, manifattura orafa a Vicenza: gioielli in oro 18 kt" descrizione="Belvenchi, manifattura orafa a Vicenza. Gioielli in oro 18 kt, oro rosa e bronzo con finitura effetto seta, fatti a mano. Collezioni e produzione per gioiellerie e buyer.">
+  <Drappo />
+  <section class="sez co"><div class="wrap"><h2 class="t-l" data-titolo>Sei collezioni</h2><ul>{collezioni.map((c) => <li><a href={u(`/collezioni/#${c.s}`)}><span class="stoffa"><Foto n={c.s} alt="" sizes="(max-width: 860px) 100vw, 40vw" /></span><strong class="t-xxl">{c.n}</strong><span class="me">{c.m}</span></a></li>)}</ul></div></section>
+  <section class="scuro sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Parte da una matita</h2><div class="testo"><p class="lead" data-parole>L'ispirazione arriva da dentro. Prima uno schizzo, poi il disegno in tre dimensioni. Da lì in avanti, sono le mani a decidere.</p><p>Claudia Piccoli, seconda generazione, guida l'azienda.</p><p><a class="vai" href={u('/azienda/')}>La nostra storia</a></p></div></div></section>
+  <section class="sez"><div class="wrap due ce"><figure class="fot"><Foto n="anello-rosa" alt="Illustrazione di un anello d'oro rosa con superficie a pieghe" sizes="(max-width: 860px) 100vw, 48vw" /></figure><div class="testo"><h2 class="t-xl" data-titolo>Per chi compra gioielli, non uno solo</h2><p class="lead">Lavoriamo con gioiellerie, distributori e marchi. Chi compra per il proprio negozio può chiedere catalogo, disponibilità e campioni.</p><p><a class="vai" href={u('/buyer/')}>Per i buyer</a></p></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .co ul { margin-top: clamp(1.5rem, 3vw, 3rem); } .co a { position: relative; text-decoration: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1rem; padding: clamp(.7rem, 1.2vw, 1.3rem) 0; border-top: 1px solid var(--rule); } .co strong { font-family: var(--titoli); font-weight: 440; letter-spacing: -.035em; line-height: 1; transition: translate .7s var(--ease); } .stoffa { position: absolute; inset: 0 0 0 auto; width: 38vw; overflow: hidden; clip-path: inset(50% 0); transition: clip-path .7s var(--ease); z-index: 0; } .stoffa :global(img) { width: 100%; height: 100%; object-fit: cover; } .me { position: relative; }
+  @media (hover: hover) and (min-width: 861px) { .co a:is(:hover, :focus-visible) .stoffa { clip-path: inset(0); } .co a:is(:hover, :focus-visible) strong { translate: 1.5rem 0; } .co a:is(:hover, :focus-visible) .me { background: var(--carta); padding: .2rem .7rem; margin-right: .8rem; } }
+  .ce { align-items: center; }
+  @media (max-width: 860px) { .co ul { display: grid; gap: 2rem; } .co a { grid-template-columns: minmax(0, 1fr); gap: .3rem; border: 0; padding: 0; } .stoffa { position: relative; inset: auto; width: calc(100% + var(--pad)); clip-path: none; aspect-ratio: 2.1; margin-bottom: .6rem; } .co li:nth-child(even) .stoffa { margin-left: calc(-1 * var(--pad)); } }
+  @media (hover: none) and (min-width: 861px) { .stoffa { clip-path: none; width: 30vw; } .me { background: var(--carta); padding: .2rem .7rem; margin-right: .8rem; } }
+</style>

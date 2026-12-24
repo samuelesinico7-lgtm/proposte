@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'; import Foto from '../../components/Foto.astro'; import Invito from '../../components/Invito.astro'; import { lavorazioni } from '../../data/testi'; import { u } from '../../lib';
+export const getStaticPaths = () => lavorazioni.map((l, i) => ({ params: { s: l.s }, props: { l, altre: lavorazioni.filter((_, j) => j !== i) } })); const { l, altre } = Astro.props;
+---
+<Base titolo={l.t} descrizione={l.de}>
+  <section class="cop scuro"><Foto n={l.img} alt="" sizes="100vw" subito /><div class="wrap"><h1 class="t-xxl" data-titolo>{l.h}</h1><p class="lead" data-sale=".25">{l.b} Da Belvenchi, a Vicenza.</p></div></section>
+  <section class="sez"><div class="wrap"><ul>{l.p.map(([a, b]) => <li data-sale><h2 class="t-l">{a}</h2><p class="lead">{b}</p></li>)}</ul><p class="q"><strong>{l.q[0]}:</strong> {l.q[1]}</p></div></section>
+  <section class="tenue sez"><div class="wrap"><h2 class="t-l" data-titolo>Le altre lavorazioni</h2><div class="al">{altre.map((x) => <a class="t-xl" href={u(`/lavorazioni/${x.s}/`)}>{x.n}</a>)}</div></div></section>
+  <Invito />
+</Base>
+<style>.cop { position: relative; min-height: 88svh; display: grid; align-items: end; overflow: hidden; } .cop > :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .cop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(28 13 7 / .85), rgb(28 13 7 / .25) 60%, rgb(28 13 7 / .1)); } .cop .wrap { position: relative; z-index: 1; padding-block: 8rem clamp(2rem, 5vw, 4.5rem); width: 100%; } h1 { max-width: 7.5em; } .cop .lead { margin-top: 1.2rem; } li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .5rem 5vw; align-items: baseline; padding: clamp(1.2rem, 2.2vw, 2.3rem) 0; border-top: 1px solid var(--rule); } .q { margin-top: 1.5rem; } .al { display: grid; gap: .6rem; margin-top: 1.4rem; } .al a { font-family: var(--titoli); width: fit-content; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; } @media (max-width: 760px) { li { grid-template-columns: minmax(0, 1fr); } }</style>

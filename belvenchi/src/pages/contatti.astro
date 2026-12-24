@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro'; import { collezioni } from '../data/testi';
+const campi = [{ id: 'azienda', n: 'Azienda', manca: 'Scrivete il nome dell\'azienda.', auto: 'organization' }, { id: 'nome', n: 'Nome e cognome', manca: 'Diteci con chi parliamo.', auto: 'name' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'attivita', n: 'Tipo di attività', tipo: 'scelta', opz: ['Gioielleria', 'Distributore', 'Marchio', 'Altro'] }, { id: 'serve', n: 'Cosa vi serve', tipo: 'scelta', opz: ['Catalogo', 'Listino', 'Disponibilità', 'Campioni'] }, { id: 'collezioni', n: 'Collezione', tipo: 'scelta', largo: true, opz: ['Tutte', ...collezioni.map((c) => c.n)] }, { id: 'messaggio', n: 'Messaggio', tipo: 'testo' }];
+---
+<Base titolo="Richiedi il catalogo riservato ai rivenditori | Belvenchi, Vicenza" descrizione="Richiedete il catalogo Belvenchi: gioielli in oro 18 kt per gioiellerie e buyer. Via Vecchia Ferriera 50, Vicenza. Telefono 0444 565452.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Il catalogo Belvenchi, per rivenditori</h1><p class="lead" data-sale=".2">Manifattura orafa a Vicenza. Rispondiamo a gioiellerie, distributori e marchi.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta catalogo rivenditori Belvenchi" righe={6} /><Recapiti><div><dt>Partita IVA</dt><dd>02716680240</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.testa h1 { max-width: 8em; } .su { padding-top: 0; }</style>

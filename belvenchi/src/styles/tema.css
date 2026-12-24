@@ -1,0 +1,15 @@
+@font-face { font-family: 'Bodoni Moda'; src: url('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('@fontsource-variable/jost/files/jost-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Avorio, caffè e il rosso caldo dell'oro rosa. */
+:root:root {
+  --scuro: #24140d; --su-scuro: #f8efe1; --muted-scuro: #cdb9a6; --acc: #8c3a25; --su-acc: #fff6ea;
+  --carta: #f6f0e7; --chiaro: #eadfce; --muted-base: #6d5648;
+  --font: 'Jost', 'Century Gothic', sans-serif; --titoli: 'Bodoni Moda', 'Didot', serif; --w-titoli: 440; --ls-titoli: -.03em; --lh-titoli: .98; --w-h3: 560;
+  --t-xxl: clamp(3.1rem, 7.4vw, 9rem); --t-xl: clamp(2.5rem, 5.6vw, 6.6rem); --t-l: clamp(1.8rem, 3.2vw, 3.5rem); --t-lead: clamp(1.18rem, 1.5vw, 1.55rem);
+  --r: 0rem; --btn-r: 0rem; --h-marchio: 2.35rem; --h-marchio-tel: 2.1rem;
+}
+body { font-size: 1.125rem; line-height: 1.5; }
+.btn { font-weight: 540; }
+/* Taglio ottico più basso: i tratti sottili restano leggibili anche nei titoli grandi. */
+:is(h1, h2, h3, .grande, .marchio, svg text, strong, .t-xl, .t-xxl) { font-optical-sizing: none; font-variation-settings: 'opsz' 20; }

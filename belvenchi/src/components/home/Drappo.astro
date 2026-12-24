@@ -1,0 +1,24 @@
+---
+// Apertura: un drappo d'oro si muove, poi si apre e si stringe fino a diventare un anello.
+import { u, foto } from '../../lib'; import { ditta as d } from '../../data/dati'; const a = foto('drappo'), am = foto('drappo-m');
+---
+<section class="dr scuro" data-scena="drappo">
+  <div class="palco">
+    <picture data-fermo><source media="(orientation: portrait)" srcset={am.srcset} sizes="100vw" /><img src={a.src} srcset={a.srcset} sizes="100vw" width={a.w} height={a.h} alt="Superficie d'oro satinato, morbida come un tessuto" fetchpriority="high" /></picture>
+    <canvas aria-hidden="true"></canvas><div class="nebbia" data-nebbia></div>
+    <div class="testo wrap" data-testo>
+      <p class="grande" data-titolo>Oro come seta</p>
+      <div class="giu"><h1 data-sale=".45">Belvenchi, manifattura orafa a Vicenza</h1><p class="lead" data-sale=".55">Gioielli in oro 18 kt, fatti a mano da oltre cinquant'anni.</p><div class="azioni" data-sale=".7"><a class="btn" href={u('/contatti/')}>{d.cta}</a><a class="btn linea" href={u('/collezioni/')}>Le collezioni</a></div></div>
+    </div>
+    <div class="fine wrap" data-fine><p class="grande t-xl">Da quel tessuto, un gioiello</p><p class="lead">Ogni pezzo passa per le mani dei nostri orafi. Qui a Vicenza, dal primo all'ultimo.</p><p><a class="vai" href={u('/lavorazioni/')}>Come lavoriamo</a></p></div>
+  </div>
+</section>
+<style>
+  .dr { position: relative; --bg: var(--carta); background: var(--carta); } .palco { position: relative; min-height: 100svh; overflow: hidden; } picture, picture img, canvas, .nebbia { position: absolute; inset: 0; width: 100%; height: 100%; } picture img { object-fit: cover; } canvas { opacity: 0; height: calc(100% - var(--sotto)); } .palco:global(.viva) canvas { opacity: 1; } .palco:global(.viva) picture { visibility: hidden; }
+  .nebbia { background: linear-gradient(0deg, rgb(28 13 7 / .5), transparent 50%), linear-gradient(90deg, rgb(28 13 7 / .82), rgb(28 13 7 / .55) 40%, transparent 78%); } .palco:global(.viva) .nebbia { display: none; }
+  .testo { position: relative; color: var(--su-scuro); min-height: calc(100svh - var(--sotto)); padding-block: calc(var(--nav) + 4svh) clamp(2rem, 7svh, 5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; --btn-bg: var(--su-scuro); --btn-fg: var(--scuro); } .testo .btn.linea:hover { background: var(--su-scuro); color: var(--scuro); } .testo .grande { font-size: clamp(4.2rem, min(12vw, 25svh), 15rem); line-height: .9; max-width: 5em; } h1 { font-family: var(--font); font-size: var(--t-lead); font-weight: 540; letter-spacing: 0; line-height: 1.3; } .lead { max-width: 24rem; margin-top: .2rem; } .azioni { margin-top: 1.5rem; }
+  .fine { position: relative; padding-block: 5rem; color: var(--scuro); } .fine .lead { margin: 1.4rem 0 1.2rem; max-width: 26rem; } .fine .grande { max-width: 6.2em; }
+  :global(.mosso) .dr { height: 380svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .fine { position: absolute; inset: auto 0 auto; top: 50%; translate: 0 -46%; visibility: hidden; padding-block: 0; }
+  @media (orientation: portrait) { .nebbia { background: linear-gradient(180deg, rgb(28 13 7 / .6), rgb(28 13 7 / .1) 42%, rgb(28 13 7 / .75) 78%); } .testo .grande { font-size: clamp(4.2rem, min(23vw, 13svh), 11rem); } .testo { padding-bottom: 1.6rem; } @media (max-width: 560px) { .azioni { display: grid; gap: .55rem; } } :global(.mosso) .fine { top: auto; bottom: calc(var(--sotto) + 4svh); translate: none; } .fine .grande { font-size: clamp(2.7rem, 12vw, 6rem); } .fine .lead { margin: .9rem 0 .8rem; } }
+  @media (max-height: 560px) and (orientation: landscape) { .testo { padding-top: calc(var(--nav) + .2rem); padding-bottom: .9rem; gap: .5rem; } .testo .grande { font-size: 22svh; max-width: none; } .azioni { margin-top: .6rem; } .azioni .btn { min-height: 2.75rem; padding-block: .3rem; } .lead { line-height: 1.25; } }
+</style>

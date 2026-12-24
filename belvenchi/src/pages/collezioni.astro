@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro'; import { collezioni } from '../data/testi'; import { u } from '../lib';
+---
+<Base titolo="Collezioni di gioielli in oro 18 kt, Vicenza | Belvenchi" descrizione="Destino, Rock & Rebels, Dolce Vita, Elis, Tuca, Candy: le collezioni Belvenchi in oro 18 kt, oro rosa, bronzo e diamanti, fatte a mano a Vicenza.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Collezioni in oro 18 kt, nate a Vicenza</h1><p class="lead" data-sale=".2">Sei modi Belvenchi di trattare lo stesso metallo.</p></div></section>
+  {collezioni.map((c, i) => <section id={c.s} class="ro"><figure class="st" data-entra><Foto n={c.s} alt={`Illustrazione della superficie: ${c.m.toLowerCase()}`} sizes="(max-width: 860px) 100vw, 55vw" subito={i === 0} /></figure><div class="te"><h2 class="t-xxl" data-titolo>{c.n}</h2><p class="lead"><strong>{c.m}.</strong> {c.d}</p><p><a class="vai" href={u(`/contatti/?collezioni=${encodeURIComponent(c.n)}`)}>Chiedi il catalogo {c.n}</a></p></div></section>)}
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Qui vanno i gioielli veri</h2><DaScattare cosa="due gioielli per ogni collezione" come="Uno su fondo avorio, dall'alto, luce morbida. Uno indossato, da vicino. Dodici scatti in tutto." /></div></section>
+  <Invito />
+</Base>
+<style>
+  .testa h1 { max-width: 8em; } .ro { display: grid; grid-template-columns: 54vw minmax(0, 1fr); align-items: center; gap: 5vw; margin-bottom: clamp(3rem, 8vw, 8rem); padding-right: var(--pad); scroll-margin-top: 6rem; } .ro:nth-of-type(odd) { grid-template-columns: minmax(0, 1fr) 54vw; padding: 0 0 0 var(--pad); } .ro:nth-of-type(odd) .st { order: 2; } .st { aspect-ratio: 1.42; overflow: hidden; } .st :global(img) { width: 100%; height: 100%; object-fit: cover; } h2.t-xxl { font-size: clamp(3rem, 6vw, 7.4rem); } .te .lead { margin: 1.2rem 0; max-width: 24rem; }
+  @media (max-width: 860px) { .ro, .ro:nth-of-type(odd) { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 1.3rem; } .ro:nth-of-type(odd) .st { order: 0; margin-left: var(--pad); } .ro:nth-of-type(even) .st { margin-right: var(--pad); } .te { padding-inline: var(--pad); } }
+</style>
