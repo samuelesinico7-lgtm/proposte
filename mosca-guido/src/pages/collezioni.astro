@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { linee } from '../data/gioielli'; import { u } from '../lib';
+---
+<Base titolo="Collezioni di gioielli in oro, Vicenza | Mosca Guido" descrizione="Anelli, collane, ciondoli e bracciali in oro con filo diamantato, fatti a Vicenza da Mosca Guido. Richiedete il catalogo completo per il vostro negozio.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Gioielli in oro, Vicenza: le collezioni</h1><p class="lead" data-sale=".2">Una scelta di pezzi Mosca Guido. Nomi, pesi e misure: [da confermare], sono nel catalogo.</p></div></section>
+  {linee.map((l) => <section class="li" id={l.s}><div class="wrap"><div class="te"><h2 class="t-xl" data-titolo>{l.n}</h2><p class="lead">{l.testo}</p></div><div class:list={['pz', `n${l.pezzi.length}`]}>{l.pezzi.map(([f, alt, n, c]) => <figure class={c} data-sale><div class="fot"><Foto n={f} alt={alt} sizes="(max-width: 760px) 100vw, 60vw" /></div><figcaption><span>{n}</span><a class="vai" href={u(`/contatti/?messaggio=${encodeURIComponent(`Vorrei sapere di più su: ${l.n}, ${n}.`)}`)}>Chiedi informazioni</a></figcaption></figure>)}</div></div></section>)}
+  <Invito titolo="Il resto è nel catalogo" testo="Lo mandiamo a gioiellerie, distributori e marchi. Bastano nome e e-mail." />
+</Base>
+<style>
+  .testa h1 { max-width: 9.5em; } .li { padding-block: clamp(2.5rem, 5vw, 5.5rem); } .te { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem var(--gap); align-items: end; margin-bottom: clamp(1.6rem, 3vw, 3rem); } .te .lead { max-width: 28rem; }
+  .pz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.6rem, 3vw, 3rem) var(--gap); } .larga { grid-column: 1 / -1; } .fot { background: #fff; aspect-ratio: 1; overflow: hidden; } .larga .fot { aspect-ratio: 16 / 8.2; } .fot :global(img) { width: 100%; height: 100%; object-fit: cover; } figcaption { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; margin-top: .8rem; } figcaption span { font: 700 var(--t-m)/1.2 var(--titoli); }
+  #collane .pz { grid-template-columns: 1.4fr 1fr; } #collane figure:nth-child(1) { grid-column: 1; } #collane figure:nth-child(2) { grid-column: 2; align-self: end; } #collane figure:nth-child(1) .fot { aspect-ratio: 1310 / 857; }
+  @media (max-width: 760px) { .te, #collane .pz { grid-template-columns: minmax(0, 1fr); } #collane figure:nth-child(n) { grid-column: 1; } .larga .fot { aspect-ratio: 4 / 3; } .pz { grid-template-columns: minmax(0, 1fr); } .larga { grid-column: auto; } }
+</style>

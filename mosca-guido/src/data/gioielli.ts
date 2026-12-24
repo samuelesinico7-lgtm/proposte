@@ -1,0 +1,5 @@
+export const linee = [
+  { s: 'anelli', n: 'Anelli', testo: 'Il filo si avvolge su una forma e la fa diventare alta, piena, leggera.', pezzi: [['anelli', 'Fasce con filo diamantato, in tre tinte', 'Fasce', 'larga'], ['cuore', 'Anello a cuore avvolto nel filo diamantato', 'Cuore', ''], ['cupola', 'Anello a cupola triangolare in filo diamantato rosé', 'Cupola', '']] },
+  { s: 'collane', n: 'Collane e ciondoli', testo: 'Catene importanti, e ciondoli che raccontano qualcosa: una casa, una borsetta.', pezzi: [['borsetta', 'Collane con ciondolo a borsetta in filo diamantato e pietra rossa', 'Borsetta', 'larga'], ['casa', 'Collana con due ciondoli a forma di casa', 'Casa', ''], ['ovali', 'Collane con elementi ovali in filo diamantato giallo e bianco', 'Ovali', 'larga']] },
+  { s: 'bracciali', n: 'Bracciali', testo: 'Maglie grandi, con elementi in filo che si muovono con il polso.', pezzi: [['bracciale', 'Bracciale a maglie con ciondolo a borsetta in filo diamantato', 'Maglie e borsetta', 'larga']] },
+];

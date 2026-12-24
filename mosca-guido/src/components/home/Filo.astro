@@ -1,0 +1,24 @@
+---
+// Apertura: un filo d'oro sfaccettato si avvolge, si alza a cupola, diventa anello e cambia colore.
+import { u, foto } from '../../lib'; import { ditta as d } from '../../data/dati';
+const N = 90, p = foto('filo'), pm = foto('filo-m'); const passi = ['Ogni taglio prende la luce', 'Il filo diventa volume', 'Bianco, rosé, cioccolato, nero'];
+---
+<section class="cu scuro" data-scena="sequenza" data-base={u('/seq/')} data-n={N} data-ingresso="11" data-durata="2" data-tempi=".15,.40,.64">
+  <div class="palco">
+    <picture><source media="(orientation: portrait)" srcset={pm.src} /><img class="ferma" src={p.src} width={p.w} height={p.h} alt="Un filo d'oro tagliato a faccette comincia ad avvolgersi, illustrazione al computer" fetchpriority="high" /></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="testo wrap" data-testo>
+      <h1 data-titolo>Gioielli in oro e filo diamantato, Vicenza</h1>
+      <p class="lead" data-sale=".35">Mosca Guido li fa dal 1990, uno per uno.</p>
+      <div class="azioni" data-sale=".5"><a class="btn oro" href={u('/contatti/')}>{d.cta}</a><a class="btn linea" href={u('/su-misura/')}>Avete un bozzetto?</a></div>
+    </div>
+    <ol class="passi wrap">{passi.map((x) => <li class="grande" data-passo>{x}</li>)}</ol>
+  </div>
+</section>
+<style>
+  .cu { position: relative; background: #1d0c07; } .palco { position: relative; min-height: 100svh; overflow: hidden; } .ferma, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; } canvas { opacity: 0; } canvas:global(.su) { opacity: 1; } .oro { --btn-bg: var(--acc); --btn-fg: var(--su-acc); }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 2svh); padding-bottom: 7svh; display: flex; flex-direction: column; justify-content: center; } h1 { font-size: clamp(2.6rem, min(4.7vw, 9.6svh), 6.2rem); max-width: 9em; } .lead { max-width: 24rem; margin-top: 1.5rem; } .azioni { margin-top: 1.8rem; }
+  .passi { position: absolute; inset: 0 0 var(--sotto); display: none; align-items: center; } .passi li { grid-area: 1 / 1; font-size: clamp(2.3rem, 4.5vw, 6rem); max-width: 8.4em; } :global(.mosso) .cu { height: 440svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .passi { display: grid; } :global(.mosso) .passi li { visibility: hidden; }
+  @media (orientation: portrait) { .ferma, canvas { object-position: 50% 60%; } .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 2.5svh); padding-bottom: 1.4rem; } h1 { font-size: clamp(1.8rem, min(8.8vw, 5.4svh), 5rem); max-width: none; } .lead { margin-top: .9rem; } .azioni { margin-top: auto; gap: .55rem; } .passi { align-items: start; inset: calc(var(--nav) + 4svh) 0 auto; } .passi li { font-size: clamp(2.1rem, 9.4vw, 5.2rem); } } @media (max-width: 560px) { .azioni { display: grid; } }
+  @media (max-height: 560px) and (orientation: landscape) { h1 { font-size: 10.5svh; } .lead { margin-top: .6rem; } .azioni { margin-top: .8rem; } .azioni .btn { min-height: 2.75rem; padding: .35rem .95rem; } .testo { padding-top: var(--nav); padding-bottom: .8rem; } .passi li { font-size: 11svh; } }
+</style>

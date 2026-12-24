@@ -1,0 +1,12 @@
+@font-face { font-family: 'Syne'; src: url('@fontsource-variable/syne/files/syne-latin-wght-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Epilogue'; src: url('@fontsource-variable/epilogue/files/epilogue-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Il marrone è quello del marchio, e anche dell'oro cioccolato. */
+:root:root {
+  --scuro: #34180f; --su-scuro: #fbf1e8; --muted-scuro: #d9bba8; --acc: #efbd5c; --su-acc: #2a120b;
+  --carta: #f8f1ea; --chiaro: #ecdccf; --muted-base: #7b5545;
+  --font: 'Epilogue', 'Helvetica Neue', sans-serif; --titoli: 'Syne', 'Helvetica Neue', sans-serif; --w-titoli: 780; --ls-titoli: -.035em; --lh-titoli: 1; --w-h3: 700;
+  --t-xxl: clamp(2.35rem, 5.9vw, 7.2rem); --t-xl: clamp(1.95rem, 4.3vw, 5rem); --t-l: clamp(1.45rem, 2.3vw, 2.5rem); --t-lead: clamp(1.12rem, 1.35vw, 1.35rem);
+  --r: 0rem; --btn-r: 0rem; --h-marchio: 2.9rem; --h-marchio-tel: 2.5rem;
+}
+body { font-size: 1.0625rem; line-height: 1.58; }

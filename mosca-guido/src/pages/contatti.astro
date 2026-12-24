@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro';
+const campi = [{ id: 'tipo', n: 'Cosa vi serve', tipo: 'scelta', opz: ['Catalogo delle collezioni', 'Preventivo su misura', 'Altro'], largo: true }, { id: 'azienda', n: 'Azienda', manca: 'Scrivete il nome dell\'azienda.', auto: 'organization' }, { id: 'nome', n: 'Nome e cognome', manca: 'Diteci con chi parliamo.', auto: 'name' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'bozzetto', n: 'Bozzetto', tipo: 'file', accetta: 'image/*,.pdf', aiuto: 'Una foto dello schizzo va bene. La allegate voi all\'e-mail che si apre.' }, { id: 'messaggio', n: 'Messaggio', tipo: 'testo' }];
+---
+<Base titolo="Contatti: gioielli in oro, Via Vecchia Ferriera, Vicenza | Mosca Guido" descrizione="Mosca Guido, Via Vecchia Ferriera 50, 36100 Vicenza. Telefono 0444 966175, commerciale@moscaguido.it. Catalogo e preventivi su misura.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Mosca Guido, Vicenza: catalogo e preventivi</h1><p class="lead" data-sale=".2">Gioiellerie, distributori, marchi: scriveteci cosa cercate.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta dal sito" righe={5} /><Recapiti><div><dt>Cellulare</dt><dd><a href="tel:+393498148593">349 8148593</a></dd></div><div><dt>Partita IVA</dt><dd>02147820241</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.testa h1 { max-width: 9.5em; } .su { padding-top: 0; }</style>
