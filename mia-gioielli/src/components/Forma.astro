@@ -1,0 +1,33 @@
+---
+// Disegni quotati delle forme: spessore e misura da comunicare nell'ordine.
+interface Props { f: string }
+const { f } = Astro.props;
+const nomi: Record<string, string> = { asta: 'Asta piegata', anello: 'Anellino', curva: 'Barretta curva', dritta: 'Labret', ferro: 'Ferro di cavallo', cuff: 'Ear cuff' };
+---
+<svg viewBox="0 0 320 240" role="img" aria-label={`${nomi[f]}, disegno con le misure da indicare`} fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g class="m" stroke="currentColor" stroke-width="13">
+    {f === 'asta' && <><path d="M96 58h92l34 78" /><circle cx="226" cy="150" r="21" stroke-width="7" /><circle cx="226" cy="150" r="7" stroke-width="5" /></>}
+    {f === 'anello' && <path d="M176 46a74 74 0 1 1-32 0" />}
+    {f === 'curva' && <><path d="M94 82C108 134 160 168 218 160" /><circle cx="90" cy="68" r="13" fill="currentColor" /><circle cx="234" cy="158" r="20" fill="currentColor" /></>}
+    {f === 'dritta' && <><path d="M104 120h112" /><path d="M100 92v56" /><circle cx="230" cy="120" r="20" fill="currentColor" /></>}
+    {f === 'ferro' && <><path d="M112 162A66 66 0 1 1 208 162" /><circle cx="106" cy="170" r="13" fill="currentColor" /><circle cx="214" cy="170" r="13" fill="currentColor" /></>}
+    {f === 'cuff' && <path d="M214 74A70 70 0 1 0 214 166" stroke-width="30" stroke-linecap="butt" />}
+  </g>
+  <g class="q" stroke="currentColor" stroke-width="1.6">
+    {f === 'asta' && <><path d="M96 26h92M96 18v16M188 18v16" /><path d="M66 52h14M66 64h14" /></>}
+    {f === 'anello' && <><path d="M93 118h134M99 112l-7 6 7 6M221 112l7 6-7 6" /></>}
+    {f === 'curva' && <path d="M82 112l128 78M76 120l12-16M204 198l12-16" />}
+    {f === 'dritta' && <path d="M108 178h100M108 170v16M208 170v16" />}
+    {f === 'ferro' && <path d="M101 112h118M107 106l-7 6 7 6M213 106l7 6-7 6" />}
+    {f === 'cuff' && <path d="M232 76v88M224 76h16M224 164h16" />}
+  </g>
+  <g class="t" fill="currentColor" stroke="none">
+    {f === 'asta' && <><text x="142" y="14" text-anchor="middle">lunghezza</text><text x="58" y="63" text-anchor="end">spessore</text></>}
+    {f === 'anello' && <text x="160" y="108" text-anchor="middle">diametro interno</text>}
+    {f === 'curva' && <text x="116" y="192" text-anchor="middle">lunghezza</text>}
+    {f === 'dritta' && <text x="158" y="206" text-anchor="middle">lunghezza</text>}
+    {f === 'ferro' && <text x="160" y="102" text-anchor="middle">diametro interno</text>}
+    {f === 'cuff' && <text x="250" y="125">apertura</text>}
+  </g>
+</svg>
+<style>svg { width: 100%; height: auto; } text { font: 600 15px var(--font); } .q, .t { color: var(--fg); } .m { color: var(--forma, #b67c2c); }</style>

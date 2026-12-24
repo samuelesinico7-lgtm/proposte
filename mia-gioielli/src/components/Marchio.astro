@@ -1,0 +1,6 @@
+---
+// La firma originale dell'azienda, ricolorata con il testo.
+import { u } from '../lib';
+---
+<span class="ma" role="img" aria-label="Mia Gioielli" style={`--f:url(${u('/marchio.png')})`}></span>
+<style>.ma { display: block; width: calc(var(--alt) * 1.86); height: var(--alt); --alt: 3.4rem; background: currentColor; -webkit-mask: var(--f) center / contain no-repeat; mask: var(--f) center / contain no-repeat; } @media (max-width: 560px) { .ma { --alt: 2.9rem; } }</style>

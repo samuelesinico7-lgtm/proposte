@@ -1,0 +1,16 @@
+---
+// Un articolo del catalogo, con il pulsante per metterlo nella richiesta.
+import Foto from './Foto.astro'; import { colori, pietre, zone, type Articolo } from '../data/articoli';
+interface Props { a: Articolo; subito?: boolean }
+const { a, subito } = Astro.props, z = zone.find((x) => x.s === a.z)!;
+---
+<li class:list={['sch', { ind: a.indossato }]} data-r data-z={a.z} data-colore={a.colore} data-pietra={a.pietra} data-nome={`${a.c}, ${a.n}`}>
+  <div class="im"><Foto n={a.f} alt={`${a.n}, codice ${a.c}${a.indossato ? ', indossato' : ''}`} sizes="(max-width: 600px) 50vw, 25vw" subito={subito} /></div>
+  <h3>{a.n}</h3><p class="muted">{a.c}<br />{z.n}. {a.colore.split(' ').map((c) => colori[c]).join(' e ')}. {pietre[a.pietra]}.</p>
+  <button class="piu" type="button" data-piu data-no="Aggiungi" data-si="Aggiunto" aria-pressed="false"><b>Aggiungi</b><span class="sr"> {a.c}</span></button>
+</li>
+<style>
+  .sch { display: flex; flex-direction: column; } .im { aspect-ratio: 1; border-radius: var(--r); overflow: hidden; background: var(--chiaro); margin-bottom: .9rem; } .im :global(img) { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: scale .7s var(--ease); } .ind .im :global(img) { object-fit: cover; mix-blend-mode: normal; }
+  @media (hover: hover) { .sch:hover .im :global(img) { scale: 1.07; } } h3 { font-size: 1.125rem; line-height: 1.25; letter-spacing: 0; } p { font-size: 1rem; line-height: 1.4; margin: .35rem 0 .8rem; }
+  .piu { margin-top: auto; align-self: start; min-height: 2.75rem; padding: .4rem 1.1rem; border-radius: 2rem; box-shadow: inset 0 0 0 1.5px var(--fg); transition: background .25s, color .25s; } .piu b { font-weight: 640; } .piu[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+</style>

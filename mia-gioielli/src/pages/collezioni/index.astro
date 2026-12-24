@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro'; import Scheda from '../../components/Scheda.astro'; import Scelti from '../../components/Scelti.astro'; import Invito from '../../components/Invito.astro'; import { u } from '../../lib'; import { articoli, zone, colori, pietre } from '../../data/articoli';
+const G: [string, string, [string, string][]][] = [['z', 'Zona', zone.map((z) => [z.s, z.n])], ['colore', 'Colore dell\'oro', Object.entries(colori)], ['pietra', 'Pietre', Object.entries(pietre)]];
+---
+<Base titolo="Catalogo piercing in oro all'ingrosso, Vicenza | Mia Gioielli" descrizione="Piercing in oro 18 kt per naso, ombelico, labbro e orecchio, filtrati per zona, colore e pietra. Scegliete i codici e chiedete il campionario a Mia Gioielli, Vicenza.">
+  <section class="testa pelle"><div class="wrap"><h1 class="t-xxl" data-titolo>Piercing in oro, il catalogo</h1><p class="lead" data-sale=".2">Gioielli Mia, prodotti a Vicenza. Scegliete i codici che vi interessano: finiscono nella richiesta del campionario.</p></div></section>
+  <section class="cat"><div class="wrap" data-scena="filtro" data-chiave="mia" data-contatti={u('/contatti/')} data-uno="1 articolo" data-tanti="articoli">
+    <div class="fi">{G.map(([g, n, v]) => <fieldset><legend>{n}</legend><div>{[['', 'Tutti'], ...v].map(([k, t]) => <button type="button" data-g={g} data-v={k} aria-pressed={k === ''}>{t}</button>)}</div></fieldset>)}</div>
+    <p class="es muted" data-esito role="status"></p>
+    <ul class="gri">{articoli.map((a, i) => <Scheda a={a} subito={i < 4} />)}</ul>
+    <p class="lead" data-nulla hidden>Nessun articolo con questi filtri. Chiedeteci: il catalogo completo è più ampio di quello che vedete qui.</p>
+    <Scelti />
+    <p class="muted nota">Per ogni articolo il titolo dell'oro o dell'argento, le misure e la qualità delle pietre sono [DA CONFERMARE] con Mia Gioielli.</p>
+  </div></section>
+  <Invito />
+</Base>
+<style>
+  .cat { padding: clamp(2.5rem, 4vw, 4rem) 0 var(--sez); } .fi { display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; } fieldset { border: 0; padding: 0; min-width: 0; } legend { font-weight: 640; margin-bottom: .6rem; } fieldset div { display: flex; flex-wrap: wrap; gap: .45rem; } fieldset button { min-height: 2.75rem; padding: .4rem 1.1rem; border-radius: 2rem; background: var(--chiaro); font-weight: 560; } fieldset button[aria-pressed='true'] { background: var(--fg); color: #fff; }
+  .es { margin: 2rem 0 1.2rem; } .gri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2rem, 3.5vw, 3.5rem) var(--gap); } .nota { margin-top: 2.5rem; max-width: 46rem; font-size: 1rem; }
+  @media (max-width: 1000px) { .gri { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 700px) { .gri { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

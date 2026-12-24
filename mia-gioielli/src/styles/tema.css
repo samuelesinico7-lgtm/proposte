@@ -1,0 +1,17 @@
+@font-face { font-family: 'Urbanist'; src: url('@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Il colore della pelle, su cui l'oro si vede davvero, e un viola di mirtillo per scrivere. Lettere sottili come la firma Mia. */
+:root:root {
+  --scuro: #37101f; --su-scuro: #fff3ee; --muted-scuro: #e3b9aa;
+  --acc: #37101f; --su-acc: #fff3ee;
+  --carta: #fffafa; --chiaro: #f3dcd3; --muted-base: #76505a; --pelle: #d9ae9d;
+  --font: 'Urbanist', system-ui, sans-serif; --titoli: 'Urbanist', system-ui, sans-serif;
+  --w-titoli: 330; --ls-titoli: -.035em; --lh-titoli: .98; --w-h3: 640;
+  --t-xxl: clamp(3.1rem, 7.6vw, 9rem); --t-xl: clamp(2.6rem, 5.6vw, 6.4rem); --t-l: clamp(1.8rem, 2.7vw, 3rem);
+  --r: 1.75rem; --btn-r: 2rem; --h-marchio: 2.9rem; --h-marchio-tel: 2.5rem;
+}
+body { font-size: 1.125rem; font-weight: 480; }
+.lead { font-weight: 500; }
+.pelle { --bg: var(--pelle); --muted: #5a2435; background: var(--bg); }
+:root .scuro { --btn-bg: var(--su-scuro); --btn-fg: var(--scuro); }
+@media (max-width: 700px) { :root:root { --r: 1.25rem; } }

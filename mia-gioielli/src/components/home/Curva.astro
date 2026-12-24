@@ -1,0 +1,30 @@
+---
+// Apertura: la stessa asta d'oro si piega nelle quattro forme, una per ogni parte del corpo.
+import { u, foto } from '../../lib'; import { ditta as d } from '../../data/dati';
+const N = 100, p = foto('asta'), pm = foto('asta-m');
+const passi = [['Dritta', 'per il labbro.'], ['Curva', 'per l\'orecchio.'], ['Chiusa', 'per il naso.']];
+---
+<section class="cu" data-scena="sequenza" data-base={u('/seq/')} data-n={N} data-ingresso="22" data-durata="1.9" data-tempi=".245,.5,.725" data-fine=".83">
+  <div class="palco">
+    <picture><source media="(orientation: portrait)" srcset={pm.src} /><img class="ferma" src={p.src} width={p.w} height={p.h} alt="Piercing in oro con barretta curva e pietra, illustrazione al computer" fetchpriority="high" /></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="testo wrap" data-testo>
+      <h1 data-titolo>Piercing in oro, fatti a Vicenza</h1>
+      <p class="lead" data-sale=".35">Mia Gioielli lavora l'oro 750‰ per naso, ombelico, labbro e orecchio. Per negozi, gioiellerie e studi di piercing.</p>
+      <div class="azioni" data-sale=".5"><a class="btn" href={u('/contatti/')}>{d.cta}</a><a class="btn linea" href={u('/collezioni/')}>Vedi gli articoli</a></div>
+    </div>
+    <ol class="passi wrap">{passi.map(([a, b]) => <li class="grande" data-passo>{a},<br />{b}</li>)}</ol>
+  </div>
+</section>
+<style>
+  .cu { position: relative; --bg: var(--pelle); background: var(--pelle); } .palco { position: relative; min-height: 100svh; overflow: hidden; }
+  .ferma, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } canvas { opacity: 0; } canvas:global(.su) { opacity: 1; }
+  .testo { position: relative; min-height: calc(100svh - var(--sotto)); padding-top: calc(var(--nav) + 1rem); padding-bottom: clamp(2.5rem, 9svh, 6rem); display: flex; flex-direction: column; justify-content: flex-end; }
+  h1 { font-size: clamp(3.2rem, min(8.2vw, 16svh), 10rem); max-width: 5.4em; line-height: .92; } .lead { max-width: 27rem; margin-top: 1.5rem; } .azioni { margin-top: 1.7rem; }
+  .passi { position: absolute; inset: 0; display: none; align-items: center; } .passi li { grid-area: 1 / 1; font-size: clamp(3rem, 7vw, 8.4rem); } :global(.mosso) .cu { height: 420svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; } :global(.mosso) .passi { display: grid; } :global(.mosso) .passi li { visibility: hidden; }
+  @media (orientation: portrait) {
+    .testo { justify-content: flex-start; padding-top: calc(var(--nav) + 2.5svh); padding-bottom: 1.4rem; } h1 { font-size: clamp(2.9rem, min(15vw, 8svh), 8rem); max-width: 6em; } .lead { font-size: 1.08rem; line-height: 1.4; margin-top: 1rem; max-width: min(30rem, 84vw); } .azioni { margin-top: auto; gap: .55rem; } .azioni .btn { min-height: 3.1rem; padding: .5rem 1.3rem; }
+    @media (max-width: 560px) { .azioni { display: grid; } } .passi { inset: calc(var(--nav) + 4svh) 0 auto; } .passi li { font-size: clamp(3rem, 15vw, 8rem); align-self: start; }
+  }
+  @media (max-height: 560px) and (orientation: landscape) { h1 { font-size: 15svh; } .lead { font-size: 1rem; line-height: 1.35; margin-top: .5rem; max-width: 24rem; } .azioni { margin-top: .7rem; gap: .5rem; } .azioni .btn { min-height: 2.75rem; padding: .4rem .95rem; font-size: .95rem; } .testo { padding-bottom: 1rem; padding-top: calc(var(--nav) - .6rem); } }
+</style>

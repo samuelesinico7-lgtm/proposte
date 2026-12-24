@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro'; import Forma from '../../components/Forma.astro'; import Scheda from '../../components/Scheda.astro'; import Scelti from '../../components/Scelti.astro'; import Invito from '../../components/Invito.astro'; import { u } from '../../lib'; import { articoli, zone, misure } from '../../data/articoli';
+export const getStaticPaths = () => zone.map((z) => ({ params: { s: z.s }, props: { z } }));
+const { z } = Astro.props, A = articoli.filter((a) => a.z === z.s), Z: Record<string, string[]> = { naso: ['Narice'], ombelico: ['Ombelico'], labbro: ['Labbro', 'Trago, elice'], orecchio: ['Orecchio', 'Bordo dell\'orecchio'] }, M = misure.filter((m) => Z[z.s].includes(m.z)), altre = zone.filter((x) => x.s !== z.s);
+---
+<Base titolo={z.tit} descrizione={z.desc}>
+  <section class="testa pelle"><div class="wrap due al"><div><h1 class="t-xl" data-titolo>{z.h1}</h1><p class="lead" data-sale=".2">{z.testo}</p></div><div class="fo" data-sale=".35">{z.forme.map((f) => <Forma f={f} />)}</div></div></section>
+  <section class="sez"><div class="wrap" data-scena="filtro" data-chiave="mia" data-contatti={u('/contatti/')} data-uno="1 articolo" data-tanti="articoli">
+    <h2 class="t-l grande">{A.length > 2 ? `${A.length} articoli per ${z.s === 'orecchio' ? 'l\'orecchio' : z.s === 'ombelico' ? 'l\'ombelico' : 'il ' + z.s}` : 'Dal catalogo'}</h2>
+    <ul class="gri">{A.map((a) => <Scheda a={a} />)}</ul><Scelti />
+  </div></section>
+  <section class="sez tenue"><div class="wrap due"><div class="testo"><h2 class="t-l grande">Quale misura chiedere</h2><p>{z.attenti}</p><p><a class="vai" href={u('/misure/')}>Tutte le misure, da stampare</a></p></div>
+    <dl>{M.map((m) => <div><dt>{m.forma}<br /><span class="muted">{m.z}</span></dt><dd>{m.mm !== '–' && <><b>{m.mm} mm</b> ({m.g})<br /></>}{m.lun}<br /><span class="muted">{m.chi}</span></dd></div>)}</dl></div>
+    <p class="wrap muted nota">Misure di uso comune nel piercing. Quelle prodotte da Mia Gioielli sono [DA CONFERMARE].</p></section>
+  <section class="sez alt"><div class="wrap"><h2 class="t-m">Le altre zone</h2><ul>{altre.map((x) => <li><a class="grande" href={u(`/collezioni/${x.s}/`)}>{x.n}</a></li>)}</ul></div></section>
+  <Invito />
+</Base>
+<style>
+  .al { align-items: center; } .testa h1 { max-width: 11ch; } .fo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; --forma: #8a5215; } .gri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2rem, 3.5vw, 3.5rem) var(--gap); margin-top: 2rem; }
+  dl div { display: grid; grid-template-columns: minmax(8rem, 1fr) 1.4fr; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); } dt { font-weight: 640; } dt span { font-weight: 480; } dd { margin: 0; } .nota { margin-top: 2rem; font-size: 1rem; }
+  .alt ul { display: flex; flex-wrap: wrap; gap: .3rem clamp(1.5rem, 5vw, 5rem); margin-top: 1rem; } .alt a { font-size: clamp(2.2rem, 5vw, 5.4rem); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 96% / 0 2px no-repeat; transition: background-size .5s var(--ease); display: inline-block; padding-block: .1em; } @media (hover: hover) { .alt a:hover { background-size: 100% 2px; } }
+  @media (max-width: 1000px) { .gri { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 700px) { .gri { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fo { max-width: 24rem; } }
+</style>

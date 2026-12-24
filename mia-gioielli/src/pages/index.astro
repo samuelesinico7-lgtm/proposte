@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro'; import Curva from '../components/home/Curva.astro'; import Mille from '../components/Mille.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib'; import { zone } from '../data/articoli';
+const im: Record<string, [string, string, string]> = { naso: ['a-09199', 'Anellino con pietre indossato alla narice', 'cover'], ombelico: ['a-09023', 'Barretta curva con testa coperta di pietre', 'contain'], labbro: ['a-09202', 'Labret in oro bianco e giallo con pietra', 'cover'], orecchio: ['a-09028', 'Ferro di cavallo con due palline', 'contain'] };
+---
+<Base titolo="Piercing in oro 18 kt e gioielli anallergici, Vicenza | Mia Gioielli" descrizione="Mia Gioielli, Vicenza: piercing in oro 750‰ per naso, ombelico, labbro e orecchio, con zirconi cubici e diamanti. Campionario per negozi e studi di piercing.">
+  <Curva />
+  <section class="sez pelle fr"><div class="wrap"><p class="grande" data-parole>La magia di un vero gioiello nella trasgressione di un piercing.</p></div></section>
+  <section class="sez"><div class="wrap">
+    <h2 class="t-xl" data-titolo>Scegliete da dove si porta</h2>
+    <ul class="zo" data-entra>{zone.map((z) => <li><a href={u(`/collezioni/${z.s}/`)}><div class:list={['im', im[z.s][2]]}><Foto n={im[z.s][0]} alt={im[z.s][1]} sizes="(max-width: 700px) 100vw, 50vw" /></div><h3 class="grande">{z.n}</h3><p>{z.testo.split('. ')[0]}.</p></a></li>)}</ul>
+  </div></section>
+  <section class="sez scuro"><div class="wrap">
+    <div class="due al"><h2 class="t-xl" data-titolo>Che cosa tocca la pelle</h2><div class="testo" data-sale><p class="lead">Un piercing resta dentro la pelle per anni. Per questo conta il metallo, prima ancora della pietra. L'oro 750‰, cioè 18 carati, è fatto per tre quarti di oro puro.</p><p><a class="vai" href={u('/anallergico/')}>Perché parliamo di anallergico</a></p></div></div>
+    <Mille />
+  </div></section>
+  <section class="sez"><div class="wrap kit"><figure><div class="fot"><Foto n="kit-oro" alt="Espositore Mia Gioielli con sette quadretti di piercing in oro e cartella" sizes="(max-width: 860px) 100vw, 50vw" /></div></figure><div class="testo" data-sale><h2 class="t-xl" data-titolo>Sul vostro banco, già in ordine</h2><p class="lead">Gli espositori Mia raccolgono i piercing in quadretti: il cliente guarda, indica, prova. Uno per l'oro, uno per l'argento.</p><p>Il campionario si compone insieme, secondo quello che chiedono nel vostro negozio o nel vostro studio.</p><div class="azioni"><a class="btn" href={u('/rivenditori/')}>Come funziona per i negozi</a><a class="btn linea" href={u('/misure/')}>Tabella delle misure</a></div></div></div></section>
+  <section class="sez tenue"><div class="wrap">
+    <h2 class="t-xl" data-titolo>Non solo piercing</h2>
+    <div class="linee"><article data-sale><h3 class="t-l grande">Classica</h3><p>Perle, diamanti e acquamarina in oro 18 kt bianco e giallo. Linee pulite, che non hanno età.</p></article><article data-sale=".1"><h3 class="t-l grande">Angioline</h3><p>Una linea dal sapore etnico, vivace, per chi vuole distinguersi una sera o sempre.</p></article><article data-sale=".2"><h3 class="t-l grande">Diversa Piercing</h3><p>Il marchio di Mia Gioielli dedicato al piercing.</p><p><a class="vai" href="https://www.diversapiercing.com" target="_blank" rel="noopener">Apri diversapiercing.com</a></p></article></div>
+  </div></section>
+  <Invito />
+</Base>
+<style>
+  .fr .grande { font-size: clamp(2.6rem, 7vw, 8.4rem); line-height: 1; max-width: 9.5em; } .fr { padding-top: clamp(3rem, 6vw, 7rem); background: linear-gradient(to bottom, transparent, var(--bg) 85%), linear-gradient(to right, #d4a794, #d4a794, #d4a794); } @media (orientation: portrait) { .fr { background: linear-gradient(to bottom, transparent, var(--bg) 85%), linear-gradient(to right, #d3a693, #d3a693, #d3a693); } }
+  .zo { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(2.5rem, 5vw, 5rem) var(--gap); margin-top: clamp(2rem, 4vw, 4rem); } .zo li:nth-child(1) { grid-column: 1 / 8; } .zo li:nth-child(2) { grid-column: 8 / 13; align-self: end; } .zo li:nth-child(3) { grid-column: 1 / 6; } .zo li:nth-child(4) { grid-column: 6 / 13; }
+  .zo a { text-decoration: none; display: block; } .im { border-radius: var(--r); overflow: hidden; background: var(--chiaro); aspect-ratio: 5 / 4; } .zo li:nth-child(2) .im, .zo li:nth-child(3) .im { aspect-ratio: 1; } .im :global(img) { width: 100%; height: 100%; object-fit: cover; transition: scale 1.1s var(--ease); } .contain :global(img) { object-fit: contain; mix-blend-mode: multiply; }
+  @media (hover: hover) { .zo a:hover :global(img) { scale: 1.06; } } .zo h3 { font-size: clamp(2rem, 3.6vw, 4rem); margin-top: 1.1rem; font-weight: 330; letter-spacing: -.03em; } .zo p { max-width: 26rem; margin-top: .4rem; }
+  .al { align-items: end; } .scuro .al { margin-bottom: clamp(2.5rem, 5vw, 5rem); } .kit { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; }
+  .linee { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(2rem, 4vw, 4rem); } .linee article { display: grid; gap: .8rem; align-content: start; }
+  @media (max-width: 760px) { .zo li:nth-child(n) { grid-column: 1 / -1; } .zo li:nth-child(n) .im { aspect-ratio: 1.15; } .linee { grid-template-columns: minmax(0, 1fr); } .kit { grid-template-columns: minmax(0, 1fr); } }
+</style>

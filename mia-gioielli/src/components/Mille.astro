@@ -1,0 +1,11 @@
+---
+// 750 parti d'oro su mille, disegnate in proporzione.
+---
+<div class="mille" data-scena="barra750" role="img" aria-label="Su mille parti, 750 sono oro puro e 250 altri metalli della lega">
+  <i class="oro"></i><i class="lega"></i>
+</div>
+<div class="leg"><p><b>750 parti</b><br />oro puro</p><p><b>250 parti</b><br />metalli della lega</p></div>
+<style>
+  .mille { display: grid; grid-template-columns: 3fr 1fr; height: clamp(4.5rem, 10vw, 11rem); border-radius: var(--r); overflow: hidden; background: rgb(255 255 255 / .22); } i { transform-origin: 0 50%; }
+  .oro { background: linear-gradient(180deg, #f8dc9c, #d79a3c 38%, #a5661c 60%, #f0c877); } .lega { background: linear-gradient(180deg, #f3f1f0, #b9b3b1 40%, #7f7775 60%, #dcd8d6); } .leg { display: grid; grid-template-columns: 3fr 1fr; margin-top: 1rem; line-height: 1.35; gap: 0; } b { font-size: var(--t-m); font-weight: 560; }
+</style>

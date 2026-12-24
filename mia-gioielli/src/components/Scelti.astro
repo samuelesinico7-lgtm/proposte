@@ -1,0 +1,7 @@
+---
+// Barra con gli articoli scelti: porta alla richiesta con i codici già scritti.
+---
+<div class="lista scuro" data-lista hidden data-uno="1 articolo nel campionario" data-tanti="articoli nel campionario" data-frase="Vorrei ricevere nel campionario questi articoli:">
+  <p data-quanti role="status"></p><div><button type="button" data-svuota>Svuota</button><a class="btn" data-invia href="#">Chiedi il campionario</a></div>
+</div>
+<style>.lista { position: sticky; bottom: calc(var(--sotto) + .75rem); z-index: 5; margin-top: 2.5rem; border-radius: 2.5rem; padding: .6rem .6rem .6rem 1.6rem; display: flex; justify-content: space-between; align-items: center; gap: .6rem 1.5rem; flex-wrap: wrap; font-weight: 640; } .lista div { display: flex; align-items: center; gap: 1.2rem; } button { min-height: 2.75rem; text-decoration: underline; text-underline-offset: .25em; } @media (max-width: 600px) { .lista { border-radius: 1.5rem; padding: .9rem 1.1rem; } .lista div { width: 100%; justify-content: space-between; } }</style>

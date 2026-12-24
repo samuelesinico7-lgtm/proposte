@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+const come = [['Diteci chi siete', 'Studio di piercing, gioielleria o negozio di accessori: cambia quello che vi serve sul banco.'], ['Scegliete i codici', 'Dal catalogo, o a voce con noi. Per ogni articolo servono zona, spessore, lunghezza e colore dell\'oro.'], ['Ricevete la proposta', 'Con quantità, prezzo e tempi. Ordine minimo e tempi di consegna: [DA CONFERMARE].'], ['Riordinate i pezzi venduti', 'Basta il codice dell\'articolo, per telefono o e-mail.']];
+---
+<Base titolo="Piercing in oro all'ingrosso per negozi e piercer, Vicenza | Mia Gioielli" descrizione="Mia Gioielli fornisce piercing in oro 750‰ e argento a studi di piercing, gioiellerie e negozi. Espositori da banco e campionario, da Vicenza.">
+  <section class="testa pelle"><div class="wrap"><h1 class="t-xxl" data-titolo>Piercing all'ingrosso, da Vicenza</h1><p class="lead" data-sale=".2">Per gioiellerie, negozi e studi di piercing. Il campionario si costruisce con voi.</p><div class="azioni" data-sale=".35"><a class="btn" href={u('/contatti/')}>Ordina il campionario</a></div></div></section>
+  <section class="sez"><div class="wrap kit">
+    <figure><div class="fot"><Foto n="kit-oro" alt="Espositore blu Piercing con sette quadretti, cartella e cubo" sizes="(max-width: 860px) 100vw, 60vw" /></div><figcaption>L'espositore Piercing, per l'oro. Foto Mia Gioielli.</figcaption></figure>
+    <div class="testo a"><h2 class="t-l grande">L'oro, in sette quadretti</h2><p>Ogni quadretto raccoglie un tipo di pietra o di montatura. Il cliente li confronta uno accanto all'altro, senza aprire cassetti.</p></div>
+    <div class="testo b"><h2 class="t-l grande">L'argento, in una scatola</h2><p>Silver Piercing: una scatola con il coperchio, i piercing in file ordinate e un cartellino da banco.</p></div>
+    <figure><div class="fot"><Foto n="kit-argento" alt="Scatola verde Silver Piercing con i piercing in fila e cartellino" sizes="(max-width: 860px) 100vw, 60vw" /></div><figcaption>La scatola Silver Piercing. Foto Mia Gioielli.</figcaption></figure>
+  </div></section>
+  <section class="sez scuro"><div class="wrap"><h2 class="t-xl" data-titolo>Come si comincia</h2><ol class="come">{come.map(([a, b]) => <li data-sale><h3>{a}</h3><p>{b}</p></li>)}</ol></div></section>
+  <section class="sez"><div class="wrap due"><div class="testo"><h2 class="t-xl" data-titolo>Per chi fora ogni giorno</h2><p class="lead">La tabella con spessori, lunghezze e chiusure si stampa su un foglio e resta sul banco.</p><p><a class="vai" href={u('/misure/')}>Apri la tabella delle misure</a></p></div><DaScattare cosa="macro delle chiusure" come="Tre primi piani affiancati: pallina a vite aperta, base piatta del labret, piega dell'asta per il naso. Fondo rosa pelle, luce da sinistra." forma="alto" /></div></section>
+  <Invito />
+</Base>
+<style>
+  .testa h1 { max-width: 9ch; } .kit { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(3rem, 7vw, 7rem) var(--gap); align-items: end; } .kit figure:first-of-type { grid-column: 1 / 8; } .a { grid-column: 9 / 13; } .b { grid-column: 1 / 5; } .kit figure:last-of-type { grid-column: 6 / 13; }
+  .come { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2rem, 4vw, 4rem); } .come p { margin-top: .5rem; } @media (max-width: 1000px) { .come { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 860px) { .kit { grid-template-columns: minmax(0, 1fr); gap: 2rem; } .kit > :global(*) { grid-column: 1 / -1 !important; } .b { order: 3; } .kit figure:last-of-type { order: 2; } .kit figure:first-of-type { order: 0; } .a { order: 1; } } @media (max-width: 560px) { .come { grid-template-columns: minmax(0, 1fr); } }
+</style>

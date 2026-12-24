@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro';
+const campi = [
+  { id: 'studio', n: 'Nome dello studio o del negozio', manca: 'Scrivete il nome dell\'attività.', auto: 'organization' }, { id: 'piva', n: 'Partita IVA', manca: 'Ci serve per la proposta: vendiamo a chi rivende.' },
+  { id: 'citta', n: 'Città', manca: 'Scrivete la città.', auto: 'address-level2' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' },
+  { id: 'tipo', n: 'Che attività è', tipo: 'scelta', opz: ['Studio di piercing', 'Gioielleria', 'Negozio di accessori', 'Grossista'] }, { id: 'quantita', n: 'Quantità indicativa', tipo: 'scelta', opz: ['Non lo so ancora', 'Fino a 50 pezzi', 'Da 50 a 200 pezzi', 'Oltre 200 pezzi'] },
+  { id: 'messaggio', n: 'Articoli e misure che vi interessano', tipo: 'testo' },
+];
+---
+<Base titolo="Ordina il campionario piercing in oro, contatti Vicenza | Mia Gioielli" descrizione="Chiedete il campionario di piercing in oro a Mia Gioielli, Via dell'Edilizia 106, Vicenza. Telefono 0444 955006, dal lunedì al venerdì, 8.30 – 17.00.">
+  <section class="testa pelle"><div class="wrap"><h1 class="t-xxl" data-titolo>Il campionario per il vostro studio</h1><p class="lead" data-sale=".2">Mia Gioielli, piercing in oro, Vicenza. Rispondiamo in orario di lavoro, dal lunedì al venerdì.</p></div></section>
+  <section class="sez"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta del campionario" righe={7} /><Recapiti /></div></section>
+  <Mappa />
+</Base>
+<style>.testa h1 { max-width: 9ch; }</style>
