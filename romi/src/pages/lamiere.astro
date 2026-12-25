@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { lamiere } from '../data/lavori';
+---
+<Base titolo="Lamiera grecata, forata, mandorlata, stirata, Corten | RO.MI., Vicenza" descrizione="Lamiere grecate, forate, bugnate, mandorlate, stirate, in Corten e alluminio, tagliate e piegate su misura a Montecchio Maggiore, Vicenza. Zincatura su richiesta.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Le lamiere che lavoriamo</h1><p class="lead" data-sale=".2">Tagliate, piegate e saldate su misura. Con zincatura o verniciatura, se la chiedete.</p></div></section>
+  <ul class="gr">{lamiere.map(([k, n, t]) => <li><Foto n={`l-${k}`} alt={`Lamiera ${n.toLowerCase()}, illustrazione`} sizes="(max-width: 700px) 100vw, 50vw" /><div><h2 class="t-l">{n}</h2><p>{t}</p></div></li>)}</ul>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Che cosa serve per il prezzo</h2><div class="testo"><p class="lead">Tipo di lamiera, spessore, misure e quantità.</p><p>Spessori disponibili per ogni tipo: <b>[da confermare]</b></p></div></div></section>
+  <Invito />
+</Base>
+<style>.gr { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; background: var(--scuro); padding-block: 4px; } li { grid-column: span 2; position: relative; overflow: hidden; aspect-ratio: 5/6; color: #fff; } li:nth-child(-n+4) { grid-column: span 3; aspect-ratio: 1; } li :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); } li div { position: absolute; inset: auto 0 0; padding: 5rem clamp(1.3rem, 3vw, 3rem) clamp(1.3rem, 2.4vw, 2.4rem); background: linear-gradient(transparent, rgb(12 17 36 / .92) 62%); } p { max-width: 26rem; } @media (hover: hover) { li:hover :global(img) { transform: scale(1.06); } } @media (max-width: 860px) { .gr { grid-template-columns: minmax(0, 1fr); } li, li:nth-child(-n+4) { grid-column: auto; aspect-ratio: 1; } }</style>

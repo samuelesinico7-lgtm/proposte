@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro';
+---
+<Base titolo="Qualità e certificazione ISO 9001:2015 | Eltech, Montecchio Maggiore" descrizione="Eltech è certificata ISO 9001 dal 1996, oggi secondo la ISO 9001:2015 con DNV. Controlli in ogni fase, laboratorio interno, conformità RoHS e REACH. Vicenza.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Controllato in ogni fase</h1><p class="lead" data-sale=".2">Dai lubrificanti alle filiere, fino al collaudo in laboratorio.</p></div></section>
+  <section class="ce scuro"><div class="wrap"><p class="gr">ISO 9001:2015</p><dl><div><dt>Ente</dt><dd>DNV</dd></div><div><dt>Prima certificazione</dt><dd>29 giugno 1996</dd></div><div><dt>Valida fino al</dt><dd>13 giugno 2027</dd></div></dl></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Che cosa si controlla</h2><ol class="co" data-entra><li><h3>Il processo</h3><p>Lubrificanti, filiere e prodotti per l'elettrolisi si verificano a intervalli regolari.</p></li><li><h3>Il filo</h3><p>Diametro, allungamento e strato di stagno, durante la trafilatura e la stagnatura.</p></li><li><h3>Il prodotto finito</h3><p>Il collaudo si fa nel laboratorio interno, con personale qualificato.</p></li></ol></div></section>
+  <section class="wrap"><DaScattare cosa="una prova di trazione o una misura al micrometro in laboratorio" come="Le mani e lo strumento in primo piano, il filo ben visibile." /></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>RoHS e REACH</h2><div class="testo"><p class="lead">I fili rispettano i limiti europei sulle sostanze pericolose, piombo compreso.</p><p>Condizioni di vendita, codice etico, modello 231 e certificato sono disponibili su richiesta.</p></div></div></section>
+  <Invito />
+</Base>
+<style>.ce { padding-block: clamp(3rem, 7vw, 7rem); } .gr { font-size: clamp(2.6rem, 11.5vw, 13rem); letter-spacing: -.065em; line-height: .95; font-weight: 700; color: var(--acc); white-space: nowrap; } dl { display: flex; flex-wrap: wrap; gap: 1.4rem 5vw; margin-top: 2.2rem; } dt { color: var(--muted-scuro); } dd { margin: 0; font-size: 1.4rem; font-weight: 650; } .co li { padding: 1.3rem 0; border-top: 1px solid var(--rule); } .co p { margin-top: .3rem; } .testo p + p { margin-top: 1rem; }</style>

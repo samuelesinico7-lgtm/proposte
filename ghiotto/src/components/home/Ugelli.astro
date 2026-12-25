@@ -1,0 +1,8 @@
+---
+// I diametri degli ugelli a catalogo, ingranditi tutti nella stessa scala.
+import { ugelli } from '../../data/prodotti';
+const n = (x: number) => x.toLocaleString('it-IT', { minimumFractionDigits: 1 });
+---
+<section class="ug accento" data-scena="ugelli"><div class="wrap"><div class="ti"><h2 class="t-xl" data-titolo>Dal ritocco alla portiera</h2><p class="lead" data-sale>Diciotto diametri di ugello, da 0,2 a 3 millimetri. Qui sono tutti ingranditi nella stessa scala.</p></div>
+  <ul>{ugelli.map((x) => <li style={`--d:${x}`}><i data-f></i><span>{n(x)}</span></li>)}</ul></div></section>
+<style>.ug { padding-block: clamp(4rem, 7vw, 8rem); --m: 2.55vw; } .ti { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem 5vw; align-items: end; } ul { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2.4rem .4rem; margin-top: clamp(2.5rem, 5vw, 5rem); } li { display: grid; justify-items: center; gap: .9rem; min-width: 2.1rem; } i { width: calc(var(--d) * var(--m)); aspect-ratio: 1; border-radius: 50%; background: var(--scuro); box-shadow: 0 0 0 .28rem #f2d5a0; } span { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.1rem; } @media (min-width: 1900px) { .ug { --m: 2.4rem; } } @media (max-width: 860px) { .ug { --m: 7.4vw; } .ti { grid-template-columns: minmax(0, 1fr); } ul { gap: 1.9rem 1.2rem; justify-content: flex-start; } }</style>

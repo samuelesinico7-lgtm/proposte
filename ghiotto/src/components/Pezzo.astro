@@ -1,0 +1,7 @@
+---
+// Prodotto isolato dal catalogo: con fondo trasparente, oppure bianco fuso con lo sfondo chiaro.
+import { u } from '../lib'; import pezzi from '../data/pezzi.json';
+interface Props { n: string; alt: string; sizes?: string } const { n, alt, sizes = '40vw' } = Astro.props; const [w, h, t] = (pezzi as Record<string, number[]>)[n];
+---
+<img class:list={[{ fuso: !t }]} src={u(`/img/p/${n}-480.webp`)} srcset={w > 480 ? `${u(`/img/p/${n}-480.webp`)} 480w, ${u(`/img/p/${n}.webp`)} ${w}w` : undefined} sizes={w > 480 ? sizes : undefined} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
+<style>.fuso { mix-blend-mode: multiply; }</style>

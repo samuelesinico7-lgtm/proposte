@@ -1,0 +1,32 @@
+---
+// Il percorso dell'albero: le fotografie dell'officina cambiano e, sotto, lo stesso albero prende forma lavorazione dopo lavorazione.
+import Foto from '../Foto.astro'; import { fasi } from '../../data/fasi'; import { u } from '../../lib';
+const T = [[40, 130, 17], [130, 230, 25], [230, 330, 32], [330, 700, 42], [700, 790, 32], [790, 880, 24], [880, 960, 15]];
+const s = (x: number, y: number) => `${x} ${y}`; const su = T.flatMap(([a, b, r]) => [s(a, 130 - r), s(b, 130 - r)]), giu = [...T].reverse().flatMap(([a, b, r]) => [s(b, 130 + r), s(a, 130 + r)]); const prof = `M${[...su, ...giu].join('L')}Z`;
+---
+<section class="al" data-scena="albero">
+  <div class="palco">
+    <h2 class="t-m wrap ti">Da barra ad albero, in sei lavorazioni</h2>
+    <ol>{fasi.map(([n, f, t, , a]) => <li><div class="fo"><Foto n={f} alt={a} sizes="(orientation: portrait) 100vw, 56vw" /></div><div class="te"><h3 class="t-xl">{n}</h3><p class="lead">{t}</p></div></li>)}</ol>
+    <svg class="dis" viewBox="0 0 1000 260" aria-hidden="true">
+      <defs><clipPath id="cb"><rect data-barra x="0" y="0" width="1000" height="260" /></clipPath><clipPath id="ct"><rect data-torn x="0" y="0" width="0" height="260" /></clipPath><linearGradient id="ac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e99af" /><stop offset=".3" stop-color="#f3f5f9" /><stop offset=".62" stop-color="#aeb7c8" /><stop offset="1" stop-color="#5d6880" /></linearGradient></defs>
+      <g clip-path="url(#cb)"><rect x="40" y="84" width="920" height="92" fill="#6b768d" /></g>
+      <g clip-path="url(#ct)"><path d={prof} fill="url(#ac)" />{T.slice(1).map(([a], i) => <path d={`M${a} ${130 - Math.max(T[i][2], T[i + 1][2])}V${130 + Math.max(T[i][2], T[i + 1][2])}`} stroke="#4a5571" stroke-width="1.6" />)}</g>
+      <g data-utensile><path d="M0 178l-13 26v44h26v-44z" fill="#f4973d" /></g>
+      <g data-f="1"><rect x="58" y="123" width="56" height="14" rx="7" fill="#1d2433" /><rect x="890" y="124" width="48" height="12" rx="6" fill="#1d2433" /></g>
+      <g data-f="2"><path d="M790 100V160" stroke="#f4973d" stroke-width="9" /><path d="M330 236H786M794 236H960" stroke="#b4bccc" stroke-width="2" /><text x="558" y="256" text-anchor="middle">carbonio</text><text x="877" y="256" text-anchor="middle">inox</text></g>
+      <g data-f="3"><path d="M230 98H330M230 162H330M700 98H790M700 162H790" stroke="#f4973d" stroke-width="6" /></g>
+      <g data-f="4"><rect x="350" y="28" width="330" height="204" fill="url(#ac)" />{Array.from({ length: 11 }, (_, i) => <path d={`M${360 + i * 28} 232L${388 + i * 28} 28`} stroke="#4a5571" stroke-width="4" />)}<rect x="338" y="36" width="14" height="188" fill="#dfe4ec" /><rect x="678" y="36" width="14" height="188" fill="#dfe4ec" /></g>
+      <g data-f="5"><circle cx="345" cy="52" r="10" fill="#f4973d" /><circle cx="685" cy="208" r="10" fill="#f4973d" /></g>
+    </svg>
+  </div>
+  <p class="wrap az"><a class="btn acc" href={u('/lavorazioni/')}>Tutte le lavorazioni</a></p>
+</section>
+<style>
+  .al { background: var(--scuro); color: var(--su-scuro); position: relative; } .ti { padding-top: var(--sez); } ol { display: grid; gap: 3rem; margin-top: 2rem; } li { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 4vw; align-items: center; padding-right: var(--pad); } .fo { aspect-ratio: 3/2; overflow: hidden; } .fo :global(img) { width: 100%; height: 100%; object-fit: cover; } .lead { margin-top: 1rem; color: var(--muted-scuro); max-width: 24rem; } .dis { width: min(100% - 2 * var(--pad), 70rem); margin: 2rem auto; height: auto; } text { fill: #b4bccc; font-size: 27px; } .az { padding-block: 2.4rem var(--sez); } .acc { --btn-bg: var(--acc); --btn-fg: var(--su-acc); } [data-utensile] { display: none; }
+  :global(.mosso) .al { height: 660svh; } :global(.mosso) .palco { position: sticky; top: 0; height: 100svh; overflow: hidden; } :global(.mosso) .az { position: absolute; bottom: 0; left: 0; right: 0; padding-bottom: calc(var(--sotto) + 1.4rem); z-index: 3; display: none; }
+  :global(.mosso) .ti { position: absolute; z-index: 3; top: calc(var(--nav) + 1.6rem); left: 0; right: 0; padding-top: 0; } :global(.mosso) ol { display: block; margin: 0; } :global(.mosso) li { display: block; padding: 0; } :global(.mosso) li:not(:first-child) { visibility: hidden; } :global(.mosso) .fo { position: absolute; right: 0; top: 0; width: 58%; height: calc(100% - 15rem - var(--sotto)); aspect-ratio: auto; } :global(.mosso) .te { position: absolute; left: var(--pad); width: calc(42% - var(--pad) - 2.4rem); bottom: calc(18rem + var(--sotto)); } :global(.mosso) .te h3 { font-size: clamp(2.2rem, 4.2vw, 5rem); }
+  :global(.mosso) .dis { position: absolute; left: 0; right: 0; bottom: calc(var(--sotto) + 1.2rem); margin: auto; width: auto; height: 12.6rem; max-width: calc(100% - 2 * var(--pad)); } :global(.mosso) [data-utensile] { display: inline; }
+  @media (max-width: 900px) and (orientation: portrait) { li { grid-template-columns: minmax(0, 1fr); padding: 0; } .te { padding-inline: var(--pad); } :global(.mosso) .ti { top: calc(var(--nav) + .9rem); font-size: 1.25rem; } :global(.mosso) .fo { width: 100%; top: calc(var(--nav) + 3.6rem); height: 40svh; } :global(.mosso) .te { width: auto; right: var(--pad); bottom: auto; top: calc(var(--nav) + 40svh + 4.7rem); } :global(.mosso) .te h3 { font-size: clamp(1.9rem, 8.4vw, 3.4rem); } .lead { margin-top: .5rem; } :global(.mosso) .dis { height: auto; width: calc(100% - 2 * var(--pad)); bottom: calc(var(--sotto) + 1rem); } text { font-size: 34px; } }
+  @media (max-height: 620px) and (orientation: landscape) { :global(.mosso) .fo { height: calc(100% - 6.6rem - var(--sotto)); } :global(.mosso) .dis { height: 5.6rem; } :global(.mosso) .te { bottom: calc(7.6rem + var(--sotto)); } :global(.mosso) .te h3 { font-size: 1.7rem; } .lead { margin-top: .4rem; font-size: 1rem; } }
+</style>

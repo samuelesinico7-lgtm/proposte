@@ -1,0 +1,12 @@
+---
+// La sezione del filo ingrandita con lo scorrimento: dalla vergella da 8 mm al filo da un decimo.
+const P = [['8 mm', 'La vergella', 'Arriva da fornitori certificati. È spessa come una matita.'], ['2,50 mm', 'La sbozzatura', 'Il filo si assottiglia e si ricuoce. Da qui può andare allo stagno.'], ['0,40 mm', 'La trafilatura', 'Passa in filiere sempre più strette, da solo o con altri fili.'], ['0,10 mm', 'Il filo sottile', 'Un decimo di millimetro, con uno scarto di pochi micron.']];
+---
+<section class="zm scuro" data-scena="zoom"><div class="palco"><canvas role="img" aria-label="Sezioni del filo di rame in scala fra loro, da 8 a 0,10 millimetri"></canvas>
+  <ol>{P.map(([a, b, c]) => <li><strong>{a}</strong><div><h3>{b}</h3><p>{c}</p></div></li>)}</ol><p class="sc" aria-hidden="true"><i></i><span></span></p></div></section>
+<style>
+  .palco { position: relative; } canvas { display: none; } ol { padding: 4rem var(--pad); display: grid; gap: 2.5rem; } strong { display: block; font-size: clamp(3.2rem, 8.5vw, 9.5rem); line-height: .95; letter-spacing: -.055em; font-weight: 650; font-variant-numeric: tabular-nums; } h3 { font-size: var(--t-m); } .sc, li { color: #fff; } li p { max-width: 24rem; margin-top: .3rem; } .sc { display: none; }
+  :global(.mosso) .zm { height: 460svh; } :global(.mosso) .palco { position: sticky; top: 0; height: calc(100svh - var(--sotto)); overflow: hidden; } :global(.mosso) canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; } :global(.mosso) ol { position: absolute; inset: 0; display: block; padding: 0; } :global(.mosso) li { position: absolute; left: var(--pad); right: 54%; top: calc(var(--nav) + (100% - var(--nav)) / 2); transform: translateY(-50%); opacity: 0; } li div { margin-top: 1.4rem; }
+  :global(.mosso) .sc { display: grid; gap: .4rem; position: absolute; right: var(--pad); bottom: 1.6rem; justify-items: end; font-variant-numeric: tabular-nums; } .sc i { display: block; height: .6rem; border: 2px solid currentColor; border-top: 0; }
+  @media (orientation: portrait) { :global(.mosso) li { right: var(--pad); top: calc(var(--nav) + 1.6rem); transform: none; } li div { margin-top: .8rem; } }
+</style>

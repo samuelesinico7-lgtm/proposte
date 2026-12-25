@@ -1,0 +1,9 @@
+/** Le lavorazioni nell'ordine in cui un albero le attraversa: nome, foto, testo breve, testo lungo, descrizione della foto. */
+export const fasi: [string, string, string, string, string][] = [
+  ['Tornitura', 'tornio', 'La barra diventa albero: diametri, spallamenti, filetti e cave.', 'Torni CNC e tornitrici a fantina mobile con spingibarra. Ogni macchina controlla la zona di lavoro e l\'asportazione del truciolo.', 'Un indotto lavorato al tornio, con il truciolo che si stacca'],
+  ['Fresatura', 'fresa', 'Sedi per chiavetta, piani e forme che il tornio non può fare.', 'Fresatura verticale su centri di lavoro a più assi controllati, con piattaforma 3D Siemens 840D.', 'Un indotto dentro il centro di lavoro, bagnato dal refrigerante'],
+  ['Saldatura a frizione', 'robot', 'Acciaio al carbonio e inox diventano un pezzo solo, senza materiale d\'apporto.', 'L\'attrito genera il calore che unisce i due pezzi, senza porosità. Un\'isola robotizzata lavora alberi grandi e piccole serie: inox dove serve resistere alla corrosione, carbonio dove basta.', 'Il robot dell\'isola di saldatura visto dall\'alto'],
+  ['Rettifica', 'mola', 'Le sedi dei cuscinetti arrivano alla tolleranza del millesimo.', 'Rettifica a tuffo CNC: la mola lavora sulle sezioni di contatto e lascia superfici lisce, con tolleranze millesimali.', 'La mola della rettificatrice accanto a un indotto'],
+  ['Inserimento del rotore', 'pressa', 'Il pacco rotore si blocca sull\'albero con la pressa.', 'Presse idrauliche con attrezzature sviluppate in casa. Il rotore si blocca per interferenza o sulla sezione godronata.', 'Un operatore posa un albero con rotore sotto la pressa'],
+  ['Equilibratura', 'bilancia', 'Gira senza vibrare: si misura lo squilibrio e si corregge con i pesi.', 'Equilibratura dinamica degli indotti su macchine computerizzate, con aggiunta di pesi: meno vibrazioni e meno rumore.', 'Un tecnico all\'equilibratrice'],
+];

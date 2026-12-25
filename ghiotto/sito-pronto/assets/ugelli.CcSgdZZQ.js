@@ -1,0 +1,1 @@
+import{n,t}from"./Base.astro_astro_type_script_index_0_lang.CTQZCMUp.js";n.registerPlugin(t);function e(t){matchMedia(`(prefers-reduced-motion: reduce)`).matches||n.from(t.querySelectorAll(`[data-f]`),{scale:0,duration:.8,ease:`back.out(1.5)`,stagger:.045,scrollTrigger:{trigger:t.querySelector(`ul`),start:`top 82%`,once:!0}})}export{e as default};

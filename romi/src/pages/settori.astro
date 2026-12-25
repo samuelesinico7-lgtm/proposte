@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro';
+const S: [string, string][] = [['Elettrodomestici', 'Particolari tranciati e piegati, in serie.'], ['Trasporti su gomma e rotaia', 'Sagome complesse su misura, supporti, pannelli.'], ['Costruzioni', 'Pensiline, strutture in acciaio, lattoneria, portoni.'], ['Automotive', 'Componenti in lamiera stampata e piegata.'], ['Elettrico ed elettronico', 'Contenitori, telai e staffe.'], ['Industria alimentare', 'Parti in acciaio inox, saldate TIG.']];
+---
+<Base titolo="Carpenteria per elettrodomestici, trasporti e costruzioni | RO.MI." descrizione="RO.MI. lavora la lamiera per elettrodomestici, trasporti, costruzioni, automotive, elettrico e alimentare. Carpenteria conto terzi a Montecchio Maggiore, Vicenza.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Dove finisce la nostra lamiera</h1><p class="lead" data-sale=".2">Lavoriamo conto terzi in tutto il Nord Italia, per officine, industrie e cantieri.</p></div></section>
+  <section class="wrap"><ul class="se">{S.map(([a, b]) => <li><h2>{a}</h2><p>{b}</p></li>)}</ul></section>
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Progetti</h2><p class="lead in">Tre lavori raccontati bene valgono più di cento foto. Ecco quali servono.</p><div class="fo"><DaScattare cosa="una serie appena finita" come="I pezzi impilati, con uno in primo piano." /><DaScattare cosa="una pensilina o una struttura montata" come="Sul posto, di giorno, con la data e la città." /><DaScattare cosa="un pezzo complesso, piegato e saldato" come="Su fondo scuro, luce di lato, dettaglio della saldatura." /></div></div></section>
+  <Invito />
+</Base>
+<style>.se { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5vw; } li { padding: 1.6rem 0 2.2rem; border-top: 3px solid var(--scuro); } h2:not(.t-xl) { font-size: clamp(1.6rem, 3vw, 3.2rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; } li p { margin-top: .5rem; } .in { margin-top: 1rem; } .fo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 2.4rem; } @media (max-width: 760px) { .se, .fo { grid-template-columns: minmax(0, 1fr); } }</style>

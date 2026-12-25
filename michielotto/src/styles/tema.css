@@ -1,0 +1,10 @@
+@font-face { font-family: 'Jost V'; src: url('@fontsource-variable/jost/files/jost-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Carta da disegno, inchiostro blu, rosso degli assi. */
+:root:root {
+  --scuro: #17357a; --su-scuro: #f3f6f9; --muted-scuro: #bccbec; --acc: #c9301f; --su-acc: #fff; --rosso: #e0402f;
+  --carta: #f3f6f9; --chiaro: #dde5ee; --muted-base: #4c5b7c; --linea: 2.5;
+  --font: 'Jost V', system-ui, sans-serif; --titoli: 'Jost V', system-ui, sans-serif; --w-titoli: 500; --ls-titoli: -.035em; --lh-titoli: .98; --w-h3: 500;
+  --r: 0rem; --btn-r: 0rem; --h-marchio: 2.7rem; --h-marchio-tel: 2.4rem;
+}
+body { font-size: 1.2rem; line-height: 1.5; }

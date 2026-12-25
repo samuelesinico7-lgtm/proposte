@@ -1,0 +1,10 @@
+@font-face { font-family: 'Wix V'; src: url('@fontsource-variable/wix-madefor-display/files/wix-madefor-display-latin-wght-normal.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+
+/* Blu del logo, rame, stagno. */
+:root:root {
+  --scuro: #0f1f45; --su-scuro: #f0f4fb; --muted-scuro: #b3c0dc; --acc: #e58c56; --su-acc: #0f1f45; --blu: #2c4c90; --stagno: #cfd7e2;
+  --carta: #f3f5f9; --chiaro: #dfe5ee; --muted-base: #4d5b7c;
+  --font: 'Wix V', system-ui, sans-serif; --titoli: 'Wix V', system-ui, sans-serif; --w-titoli: 650; --ls-titoli: -.045em; --lh-titoli: 1; --w-h3: 650;
+  --r: 1.1rem; --btn-r: 99px; --h-marchio: 2rem; --h-marchio-tel: 1.7rem;
+}
+body { font-size: 1.1rem; }

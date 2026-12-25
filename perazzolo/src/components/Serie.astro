@@ -1,0 +1,10 @@
+---
+// Una serie del catalogo: foto grande e tabella degli articoli.
+import { u } from '../lib'; import type { Ruota } from '../data/ruote';
+const { s, art } = Astro.props as { s: string; art: Ruota[] };
+---
+<li><img src={u(`/img/p/${art[0][2]}.webp`)} width="640" height="640" alt={`Ruota serie ${s} di P.A. Perazzolo`} loading="lazy" decoding="async" /><div><h3 class="t-l">Serie {s}</h3><p>{art[0][9]}</p>
+  <table><thead><tr><th scope="col">Codice</th><th scope="col">Ø mm</th><th scope="col">Altezza</th><th scope="col">Portata</th></tr></thead><tbody>{art.map((a) => <tr><th scope="row">{a[0]}</th><td>{a[3]}</td><td>{a[4]} mm</td><td>{a[5]} kg</td></tr>)}</tbody></table></div></li>
+<style>
+  li { background: #fff; border-radius: var(--r); padding: clamp(1.2rem, 2vw, 2rem); display: grid; grid-template-rows: auto 1fr; gap: 1rem; } img { width: 78%; margin-inline: auto; aspect-ratio: 1; object-fit: contain; } h3 { font-weight: 600; } p { line-height: 1.4; margin: .3rem 0 1rem; color: var(--muted); font-size: 1.05rem; } table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } th, td { text-align: left; padding: .5rem 0; border-top: 1.5px solid var(--rule); font-weight: 400; } thead th { border: 0; font-size: .98rem; color: var(--muted); padding-bottom: .3rem; } tbody th { font-weight: 600; } th:last-child, td:last-child { text-align: right; }
+</style>

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro'; import Tavola from '../components/Tavola.astro'; import Invito from '../components/Invito.astro'; import { lavori } from '../data/lavori'; import { u } from '../lib';
+---
+<Base titolo="Tornitura e fresatura CNC conto terzi, Vicenza | Michielotto" descrizione="Tornitura fino a Ø 650 x 3000 mm, fresatura CNC, rettifica, foratura e carpenteria leggera a Montecchio Maggiore, Vicenza. Dal pezzo singolo alla media serie.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Le lavorazioni</h1><p class="lead" data-sale=".2">Dal pezzo singolo alla media serie. Se il pezzo ne richiede più di una, lo seguiamo noi da una macchina all'altra.</p></div></section>
+  {lavori.map((l) => <section class="la" id={l.id}><div class="wrap"><div class="di"><Tavola l={l} /></div><div class="te"><h2 class="t-xl" data-titolo>{l.n}</h2><p class="lead">{l.b}</p><p>{l.t}</p><p>Materiali e tolleranze: <b>[da confermare]</b></p><p><a class="vai" href={`${u('/contatti/')}?lavorazione=${encodeURIComponent(l.n)}`}>Richiedi questa lavorazione</a></p></div></div></section>)}
+  <Invito titolo="Non sapete quale vi serve?" testo="Mandateci il disegno o la foto del pezzo: lo diciamo noi." />
+</Base>
+<style>.la { padding-block: clamp(3rem, 6vw, 6rem); border-top: 3px solid var(--scuro); scroll-margin-top: calc(var(--nav) - 3px); } .la:nth-of-type(even) { background: #fff; } .la .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem 6vw; align-items: center; } .la:nth-of-type(odd) .di { order: 2; } .te p { margin-top: 1rem; max-width: 30rem; } @media (max-width: 860px) { .la .wrap { grid-template-columns: minmax(0, 1fr); } .la:nth-of-type(odd) .di { order: 0; } }</style>

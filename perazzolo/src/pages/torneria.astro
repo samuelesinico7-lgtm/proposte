@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro'; import Invito from '../components/Invito.astro'; import DaScattare from '../components/DaScattare.astro'; import { u } from '../lib';
+const pezzi = ['Alberi', 'Bussole', 'Chiavette', 'Distanziali', 'Dadi', 'Giunti', 'Ingranaggi', 'Inserti', 'Leve', 'Morsetti', 'Mozzi', 'Perni', 'Pomelli', 'Prigionieri', 'Raccordi', 'Rondelle', 'Snodi', 'Spine', 'Viti'];
+---
+<Base titolo="Torneria CNC e automatica, Montecchio Maggiore (Vicenza) | P.A. Perazzolo" descrizione="Minuteria metallica tornita di precisione da barra, da 4 a 80 mm: acciaio, inox, ottone, alluminio, rame e plastica. Su disegno o campione.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Torneria automatica e CNC</h1><p class="lead" data-sale=".2">Minuteria tornita di precisione, su disegno o partendo da un campione.</p></div></section>
+  <div class="st" data-scena="apre"><img src={u('/img/p/torniti.webp')} width="1954" height="638" alt="Pezzi torniti: perni, bussole, raccordi e giunti in acciaio" /></div>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Da barra, da 4 a 80 millimetri</h2><div class="testo"><p class="lead">Acciaio, acciaio inox, ferro, ottone, alluminio, rame e materie plastiche.</p><p>Il pezzo può arrivare già finito: zincatura, cromatura, stagnatura, verniciatura e trattamenti termici li seguiamo noi, con aziende del settore.</p><p>Tolleranze e quantità minima: <b>[da confermare]</b></p></div></div></section>
+  <section class="sez ne"><div class="wrap"><h2 class="t-l" data-titolo>Che cosa torniamo</h2><p class="pz" data-parole>{pezzi.join(', ')}.</p></div></section>
+  <section class="sez"><div class="wrap ft"><DaScattare cosa="un tornio CNC mentre lavora la barra" come="Dallo sportello, con l'utensile a fuoco e il truciolo in movimento." /><DaScattare cosa="una mano che misura un perno" come="Con il calibro, sul banco del controllo, luce di lato." /></div></section>
+  <Invito titolo="Avete un disegno?" testo="Mandatelo con materiale e quantità: vi rispondiamo con prezzo e tempi." />
+</Base>
+<style>.st { background: #fff; padding-block: clamp(1rem, 3vw, 3rem); } .st img { width: min(100%, 100rem); margin-inline: auto; } .ne { background: var(--blu); color: #fff; } .pz { font-size: clamp(1.9rem, 4.6vw, 5rem); line-height: 1.12; letter-spacing: -.03em; font-weight: 600; margin-top: 1.6rem; } .ft { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap); } @media (max-width: 760px) { .ft { grid-template-columns: minmax(0, 1fr); } }</style>

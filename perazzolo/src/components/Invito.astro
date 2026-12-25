@@ -1,0 +1,13 @@
+---
+import { u } from '../lib';
+import { ditta as d } from '../data/dati';
+interface Props { titolo?: string; testo?: string; q?: string }
+const { titolo = d.invito[0], testo = d.invito[1], q = '' } = Astro.props;
+---
+<section class="sez scuro">
+  <div class="wrap inv">
+    <h2 class="t-xl" data-titolo>{titolo}</h2>
+    <div data-sale><p class="lead">{testo}</p><div class="azioni"><a class="btn" href={u((d as { ctaUrl?: string }).ctaUrl || '/contatti/') + q}>{d.cta}</a><a class="btn linea" href={`tel:${d.telUrl}`}>Chiama {d.tel}</a></div></div>
+  </div>
+</section>
+<style>.inv { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 6vw; align-items: end; } @media (max-width: 860px) { .inv { grid-template-columns: minmax(0, 1fr); } }</style>

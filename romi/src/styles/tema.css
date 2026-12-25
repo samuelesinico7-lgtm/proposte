@@ -1,0 +1,10 @@
+@font-face { font-family: 'Roboto Flex V'; src: url('@fontsource-variable/roboto-flex/files/roboto-flex-latin-full-normal.woff2') format('woff2'); font-weight: 100 1000; font-stretch: 25% 151%; font-display: swap; }
+
+/* Blu del logo, grigio lamiera, arancio del taglio. */
+:root:root {
+  --scuro: #18203c; --su-scuro: #f1f3f8; --muted-scuro: #b6bfd6; --acc: #ff7a2e; --su-acc: #18203c; --blu: #2f3c68;
+  --carta: #eceff4; --chiaro: #d9dee8; --muted-base: #525c78;
+  --font: 'Roboto Flex V', system-ui, sans-serif; --titoli: 'Roboto Flex V', system-ui, sans-serif; --w-titoli: 800; --ls-titoli: -.045em; --lh-titoli: .95; --w-h3: 750;
+  --r: .3rem; --btn-r: .3rem; --h-marchio: 2rem; --h-marchio-tel: 1.75rem;
+}
+body { font-size: 1.1rem; } h1, h2, h3, .grande { font-stretch: 122%; }

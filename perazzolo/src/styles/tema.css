@@ -1,0 +1,10 @@
+@font-face { font-family: 'Outfit V'; src: url('@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Grigio chiaro e nero delle ruote, il rosso del freno, i colori dei campioni. */
+:root:root {
+  --scuro: #17191c; --su-scuro: #f3f4f5; --muted-scuro: #b3b8bf; --acc: #d3151e; --su-acc: #fff; --giallo: #f7b500; --blu: #0b57c8; --verde: #0f9a5a;
+  --carta: #f1f2f3; --chiaro: #e2e5e8; --muted-base: #565c64;
+  --font: 'Outfit V', system-ui, sans-serif; --titoli: 'Outfit V', system-ui, sans-serif; --w-titoli: 600; --ls-titoli: -.03em; --lh-titoli: 1; --w-h3: 600;
+  --r: 1.6rem; --btn-r: 2rem; --h-marchio: 2.9rem; --h-marchio-tel: 2.5rem;
+}
+body { font-size: 1.125rem; }

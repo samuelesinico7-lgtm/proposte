@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro'; import Apertura from '../components/Apertura.astro'; import Tavole from '../components/home/Tavole.astro'; import Misura from '../components/home/Misura.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro'; import { settori } from '../data/lavori'; import { u } from '../lib';
+---
+<Base titolo="Michielotto, officina meccanica conto terzi | Montecchio Maggiore, Vicenza" descrizione="Tornitura, fresatura CNC, rettifica, foratura e carpenteria leggera conto terzi a Montecchio Maggiore, Vicenza. Dal pezzo singolo alla media serie, dal 1960.">
+  <Apertura basso chiaroTel t="Dal disegno al pezzo" l="Michielotto è un'officina meccanica di Montecchio Maggiore. Lavora conto terzi dal 1960, anche per un pezzo solo." due={['/lavorazioni/', 'Le lavorazioni']} fondo="#b9c4c8" tempi=".08,.4,.72" alt="Illustrazione: il disegno tecnico di una flangia su un foglio"
+    passi={[['Voi portate il disegno', 'O il ricambio consumato, da rifare uguale.'], ['Noi togliamo il resto', 'Tornio, fresa, foratura, rettifica. Tutto nella stessa officina.'], ['Resta quello che serve', 'Un pezzo unico o una media serie, controllati sulle quote del disegno.']]} />
+  <Tavole />
+  <Misura />
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>Chi ci manda i disegni</h2><ul class="se" data-entra>{settori.map(([n, t, d]) => <li><svg viewBox="0 0 120 100" aria-hidden="true"><path d={d} /></svg><h3 class="t-m">{n}</h3><p>{t}</p></li>)}</ul><p><a class="vai" href={u('/settori/')}>I settori</a></p></div></section>
+  <section class="wrap fo"><DaScattare cosa="il tornio grande con un pezzo lungo montato" come="Di tre quarti, con l'operatore accanto per far capire la misura." /><DaScattare cosa="pezzi finiti sul banco" come="Dall'alto, in fila, con il disegno sotto." /></section>
+  <Invito />
+</Base>
+<style>.se { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 3vw; margin: 3rem 0 2rem; } .se svg { width: 7.5rem; fill: none; stroke: var(--scuro); stroke-width: 3; stroke-linejoin: round; margin-bottom: 1.4rem; } .se p { margin-top: .4rem; } .fo { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap); padding-bottom: var(--sez); } @media (max-width: 960px) { .se { grid-template-columns: 1fr 1fr; } } @media (max-width: 760px) { .fo { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 480px) { .se { grid-template-columns: minmax(0, 1fr); } .se li { display: grid; grid-template-columns: 5rem 1fr; column-gap: 1.3rem; } .se svg { width: 100%; grid-row: span 2; margin: 0; } }</style>

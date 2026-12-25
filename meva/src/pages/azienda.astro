@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import Testa from '../components/Testa.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro';
+---
+<Base titolo="Azienda | Meva (Meccanica Vantin), Montecchio Maggiore, Vicenza" descrizione="Meva nasce negli anni Settanta dalla Vantin F.lli di Giovanni Vantin. Oggi produce alberi motore conto terzi per elettropompe e motori elettrici.">
+  <Testa t="Meccanica Vantin, dagli anni Settanta" l="Meva è l'abbreviazione di chi l'ha fondata e di che cosa fa." f="sede" alt="La sede di Meva vista dall'alto, con le colline di Montecchio Maggiore" />
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Da officina di famiglia a specialisti</h2><div class="testo"><p class="lead">Giovanni Vantin fonda la Vantin F.lli e comincia con la meccanica di precisione conto terzi.</p><p>Con gli anni il lavoro si concentra su un solo pezzo, l'albero motore, per elettropompe e motori elettrici di media e grande potenza. Oggi Meva fornisce i principali costruttori nazionali di elettropompe.</p><p>L'azienda è stata tra le prime a usare la saldatura a frizione per unire acciaio al carbonio e inox.</p></div></div></section>
+  <section class="fo"><Foto n="capi" alt="Due tecnici confrontano un albero, in officina" sizes="(max-width: 760px) 100vw, 60vw" /><Foto n="pezzi" alt="Alberi e indotti di varie misure su fondo scuro" sizes="(max-width: 760px) 100vw, 40vw" /></section>
+  <section class="sez so"><div class="wrap due"><h2 class="t-xl" data-titolo>Il sole sul tetto</h2><div class="testo"><p class="lead">I pannelli coprono il tetto dello stabilimento.</p><p>Potenza installata: <b>[da confermare]</b></p></div></div></section>
+  <div class="lar" data-scena="apre"><Foto n="tetto" alt="Il tetto dello stabilimento coperto di pannelli solari" /></div>
+  <Invito />
+</Base>
+<style>.fo { display: grid; grid-template-columns: 1.6fr 1fr; } .fo :global(img) { width: 100%; height: min(52vw, 50rem); object-fit: cover; } .so { background: var(--blu); color: #fff; } .lar { height: min(90svh, 62vw); overflow: hidden; } .lar :global(img) { width: 100%; height: 100%; object-fit: cover; } @media (max-width: 760px) { .fo { grid-template-columns: minmax(0, 1fr); } .fo :global(img) { height: 78vw; } .lar { height: 80vw; } }</style>

@@ -1,0 +1,26 @@
+---
+// Trova la ruota: impiego, peso del mobile, numero di ruote, pavimento e freno danno i codici adatti.
+import { ruote } from '../data/ruote'; import { u } from '../lib';
+const { uso = 'arredo' } = Astro.props as { uso?: string };
+---
+<section class="sez tr" id="trova" data-scena="trova" data-contatti={u('/contatti/')}>
+  <div class="wrap"><h2 class="t-xl" data-titolo>Trova la ruota giusta</h2>
+    <div class="gr"><form>
+      <fieldset><legend>Dove va</legend><div class="op"><label><input type="radio" name="uso" value="arredo" checked={uso === 'arredo'} /><span>Sedia o mobile</span></label><label><input type="radio" name="uso" value="carrelli" checked={uso !== 'arredo'} /><span>Carrello o scaffale</span></label></div></fieldset>
+      <fieldset><legend>Su che pavimento</legend><div class="op"><label><input type="radio" name="pav" value="" checked /><span>Non so</span></label><label><input type="radio" name="pav" value="plastica" /><span>Moquette</span></label><label><input type="radio" name="pav" value="gomma" /><span>Parquet o piastrelle</span></label></div></fieldset>
+      <div class="cu"><label for="peso">Peso totale, mobile e carico</label><output data-peso>80 kg</output><input id="peso" type="range" min="10" max="280" step="5" value="80" /></div>
+      <fieldset><legend>Quante ruote</legend><div class="op">{[3, 4, 5, 6].map((n) => <label><input type="radio" name="n" value={n} checked={n === 4} /><span>{n}</span></label>)}</div></fieldset>
+      <label class="fr"><input type="checkbox" name="freno" value="1" /><span>Mi serve il freno</span></label>
+      <p class="ri"><span>Ogni ruota deve portare almeno</span><strong><b data-kg>27</b> kg</strong></p>
+    </form>
+    <div><p class="t-m es" data-esito role="status"></p><ul>{[...ruote].sort((a, b) => a[5] - b[5]).map(([c, s, f, d, h, k, fr, bt, us, t]) => <li data-uso={us} data-kg={k} data-pav={bt} data-freno={fr} data-nome={`articolo ${c}, serie ${s}, Ø ${d} mm`}><img src={u(`/img/p/${f}.webp`)} width="480" height="480" alt="" loading="lazy" /><div><h3>{c} <span>serie {s}</span></h3><p>Ø {d} mm, altezza {h} mm, {k} kg. {t}</p></div><a class="vai" href={u('/contatti/')}>Chiedi il prezzo</a></li>)}</ul><p data-nulla hidden>Nessuna ruota a catalogo porta questo peso in questo modo. Aumentate il numero di ruote o chiamateci.</p></div></div>
+    <p class="muted no">Il peso si divide per una ruota in meno, perché sui pavimenti irregolari una può restare sollevata. È un'indicazione di partenza: la scelta finale la conferma l'azienda.</p>
+  </div>
+</section>
+<style>
+  .tr { background: #fff; } .gr { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5.5rem); align-items: start; margin-top: clamp(2rem, 4vw, 4rem); } form { display: grid; gap: 1.6rem; position: sticky; top: calc(var(--nav) + 1.2rem); } fieldset { border: 0; padding: 0; } legend, .cu label { font-weight: 600; padding: 0; } .op { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; } .op label { position: relative; } .op input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } .op span { display: grid; place-items: center; min-height: 3rem; min-width: 3rem; padding: .4rem 1.2rem; border-radius: 2rem; background: var(--chiaro); } .op input:checked + span { background: var(--scuro); color: #fff; } .op input:focus-visible + span { outline: 3px solid var(--acc); outline-offset: 3px; }
+  .cu { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; } .cu output { font-weight: 600; font-variant-numeric: tabular-nums; } .cu input { grid-column: 1 / -1; width: 100%; height: 2.75rem; accent-color: var(--acc); } .fr { display: flex; align-items: center; gap: .8rem; min-height: 2.75rem; font-weight: 600; cursor: pointer; } .fr input { width: 1.6rem; height: 1.6rem; accent-color: var(--acc); }
+  .ri { display: flex; justify-content: space-between; align-items: end; gap: 1rem; } .ri span { max-width: 11rem; line-height: 1.3; } .ri strong { font-size: clamp(2.8rem, 5vw, 5rem); line-height: .85; letter-spacing: -.04em; font-weight: 600; color: var(--acc); font-variant-numeric: tabular-nums; white-space: nowrap; } .ri b { font-weight: 600; } .es { font-weight: 600; margin-bottom: .6rem; }
+  li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: 1.4rem; align-items: center; padding: .8rem 0; border-bottom: 1.5px solid var(--rule); } li[hidden] { display: none; } li img { width: 6.5rem; height: 6.5rem; object-fit: contain; } h3 { font-size: 1.5rem; } h3 span { font-weight: 400; font-size: 1.1rem; } li p { color: var(--muted); line-height: 1.4; font-size: 1.05rem; } .no { margin-top: 2.4rem; max-width: 44rem; }
+  @media (max-width: 960px) { .gr { grid-template-columns: minmax(0, 1fr); } form { position: static; } } @media (max-width: 560px) { li { grid-template-columns: 5rem minmax(0, 1fr); gap: .3rem 1rem; } li img { width: 5rem; height: 5rem; } li a { grid-column: 2; justify-self: start; } }
+</style>

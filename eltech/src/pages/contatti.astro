@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro'; import { ditta as d } from '../data/dati';
+const campi = [{ id: 'filo', n: 'Tipo di filo', tipo: 'scelta', opz: ['Filo stagnato', 'Monofilo trafilato', 'Multifilo trafilato', 'Da decidere insieme'] }, { id: 'finitura', n: 'Finitura', tipo: 'scelta', opz: ['Da indicare', 'Nudo', 'Stagnato'] }, { id: 'diametro', n: 'Diametro (mm)', manca: 'Indicate il diametro, anche indicativo.' }, { id: 'quantita', n: 'Quantità (kg)', manca: 'Indicate quanti chili.' }, { id: 'bobina', n: 'Bobina', tipo: 'scelta', opz: ['Da decidere', '250 mm', '400 mm', '560 mm', '630 mm', '800 mm'] }, { id: 'uso', n: 'Destinazione d\'uso' }, { id: 'azienda', n: 'Azienda', manca: 'Scrivete il nome dell\'azienda.', auto: 'organization' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'messaggio', n: 'Note', tipo: 'testo' }];
+---
+<Base titolo="Offerta filo di rame, contatti | Eltech, Montecchio Maggiore, Vicenza" descrizione="Chiedi un'offerta per filo di rame stagnato o trafilato: diametro, chili e bobina. Eltech, Via della Tecnica 19, Montecchio Maggiore, Vicenza. Tel. 0444 499450.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Richiedi un'offerta</h1><p class="lead" data-sale=".2">Eltech, filo di rame a Montecchio Maggiore. Scrivete la misura, vi risponde l'ufficio commerciale.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta di offerta" righe={4} /><Recapiti><div><dt>Partita IVA</dt><dd>{d.piva}</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.su { padding-top: 0; }</style>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro';
+const M: [string, string, string][] = [['Torni', 'Diametro massimo 650 mm, lunghezza massima 3000 mm', '[marca, modello e numero da confermare]'], ['Centri di lavoro e frese CNC', '[corse degli assi da confermare]', '[marca, modello e numero da confermare]'], ['Rettificatrici', '[dimensioni da confermare]', '[marca, modello e numero da confermare]'], ['Trapani e foratura', '[diametro massimo da confermare]', '[marca, modello e numero da confermare]'], ['Saldatura e carpenteria', '[procedimenti da confermare]', '[attrezzature da confermare]']];
+---
+<Base titolo="Parco macchine: torni, frese CNC, rettifica | Michielotto, Vicenza" descrizione="Le macchine dell'officina Michielotto a Montecchio Maggiore, Vicenza: tornitura fino a 650 mm di diametro e 3000 mm di lunghezza, fresatura CNC, rettifica.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Parco macchine</h1><p class="lead" data-sale=".2">Prima di mandare il disegno, controllate se il pezzo ci sta.</p></div></section>
+  <section class="wrap ta"><ul>{M.map(([a, b, c]) => <li><h2 class="t-l">{a}</h2><p class="lead">{b}</p><p>{c}</p></li>)}</ul></section>
+  <section class="sez"><div class="wrap fo"><DaScattare cosa="il tornio grande" come="Tutta la macchina, di tre quarti, area intorno in ordine." /><DaScattare cosa="il centro di lavoro CNC" come="Con lo sportello aperto e un pezzo in lavorazione." /><DaScattare cosa="la rettificatrice" come="Con le scintille, tempo di scatto lento." /></div></section>
+  <Invito />
+</Base>
+<style>.ta li { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: .6rem 4vw; padding: 1.7rem 0; border-top: 3px solid var(--scuro); align-items: baseline; } h2 { font-weight: 500; } .fo { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: var(--gap); } @media (max-width: 860px) { .ta li, .fo { grid-template-columns: minmax(0, 1fr); } }</style>

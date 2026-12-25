@@ -1,0 +1,10 @@
+@font-face { font-family: 'Exo V'; src: url('@fontsource-variable/exo-2/files/exo-2-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Rosso del marchio, grigio chiaro da banco, blu dei tubi. */
+:root:root {
+  --scuro: #17191c; --su-scuro: #f4f5f6; --muted-scuro: #b9bfc6; --acc: #cb1b28; --su-acc: #fff; --blu: #1f6fc4;
+  --carta: #fff; --chiaro: #eef0f1; --muted-base: #59616a;
+  --font: 'Exo V', system-ui, sans-serif; --titoli: 'Exo V', system-ui, sans-serif; --w-titoli: 800; --ls-titoli: -.035em; --lh-titoli: .98; --w-h3: 750;
+  --r: 1rem; --btn-r: .7rem; --h-marchio: 2.35rem; --h-marchio-tel: 2.1rem;
+}
+body { font-size: 1.12rem; }

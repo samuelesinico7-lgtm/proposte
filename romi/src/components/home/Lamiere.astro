@@ -1,0 +1,15 @@
+---
+// Sette lamiere affiancate: con lo scorrimento ognuna si allarga a turno. Si muovono solo i transform.
+import Foto from '../Foto.astro'; import { lamiere } from '../../data/lavori'; import { u } from '../../lib';
+---
+<section class="lm scuro" data-scena="lamiere">
+  <div class="palco"><div class="ti wrap"><h2 class="t-l">Sette lamiere, una officina</h2><a class="vai" href={u('/lamiere/')}>Come si usano</a></div>
+    <ul>{lamiere.map(([k, n, t]) => <li><Foto n={`l-${k}`} alt={`Lamiera ${n.toLowerCase()} vista da vicino (illustrazione)`} sizes="(orientation: portrait) 100vw, 48vw" /><div><h3>{n}</h3><p>{t}</p></div></li>)}</ul></div>
+</section>
+<style>
+  .ti { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; min-height: 6.4rem; padding-block: 1rem; } .ti h2 { font-size: clamp(1.4rem, 2.6vw, 2.8rem); } .ti a { flex: none; } ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); position: relative; overflow: hidden; } li { position: relative; overflow: hidden; min-height: 26rem; background: var(--scuro); } li :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } li::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(12 17 36 / .9)); } li div { position: absolute; z-index: 1; left: 1.5rem; right: 1.5rem; bottom: 1.5rem; } h3 { font-size: 1.35rem; } p { max-width: 22rem; margin-top: .4rem; }
+  :global(.mosso) .lm { height: 520svh; } :global(.mosso) .palco { position: sticky; top: var(--nav); height: calc(100svh - var(--nav) - var(--sotto)); display: flex; flex-direction: column; } :global(.mosso) ul { flex: 1; display: block; } :global(.mosso) li { position: absolute; min-height: 0; will-change: transform; border-left: 2px solid var(--scuro); }
+  @media (orientation: landscape) { :global(.mosso) li { top: 0; left: 0; bottom: 0; width: 48vw; } :global(.mosso) li div { width: 24rem; right: auto; } :global(.mosso) li :global(img) { width: 100%; } :global(.mosso) li h3 { font-size: calc(1.05rem + var(--p, 0) * 1.7rem); white-space: nowrap; } }
+  @media (orientation: landscape) and (max-height: 500px) { :global(.mosso) li div { left: .4rem; bottom: .8rem; width: 20rem; } :global(.mosso) li h3 { font-size: calc(.67rem + var(--p, 0) * 1.05rem); } }
+  @media (orientation: portrait) { .ti { min-height: 4.2rem; } .ti h2 { font-size: 1.35rem; } :global(.mosso) li { left: 0; right: 0; top: 0; height: 46%; border: 0; border-top: 2px solid var(--scuro); } :global(.mosso) li div { top: .75rem; bottom: auto; left: var(--pad); right: var(--pad); } :global(.mosso) li::after { inset: 0 0 45%; background: linear-gradient(rgb(12 17 36 / .94) 45%, transparent); } h3 { font-size: 1.3rem; } }
+</style>

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Testa from '../components/Testa.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { fasi } from '../data/fasi';
+---
+<Base titolo="Tornitura CNC, saldatura a frizione e rettifica alberi, Vicenza | Meva" descrizione="Tornitura e fresatura CNC, saldatura a frizione, inserimento del rotore, rettifica, rullatura ed equilibratura di alberi motore a Montecchio Maggiore, Vicenza.">
+  <Testa t="Tutte le lavorazioni in casa" l="Un albero esce dallo stabilimento solo quando è finito." f="linea" alt="La linea automatica di carico degli alberi" />
+  <section class="sez"><ul class="wrap gr">{fasi.map(([n, f, , t, a]) => <li><div class="fo"><Foto n={f} alt={a} sizes="(max-width: 760px) 100vw, 46vw" /></div><h2 class="t-l">{n}</h2><p>{t}</p></li>)}</ul></section>
+  <section class="sez al"><div class="wrap due"><h2 class="t-xl" data-titolo>E quello che serve per finirlo</h2><div class="testo"><p class="lead">Rullatura e raddrizzatura su rullatrici idrauliche CNC, per alberi dentati e viti senza fine.</p><p>Maschiatura, alesatura, cave interne e assemblaggio.</p><p>Fornitura completa o una sola lavorazione conto terzi: decidete voi da dove partire.</p></div></div></section>
+  <Invito />
+</Base>
+<style>.gr { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem) 4vw; } .gr li:nth-child(even) { margin-top: clamp(0rem, 8vw, 9rem); margin-bottom: calc(-1 * clamp(0rem, 8vw, 9rem)); } .gr li:nth-last-child(1) { margin-bottom: 0; } .fo { aspect-ratio: 3/2; overflow: hidden; } .fo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); } h2.t-l { margin: 1.3rem 0 .6rem; font-weight: 700; } .gr p { max-width: 30rem; } .al { background: var(--scuro); color: var(--su-scuro); } @media (hover: hover) { li:hover .fo :global(img) { transform: scale(1.05); } } @media (max-width: 760px) { .gr { grid-template-columns: minmax(0, 1fr); } .gr li:nth-child(even) { margin-block: 0; } }</style>

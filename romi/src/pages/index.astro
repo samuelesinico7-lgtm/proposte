@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro'; import Apertura from '../components/Apertura.astro'; import Lamiere from '../components/home/Lamiere.astro'; import Macchine from '../components/home/Macchine.astro'; import Invito from '../components/Invito.astro'; import { lavori } from '../data/lavori'; import { u } from '../lib';
+---
+<Base titolo="RO.MI., carpenteria metallica e taglio laser | Montecchio Maggiore, Vicenza" descrizione="Carpenteria metallica medio-leggera a Montecchio Maggiore, Vicenza: taglio laser della lamiera, punzonatura, piegatura, saldatura. Da quarant'anni, conto terzi.">
+  <Apertura basso chiaro alto velo t="Lamiera tagliata, piegata, saldata" l="RO.MI. è una carpenteria di Montecchio Maggiore. Da quarant'anni trasforma un disegno in un pezzo finito." due={['/lavorazioni/', 'Le lavorazioni']} fondo="#151b2c" tempi=".08,.4,.7" alt="Illustrazione: una testa laser taglia una lamiera d'acciaio tra le scintille"
+    passi={[['Il laser taglia', 'Lastre fino a 1500 x 3000 mm, caricate e scaricate in automatico.'], ['La pressa piega', 'Fino a 4 metri di lunghezza e 220 tonnellate di forza.'], ['La saldatura chiude', 'A filo o TIG, su acciaio, inox e alluminio. Poi, se serve, si zinca o si vernicia.']]} />
+  <section class="sez"><div class="wrap"><h2 class="t-xl in" data-titolo>Un reparto per ogni passaggio</h2><ul class="re">{lavori.map((l) => <li><a href={u(`/lavorazioni/#${l.id}`)}><h3>{l.n}</h3><p>{l.b}</p></a></li>)}</ul></div></section>
+  <Lamiere />
+  <Macchine />
+  <section class="sez dx"><div class="wrap due"><h2 class="t-xl" data-titolo>Avete già il DXF?</h2><div class="testo" data-sale><p class="lead">Apritelo sul sito: vi mostriamo le misure, i fori e se la lastra entra nelle macchine.</p><p><a class="btn" href={u('/contatti/#dxf')}>Controlla il disegno</a></p></div></div></section>
+  <Invito />
+</Base>
+<style>.in { max-width: 8em; } .re { margin-top: 3rem; } .re a { display: grid; grid-template-columns: 1.3fr 1fr; gap: .4rem 4vw; align-items: baseline; padding: 1.3rem 0; border-top: 3px solid var(--scuro); text-decoration: none; transition: background-color .3s, padding .4s var(--ease), color .3s; } .re li:last-child a { border-bottom: 3px solid var(--scuro); } .re h3 { font-size: clamp(1.7rem, 4vw, 4.2rem); line-height: 1; letter-spacing: -.045em; font-weight: 800; } @media (hover: hover) { .re a:hover { background: var(--scuro); color: #fff; padding-inline: 1.6rem; } } .dx { background: var(--acc); color: var(--scuro); } .dx p { margin-bottom: 1.4rem; } @media (max-width: 700px) { .re a { grid-template-columns: minmax(0, 1fr); } }</style>

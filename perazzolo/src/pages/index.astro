@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro'; import Apertura from '../components/Apertura.astro'; import Misure from '../components/home/Misure.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+---
+<Base titolo="P.A. Perazzolo, ruote per mobili e carrelli | Montecchio Maggiore, Vicenza" descrizione="Ruote per sedie, mobili e carrelli, torneria automatica e CNC, stampaggio di materie plastiche. Montecchio Maggiore, Vicenza, dal 1975. Solo per aziende.">
+  <Apertura basso t="Le ruote che muovono i vostri mobili" l="P.A. Perazzolo produce ruote per arredo e carrelli a Montecchio Maggiore, dal 1975. Stampa la plastica e tornisce il metallo in casa." due={['/ruote-arredamento/', 'Guarda le ruote']} fondo="#d6d5d1" tempi=".08,.42,.7" alt="Illustrazione: ruota doppia nera con battistrada grigio e perno filettato"
+    passi={[['Quattro pezzi, un reparto', 'Due ruote, un supporto e un asse. La plastica si stampa qui, il perno si tornisce qui.'], ['Si monta e scorre', 'Plastica per la moquette, gomma o poliuretano per il parquet e le piastrelle.'], ['Nel colore che serve', 'Nera di serie, colorata a richiesta. Il supporto può essere cromato o ottonato.']]} />
+  <Misure />
+  <section class="re">{[['/ruote-arredamento/', 'Ruote per arredo', 'Doppie, sferiche, con freno: per sedie, letti, cassettiere, espositori.', 'sfr', 'a'], ['/ruote-carrelli/', 'Ruote per carrelli', 'Supporto in acciaio su doppio giro di sfere, fino a 70 kg per ruota.', 'ipf', 'b'], ['/stampaggio/', 'Stampaggio plastica', 'Dal progetto dello stampo al pezzo finito, conto terzi.', 'sciolta', 'c'], ['/torneria/', 'Torneria CNC', 'Minuteria di precisione da barra, da 4 a 80 mm.', 'volantino', 'd']].map(([h, t, d, f, c]) => <a href={u(h)} class={c}><span><b class="t-xl">{t}</b><small>{d}</small></span><img src={u(`/img/p/${f}.webp`)} width="640" height="640" alt="" loading="lazy" decoding="async" /></a>)}</section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Dal 1975 nella stessa città</h2><div class="testo" data-sale><p class="lead">Nasce il 2 gennaio 1975 come ditta di famiglia, PA di Perazzolo Armando. Nel 2020 diventa S.r.l. e oggi lavora in Strada del Capitello, a Montecchio Maggiore.</p><p><a class="vai" href={u('/azienda/')}>La storia</a></p></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .re { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .re a { position: relative; min-height: min(44vw, 44rem); padding: clamp(1.6rem, 3.6vw, 4rem); text-decoration: none; overflow: hidden; color: #fff; display: flex; } .re span { position: relative; z-index: 1; display: grid; gap: .8rem; align-content: start; max-width: 60%; } .re b { font-weight: 600; letter-spacing: -.03em; line-height: 1; } .re small { font-size: 1.15rem; line-height: 1.4; max-width: 17rem; } .re img { position: absolute; right: -3%; bottom: -5%; width: 58%; background: #fff; border-radius: 50%; padding: 8%; transition: transform .8s var(--ease); }
+  .a { background: var(--acc); } .b { background: var(--blu); } .c { background: var(--giallo); color: var(--scuro) !important; } .d { background: var(--scuro); }
+  @media (hover: hover) { .re a:hover img { transform: rotate(-14deg) scale(1.04); } }
+  @media (max-width: 760px) { .re { grid-template-columns: minmax(0, 1fr); } .re a { min-height: 25rem; } .re span { max-width: none; } .re img { width: 62%; } }
+</style>

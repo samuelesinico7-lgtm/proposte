@@ -1,0 +1,10 @@
+@font-face { font-family: 'Hanken V'; src: url('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Il blu grigio e l'arancio del logo, l'acciaio delle loro fotografie. */
+:root:root {
+  --scuro: #1d2433; --su-scuro: #f1f3f7; --muted-scuro: #b4bccc; --acc: #f4973d; --su-acc: #1d2433; --blu: #4a5571;
+  --carta: #eceef2; --chiaro: #dbdfe7; --muted-base: #525c70;
+  --font: 'Hanken V', system-ui, sans-serif; --titoli: 'Hanken V', system-ui, sans-serif; --w-titoli: 700; --ls-titoli: -.04em; --lh-titoli: .98; --w-h3: 700;
+  --r: 0rem; --btn-r: 0rem; --h-marchio: 3.4rem; --h-marchio-tel: 2.9rem;
+}
+body { font-size: 1.125rem; }

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro'; import Testa from '../components/Testa.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+const A: [string, string, string, string, string, string[]][] = [
+  ['elettropompe', 'Alberi per elettropompe', 'Gamma completa per motori di classe da Mec 56 a Mec 180.', 'mani', 'Due mani in tuta blu tengono due alberi con rotore', ['Acciai di acciaierie italiane, con materia prima tracciata.', 'Carbonio e inox uniti a frizione: il lato pompa resiste alla corrosione.', 'Rapporto di controllo dimensionale su richiesta.']],
+  ['motori', 'Alberi per motori elettrici', 'Alberi e indotti completi, di media e grande potenza.', 'operaio', 'Un operatore controlla un indotto appena uscito dal tornio', ['Con o senza equilibratura.', 'Rotore inserito e bloccato per interferenza o su godronatura.', 'Progettazione partendo da come il motore verrà usato.']],
+  ['sommersi', 'Alberi per motori sommersi', 'Da 3, 4, 5 e 6 pollici, con estremità dentata secondo gli standard NEMA.', 'raddrizza', 'Un operatore controlla un albero lungo e sottile', ['Dentatura rullata a freddo, non tagliata: il metallo si compatta.', 'Meno rugosità e niente spigoli vivi sul dente.', 'Accoppiamento migliore e durata più lunga.']],
+  ['speciali', 'Alberi per usi speciali', 'Quando il pezzo non rientra in nessuna gamma.', 'capi', 'Due tecnici discutono con un albero in mano', ['Generazione di potenza.', 'Automazione e macchine operatrici.', 'Motorizzazione di auto ibride.']],
+];
+---
+<Base titolo="Alberi motore per elettropompe e motori elettrici, Vicenza | Meva" descrizione="Alberi motore su disegno: per elettropompe da Mec 56 a Mec 180, motori elettrici, motori sommersi da 3 a 6 pollici NEMA e usi speciali. Montecchio Maggiore.">
+  <Testa t="Alberi motore" l="Per pompe, motori e macchine speciali. Dal prototipo alla serie, sempre sul vostro disegno." f="barre" alt="Barre d'acciaio in magazzino, movimentate con la gru" />
+  {A.map(([id, t, l, f, a, p]) => <section class="ti" id={id}><div class="fo"><Foto n={f} alt={a} sizes="(max-width: 900px) 100vw, 50vw" /></div><div class="te"><h2 class="t-xl" data-titolo>{t}</h2><p class="lead">{l}</p><ul>{p.map((x) => <li>{x}</li>)}</ul></div></section>)}
+  <section class="sez li"><div class="wrap due"><h2 class="t-xl" data-titolo>Quali misure lavoriamo</h2><dl><div><dt>Da barra</dt><dd>Fino a 75 mm di diametro [da confermare]</dd></div><div><dt>In fantina mobile</dt><dd>Fino a 35 mm di diametro [da confermare]</dd></div><div><dt>Tolleranze</dt><dd>Millesimali, sulle superfici rettificate</dd></div></dl></div></section>
+  <Invito />
+</Base>
+<style>
+  .ti { display: grid; grid-template-columns: 1fr 1fr; min-height: 40rem; scroll-margin-top: var(--nav); } .ti:nth-of-type(odd) .fo { order: 2; } .fo { position: relative; overflow: hidden; } .fo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .te { padding: clamp(2.5rem, 6vw, 7rem) var(--pad); align-self: center; } .lead { margin-top: 1.1rem; max-width: 27rem; } .te ul { margin-top: 1.8rem; max-width: 30rem; } .te li { padding: .8rem 0; border-top: 2px solid var(--scuro); } .li { background: var(--acc); color: var(--scuro); } dl div { padding: 1.1rem 0; border-top: 2px solid var(--scuro); } dt { font-size: var(--t-m); font-weight: 700; } dd { margin: 0; }
+  @media (max-width: 900px) { .ti { grid-template-columns: minmax(0, 1fr); min-height: 0; } .ti:nth-of-type(odd) .fo { order: 0; } .fo { height: 88vw; } .fo :global(img) { object-position: 50% 30%; } }
+</style>

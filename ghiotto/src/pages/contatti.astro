@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro'; import { ditta as d } from '../data/dati'; import { famiglie, settori, tutti } from '../data/prodotti';
+const campi = [{ id: 'prodotto', n: 'Prodotto', tipo: 'scelta', opz: ['Non so ancora', ...famiglie.map((f) => f.n), ...tutti.map((p) => p.n)] }, { id: 'applicazione', n: 'Applicazione', tipo: 'scelta', opz: settori.map((s) => s.n) }, { id: 'quantita', n: 'Quantità', manca: 'Indicate quanti pezzi, anche a stima.' }, { id: 'pressione', n: 'Pressione di lavoro (bar)' }, { id: 'azienda', n: 'Azienda', auto: 'organization' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'messaggio', n: 'Note', tipo: 'testo' }];
+---
+<Base titolo="Preventivo aria compressa, contatti | F.lli Ghiotto, Montecchio Maggiore, Vicenza" descrizione="Preventivo per aerografi, pistole, raccordi e gruppi FRL. F.lli Ghiotto, Via Quintino Sella 2/A, Montecchio Maggiore, Vicenza. Tel. 0444 499059.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Richiedi un preventivo per l'aria compressa</h1><p class="lead" data-sale=".2">F.lli Ghiotto, Montecchio Maggiore. Prodotto, quantità, pressione: bastano per iniziare.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta di preventivo aria compressa" righe={5} /><Recapiti><div><dt>Secondo numero</dt><dd><a href="tel:+390444499069">0444 499069</a></dd></div><div><dt>Partita IVA</dt><dd>{d.piva}</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.su { padding-top: 0; }</style>

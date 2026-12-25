@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro'; import { ditta as d } from '../data/dati';
+const campi = [{ id: 'azienda', n: 'Azienda', manca: 'Lavoriamo solo con le aziende: scrivete il nome.', auto: 'organization' }, { id: 'referente', n: 'Referente', auto: 'name' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'applicazione', n: 'Applicazione', tipo: 'scelta', opz: ['Sedia o poltrona', 'Mobile', 'Carrello', 'Scaffale o espositore', 'Pezzo tornito', 'Pezzo stampato', 'Altro'] }, { id: 'diametro', n: 'Diametro (mm)' }, { id: 'portata', n: 'Portata per ruota (kg)' }, { id: 'quantita', n: 'Quantità', manca: 'Indicate almeno una quantità di massima.' }, { id: 'materiale', n: 'Materiale e colore', largo: true }, { id: 'messaggio', n: 'Codice e particolari', tipo: 'testo' }, { id: 'disegno', n: 'Disegno o foto', tipo: 'file', accetta: 'image/*,.pdf,.dwg,.dxf,.step,.stp' }];
+---
+<Base titolo="Richiedi un preventivo per ruote, Montecchio Maggiore | P.A. Perazzolo" descrizione="Preventivo per ruote, pezzi torniti e stampati: applicazione, diametro, portata e quantità. P.A. Perazzolo, Montecchio Maggiore, telefono 0444 491880.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Richiedi un preventivo</h1><p class="lead" data-sale=".2">P.A. Perazzolo, Montecchio Maggiore. Se avete già un codice scrivetelo, altrimenti raccontateci dove va la ruota.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta di preventivo" righe={5} /><Recapiti><div><dt>Altro telefono</dt><dd><a href="tel:+390444698935">0444 698935</a></dd></div><div><dt>Partita IVA</dt><dd>{d.piva}</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.su { padding-top: clamp(1.5rem, 3vw, 3rem); }</style>

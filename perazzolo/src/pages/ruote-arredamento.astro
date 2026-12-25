@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'; import Serie from '../components/Serie.astro'; import Trova from '../components/Trova.astro'; import Invito from '../components/Invito.astro'; import { serie, attacchi } from '../data/ruote'; import { u } from '../lib';
+---
+<Base titolo="Ruote per mobili e sedie, Montecchio Maggiore (Vicenza) | P.A. Perazzolo" descrizione="Ruote per mobili, sedie, letti e cassettiere: doppie, sferiche, con freno, da 30 a 75 mm, portata fino a 60 kg. Diametri, altezze e attacchi di ogni codice.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Ruote per mobili e sedie</h1><p class="lead" data-sale=".2">Ventiquattro articoli in quattordici serie, da 30 a 75 millimetri. Nere o colorate, con o senza freno.</p><p class="az" data-sale=".3"><a class="btn" href="#trova">Trova la ruota giusta</a></p></div></section>
+  <section class="wrap se"><ul>{serie('arredo').map((x) => <Serie {...x} />)}</ul></section>
+  <section class="sez at"><div class="wrap"><h2 class="t-xl" data-titolo>Come si fissa</h2><dl data-entra>{attacchi.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p class="muted">Gli attacchi disponibili cambiano da un codice all'altro: indicatelo nella richiesta e vi confermiamo la misura.</p></div></section>
+  <Trova uso="arredo" />
+  <section class="sez"><div class="wrap"><h2 class="t-xl" data-titolo>E quello che ci sta intorno</h2><ul class="al" data-entra><li><img src={u("/img/p/piedino.webp")} width="480" height="480" alt="Piedino scorrevole nero con vite" loading="lazy" /><h3>Piedini</h3><p>Scorrevoli, piroettanti o regolabili, per spostare i mobili senza far vedere le ruote.</p></li><li><img src={u("/img/p/volantino.webp")} width="480" height="480" alt="Volantino nero a tre punte con vite" loading="lazy" /><h3>Volantini di bloccaggio</h3><p>A tre punte o a sei lobi, con vite in acciaio da 6 e 8 MA.</p></li><li><img src={u("/img/p/chiavi.webp")} width="480" height="480" alt="Tre chiavi a forchetta zincate" loading="lazy" /><h3>Chiavi di fissaggio</h3><p>In lamiera zincata, 7 x 10, 10 x 11 e 13 x 17 mm.</p></li></ul></div></section>
+  <Invito />
+</Base>
+<style>
+  .testa h1 { max-width: 9em; } .az { margin-top: 1.8rem; } .se { padding-block: 1rem var(--sez); } .se ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); gap: var(--gap); } .at { background: var(--scuro); color: #fff; --rule: rgb(255 255 255 / .3); --muted: var(--muted-scuro); } dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4vw; margin: 2.4rem 0 1.8rem; } dl div { padding: 1.2rem 0 1.5rem; border-top: 1.5px solid var(--rule); } dt { font-size: var(--t-l); font-weight: 600; letter-spacing: -.025em; } dd { margin: .2rem 0 0; color: var(--muted); }
+  .al { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 2.5rem; } .al img { width: 100%; border-radius: var(--r); background: #fff; padding: 12%; } .al h3 { margin: 1rem 0 .2rem; }
+  @media (max-width: 760px) { dl { grid-template-columns: minmax(0, 1fr); } .al { grid-template-columns: minmax(0, 1fr); } }
+</style>

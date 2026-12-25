@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro'; import Apertura from '../components/Apertura.astro'; import Albero from '../components/home/Albero.astro'; import Invito from '../components/Invito.astro'; import Foto from '../components/Foto.astro'; import { u } from '../lib';
+const A: [string, string, string][] = [['Per elettropompe', 'Tutta la gamma di classe da Mec 56 a Mec 180.', 'elettropompe'], ['Per motori elettrici', 'Alberi e indotti, con o senza equilibratura.', 'motori'], ['Per motori sommersi', 'Da 3 a 6 pollici, dentati, secondo NEMA.', 'sommersi'], ['Per usi speciali', 'Generazione, automazione, motorizzazione ibrida.', 'speciali']];
+---
+<Base titolo="Meva, alberi motore su disegno | Montecchio Maggiore, Vicenza" descrizione="Meva produce alberi motore per elettropompe e motori elettrici a Montecchio Maggiore, Vicenza: tornitura CNC, saldatura a frizione, rettifica, equilibratura.">
+  <Apertura basso chiaro alto t="Alberi motore su disegno" l="Meva li lavora a Montecchio Maggiore dagli anni Settanta, dalla barra grezza al rotore equilibrato." due={['/alberi-motore/', 'Gli alberi']} fondo="#56617c" tempi=".08,.42,.72" alt="Illustrazione: una barra d'acciaio al tornio, con la punta già lavorata"
+    passi={[['Parte da una barra', 'L\'utensile scopre diametri e spallamenti, uno dopo l\'altro.'], ['Al millesimo', 'Le sedi dei cuscinetti passano in rettifica e si misurano una per una.'], ['Pronto da montare', 'Il rotore entra sotto la pressa, poi si equilibra. A voi arriva il pezzo finito.']]} />
+  <section class="ga"><div class="fo"><Foto n="alberi" alt="Una fila di alberi motore finiti, in officina" sizes="(max-width: 900px) 100vw, 50vw" /></div><div class="li"><h2 class="t-xl" data-titolo>Dove girano</h2><ul>{A.map(([a, b, c]) => <li><a href={u(`/alberi-motore/#${c}`)}><b class="t-m">{a}</b><span>{b}</span></a></li>)}</ul></div></section>
+  <Albero />
+  <section class="qu"><div class="wrap due"><div><h2 class="t-xl" data-titolo>Ogni albero ha i suoi numeri</h2></div><div class="testo" data-sale><p class="lead">Controllo tridimensionale con telecamere ad alta precisione. Su richiesta, il rapporto con tutte le misure.</p><p>Certificazione ISO 9001:2015 di TÜV Italia, valida fino all'11 dicembre 2028.</p><p><a class="vai" href={u('/qualita/')}>Come controlliamo</a></p></div></div><div class="lar" data-scena="apre"><Foto n="misura" alt="Un tecnico inserisce un albero nella macchina di misura" /></div></section>
+  <Invito />
+</Base>
+<style>
+  .ga { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; } .fo { min-height: 46rem; position: relative; overflow: hidden; } .fo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .li { padding: clamp(3rem, 6vw, 7rem) var(--pad) clamp(3rem, 6vw, 7rem) 5vw; align-self: center; } .li ul { margin-top: 2.4rem; } .li a { display: grid; gap: .2rem; padding: 1.3rem 0; text-decoration: none; border-top: 2px solid var(--scuro); transition: padding .35s var(--ease), background-color .35s; } .li b { font-weight: 700; } @media (hover: hover) { .li a:hover { background: var(--acc); padding-inline: 1.2rem; } }
+  .qu { padding-top: var(--sez); } .lar { margin-top: clamp(2.5rem, 5vw, 5rem); height: min(86svh, 60vw); overflow: hidden; } .lar :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 900px) { .ga { grid-template-columns: minmax(0, 1fr); } .fo { min-height: 0; height: 88vw; } .li { padding-left: var(--pad); } .lar { height: 90vw; } }
+</style>

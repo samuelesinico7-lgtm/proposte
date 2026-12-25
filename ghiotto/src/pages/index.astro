@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import Apertura from '../components/Apertura.astro'; import Percorso from '../components/home/Percorso.astro'; import Infinity from '../components/home/Infinity.astro'; import Ugelli from '../components/home/Ugelli.astro'; import Gamma from '../components/home/Gamma.astro'; import Pezzo from '../components/Pezzo.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+---
+<Base titolo="F.lli Ghiotto, aerografi e raccordi aria compressa | Montecchio Maggiore, Vicenza" descrizione="Aerografi, pistole, raccordi e gruppi FRL per aria compressa, prodotti in Italia dal 1963. F.lli Ghiotto, Montecchio Maggiore, Vicenza.">
+  <Apertura giu basso alto t="Aria compressa, fatta in Italia" l="Aerografi, pistole e raccordi dal 1963." due={['/prodotti/', 'I prodotti']} fondo="#c9cacb" tempi=".08,.4,.72" alt="Illustrazione: un aerografo si monta e vernicia di rosso una carrozzeria"
+    passi={[['Si monta', 'Ugello, ago, testina, regolatori: ogni pezzo si toglie, si pulisce e si cambia.'], ['Si regola', 'Pressione, ventaglio e vernice si aggiustano senza posare l\'aerografo.'], ['Si vernicia', 'Passate regolari, a 10-20 centimetri dal pezzo.']]} />
+  <Percorso />
+  <Infinity />
+  <Ugelli />
+  <Gamma />
+  <section class="tr tenue"><div class="wrap"><div><h2 class="t-xl" data-titolo>Partite dal lavoro</h2><p class="lead" data-sale>Verniciare, gonfiare, soffiare, sabbiare: scegliete cosa dovete fare e vedete l'attrezzo adatto.</p><p><a class="btn" href={u('/scelta/')}>Trova il prodotto</a></p></div><div class="fi" data-scena="sale"><Pezzo n="27gsp" alt="Pistola di gonfiaggio 27GSP rossa" sizes="(max-width: 860px) 80vw, 40vw" /></div></div></section>
+  <Invito />
+</Base>
+<style>.tr { padding-block: clamp(3rem, 6vw, 7rem); overflow: clip; } .tr .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 5vw; align-items: center; } .tr p { margin-top: 1.4rem; max-width: 30rem; } .fi :global(img) { width: auto; height: auto; max-width: 100%; max-height: 34rem; margin-inline: auto; } @media (max-width: 860px) { .tr .wrap { grid-template-columns: minmax(0, 1fr); } .fi :global(img) { max-height: 22rem; } }</style>

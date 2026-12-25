@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { u } from '../lib';
+const Q: [string, string, string][] = [['Il cavo deve piegarsi spesso', 'Multifilo sottile', 'Tanti fili piccoli si piegano meglio di uno grosso, a parità di sezione.'], ['Il conduttore va saldato o lavora in ambiente umido', 'Filo stagnato', 'Lo stagno rallenta l\'ossidazione e aiuta la saldatura.'], ['Avete già le trafile', 'Filo ritrafilabile, da 1,20 a 2,92 mm', 'Rosso o stagnato, pronto per essere portato alla vostra misura.'], ['Vi serve una bobina per macchina', 'Monofilo o multifilo su misura', 'Flange da 250 a 800 mm. Indicate il modello della vostra linea.']];
+---
+<Base titolo="Fili di rame per cavi elettrici: quale scegliere | Eltech, Vicenza" descrizione="Quale filo di rame per il vostro cavo elettrico: multifilo per i cavi flessibili, stagnato per saldature e umidità, ritrafilabile da 1,20 a 2,92 mm. Eltech, Vicenza.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Fili per cavi elettrici</h1><p class="lead" data-sale=".2">Chi costruisce cavi parte da qui. Ecco come si sceglie il filo.</p></div></section>
+  <section class="wrap"><ul class="qu">{Q.map(([a, b, c]) => <li><p class="se">{a}</p><div><h2>{b}</h2><p>{c}</p></div></li>)}</ul></section>
+  <figure class="fo" data-scena="apre"><Foto n="guide" alt="Fili stagnati che passano uno a uno nelle guide della linea" sizes="100vw" /></figure>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Non sapete il diametro?</h2><div class="testo"><p class="lead">Partite dalla sezione del cavo.</p><p>Nella tabella trovate sezione, peso e metri per chilo di ogni misura.</p><p><a class="btn" href={u('/tabella/')}>Apri la tabella</a></p></div></div></section>
+  <Invito />
+</Base>
+<style>.qu li { display: grid; grid-template-columns: 1fr 1.4fr; gap: .8rem 6vw; padding: 2rem 0 2.6rem; border-top: 2px solid var(--scuro); } .se { font-size: 1.2rem; color: var(--muted); max-width: 20rem; } .qu h2 { font-size: clamp(1.7rem, 3.2vw, 3.4rem); letter-spacing: -.04em; line-height: 1.05; } .qu div p { margin-top: .7rem; max-width: 34rem; } .fo { margin: 2rem 0 0; } .fo :global(img) { width: 100%; aspect-ratio: 2558/633; object-fit: cover; } .testo p + p { margin-top: 1rem; } @media (max-width: 760px) { .qu li { grid-template-columns: minmax(0, 1fr); } .fo :global(img) { aspect-ratio: 4/3; } }</style>

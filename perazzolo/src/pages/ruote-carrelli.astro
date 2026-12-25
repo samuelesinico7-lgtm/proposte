@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'; import Serie from '../components/Serie.astro'; import Trova from '../components/Trova.astro'; import Invito from '../components/Invito.astro'; import { serie, attacchi } from '../data/ruote'; import { u } from '../lib';
+---
+<Base titolo="Ruote per carrelli, Vicenza: Ø 50, 80 e 100 mm | P.A. Perazzolo" descrizione="Ruote per carrelli e attrezzature: supporto girevole in acciaio su doppio giro di sfere, Ø 50, 80 e 100 mm, da 40 a 70 kg per ruota, con o senza freno.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Ruote per carrelli</h1><p class="lead" data-sale=".2">Supporto girevole in acciaio su doppio giro di sfere, da 50 a 100 millimetri. Anche con piastra fissa.</p><p class="az" data-sale=".3"><a class="btn" href="#trova">Trova la ruota giusta</a></p></div></section>
+  <section class="wrap se"><ul>{serie('carrelli').map((x) => <Serie {...x} />)}</ul></section>
+  <section class="sez at"><div class="wrap"><h2 class="t-xl" data-titolo>Come si fissa</h2><dl data-entra>{attacchi.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p class="muted">Gli attacchi disponibili cambiano da un codice all'altro: indicatelo nella richiesta e vi confermiamo la misura.</p></div></section>
+  <Trova uso="carrelli" />
+  <section class="sez"><div class="wrap due"><img src={u("/img/p/sciolte.webp")} width="480" height="480" alt="Ruote sciolte di vari diametri, grigie, nere e gialle" loading="lazy" /><div class="testo"><h2 class="t-xl" data-titolo>Anche solo la ruota</h2><p class="lead">Serie B: nucleo in plastica e anello in gomma nera o grigia.</p><p>208Q, Ø 50 mm, 50 kg.<br />206B, Ø 80 mm, 60 kg.<br />205B, Ø 100 mm, 70 kg.</p></div></div></section>
+  <Invito />
+</Base>
+<style>
+  .testa h1 { max-width: 9em; } .az { margin-top: 1.8rem; } .se { padding-block: 1rem var(--sez); } .se ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); gap: var(--gap); } .at { background: var(--scuro); color: #fff; --rule: rgb(255 255 255 / .3); --muted: var(--muted-scuro); } dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4vw; margin: 2.4rem 0 1.8rem; } dl div { padding: 1.2rem 0 1.5rem; border-top: 1.5px solid var(--rule); } dt { font-size: var(--t-l); font-weight: 600; letter-spacing: -.025em; } dd { margin: .2rem 0 0; color: var(--muted); }
+  .al { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 2.5rem; } .al img { width: 100%; border-radius: var(--r); background: #fff; padding: 12%; } .al h3 { margin: 1rem 0 .2rem; }
+  @media (max-width: 760px) { dl { grid-template-columns: minmax(0, 1fr); } .al { grid-template-columns: minmax(0, 1fr); } }
+</style>

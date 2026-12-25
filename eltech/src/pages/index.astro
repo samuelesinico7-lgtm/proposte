@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'; import Apertura from '../components/Apertura.astro'; import Zoom from '../components/home/Zoom.astro'; import Stagno from '../components/home/Stagno.astro'; import Foto from '../components/Foto.astro'; import Invito from '../components/Invito.astro'; import { kgKm, it } from '../data/filo'; import { u } from '../lib';
+const km = 1 / kgKm(0.1);
+---
+<Base titolo="Eltech, filo di rame stagnato e trafilato | Montecchio Maggiore, Vicenza" descrizione="Eltech trafila e stagna il filo di rame per cavi elettrici a Montecchio Maggiore, Vicenza, dal 1987. Monofilo e multifilo da 0,10 a 0,40 mm, circa 10.000 t l'anno.">
+  <Apertura basso chiaro alto t="Rame, filo dopo filo" l="Dal 1987 Eltech trafila e stagna il filo di rame che finisce nei cavi elettrici." due={['/tabella/', 'Tabella tecnica']} fondo="#0d1a3a" tempi=".08,.42,.72" alt="Illustrazione: una barra di rame attraversa le filiere e diventa filo sottile"
+    passi={[['Si trafila', 'La vergella da 8 mm passa nelle filiere e diventa sempre più sottile.'], ['Si stagna', 'Un bagno elettrolitico la ricopre con uno strato da 2 a 7 micron.'], ['Si avvolge', 'Fino a 28 fili insieme, su bobine da 250 a 800 mm.']]} />
+  <Zoom />
+  <section class="km"><div class="wrap"><p class="t-xxl" data-parole>Con un chilo di filo da 0,10 mm si coprono {it(km, 0, 0)} chilometri.</p></div></section>
+  <Stagno />
+  <figure class="fo" data-scena="apre"><Foto n="reparto" alt="Reparto Eltech: matasse di vergella di rame e, dietro, la linea di trafilatura blu" sizes="100vw" /></figure>
+  <section class="sez"><div class="wrap"><h2 class="t-xl in" data-titolo>10.000 tonnellate l'anno, venti persone</h2><dl class="nu" data-entra><div><dt>Coperti</dt><dd>5.000 m²</dd></div><div><dt>In produzione</dt><dd>3 turni</dd></div><div><dt>Fili insieme</dt><dd>14, 16, 28</dd></div><div><dt>Certificati dal</dt><dd>1996</dd></div></dl><p><a class="vai" href={u('/azienda/')}>Come lavora Eltech</a></p></div></section>
+  <Invito />
+</Base>
+<style>.km { background: var(--acc); color: var(--su-acc); padding-block: clamp(4rem, 9vw, 9rem); } .km p { max-width: 12em; } .fo { margin: 0; } .fo :global(img) { width: 100%; height: min(100svh, 75vw); object-fit: cover; } .in { max-width: 11em; } .nu { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 2rem; margin-block: 3rem 2.4rem; } dd { margin: 0; font-size: clamp(1.9rem, 3.6vw, 4rem); letter-spacing: -.045em; font-weight: 650; line-height: 1.1; } dt { color: var(--muted); } @media (max-width: 760px) { .nu { grid-template-columns: 1fr 1fr; justify-content: stretch; } .fo :global(img) { height: 92vw; } }</style>

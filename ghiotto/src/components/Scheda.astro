@@ -1,0 +1,11 @@
+---
+// Un prodotto con i suoi dati e la richiesta gia' compilata.
+import Pezzo from './Pezzo.astro'; import { u } from '../lib'; import type { Prodotto } from '../data/prodotti';
+const { p } = Astro.props as { p: Prodotto };
+---
+<article id={p.id}><div class="im"><Pezzo n={p.foto || p.id} alt={p.n} sizes="(max-width: 700px) 80vw, 26vw" /></div>
+  <div class="te"><h3>{p.n}</h3><p>{p.t}</p><dl>{p.d.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}{p.r && <div><dt>Ricambi</dt><dd>{p.r}</dd></div>}</dl><a class="vai" href={`${u('/contatti/')}?prodotto=${encodeURIComponent(p.n)}`}>Chiedi prezzo<span class="sr"> di {p.n}</span></a></div></article>
+<style>
+  article { display: grid; grid-template-rows: auto 1fr; scroll-margin-top: calc(var(--nav) + 1rem); } .im { background: var(--chiaro); border-radius: var(--r); display: grid; place-items: center; height: clamp(17rem, 25vw, 25rem); padding: 1.6rem; overflow: hidden; } .im :global(img) { width: auto; height: auto; max-width: 100%; max-height: clamp(13.8rem, calc(25vw - 3.2rem), 21.8rem); transition: scale .7s var(--ease); } @media (hover: hover) { article:hover .im :global(img) { scale: 1.045; } }
+  .te { padding-top: 1.3rem; display: flex; flex-direction: column; } h3 { font-size: 1.6rem; } p { margin-top: .4rem; color: var(--muted); min-height: 3.2em; } dl { margin: 1.1rem 0 1.2rem; } dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--rule); } dt { color: var(--muted); } dd { margin: 0; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; } .vai { margin-top: auto; align-self: flex-start; } @media (max-width: 700px) { p { min-height: 0; } }
+</style>

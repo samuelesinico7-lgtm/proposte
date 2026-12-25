@@ -1,0 +1,6 @@
+---
+// Una tavola: il disegno di una lavorazione, con pezzo, assi e quote che si tracciano in ordine.
+import type { Lavoro } from '../data/lavori'; const { l } = Astro.props as { l: Lavoro };
+---
+<svg viewBox="20 0 620 400" class="tav" role="img" aria-label={`Disegno tecnico di esempio: ${l.n.toLowerCase()}`}><g class="as">{l.assi.map((d) => <path d={d} />)}</g><g class="pz">{l.pezzo.map((d) => <path d={d} />)}</g><g class="qu">{l.quote.map((d) => <path d={d} />)}{l.testi.map(([x, y, t]) => <text x={x} y={y} text-anchor="middle">{t}</text>)}</g></svg>
+<style>.tav { width: 100%; height: auto; overflow: visible; fill: none; } .pz path { stroke: currentColor; stroke-width: 3.2; stroke-linejoin: round; } .as path { stroke: var(--rosso); stroke-width: 1.8; stroke-dasharray: 22 6 4 6; } .qu path { stroke: currentColor; stroke-width: 1.6; } text { fill: currentColor; font-size: 27px; }</style>

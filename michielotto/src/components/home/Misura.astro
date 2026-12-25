@@ -1,0 +1,12 @@
+---
+// Il pezzo più grande che il tornio può prendere, accanto a una persona: si allunga con lo scorrimento.
+---
+<section class="mi" data-scena="allunga"><div class="wrap"><h2 class="t-xl" data-titolo>Fino a tre metri</h2>
+  <svg viewBox="0 0 1200 500" role="img" aria-label="Confronto in scala: un cilindro di 650 millimetri di diametro e 3000 di lunghezza accanto a una persona alta 1,75 metri">
+    <g transform="translate(16 42)" fill="currentColor"><circle cx="72" cy="30" r="27" /><path d="M36 66H108A22 22 0 0 1 130 88V206H112V108H106V398H78V226H66V398H38V108H32V206H14V88A22 22 0 0 1 36 66Z" /></g>
+    <defs><linearGradient id="cil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7bc4" /><stop offset=".28" stop-color="#dfe8fb" /><stop offset=".65" stop-color="#7f99d6" /><stop offset="1" stop-color="#1c3f92" /></linearGradient></defs>
+    <g><rect data-corpo x="260" y="290" width="720" height="150" fill="url(#cil)" /><ellipse cx="260" cy="365" rx="28" ry="75" fill="#eef3fd" /><ellipse data-fine cx="980" cy="365" rx="28" ry="75" fill="#6f8bcd" /><path d="M226 365H1040" stroke="#ff8a7a" stroke-width="2" stroke-dasharray="24 7 5 7" /></g>
+    <path d="M0 441H1200" stroke="currentColor" stroke-width="3" /><path data-quota d="M260 250H980M260 238V280M980 238V280" stroke="currentColor" stroke-width="2" fill="none" />
+  </svg>
+  <p class="nu"><span><b data-num>3000</b> mm di lunghezza</span><span><b>650</b> mm di diametro</span></p></div></section>
+<style>.mi { background: var(--scuro); color: #fff; padding-block: var(--sez); overflow: hidden; } svg { width: 100%; height: auto; margin-top: 1.5rem; } .nu { display: flex; flex-wrap: wrap; gap: .6rem 5vw; margin-top: 2rem; font-size: 1.3rem; } b { display: block; font-weight: 500; font-size: clamp(3.4rem, 9vw, 9rem); line-height: .9; letter-spacing: -.05em; font-variant-numeric: tabular-nums; } @media (max-width: 760px) { svg { width: 130%; margin-left: -4%; } }</style>

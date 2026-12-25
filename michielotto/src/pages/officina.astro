@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import DaScattare from '../components/DaScattare.astro'; import Invito from '../components/Invito.astro';
+---
+<Base titolo="L'officina, dal 1960 | Michielotto, Montecchio Maggiore, Vicenza" descrizione="Michielotto Snc lavora dal 1960 a Montecchio Maggiore, Vicenza: un'officina meccanica di 500 metri quadrati che produce conto terzi, anche pezzi singoli.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>In officina dal 1960</h1><p class="lead" data-sale=".2">Cinquecento metri quadrati in Via dell'Artigianato, a Montecchio Maggiore.</p></div></section>
+  <section class="wrap fo"><DaScattare cosa="l'officina intera" come="Dall'ingresso, a macchine accese, con le persone al lavoro." /><DaScattare cosa="chi la porta avanti" come="Ritratto di gruppo davanti al tornio, in tuta." /></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Un pezzo solo non è un disturbo</h2><div class="testo"><p class="lead">Per una serie grande si trova sempre qualcuno. Per un pezzo unico, molto meno.</p><p>Michielotto lavora dal singolo pezzo alla media serie, e segue lo stesso pezzo dal materiale grezzo alla rettifica.</p><p>La storia della famiglia, le date e i nomi: <b>[da raccogliere con l'azienda]</b></p></div></div></section>
+  <section class="sez bl"><div class="wrap nu"><p><b data-conta="1960" data-secco>1960</b>l'anno di partenza</p><p><b data-conta="500">500</b>metri quadrati di officina</p><p><b data-conta="5">5</b>lavorazioni interne</p></div></section>
+  <Invito />
+</Base>
+<style>.fo { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap); } .fo :global(.scatto) { min-height: 26rem; } .bl { background: var(--scuro); color: #fff; } .nu { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2rem; } .nu b { display: block; font-weight: 500; font-size: clamp(4rem, 11vw, 11rem); line-height: .9; letter-spacing: -.05em; } @media (max-width: 760px) { .fo, .nu { grid-template-columns: minmax(0, 1fr); } .fo :global(.scatto) { min-height: 15rem; } }</style>

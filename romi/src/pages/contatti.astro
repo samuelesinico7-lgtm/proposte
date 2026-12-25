@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import Dxf from '../components/Dxf.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro'; import { ditta as d } from '../data/dati'; import { lavori } from '../data/lavori';
+const campi = [{ id: 'lavorazione', n: 'Lavorazione', tipo: 'scelta', opz: [...lavori.map((l) => l.n), 'Più di una'] }, { id: 'materiale', n: 'Materiale', tipo: 'scelta', opz: ['Acciaio', 'Acciaio inox', 'Alluminio', 'Rame', 'Corten', 'Lamiera zincata', 'Altro'] }, { id: 'spessore', n: 'Spessore (mm)', manca: 'Indicate lo spessore, anche indicativo.' }, { id: 'misure', n: 'Dimensioni' }, { id: 'quantita', n: 'Quantità', manca: 'Indicate quanti pezzi.' }, { id: 'finitura', n: 'Finitura', tipo: 'scelta', opz: ['Nessuna', 'Zincatura', 'Verniciatura', 'Da valutare'] }, { id: 'azienda', n: 'Azienda o nome', manca: 'Scrivete a chi rispondere.', auto: 'organization' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'messaggio', n: 'Note', tipo: 'testo' }, { id: 'disegno', n: 'Disegno (DXF, DWG, PDF)', tipo: 'file', accetta: '.dxf,.dwg,.pdf,.step,.stp,image/*' }];
+---
+<Base titolo="Preventivo carpenteria e taglio laser, Montecchio Maggiore | RO.MI." descrizione="Preventivo gratuito per taglio laser, piegatura e saldatura della lamiera: carica il DXF, scegli materiale e spessore. RO.MI., Montecchio Maggiore, 0444 499100.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Richiedi un preventivo</h1><p class="lead" data-sale=".2">RO.MI., carpenteria a Montecchio Maggiore. Il preventivo è gratuito e senza impegno.</p></div></section>
+  <Dxf />
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta di preventivo" righe={4} /><Recapiti><div><dt>Partita IVA</dt><dd>{d.piva}</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.su { padding-top: clamp(2rem, 4vw, 4rem); }</style>
