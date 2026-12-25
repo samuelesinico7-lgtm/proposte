@@ -1,0 +1,1 @@
+import{n,t}from"./Base.astro_astro_type_script_index_0_lang.Dc-c3gyi.js";n.registerPlugin(t);function e(t){matchMedia(`(prefers-reduced-motion: reduce)`).matches||n.fromTo(t.firstElementChild,{yPercent:12,rotate:-9},{yPercent:-5,rotate:4,ease:`none`,scrollTrigger:{trigger:t,start:`top bottom`,end:`bottom top`,scrub:.7}})}export{e as default};
