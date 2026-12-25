@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro'; import Apertura from '../components/Apertura.astro'; import Strati from '../components/home/Strati.astro'; import Gamma from '../components/home/Gamma.astro'; import Invito from '../components/Invito.astro'; import { macchine } from '../data/prodotti'; import { u } from '../lib';
+---
+<Base titolo="Legnotre, pannelli e accessori per casseforme | Montecchio Maggiore, Vicenza" descrizione="Pannelli a tre strati, travi H20, distanziatori, cravatte per pilastri, puntelli e macchine pulisci pannelli. Legnotre, Montecchio Maggiore, Vicenza, dal 1977.">
+  <Apertura giu basso alto t="Casseforme, pezzo per pezzo" l="Pannelli, travi e accessori per dare forma al calcestruzzo, dal 1977." due={['/prodotti/', 'I prodotti']} fondo="#b7d2e8" tempi=".08,.42,.74" alt="Illustrazione: un cassero giallo con travi H20 si monta attorno a un muro"
+    passi={[['Si monta', 'Pannelli, travi H20, correnti e tiranti: ogni pezzo ha il suo posto.'], ['Si getta', 'Il calcestruzzo sale e spinge. Distanziatori e staffe tengono la misura.'], ['Si disarma', 'I pannelli si aprono, si puliscono e tornano al lavoro.']]} />
+  <Strati />
+  <Gamma />
+  <section class="ma scuro"><div class="wrap"><h2 class="t-xl" data-titolo>Pannelli puliti, più getti</h2><ul>{macchine.map(([a, b]) => <li><a href={u('/assistenza/#macchine')}><strong>{a}</strong><span>{b}</span></a></li>)}</ul></div></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Partite dalla struttura</h2><div class="testo" data-sale><p class="lead">Muro, pilastro, fondazione o solaio: indicate le misure e trovate l'elenco dei prodotti da chiedere.</p><p><a class="btn" href={u('/sistemi/')}>Componi l'elenco</a></p></div></div></section>
+  <Invito />
+</Base>
+<style>.ma { padding-block: clamp(4rem, 9vw, 9rem); } ul { margin-top: 2.5rem; } li a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 2rem; padding: 1.4rem 0; border-top: 2px solid var(--acc); color: inherit; text-decoration: none; transition: color .3s; } li:last-child a { border-bottom: 2px solid var(--acc); } strong { font-size: clamp(2.6rem, 9.4vw, 10rem); line-height: .95; letter-spacing: -.065em; font-weight: 800; } li span { font-size: 1.25rem; } @media (hover: hover) { li a:hover { color: var(--acc); } } .testo p + p { margin-top: 1.4rem; }</style>

@@ -1,0 +1,24 @@
+---
+// L'impianto lungo un tubo: la condotta si riempie con lo scorrimento e a ogni nodo c'è un prodotto vero.
+import { u } from '../../lib';
+const nodi: [string, string, string, string, string][] = [
+  ['479', 'defangatori', 'L\'acqua esce pulita', 'Defangatori e degasatori tolgono fango, ferro e aria prima che arrivino alla pompa di calore.', 'Defangatori e disaeratori'],
+  ['569', 'accumuli', 'L\'energia si conserva', 'Gli accumuli inerziali danno alla pompa di calore l\'acqua che le serve per lavorare regolare.', 'Accumuli inerziali'],
+  ['475', 'rilancio', 'La pompa la distribuisce', 'Il gruppo di rilancio arriva già montato: pompa, valvole e termometri in un solo blocco.', 'Gruppi di rilancio'],
+  ['8', 'zona', 'Ogni zona ha il suo comando', 'La valvola motorizzata apre, chiude o devia il circuito quando lo chiede il termostato.', 'Valvole di zona'],
+  ['422', 'termostatiche', 'Al rubinetto arriva giusta', 'La miscelatrice termostatica tiene costante l\'acqua sanitaria, senza corrente elettrica.', 'Valvole termostatiche'],
+];
+---
+<section class="sez pe" data-scena="percorso">
+  <div class="wrap">
+    <h2 class="t-xl" data-titolo>Un impianto, dalla centrale al rubinetto</h2>
+    <div class="tb"><i class="tubo" aria-hidden="true"><b></b></i>
+      <ol>{nodi.map(([k, f, t, d, n]) => <li><div class="im"><img src={u(`/img/p/${k}.webp`)} width="520" height="520" alt={`${n} MUT`} loading="lazy" decoding="async" /></div><i class="ramo" aria-hidden="true"><b></b></i><div class="tx"><h3 class="t-l">{t}</h3><p>{d}</p><a class="vai" href={u(`/prodotti/?famiglia=${f}`)}>{n}</a></div></li>)}</ol></div>
+  </div>
+</section>
+<style>
+  .pe h2 { max-width: 9.5em; } .tb { position: relative; margin-top: clamp(3rem, 6vw, 6rem); } .tubo, .ramo { position: absolute; background: #cfdce9; border-radius: 1rem; overflow: hidden; } .tubo { width: 14px; top: 0; bottom: 0; left: calc(50% - 7px); } b { display: block; width: 100%; height: 100%; background: linear-gradient(#2f6bb8, #d93a10); transform-origin: 0 0; } .ramo b { background: #d93a10; }
+  ol { display: grid; gap: clamp(3rem, 6vw, 6.5rem); } li { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(5rem, 13vw, 14rem); align-items: center; } .im { display: grid; place-items: center; } .im img { width: min(100%, 27rem); mix-blend-mode: multiply; } .tx p { margin: .8rem 0 1.1rem; max-width: 25rem; } .tx h3 { font-family: var(--titoli); max-width: 9em; line-height: 1.08; letter-spacing: -.03em; }
+  .ramo { height: 14px; width: clamp(1.8rem, 5vw, 5rem); top: calc(50% - 7px); right: 50%; } .ramo b { transform-origin: 100% 0; } li:nth-child(even) .im { order: 2; } li:nth-child(even) .ramo { right: auto; left: 50%; } li:nth-child(even) .ramo b { transform-origin: 0 0; }
+  @media (max-width: 760px) { .tubo { left: 0; width: 10px; } li { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-left: 2.6rem; } .im { place-items: start; } .im img { width: min(76%, 17rem); } li:nth-child(even) .im { order: 0; } .ramo, li:nth-child(even) .ramo { left: 0; right: auto; width: 2rem; height: 10px; top: 7rem; } .ramo b { transform-origin: 0 0; } }
+</style>

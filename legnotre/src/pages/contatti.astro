@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro'; import { ditta as d } from '../data/dati'; import { famiglie, accessori, macchine } from '../data/prodotti';
+const campi = [{ id: 'prodotto', n: 'Prodotto', tipo: 'scelta', opz: ['Sistema completo', ...famiglie.flatMap((f) => f.v), ...accessori, ...macchine.map((m) => `Macchina ${m[0]}`)] }, { id: 'quantita', n: 'Quantità' }, { id: 'cantiere', n: 'Cantiere o città', manca: 'Indicate dove consegnare.' }, { id: 'consegna', n: 'Consegna entro' }, { id: 'azienda', n: 'Impresa', manca: 'Scrivete il nome dell\'impresa.', auto: 'organization' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'messaggio', n: 'Misure o note', tipo: 'testo' }, { id: 'distinta', n: 'Distinta o disegno', tipo: 'file', accetta: '.pdf,.dwg,.dxf,.xls,.xlsx,image/*' }];
+---
+<Base titolo="Preventivo casseforme, contatti | Legnotre, Montecchio Maggiore, Vicenza" descrizione="Preventivo per pannelli, travi H20 e accessori per casseforme. Legnotre Industriale, Via della Tecnica 29/31, Montecchio Maggiore, Vicenza. Tel. 0444 499339.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Richiedi un preventivo</h1><p class="lead" data-sale=".2">Legnotre, casseforme a Montecchio Maggiore. Più dati ci date, più il prezzo è preciso.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta di preventivo casseforme" righe={5} /><Recapiti><div><dt>Partita IVA</dt><dd>{d.piva}</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.su { padding-top: 0; }</style>

@@ -1,0 +1,10 @@
+@font-face { font-family: 'Epilogue V'; src: url('@fontsource-variable/epilogue/files/epilogue-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Giallo dei pannelli, rosso del marchio, blu notte. */
+:root:root {
+  --scuro: #14203a; --su-scuro: #f6f4ee; --muted-scuro: #b7bfd0; --acc: #f5b800; --su-acc: #14203a; --rosso: #d4161e;
+  --carta: #f4f3ef; --chiaro: #e4e2da; --muted-base: #545b6b;
+  --font: 'Epilogue V', system-ui, sans-serif; --titoli: 'Epilogue V', system-ui, sans-serif; --w-titoli: 750; --ls-titoli: -.05em; --lh-titoli: .97; --w-h3: 700;
+  --r: .5rem; --btn-r: .5rem; --h-marchio: 2rem; --h-marchio-tel: 1.75rem;
+}
+body { font-size: 1.1rem; }

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'; import Invito from '../components/Invito.astro'; import P from '../data/prodotti.json'; import { famiglie } from '../data/famiglie'; import { u } from '../lib';
+---
+<Base titolo="Schede tecniche in PDF e libreria BIM | MUT Montecchio Maggiore" descrizione="Tutte le schede tecniche MUT in PDF, divise per famiglia, e la libreria BIM per chi progetta impianti di riscaldamento e climatizzazione.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Schede tecniche e BIM</h1><p class="lead" data-sale=".2">98 schede in PDF, senza registrazione. Scrivete il nome e la trovate.</p></div></section>
+  <section class="wrap do" data-scena="filtro" data-chiave="schede" data-contatti={u('/contatti/')} data-uno="1 scheda" data-tanti="schede">
+    <div class="ce"><label for="q">Nome del prodotto</label><input id="q" type="search" data-q placeholder="Per esempio: RAJ" /></div><p class="es" data-esito role="status">98 schede</p>
+    <ul>{(P as string[][]).map((p) => <li data-r data-nome={p[1]}><a href={'https://www.mutmeccanica.com' + p[4]} target="_blank" rel="noopener"><b>{p[1]}</b><span>{famiglie.find((f) => f[0] === p[2])![1]}</span><i>PDF</i></a></li>)}</ul><p class="t-m" data-nulla hidden>Nessuna scheda con questo nome.</p>
+  </section>
+  <section class="sez scuro"><div class="wrap due"><h2 class="t-xl" data-titolo>Per chi progetta in BIM</h2><div data-sale><p class="lead">Gli oggetti MUT da inserire nel progetto stanno nella libreria dedicata.</p><div class="azioni"><a class="btn" href="https://bim.mutmeccanica.com/" target="_blank" rel="noopener">Apri la libreria BIM</a></div></div></div></section>
+  <Invito titolo="Un prodotto dà problemi?" testo="Diteci modello, anno e che cosa succede: l'assistenza vi risponde." />
+</Base>
+<style>
+  .do { padding-block: 1.5rem var(--sez); } .ce { display: grid; gap: .45rem; max-width: 34rem; } .ce label { font-weight: 640; } .ce input { min-height: 3.5rem; border: 2px solid var(--scuro); border-radius: 2rem; padding: .5rem 1.4rem; width: 100%; background: #fff; } .es { margin: 1.4rem 0 .6rem; font-weight: 640; }
+  .do ul { columns: 3 20rem; column-gap: 3.5vw; } .do li { break-inside: avoid; } .do a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; padding: .75rem 0; border-bottom: 1.5px solid var(--rule); text-decoration: none; line-height: 1.35; } .do span { color: var(--muted); font-size: .98rem; grid-row: 2; } .do i { font-style: normal; font-weight: 700; color: var(--acc); grid-row: 1 / 3; grid-column: 2; align-self: center; } @media (hover: hover) { .do a:hover b { color: var(--acc); } }
+</style>

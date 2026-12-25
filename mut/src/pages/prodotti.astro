@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro'; import Prodotto from '../components/Prodotto.astro'; import Invito from '../components/Invito.astro'; import P from '../data/prodotti.json'; import { famiglie } from '../data/famiglie'; import { u } from '../lib';
+---
+<Base titolo="Valvole per riscaldamento e climatizzazione, catalogo | MUT Montecchio Maggiore" descrizione="Il catalogo MUT: 98 prodotti tra valvole di zona, miscelatrici, termostatiche, gruppi di rilancio, defangatori e accumuli, ognuno con la scheda tecnica in PDF.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>98 prodotti, 98 schede tecniche</h1><p class="lead" data-sale=".2">Scegliete la famiglia o scrivete il nome della valvola. Quelle che vi interessano passano già scritte nella richiesta.</p></div></section>
+  <section class="wrap cat" data-scena="filtro" data-chiave="mut" data-contatti={u('/contatti/')} data-uno="1 prodotto" data-tanti="prodotti">
+    <div class="ce"><label for="q">Cerca per nome o impiego</label><input id="q" type="search" data-q placeholder="Per esempio: defangatore, VMR, pompa di calore" /></div>
+    <div class="fi" role="group" aria-label="Famiglia di prodotto"><button type="button" data-g="famiglia" data-v="" aria-pressed="true">Tutte</button>{famiglie.map(([k, n]) => <button type="button" data-g="famiglia" data-v={k} aria-pressed="false">{n}</button>)}</div>
+    <p class="es" data-esito role="status">98 prodotti</p>
+    <ul class="gr">{(P as string[][]).map((p) => <Prodotto p={p} />)}</ul>
+    <p class="t-m" data-nulla hidden>Nessun prodotto con questo nome. Provate con una parola sola, oppure chiamateci.</p>
+    <div class="li" data-lista data-uno="1 prodotto scelto" data-tanti="prodotti scelti" data-frase="Vorrei un preventivo per:" hidden><b data-quanti></b><button type="button" data-svuota>Svuota</button><a class="btn" data-invia href={u('/contatti/')}>Chiedi il prezzo</a></div>
+  </section>
+  <Invito />
+</Base>
+<style>
+  .cat { padding-block: clamp(1.5rem, 3vw, 3rem) var(--sez); } .testa h1 { max-width: 9em; } .ce { display: grid; gap: .45rem; max-width: 34rem; } .ce label { font-weight: 640; } .ce input { min-height: 3.5rem; border: 2px solid var(--scuro); border-radius: 2rem; padding: .5rem 1.4rem; width: 100%; background: #fff; }
+  .fi { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; } .fi button { min-height: 2.9rem; padding: .4rem 1.1rem; border-radius: 2rem; box-shadow: inset 0 0 0 1.5px var(--rule); font-weight: 560; } .fi button[aria-pressed='true'] { background: var(--scuro); color: #fff; }
+  .es { margin: 1.6rem 0 1.4rem; font-weight: 640; } .gr { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 2.4rem clamp(1.2rem, 2.4vw, 2.6rem); }
+  .li { position: sticky; bottom: calc(var(--sotto) + .8rem); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin: 2rem auto 0; width: fit-content; max-width: 100%; padding: .7rem .8rem .7rem 1.5rem; background: var(--scuro); color: #fff; border-radius: 2.4rem; } .li .btn { --btn-bg: var(--acc); min-height: 2.9rem; } .li button { min-height: 2.75rem; text-decoration: underline; text-underline-offset: .2em; } .li :focus-visible { outline-color: #fff; }
+  @media (max-width: 560px) { .fi { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding: .2rem var(--pad); scrollbar-width: none; } .fi button { flex: none; } .gr { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1rem; } .gr :global(.ax) { display: grid; justify-items: start; gap: .5rem; } .gr :global(p) { font-size: .95rem; } .li { padding: .7rem .8rem .7rem 1.1rem; gap: .4rem .8rem; } }
+</style>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import DaScattare from '../components/DaScattare.astro'; import Pezzo from '../components/Pezzo.astro'; import Invito from '../components/Invito.astro';
+---
+<Base titolo="Legnotre Industriale, casseforme dal 1977 | Montecchio Maggiore, Vicenza" descrizione="Legnotre Industriale produce e fornisce accessori e sistemi per casseforme da oltre quarant'anni, in Italia e in Europa. Sede a Montecchio Maggiore, Vicenza.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Nel cantiere dal 1977</h1><p class="lead" data-sale=".2">Pannelli, travi e accessori per casseforme, in Italia e in Europa.</p></div></section>
+  <section class="wrap fo"><DaScattare cosa="il magazzino con i pannelli gialli impilati" come="Frontale, con le pile che riempiono l'inquadratura." /><DaScattare cosa="un cantiere con i vostri casseri montati" come="Di giorno, con il nome del lavoro e della città." /></section>
+  <section class="sez"><div class="wrap due"><h2 class="t-xl" data-titolo>Quarant'anni di specifiche</h2><div class="testo"><p class="lead">Per ogni prodotto Legnotre ha definito come va fatto e come va controllato.</p><p>L'esperienza raccolta in quattro decenni è diventata un elenco di specifiche di produzione e di controlli costanti sulla qualità.</p><p>Certificazioni e marcature degli articoli: <b>[da confermare]</b></p></div></div></section>
+  <section class="gi"><div class="wrap"><div><h2 class="t-xl" data-titolo>Tre lingue, un ufficio</h2><p class="lead">Italiano, inglese e francese per chi compra dall'estero.</p></div><Pezzo n="solaio" alt="Solaio con travi H20 e puntelli, illustrazione" sizes="(max-width: 860px) 90vw, 50vw" /></div></section>
+  <Invito />
+</Base>
+<style>.fo { display: grid; grid-template-columns: 1.7fr 1fr; gap: var(--gap); } .fo :global(.scatto) { min-height: 26rem; } .testo p + p { margin-top: 1rem; } .gi { background: var(--acc); padding-block: clamp(3rem, 6vw, 6rem); } .gi .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem 4vw; align-items: center; } .gi p { margin-top: 1rem; } .gi :global(img) { width: 100%; height: auto; } @media (max-width: 860px) { .fo, .gi .wrap { grid-template-columns: minmax(0, 1fr); } .fo :global(.scatto) { min-height: 15rem; } }</style>

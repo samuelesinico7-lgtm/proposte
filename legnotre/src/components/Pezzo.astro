@@ -1,0 +1,5 @@
+---
+// Prodotto isolato, con sfondo trasparente.
+interface Props { n: string; alt: string; sizes?: string; class?: string } const { n, alt, sizes = '50vw', class: c } = Astro.props; import { u } from '../lib';
+---
+<img class={c} src={u(`/img/p/${n}-700.webp`)} srcset={`${u(`/img/p/${n}-700.webp`)} 700w, ${u(`/img/p/${n}-1350.webp`)} 1350w`} sizes={sizes} alt={alt} width="700" height="560" loading="lazy" decoding="async" />

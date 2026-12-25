@@ -1,0 +1,10 @@
+/** Famiglie del catalogo Legnotre: id, nome, frase, testo, immagine, descrizione, articoli. */
+export const famiglie: { id: string; n: string; b: string; t: string; f: string; a: string; v: string[] }[] = [
+  { id: 'pannelli', n: 'Pannelli a tre strati', b: 'La superficie che tocca il calcestruzzo.', t: 'Tre strati di legno incollati a fibre incrociate, protetti in superficie. Si usano per muri, solai e pilastri.', f: 'pannello', a: 'Pannello giallo a tre strati', v: ['Classic', 'Easy', 'L1', 'Stretti e speciali'] },
+  { id: 'travi', n: 'Travi H20', b: 'La trave in legno alta 20 centimetri.', t: 'Sostiene i pannelli nei solai e nei muri. Leggera da spostare a mano, si blocca con morsetti e staffe dedicate.', f: 'trave', a: 'Trave H20 in legno', v: ['Travi H20', 'Morsetti per travi H20', 'Morsetti per travi ribassate', 'Staffe per travi H20'] },
+  { id: 'pilastri', n: 'Pilastri', b: 'Cravatte per i quadrati, casseri per i tondi.', t: 'Le cravatte stringono i pannelli attorno al pilastro. I casseri circolari danno al getto la forma tonda.', f: 'pilastro', a: 'Cassero di un pilastro quadrato stretto da cravatte rosse', v: ['Cravatte assemblate', 'Cravatte a piastra', 'Cravatte con legno', 'Casseforme circolari'] },
+  { id: 'fondazioni', n: 'Muri e fondazioni', b: 'Tengono i pannelli alla distanza giusta.', t: 'Distanziatori, profili e staffe fissano lo spessore del getto e resistono alla spinta del calcestruzzo.', f: 'fondazione', a: 'Cassero di fondazione con staffe rosse', v: ['Distanziatori in acciaio', 'Profili a U con gancio', 'Sistema per fondazioni', 'Staffe'] },
+  { id: 'puntelli', n: 'Puntelli', b: 'Reggono il solaio finché il getto matura.', t: 'Si regolano in altezza con spina e ghiera. Il tipo pesante serve quando il carico o l\'altezza crescono.', f: 'puntello', a: 'Puntello regolabile in acciaio', v: ['Tipo italiano', 'Tipo pesante', 'Accessori per puntelli'] },
+];
+export const accessori = ['Accessori per casseforme', 'Accessori per il getto', 'Disarmanti e spruzzatori'];
+export const macchine: [string, string][] = [['SIMMETRICA', 'Pulisce pannelli e travi.'], ['MINISIM', 'Pulisce i pannelli.']];

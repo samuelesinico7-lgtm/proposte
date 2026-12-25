@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'; import Invito from '../components/Invito.astro'; import { impianti } from '../data/impianti'; import P from '../data/prodotti.json'; import { u } from '../lib';
+const D = Object.fromEntries((P as string[][]).map((p) => [p[0], p]));
+---
+<Base titolo="Impianti: pompe di calore, zone, biomassa, solare | MUT Montecchio Maggiore" descrizione="Quali valvole e componenti MUT servono per pompe di calore, case a zone, impianti centralizzati, acqua sanitaria, biomassa e solare termico.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Che impianto dovete fare?</h1><p class="lead" data-sale=".2">Sei casi, con i componenti da cui partire.</p><nav class="ind" aria-label="Tipi di impianto" data-sale=".3">{impianti.map(([k, t]) => <a href={`#${k}`}>{t}</a>)}</nav></div></section>
+  {impianti.map(([k, t, d, L], i) => <section class:list={['sez', 'im', { tenue: i % 2 }]} id={k}><div class="wrap"><div class="te"><h2 class="t-xl" data-titolo>{t}</h2><p class="lead" data-sale>{d}</p></div><ul data-entra>{L.map((c) => <li><a href={u(`/prodotti/#p${c}`)}><img src={u(`/img/p/${c}.webp`)} width="520" height="520" alt={`${D[c][1]} di MUT`} loading="lazy" decoding="async" /><h3>{D[c][1]}</h3><p>{D[c][3]}</p></a></li>)}</ul></div></section>)}
+  <Invito titolo="Non sapete quale scegliere?" testo="Mandateci lo schema dell'impianto: vi indichiamo i componenti e le misure." />
+</Base>
+<style>
+  .testa h1 { max-width: 8em; } .ind { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; } .ind a { min-height: 2.9rem; display: grid; place-items: center; padding: .4rem 1.1rem; border-radius: 2rem; text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--rule); font-weight: 560; }
+  .te { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem 6vw; align-items: end; } .te h2 { max-width: 9em; } ul { display: flex; gap: clamp(1rem, 2.4vw, 2.6rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); } li { flex: 1 1 0; min-width: 0; mix-blend-mode: multiply; } li a { text-decoration: none; display: block; } li img { width: 100%; aspect-ratio: 1; object-fit: contain; transition: transform .6s var(--ease); } li p { color: var(--muted); line-height: 1.42; margin-top: .25rem; } h3 { margin-top: .6rem; }
+  @media (hover: hover) { li a:hover img { transform: scale(1.06); } .ind a:hover { background: var(--scuro); color: #fff; } }
+  @media (max-width: 960px) { .te { grid-template-columns: minmax(0, 1fr); } ul { overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-snap-type: x proximity; scroll-padding: var(--pad); scrollbar-width: none; } li { flex: 0 0 min(15rem, 58vw); scroll-snap-align: start; } }
+</style>

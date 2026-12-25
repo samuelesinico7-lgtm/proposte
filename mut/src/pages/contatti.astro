@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Modulo from '../components/Modulo.astro'; import Recapiti from '../components/Recapiti.astro'; import Mappa from '../components/Mappa.astro'; import { famiglie } from '../data/famiglie'; import { ditta as d } from '../data/dati';
+const campi = [{ id: 'azienda', n: 'Azienda', manca: 'Scrivete il nome dell\'azienda.', auto: 'organization' }, { id: 'referente', n: 'Referente', auto: 'name' }, { id: 'email', n: 'E-mail', tipo: 'email', manca: 'Ci serve per rispondervi.', auto: 'email' }, { id: 'telefono', n: 'Telefono', tipo: 'tel', auto: 'tel' }, { id: 'tipo', n: 'Che cosa vi serve', tipo: 'scelta', opz: [...famiglie.map((f) => f[1]), 'Assistenza su un prodotto', 'Altro'] }, { id: 'portata', n: 'Portata (l/h)' }, { id: 'pressione', n: 'Pressione di lavoro (bar)' }, { id: 'quantita', n: 'Quantità all\'anno' }, { id: 'messaggio', n: 'Modello e particolari', tipo: 'testo' }, { id: 'disegno', n: 'Disegno o scheda', tipo: 'file', accetta: 'image/*,.pdf,.dwg,.dxf' }];
+---
+<Base titolo="Richiedi un preventivo per valvole | MUT, Montecchio Maggiore (Vicenza)" descrizione="Chiedete a MUT Meccanica Tovo un preventivo per valvole e componenti: tipo, portata, pressione e quantità. Telefono 0444 491744.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Richiedi un preventivo</h1><p class="lead" data-sale=".2">MUT Meccanica Tovo, Montecchio Maggiore. Bastano il tipo di valvola e la quantità, il resto lo vediamo insieme.</p></div></section>
+  <section class="sez su"><div class="wrap con"><Modulo campi={campi} oggetto="Richiesta di preventivo" righe={6} /><Recapiti><div><dt>Partita IVA</dt><dd>{d.piva}</dd></div></Recapiti></div></section>
+  <Mappa />
+</Base>
+<style>.su { padding-top: clamp(1.5rem, 3vw, 3rem); }</style>

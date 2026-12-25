@@ -1,0 +1,24 @@
+---
+// Selettore: dalla portata e dalla perdita di carico ammessa si ricava il Kvs minimo e l'elenco dei modelli che bastano.
+import { valvole } from '../data/valvole'; import P from '../data/prodotti.json'; import { u } from '../lib';
+const pdf = Object.fromEntries((P as string[][]).map((p) => [p[0], p[4]])); const n = (v: number) => v.toLocaleString('it-IT');
+---
+<div class="sel" data-scena="kvs">
+  <form>
+    <fieldset><legend>Che cosa deve fare</legend><div class="op">{[['zona', 'Aprire o deviare una zona'], ['miscelazione', 'Miscelare il riscaldamento'], ['sanitaria', 'Miscelare l\'acqua sanitaria'], ['biomassa', 'Proteggere una caldaia a biomassa']].map(([v, t], i) => <label><input type="radio" name="uso" value={v} checked={!i} /><span>{t}</span></label>)}</div></fieldset>
+    <fieldset data-vie><legend>Vie</legend><div class="op"><label><input type="radio" name="vie" value="3" checked /><span>Tre vie</span></label><label><input type="radio" name="vie" value="2" /><span>Due vie</span></label></div></fieldset>
+    <div class="cu"><label for="por">Portata</label><output for="por" data-por>1.500 l/h</output><input id="por" type="range" min="200" max="8000" step="100" value="1500" /></div>
+    <div class="cu"><label for="per">Perdita di carico ammessa</label><output for="per" data-per>10 kPa</output><input id="per" type="range" min="2" max="50" step="1" value="10" /></div>
+    <p class="ri"><span>Serve un Kvs di almeno</span><strong data-kv>4,7</strong></p>
+  </form>
+  <div class="el"><p class="t-m" data-quante role="status">Modelli che bastano</p>
+    <ol>{[...valvole].sort((a, b) => a[5] - b[5]).map(([k, m, a, v, uso, kv, pn, t]) => <li data-uso={uso} data-v={v} data-kvs={kv} data-nome={`${m}${a ? ' ' + a : ''}`}><img src={u(`/img/p/${k}.webp`)} width="520" height="520" alt="" loading="lazy" /><div><h3>{m}{a && <span> {a}</span>}</h3><p>Kvs {n(kv)}{pn && `, ${pn}`}{t && `, ${t}`}<br /><span data-dp></span></p></div><div class="az"><a class="vai" href={'https://www.mutmeccanica.com' + pdf[k]} target="_blank" rel="noopener">Scheda PDF</a><a class="vai" data-chiedi href={u('/contatti/')}>Chiedi il prezzo</a></div></li>)}</ol>
+    <p data-niente hidden>Con questi valori non c'è un modello nelle schede che abbiamo letto. Aumentate la perdita di carico ammessa o scriveteci: l'ufficio tecnico guarda il caso.</p></div>
+</div>
+<style>
+  .sel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5.5rem); align-items: start; } form { display: grid; gap: 1.7rem; position: sticky; top: calc(var(--nav) + 1.2rem); } fieldset { border: 0; padding: 0; } legend, .cu label { font-weight: 660; padding: 0; } .op { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; } .op label { position: relative; } .op input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } .op span { display: grid; place-items: center; min-height: 2.9rem; padding: .4rem 1.1rem; border-radius: 2rem; box-shadow: inset 0 0 0 1.5px var(--rule); } .op input:checked + span { background: var(--scuro); color: #fff; } .op input:focus-visible + span { outline: 3px solid var(--acc); outline-offset: 3px; }
+  .cu { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; } .cu output { font-weight: 660; font-variant-numeric: tabular-nums; } .cu input { grid-column: 1 / -1; width: 100%; height: 2.75rem; accent-color: var(--acc); }
+  .ri { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; border-top: 2px solid var(--scuro); } .ri strong { font-size: clamp(3rem, 5vw, 5.4rem); line-height: .9; letter-spacing: -.05em; font-weight: 660; color: var(--acc); font-variant-numeric: tabular-nums; }
+  li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: 1.2rem; align-items: center; padding: .7rem 0; border-bottom: 1.5px solid var(--rule); } li img { width: 6.5rem; height: 6.5rem; object-fit: contain; mix-blend-mode: multiply; } h3 span { font-weight: 430; } li p { color: var(--muted); line-height: 1.4; margin-top: .2rem; } .az { display: grid; justify-items: end; gap: .2rem; } li[hidden] { display: none; } [data-quante] { font-weight: 640; margin-bottom: .6rem; } [data-niente] { margin-top: 1rem; max-width: 34rem; }
+  @media (max-width: 960px) { .sel { grid-template-columns: minmax(0, 1fr); } form { position: static; } } @media (max-width: 560px) { li { grid-template-columns: 5rem minmax(0, 1fr); gap: .3rem 1rem; } li img { width: 5rem; height: 5rem; } .az { grid-column: 2; display: flex; gap: 1.2rem; } }
+</style>

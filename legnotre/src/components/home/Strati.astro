@@ -1,0 +1,9 @@
+---
+// Il pannello si apre nei suoi tre strati e si richiude.
+import Pannello from '../Pannello.astro';
+---
+<section class="st" data-scena="strati"><div class="palco"><div class="wrap gr"><h2 class="t-xl">Tre strati, fibre incrociate</h2><div class="pz"><Pannello alt="Pannello per casseforme: lo strato centrale ha la fibra girata rispetto agli altri due" /></div>
+  <ol><li>Lo strato sopra ha la fibra per il lungo.</li><li>Quello in mezzo è girato di novanta gradi.</li><li>Quello sotto torna per il lungo: così il pannello resta piano.</li></ol></div></div></section>
+<style>.st { background: var(--acc); color: var(--scuro); } .palco { overflow: hidden; } .gr { display: grid; grid-template-columns: 1fr 1.9fr; grid-template-rows: auto 1fr; gap: 2rem 4vw; align-items: center; min-height: calc(100svh - var(--sotto)); padding-block: calc(var(--nav) + 2rem) 2rem; } h2 { align-self: end; } .pz { grid-column: 2; grid-row: 1 / 3; } ol { align-self: start; font-size: 1.25rem; display: grid; gap: .9rem; max-width: 24rem; } li { padding-top: .9rem; border-top: 2px solid var(--scuro); font-weight: 550; }
+  :global(.mosso) .st { height: 280svh; } :global(.mosso) .palco { position: sticky; top: 0; height: calc(100svh - var(--sotto)); }
+  @media (orientation: portrait) { .gr { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; } .pz { grid-column: 1; grid-row: 2; margin-inline: -4vw; } ol { grid-row: 3; font-size: 1.1rem; gap: .6rem; } li { padding-top: .6rem; } }</style>

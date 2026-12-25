@@ -1,0 +1,10 @@
+@font-face { font-family: 'Onest V'; src: url('@fontsource-variable/onest/files/onest-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Il blu del marchio e dei servocomandi, l'arancio dell'acqua calda, l'ottone dei corpi valvola. */
+:root:root {
+  --scuro: #0d2a58; --su-scuro: #eef4fb; --muted-scuro: #a9bfdd; --acc: #d93a10; --su-acc: #fff; --ottone: #c4923c; --blu: #18407c;
+  --carta: #fff; --chiaro: #dfe9f3; --muted-base: #4a5f7f;
+  --font: 'Onest V', system-ui, sans-serif; --titoli: 'Onest V', system-ui, sans-serif; --w-titoli: 660; --ls-titoli: -.038em; --lh-titoli: 1.02; --w-h3: 640;
+  --r: .9rem; --btn-r: 2rem; --h-marchio: 3.1rem; --h-marchio-tel: 2.55rem;
+}
+body { font-size: 1.0625rem; }

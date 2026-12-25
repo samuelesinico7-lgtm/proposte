@@ -1,0 +1,6 @@
+---
+// Il pannello intero: i tre strati uno sopra l'altro.
+import Pezzo from './Pezzo.astro'; interface Props { alt?: string } const { alt = '' } = Astro.props;
+---
+<div class="pn">{[3, 2, 1].map((k) => <Pezzo n={`strato${k}`} alt={k === 1 ? alt : ''} sizes="(max-width: 860px) 92vw, 60vw" />)}</div>
+<style>.pn { position: relative; aspect-ratio: 1500/1200; width: 100%; } .pn :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; } .pn :global(img:nth-child(1)) { transform: translateY(2.55%); } .pn :global(img:nth-child(3)) { transform: translateY(-2.55%); }</style>

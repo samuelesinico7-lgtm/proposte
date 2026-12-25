@@ -1,0 +1,16 @@
+---
+// Riga di catalogo: foto, nome, a cosa serve, scheda tecnica, aggiunta alla richiesta.
+import { u } from '../lib';
+interface Props { p: string[] }
+const { p: [k, n, f, t, pdf] } = Astro.props;
+---
+<li data-r data-famiglia={f} data-nome={`${n} (${t.replace(/\.$/, '')})`} id={`p${k}`}>
+  <img src={u(`/img/p/${k}.webp`)} width="520" height="520" alt={`${n} di MUT`} loading="lazy" decoding="async" />
+  <h3>{n}</h3><p>{t}</p>
+  <div class="ax"><a class="vai" href={'https://www.mutmeccanica.com' + pdf} target="_blank" rel="noopener">Scheda PDF<span class="sr"> di {n}</span></a><button type="button" data-piu data-si="Aggiunta" data-no="Aggiungi" aria-pressed="false" aria-label={`Aggiungi ${n} alla richiesta`}><b>Aggiungi</b></button></div>
+</li>
+<style>
+  li { display: grid; grid-template-rows: auto auto 1fr auto; gap: .35rem; padding-bottom: 1.2rem; border-bottom: 1.5px solid var(--rule); } img { width: 100%; aspect-ratio: 1.12; object-fit: contain; mix-blend-mode: multiply; transition: transform .6s var(--ease); } h3 { margin-top: .5rem; } p { line-height: 1.42; font-size: 1rem; color: var(--muted); }
+  .ax { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin-top: .7rem; } button { min-height: 2.75rem; padding: .3rem 1.05rem; border-radius: 2rem; box-shadow: inset 0 0 0 1.5px currentColor; } button b { font-weight: 640; } button[aria-pressed='true'] { background: var(--blu); color: #fff; box-shadow: none; }
+  @media (hover: hover) { li:hover img { transform: scale(1.05); } }
+</style>

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import Selettore from '../components/Selettore.astro'; import Invito from '../components/Invito.astro';
+---
+<Base titolo="Scegli la valvola: portata, perdita di carico, Kvs | MUT Montecchio Maggiore" descrizione="Indicate portata e perdita di carico: il selettore calcola il Kvs e mostra le valvole MUT adatte, ognuna con la scheda tecnica in PDF.">
+  <section class="testa"><div class="wrap"><h1 class="t-xxl" data-titolo>Dalla portata alla valvola giusta</h1><p class="lead" data-sale=".2">Indicate quanta acqua passa e quanta pressione potete perdere. Il Kvs si calcola da solo.</p></div></section>
+  <section class="wrap se"><Selettore /></section>
+  <section class="sez tenue"><div class="wrap due"><h2 class="t-l" data-titolo>Come si legge il Kvs</h2><div class="testo"><p>Il Kvs è la portata d'acqua, in metri cubi all'ora, che attraversa la valvola tutta aperta con 1 bar di differenza di pressione.</p><p>Il calcolo è Kv = Q diviso la radice quadrata di Δp, con Q in m³/h e Δp in bar. Vale per l'acqua: con il glicole la perdita di carico è più alta.</p><p>I valori vengono dalle schede tecniche MUT. Prima dell'ordine fate confermare la scelta dall'ufficio tecnico.</p></div></div></section>
+  <Invito titolo="Un caso particolare?" testo="Temperature alte, glicole, attacchi speciali: mandateci i dati e vi rispondiamo con il modello." />
+</Base>
+<style>.se { padding-block: clamp(1.5rem, 3vw, 3rem) var(--sez); } .testa h1 { max-width: 10em; }</style>
